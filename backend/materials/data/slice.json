@@ -1,0 +1,662 @@
+{
+  "version": "2026-12-13.1",
+  "category": "線上引導・線下實作型",
+  "category_description": "線上負責提示、示範或紀錄，線下由孩子實際完成動作與表達；螢幕是引導者，不是活動本身。挑活動時依目前所在階段選變體。組合原則：一次組合只串 2 個活動，一個負責引導輸入、一個負責線下輸出；總長度以孩子能完成為準，結束點在開始前就講清楚。組合不是加量，是讓前一個活動的內容在後一個活動被用出來。服務只負責線上引導，線下實作仍照活動組合進行；先免費試，確認孩子願意用螢幕引導再付費。",
+  "stages": [
+    {
+      "code": "R1",
+      "direction": "R",
+      "direction_name": "共讀與表達",
+      "name": "聽完短故事",
+      "description": "坐著聽完一本短繪本或一集卡通，回答簡單問題。",
+      "steps": [
+        "聽完短故事",
+        "回答二選一問題",
+        "回答簡單開放問題"
+      ],
+      "pass_evidence": "能聽完，問「誰做了什麼」答得出來。",
+      "approach": [
+        "興趣主題：選孩子喜歡主題的繪本，先願意坐下來聽",
+        "短起步：故事先短，聽完的成就感比長度重要",
+        "邊聊邊問：不考記憶，聊孩子注意到的地方"
+      ],
+      "observation": {
+        "watch": "能聽完多長、回答是二選一還是開放題、第一次分心時間",
+        "record": "日期／R1／聽完什麼／回答完整度／提醒幾次",
+        "pass_criteria": "短故事能聽完並回答簡單開放問題，不同日子穩定，才進 R2",
+        "warning": "坐不住聽完先縮短，不加長度硬撐"
+      },
+      "stuck_tip": "故事再縮短、先給二選一不問開放題。"
+    },
+    {
+      "code": "R2",
+      "direction": "R",
+      "direction_name": "共讀與表達",
+      "name": "複述三格",
+      "description": "把聽到或看到的故事，用誰、做了什麼、結果三格複述出來。",
+      "steps": [
+        "三格圖卡提示複述",
+        "不用圖卡複述"
+      ],
+      "pass_evidence": "看完卡通或聽完故事，三件事講得完整順序對。",
+      "approach": [
+        "三格圖卡：誰／做了什麼／結果，圖卡提示順序，不靠記憶硬想",
+        "卡通複述：用孩子喜歡的卡通，講自己喜歡的劇情",
+        "大人接力：大人先講第一格，孩子接後面，慢慢退場"
+      ],
+      "observation": {
+        "watch": "三格完整度、順序對不對、需不需要圖卡提示",
+        "record": "日期／R2／複述完整度／提示次數",
+        "pass_criteria": "不用圖卡三格講完整，才進 R3",
+        "warning": "講不出來表示看的時候沒在注意劇情，先回到 R1 短故事"
+      },
+      "stuck_tip": "圖卡提示順序、大人先講第一格孩子接後面。"
+    },
+    {
+      "code": "E1",
+      "direction": "E",
+      "direction_name": "英文生活",
+      "name": "聽懂與反應",
+      "description": "聽懂簡單英文指令並做對應動作，不用翻譯。",
+      "steps": [
+        "聽懂指令做動作",
+        "跟著兒歌做動作"
+      ],
+      "pass_evidence": "聽到生活指令能做出對應動作。",
+      "approach": [
+        "動作示範：說英文同時做動作，身體先懂",
+        "固定情境：洗手、吃飯、睡覺固定英文句，情境幫記憶",
+        "不要求開口：先聽和做，壓力歸零"
+      ],
+      "observation": {
+        "watch": "指令反應正確率、需不需要動作示範、對英文的態度",
+        "record": "日期／E1／聽懂幾個指令／反應速度",
+        "pass_criteria": "常見生活指令不用示範就反應，才進 E2",
+        "warning": "排斥英文先換卡通主題兒歌，不硬教"
+      },
+      "stuck_tip": "動作示範一起做、不要求開口。"
+    },
+    {
+      "code": "E2",
+      "direction": "E",
+      "direction_name": "英文生活",
+      "name": "跟唸短句",
+      "description": "願意開口跟唸單詞和生活短句，跟唱兒歌。",
+      "steps": [
+        "跟唸單詞",
+        "跟唸生活短句",
+        "跟唱兒歌"
+      ],
+      "pass_evidence": "願意開口跟唸，發音大致接近。",
+      "approach": [
+        "先唸最後一個詞：整句太長先接最後一個詞，成功經驗先行",
+        "兒歌帶動：唱的比唸的容易開口",
+        "卡通台詞：模仿喜歡角色的英文台詞"
+      ],
+      "observation": {
+        "watch": "開口意願、跟唸完整度、發音接近程度",
+        "record": "日期／E2／跟唸了什麼／完整度",
+        "pass_criteria": "生活短句願意跟唸完整，才進 E3",
+        "warning": "不願意開口退回 E1 只聽只做動作"
+      },
+      "stuck_tip": "先只唸最後一個詞、換孩子喜歡的卡通兒歌。"
+    },
+    {
+      "code": "E3",
+      "direction": "E",
+      "direction_name": "英文生活",
+      "name": "主動使用",
+      "description": "不用提醒，在固定情境主動說出英文短句。",
+      "steps": [
+        "固定情境主動說",
+        "用英文說想要的東西"
+      ],
+      "pass_evidence": "情境到了自己說出英文短句。",
+      "approach": [
+        "固定情境固定句：習慣建立後主動使用自然發生",
+        "想要的東西：用英文說才拿得到，動機真實但不強迫",
+        "大人先示範：大人日常也說英文短句，環境感染"
+      ],
+      "observation": {
+        "watch": "主動使用次數、哪些情境會主動說",
+        "record": "日期／E3／主動說了什麼／情境",
+        "pass_criteria": "固定情境不用提醒主動說，才進 E4",
+        "warning": "只在被要求時說，先增加大人示範頻率"
+      },
+      "stuck_tip": "固定情境固定句，先建立習慣再擴充。"
+    },
+    {
+      "code": "F1",
+      "direction": "F",
+      "direction_name": "生活自理與專注",
+      "name": "多次提醒下完成小任務",
+      "description": "任務切小、環境減干擾、結束點講清楚，在多次提醒下能完成。",
+      "steps": [
+        "任務切到能完成的大小",
+        "桌上只放需要的東西",
+        "開始前一句話講清楚結束點"
+      ],
+      "pass_evidence": "提醒次數開始下降，或完成率上升。",
+      "approach": [
+        "通用基礎：環境減干擾、固定流程、小任務完成經驗，每個情境同一套做法",
+        "喜歡的主題：任務用孩子喜歡的主題包裝，先累積完成經驗",
+        "先放電：身體想動就先戶外活動再坐下"
+      ],
+      "observation": {
+        "watch": "第一次分心時間、提醒次數、完成率、分心被什麼拉走",
+        "record": "日期／情境／第一次分心／提醒幾次／觸發／完成與否",
+        "pass_criteria": "提醒次數下降或完成率上升趨勢出現，往 F2 移動",
+        "warning": "任務常放棄先切更小，不加壓"
+      },
+      "stuck_tip": "任務再切小、先放電再坐下、換成喜歡的主題。"
+    },
+    {
+      "code": "F2",
+      "direction": "F",
+      "direction_name": "生活自理與專注",
+      "name": "提醒 1–2 次能完成",
+      "description": "專注 5–10 分鐘，提醒 1–2 次內完成多數情境任務。",
+      "steps": [
+        "專注時間拉長",
+        "提醒用固定句拉回不責備"
+      ],
+      "pass_evidence": "多數情境提醒 1–2 次內完成。",
+      "approach": [
+        "固定提醒句：「我們剛才做到哪裡了？」同一句話拉回，不責備",
+        "處理主要觸發：找出最常見分心原因先處理那一類",
+        "時間慢慢拉長：從坐得住的長度加一點，不跳太遠"
+      ],
+      "observation": {
+        "watch": "提醒次數是否降到 1–2 次、專注長度、最常見觸發",
+        "record": "同基準欄位（日期／情境／第一次分心／提醒幾次／觸發／完成與否），累積比較趨勢",
+        "pass_criteria": "多數情境提醒 1–2 次內完成，才進 F3",
+        "warning": "某情境提醒特別多，先處理那個情境的觸發"
+      },
+      "stuck_tip": "找出最常見分心觸發（聲音／旁邊的東西／想換活動／身體想動／太難太無聊），先處理那一類。"
+    },
+    {
+      "code": "F3",
+      "direction": "F",
+      "direction_name": "生活自理與專注",
+      "name": "自己完成並會檢查",
+      "description": "自己完成任務並對照清單檢查，提醒接近零。",
+      "steps": [
+        "做完自己對照清單或圖卡檢查",
+        "完成有明確收尾"
+      ],
+      "pass_evidence": "提醒接近零，能自己發現漏掉的步驟。",
+      "approach": [
+        "檢查清單圖卡化：檢查不用靠記憶，圖卡眼前對照",
+        "完成收尾儀式：拍照、貼牆、放完成盒，完成感明確",
+        "檢查變遊戲：找漏掉的步驟像找碴遊戲"
+      ],
+      "observation": {
+        "watch": "提醒次數、自己發現漏步驟的次數",
+        "record": "日期／F3／任務／提醒幾次／自己發現幾處",
+        "pass_criteria": "提醒接近零且會自己檢查，才進 F4",
+        "warning": "檢查流於形式，先把檢查變遊戲關卡"
+      },
+      "stuck_tip": "檢查清單圖卡化、把檢查變成遊戲關卡。"
+    }
+  ],
+  "activities": [
+    {
+      "slug": "shared-reading",
+      "name": "共讀繪本",
+      "category": "線上引導・線下實作型",
+      "summary": "線上播故事或大人唸繪本引導，線下邊聊邊問、複述內容。挑活動時依目前所在階段選變體，一次只做一個，結束點明確。",
+      "skills": [
+        "表達",
+        "專注聽",
+        "英文"
+      ],
+      "stage_codes": [
+        "R1",
+        "R2"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 2,
+      "variants": [
+        {
+          "stage_code": "R1",
+          "stage_name": "聽完短故事",
+          "difficulty": 1,
+          "label": "睡前共讀",
+          "how": "唸繪本邊聊邊問開放問題",
+          "endpoint": "一本唸完"
+        },
+        {
+          "stage_code": "R2",
+          "stage_name": "複述三格",
+          "difficulty": 2,
+          "label": "繪本複述",
+          "how": "唸完繪本由孩子複述，大人補問",
+          "endpoint": "複述完"
+        }
+      ],
+      "common_practice": "開始前一句話講清楚任務和結束點；桌上只放這次要用的東西；分心時用提醒句拉回來（「我們剛才做到哪裡了？」）；完成後具體稱讚過程。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／階段／活動／第一次分心／提醒幾次／完成與否。連續兩次輕鬆完成加一點難度；連續兩次放棄或提醒很多次，任務切更小或換變體，不加壓。切入方式與該階段觀察方式看各階段定義。"
+    },
+    {
+      "slug": "cartoon-extension",
+      "name": "卡通延伸",
+      "category": "線上引導・線下實作型",
+      "summary": "看卡通前先約定看後要做的事，看完講一件事、三件事，或聽英文詞、模仿台詞。挑活動時依目前所在階段選變體，一次只做一個，結束點明確。",
+      "skills": [
+        "專注看",
+        "表達",
+        "英文"
+      ],
+      "stage_codes": [
+        "R1",
+        "R2",
+        "E1",
+        "E2"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 2,
+      "variants": [
+        {
+          "stage_code": "R1",
+          "stage_name": "聽完短故事",
+          "difficulty": 1,
+          "label": "卡通約定",
+          "how": "看一集前約定看完講一件事",
+          "endpoint": "講完一件事"
+        },
+        {
+          "stage_code": "R2",
+          "stage_name": "複述三格",
+          "difficulty": 2,
+          "label": "卡通複述三格",
+          "how": "看一集前約定看完講三件事",
+          "endpoint": "三件事講完"
+        },
+        {
+          "stage_code": "E1",
+          "stage_name": "聽懂與反應",
+          "difficulty": 1,
+          "label": "卡通英文詞",
+          "how": "卡通出現的英文詞一起聽",
+          "endpoint": "一集看完"
+        },
+        {
+          "stage_code": "E2",
+          "stage_name": "跟唸短句",
+          "difficulty": 2,
+          "label": "角色台詞",
+          "how": "模仿卡通角色英文台詞",
+          "endpoint": "唸完一句"
+        }
+      ],
+      "common_practice": "開始前一句話講清楚任務和結束點；桌上只放這次要用的東西；分心時用提醒句拉回來（「我們剛才做到哪裡了？」）；完成後具體稱讚過程。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／階段／活動／第一次分心／提醒幾次／完成與否。連續兩次輕鬆完成加一點難度；連續兩次放棄或提醒很多次，任務切更小或換變體，不加壓。切入方式與該階段觀察方式看各階段定義。"
+    },
+    {
+      "slug": "daily-phrases",
+      "name": "生活短句",
+      "category": "線上引導・線下實作型",
+      "summary": "在真實生活情境用英文短句：聽指令做動作、跟唸、到主動說。挑活動時依目前所在階段選變體，一次只做一個，結束點明確。",
+      "skills": [
+        "英文",
+        "自理表達"
+      ],
+      "stage_codes": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 3,
+      "variants": [
+        {
+          "stage_code": "E1",
+          "stage_name": "聽懂與反應",
+          "difficulty": 1,
+          "label": "生活指令",
+          "how": "wash hands、sit down 邊說邊做",
+          "endpoint": "情境結束"
+        },
+        {
+          "stage_code": "E2",
+          "stage_name": "跟唸短句",
+          "difficulty": 2,
+          "label": "生活短句跟唸",
+          "how": "洗手說 wash hands 跟著唸",
+          "endpoint": "情境結束"
+        },
+        {
+          "stage_code": "E3",
+          "stage_name": "主動使用",
+          "difficulty": 3,
+          "label": "情境短句",
+          "how": "洗手吃飯自己說英文",
+          "endpoint": "情境結束"
+        },
+        {
+          "stage_code": "E3",
+          "stage_name": "主動使用",
+          "difficulty": 3,
+          "label": "打招呼",
+          "how": "見人說 hello、bye bye",
+          "endpoint": "說完"
+        },
+        {
+          "stage_code": "E3",
+          "stage_name": "主動使用",
+          "difficulty": 3,
+          "label": "英文點餐",
+          "how": "用英文說想要的食物玩具",
+          "endpoint": "說完拿到"
+        }
+      ],
+      "common_practice": "開始前一句話講清楚任務和結束點；桌上只放這次要用的東西；分心時用提醒句拉回來（「我們剛才做到哪裡了？」）；完成後具體稱讚過程。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／階段／活動／第一次分心／提醒幾次／完成與否。連續兩次輕鬆完成加一點難度；連續兩次放棄或提醒很多次，任務切更小或換變體，不加壓。切入方式與該階段觀察方式看各階段定義。"
+    },
+    {
+      "slug": "english-songs",
+      "name": "英文兒歌",
+      "category": "線上引導・線下實作型",
+      "summary": "跟唱帶動作的英文兒歌，身體參與、聽懂反應到開口跟唱。挑活動時依目前所在階段選變體，一次只做一個，結束點明確。",
+      "skills": [
+        "英文",
+        "身體參與",
+        "專注"
+      ],
+      "stage_codes": [
+        "E1",
+        "E2"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 2,
+      "variants": [
+        {
+          "stage_code": "E1",
+          "stage_name": "聽懂與反應",
+          "difficulty": 1,
+          "label": "英文兒歌",
+          "how": "跟著唱跳動作配合歌詞",
+          "endpoint": "一首唱完"
+        },
+        {
+          "stage_code": "E2",
+          "stage_name": "跟唸短句",
+          "difficulty": 2,
+          "label": "兒歌跟唱",
+          "how": "跟唱熟悉兒歌",
+          "endpoint": "一首唱完"
+        }
+      ],
+      "common_practice": "開始前一句話講清楚任務和結束點；桌上只放這次要用的東西；分心時用提醒句拉回來（「我們剛才做到哪裡了？」）；完成後具體稱讚過程。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／階段／活動／第一次分心／提醒幾次／完成與否。連續兩次輕鬆完成加一點難度；連續兩次放棄或提醒很多次，任務切更小或換變體，不加壓。切入方式與該階段觀察方式看各階段定義。"
+    },
+    {
+      "slug": "checklist-flow",
+      "name": "清單流程",
+      "category": "線上引導・線下實作型",
+      "summary": "照圖卡清單或流程圖逐項完成並打勾，從多次提醒到自己檢查。挑活動時依目前所在階段選變體，一次只做一個，結束點明確。",
+      "skills": [
+        "專注",
+        "自理",
+        "檢查"
+      ],
+      "stage_codes": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 3,
+      "variants": [
+        {
+          "stage_code": "F1",
+          "stage_name": "多次提醒下完成小任務",
+          "difficulty": 1,
+          "label": "小任務完成",
+          "how": "一次一件小任務做完放完成盒",
+          "endpoint": "任務完成"
+        },
+        {
+          "stage_code": "F1",
+          "stage_name": "多次提醒下完成小任務",
+          "difficulty": 1,
+          "label": "整理書包打勾",
+          "how": "圖卡清單放一樣勾一樣",
+          "endpoint": "清單全勾完"
+        },
+        {
+          "stage_code": "F2",
+          "stage_name": "提醒 1–2 次能完成",
+          "difficulty": 2,
+          "label": "出門流程圖",
+          "how": "步驟圖卡照順序做家長只指圖",
+          "endpoint": "背書包站門口"
+        },
+        {
+          "stage_code": "F3",
+          "stage_name": "自己完成並會檢查",
+          "difficulty": 3,
+          "label": "書包自己檢查",
+          "how": "整理完自己對清單檢查",
+          "endpoint": "檢查完"
+        }
+      ],
+      "common_practice": "開始前一句話講清楚任務和結束點；桌上只放這次要用的東西；分心時用提醒句拉回來（「我們剛才做到哪裡了？」）；完成後具體稱讚過程。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／階段／活動／第一次分心／提醒幾次／完成與否。連續兩次輕鬆完成加一點難度；連續兩次放棄或提醒很多次，任務切更小或換變體，不加壓。切入方式與該階段觀察方式看各階段定義。"
+    }
+  ],
+  "combos": [
+    {
+      "slug": "combo-1-cartoon-daily-phrases",
+      "name": "卡通延伸＋生活短句",
+      "scenario": "剛看完卡通、還坐得住",
+      "scenario_reason": "趁記憶新鮮，把卡通裡的詞句用到生活",
+      "stage_codes": [
+        "R1",
+        "R2",
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 3,
+      "steps": [
+        {
+          "order": 1,
+          "activity_slug": "cartoon-extension",
+          "activity_name": "卡通延伸",
+          "how": "看卡通前約定：看完講一件印象最深的事。看完由孩子講，大人補問「後來呢」",
+          "endpoint": "講完一件事"
+        },
+        {
+          "order": 2,
+          "activity_slug": "daily-phrases",
+          "activity_name": "生活短句",
+          "how": "從卡通挑一句英文或一句話，在當下情境用一次（例如角色說的招呼語，馬上對家人說）",
+          "endpoint": "用完一次"
+        }
+      ],
+      "pairing_tip": "短句必須來自剛看的卡通，連結才強；挑不到就用生活短句的固定句，不硬湊。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／組合／第一次分心在哪個活動／提醒幾次／完成與否，中途放棄記在哪一步放棄。連續兩次輕鬆完成，換難一階的變體；連續兩次在同一步放棄，先縮小那一步或換組合，不加壓。開始前一句話講清楚兩個活動和結束點；中間切換時提醒下一步；第二個活動完成才算組合完成，不硬拉回來完成。"
+    },
+    {
+      "slug": "combo-2-shared-reading-daily-phrases",
+      "name": "共讀繪本＋生活短句",
+      "scenario": "睡前、情緒平穩",
+      "scenario_reason": "共讀輸入、短句輸出，節奏慢",
+      "stage_codes": [
+        "R1",
+        "R2",
+        "E2",
+        "E3"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 3,
+      "steps": [
+        {
+          "order": 1,
+          "activity_slug": "shared-reading",
+          "activity_name": "共讀繪本",
+          "how": "唸一本繪本，邊聊邊問開放問題",
+          "endpoint": "一本唸完"
+        },
+        {
+          "order": 2,
+          "activity_slug": "daily-phrases",
+          "activity_name": "生活短句",
+          "how": "繪本裡出現的生活詞句，睡前流程用一次（刷牙、道晚安的英文句）",
+          "endpoint": "用完一次"
+        }
+      ],
+      "pairing_tip": "共讀是輸入、短句是輸出；短句用在真實流程裡，不另外坐下來練。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／組合／第一次分心在哪個活動／提醒幾次／完成與否，中途放棄記在哪一步放棄。連續兩次輕鬆完成，換難一階的變體；連續兩次在同一步放棄，先縮小那一步或換組合，不加壓。開始前一句話講清楚兩個活動和結束點；中間切換時提醒下一步；第二個活動完成才算組合完成，不硬拉回來完成。"
+    },
+    {
+      "slug": "combo-3-english-song-checklist",
+      "name": "英文兒歌＋清單流程",
+      "scenario": "身體想動、坐不住",
+      "scenario_reason": "先動身體放電，再用清單收心完成任務",
+      "stage_codes": [
+        "E1",
+        "E2",
+        "F1",
+        "F2"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 2,
+      "steps": [
+        {
+          "order": 1,
+          "activity_slug": "english-songs",
+          "activity_name": "英文兒歌",
+          "how": "跟唱帶動作的兒歌一首，身體動起來",
+          "endpoint": "一首唱完"
+        },
+        {
+          "order": 2,
+          "activity_slug": "checklist-flow",
+          "activity_name": "清單流程",
+          "how": "馬上接一個清單任務（收書包或收玩具清單），照清單逐項完成打勾",
+          "endpoint": "清單全部打勾"
+        }
+      ],
+      "pairing_tip": "兒歌放電、清單收心；清單任務切小（3–5 項），讓孩子體驗動完還能完成任務。也適合先動後靜的觀察：看提醒次數變化。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／組合／第一次分心在哪個活動／提醒幾次／完成與否，中途放棄記在哪一步放棄。連續兩次輕鬆完成，換難一階的變體；連續兩次在同一步放棄，先縮小那一步或換組合，不加壓。開始前一句話講清楚兩個活動和結束點；中間切換時提醒下一步；第二個活動完成才算組合完成，不硬拉回來完成。"
+    },
+    {
+      "slug": "combo-4-checklist-daily-phrases",
+      "name": "清單流程＋生活短句",
+      "scenario": "早上出門前、趕時間",
+      "scenario_reason": "清單完成自理，短句練英文招呼",
+      "stage_codes": [
+        "F1",
+        "F2",
+        "F3",
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 3,
+      "steps": [
+        {
+          "order": 1,
+          "activity_slug": "checklist-flow",
+          "activity_name": "清單流程",
+          "how": "出門清單逐項檢查完成",
+          "endpoint": "清單全部打勾"
+        },
+        {
+          "order": 2,
+          "activity_slug": "daily-phrases",
+          "activity_name": "生活短句",
+          "how": "出門時用英文短句打招呼或說今天要去哪",
+          "endpoint": "說完一次"
+        }
+      ],
+      "pairing_tip": "清單給完成感，短句趁出門情境自然用；趕時間時短句只用一句，不加量。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／組合／第一次分心在哪個活動／提醒幾次／完成與否，中途放棄記在哪一步放棄。連續兩次輕鬆完成，換難一階的變體；連續兩次在同一步放棄，先縮小那一步或換組合，不加壓。開始前一句話講清楚兩個活動和結束點；中間切換時提醒下一步；第二個活動完成才算組合完成，不硬拉回來完成。"
+    },
+    {
+      "slug": "combo-5-english-song-shared-reading",
+      "name": "英文兒歌＋共讀繪本",
+      "scenario": "假日有空、想練完整一輪",
+      "scenario_reason": "動態暖身後靜態共讀，專注切換練習",
+      "stage_codes": [
+        "E1",
+        "E2",
+        "R1",
+        "R2"
+      ],
+      "difficulty_min": 1,
+      "difficulty_max": 2,
+      "steps": [
+        {
+          "order": 1,
+          "activity_slug": "english-songs",
+          "activity_name": "英文兒歌",
+          "how": "跟唱帶動作兒歌一首",
+          "endpoint": "一首唱完"
+        },
+        {
+          "order": 2,
+          "activity_slug": "shared-reading",
+          "activity_name": "共讀繪本",
+          "how": "坐下來共讀一本，唸完聊一件事",
+          "endpoint": "一本唸完"
+        }
+      ],
+      "pairing_tip": "動態切換到靜態是專注練習本身；切換時先講清楚「唱完我們坐下來看一本書」，預告幫助轉換。",
+      "observation": "做完由家長在自己的紀錄記一筆：日期／組合／第一次分心在哪個活動／提醒幾次／完成與否，中途放棄記在哪一步放棄。連續兩次輕鬆完成，換難一階的變體；連續兩次在同一步放棄，先縮小那一步或換組合，不加壓。開始前一句話講清楚兩個活動和結束點；中間切換時提醒下一步；第二個活動完成才算組合完成，不硬拉回來完成。"
+    }
+  ],
+  "services": [
+    {
+      "slug": "parenting-audio-stories",
+      "name": "親子天下有聲故事書",
+      "activity_slugs": [
+        "shared-reading"
+      ],
+      "description": "有聲故事與分齡內容，台灣配音；有免費試用，費用以服務官網為準。",
+      "pairing": "線上播故事輸入，線下共讀聊內容（組合二）。共讀也可先用家裡繪本，此服務當故事輸入補充。"
+    },
+    {
+      "slug": "khan-academy-kids",
+      "name": "Khan Academy Kids",
+      "activity_slugs": [
+        "english-songs",
+        "daily-phrases"
+      ],
+      "description": "免費、無廣告無內購，2–8 歲歌曲、朗讀繪本、詞彙遊戲；全英文、偏自由探索，由家長挑活動。",
+      "pairing": "先試英文引導是否有效（組合一、三、五）。"
+    },
+    {
+      "slug": "lingokids",
+      "name": "Lingokids",
+      "activity_slugs": [
+        "english-songs",
+        "daily-phrases"
+      ],
+      "description": "2–8 歲遊戲化英文，遊戲、歌曲與影片，依表現自動分級；費用與方案以服務官網為準。",
+      "pairing": "免費選項試完有效再考慮付費主線。"
+    },
+    {
+      "slug": "taskyventure",
+      "name": "TaskyVenture",
+      "activity_slugs": [
+        "checklist-flow"
+      ],
+      "description": "台灣兒童任務管理，星星集點與冒險地圖，家長審核；手機、平板、電腦可用。",
+      "pairing": "紙本清單有效後再數位化（組合三、四）。"
+    },
+    {
+      "slug": "meow-mission",
+      "name": "喵任務",
+      "activity_slugs": [
+        "checklist-flow"
+      ],
+      "description": "繁體中文、為台灣家庭設計，完成任務轉獎勵輪盤，連續完成自動畢業；免費無廣告，iOS/Android。",
+      "pairing": "紙本清單有效後再數位化（組合三、四），與其他清單服務二選一試。"
+    }
+  ]
+}
