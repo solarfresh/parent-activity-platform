@@ -1,0 +1,8 @@
+:root {
+  /* Track animation tokens (T16). General tokens are added by T10. */
+  --track-slide-duration: 2400ms;
+  --track-slide-easing: ease-in-out;
+  --track-zhuyin-font-size: clamp(56px, 14vw, 120px);
+  --track-line-color: #d8d2c4;
+  --track-stop-color: #2f6f4e;
+}
