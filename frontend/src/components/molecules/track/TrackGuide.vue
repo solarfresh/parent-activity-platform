@@ -1,14 +1,16 @@
 <script setup lang="ts">
 import { computed, watch } from "vue";
 
-const props = withDefaults(
-  defineProps<{
-    progress?: number;
-    shape?: "straight" | "arc";
-  }>(),
-  { progress: 0, shape: "straight" },
-);
-const emit = defineEmits<{ arrived: [] }>();
+import type {
+  TrackGuideEmits,
+  TrackGuideProps,
+} from "@/interfaces/track";
+
+const props = withDefaults(defineProps<TrackGuideProps>(), {
+  progress: 0,
+  shape: "straight",
+});
+const emit = defineEmits<TrackGuideEmits>();
 
 const position = computed(() => {
   const x = 2 + props.progress * 96;
