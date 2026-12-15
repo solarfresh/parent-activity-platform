@@ -27,3 +27,13 @@
   --props-tray-gap: clamp(10px, 2.5vw, 20px);
   --props-state-duration: 450ms;
 }
+
+:root {
+  /* Scene domain tokens (T22). */
+  --scene-dim-opacity: 0.45;
+  --scene-transition-duration: 600ms;
+  --scene-transition-easing: ease-in-out;
+  --scene-flight-duration: 900ms;
+  --scene-flight-easing: ease-in-out;
+  --scene-flight-picture-size: clamp(44px, 10vw, 72px);
+}
