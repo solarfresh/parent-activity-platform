@@ -6,3 +6,11 @@
   --track-line-color: #d8d2c4;
   --track-stop-color: #2f6f4e;
 }
+
+:root {
+  /* Character animation tokens (T19). Tokens grow per domain design. */
+  --character-action-duration: 1200ms;
+  --character-action-easing: ease-in-out;
+  --character-speaking-duration: 320ms;
+  --character-idle-duration: 2400ms;
+}

@@ -45,3 +45,17 @@ export interface CharacterEmits<Action extends string = CharacterAction> {
   /** The child tapped the character. */
   tap: [];
 }
+
+/** Rabbit-specific actions on top of the common set (T19). */
+export type RabbitAction = CharacterAction | "pointing" | "stirring";
+
+export interface RabbitAppearance {
+  outfit?: "apron" | "dress" | "overalls";
+}
+
+/** Mother-specific actions on top of the common set (T19). */
+export type MotherAction = CharacterAction | "receiving" | "eating";
+
+export interface MotherAppearance {
+  outfitColor?: string;
+}
