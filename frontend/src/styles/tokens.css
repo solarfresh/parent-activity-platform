@@ -14,3 +14,9 @@
   --character-speaking-duration: 320ms;
   --character-idle-duration: 2400ms;
 }
+
+:root {
+  /* SlideTrack assembly tokens (T20). */
+  --slide-track-height: clamp(160px, 32vh, 260px);
+  --slide-track-guide-size: clamp(40px, 9vw, 72px);
+}
