@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TrackStopProps } from "../../../interfaces/track";
+import type { TrackStopProps } from "@/interfaces/track";
 
 withDefaults(defineProps<TrackStopProps>(), {
   state: "upcoming",

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-import type { TrackPathProps } from "../../../interfaces/track";
+import type { TrackPathProps } from "@/interfaces/track";
 
 const props = withDefaults(defineProps<TrackPathProps>(), {
   shape: "straight",

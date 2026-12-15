@@ -4,7 +4,7 @@ import { computed, watch } from "vue";
 import type {
   TrackGuideEmits,
   TrackGuideProps,
-} from "../../../interfaces/track";
+} from "@/interfaces/track";
 
 const props = withDefaults(defineProps<TrackGuideProps>(), {
   progress: 0,

@@ -4,7 +4,7 @@ import type {
   TrackStopState,
   UseTrackProgressOptions,
   UseTrackProgressReturn,
-} from "../interfaces/track";
+} from "@/interfaces/track";
 
 /**
  * Shared track progress logic, outside the Atomic layers.
