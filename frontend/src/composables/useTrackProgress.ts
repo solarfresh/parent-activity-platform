@@ -1,19 +1,21 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
+import type {
+  TrackStopState,
+  UseTrackProgressOptions,
+  UseTrackProgressReturn,
+} from "../interfaces/track";
+
 /**
  * Shared track progress logic, outside the Atomic layers.
  * The script flow decides when to move; this only animates progress
  * between stops and reports arrival through onArrive.
  */
-export type TrackStopState = "passed" | "current" | "upcoming";
-
-export interface UseTrackProgressOptions {
-  stopCount: number;
-  duration?: number;
-  onArrive?: (index: number) => void;
-}
-
-export function useTrackProgress({ stopCount, duration = 2400, onArrive }: UseTrackProgressOptions) {
+export function useTrackProgress({
+  stopCount,
+  duration = 2400,
+  onArrive,
+}: UseTrackProgressOptions): UseTrackProgressReturn {
   const progress = ref(0);
   const currentIndex = ref(0);
   const moving = ref(false);
