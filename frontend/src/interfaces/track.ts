@@ -61,3 +61,31 @@ export interface UseTrackProgressReturn {
   stopState: ComputedRef<(index: number) => TrackStopState>;
   stopProgress: (index: number) => number;
 }
+
+/** SlideTrack presentation modes: demonstration, practice round, and
+ *  ending challenge without demonstration. Mode affects presentation
+ *  only; the sliding logic is shared. */
+export type SlideTrackMode = "demo" | "practice" | "challenge";
+
+export interface SlideTrackProps {
+  /** Stop contents in order, e.g. ["ㄘ", "ㄠˇ"] for one blend. */
+  stops: string[];
+  mode?: SlideTrackMode;
+  /** Station the flow wants the guide at. Changing it slides the
+   *  guide there from its current position, forward or back one or
+   *  more stations; no reset needed. Replaying the same station is
+   *  done by stepping back first, matching the practice motion. */
+  targetIndex?: number;
+  shape?: TrackShape;
+  skin?: TrackSkin;
+  /** Milliseconds for one slide; defaults to the track token value
+   *  the flow aligns with lengthened speech. */
+  duration?: number;
+}
+
+export interface SlideTrackEmits {
+  /** The guide arrived at a station. */
+  arrived: [index: number];
+  /** The guide arrived at the last station. */
+  complete: [];
+}
