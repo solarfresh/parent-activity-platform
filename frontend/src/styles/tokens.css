@@ -20,3 +20,10 @@
   --slide-track-height: clamp(160px, 32vh, 260px);
   --slide-track-guide-size: clamp(40px, 9vw, 72px);
 }
+
+:root {
+  /* Props domain tokens (T21). */
+  --props-picture-size: clamp(44px, 10vw, 72px);
+  --props-tray-gap: clamp(10px, 2.5vw, 20px);
+  --props-state-duration: 450ms;
+}
