@@ -1,11 +1,14 @@
-<script setup>
+<script setup lang="ts">
 import { computed, watch } from "vue";
 
-const props = defineProps({
-  progress: { type: Number, default: 0 },
-  shape: { type: String, default: "straight" },
-});
-const emit = defineEmits(["arrived"]);
+const props = withDefaults(
+  defineProps<{
+    progress?: number;
+    shape?: "straight" | "arc";
+  }>(),
+  { progress: 0, shape: "straight" },
+);
+const emit = defineEmits<{ arrived: [] }>();
 
 const position = computed(() => {
   const x = 2 + props.progress * 96;

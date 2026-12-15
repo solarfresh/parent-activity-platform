@@ -1,23 +1,44 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 
-const tabs = [
+type TabKey = "combos" | "activities" | "stages" | "services";
+
+interface Difficulty {
+  min: number;
+  max: number;
+}
+
+// Minimal typing for the fields this page reads; full material field
+// typing belongs to the shared-material structure work (T01).
+interface MaterialItem {
+  id?: number;
+  code?: string;
+  name: string;
+  stage_codes?: string[];
+  difficulty?: Difficulty;
+  scenario?: string;
+  direction_name?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: string]: any;
+}
+
+const tabs: { key: TabKey; label: string }[] = [
   { key: "combos", label: "活動組合" },
   { key: "activities", label: "活動" },
   { key: "stages", label: "成長階段" },
   { key: "services", label: "可搭配服務" },
 ];
-const tab = ref("combos");
+const tab = ref<TabKey>("combos");
 const apiKey = ref(localStorage.getItem("pap_api_key") || "");
-const data = ref({ combos: [], activities: [], stages: [], services: [] });
+const data = ref<Record<TabKey, MaterialItem[]>>({ combos: [], activities: [], stages: [], services: [] });
 const version = ref("");
 const error = ref("");
 const query = ref("");
 const stageFilter = ref("");
-const selected = ref(null);
+const selected = ref<MaterialItem | null>(null);
 
-const stars = (d) => (d ? "★".repeat(d.min) + (d.max > d.min ? "–" + "★".repeat(d.max) : "") : "");
-const stageCodes = computed(() => data.value.stages.map((s) => s.code));
+const stars = (d?: Difficulty) => (d ? "★".repeat(d.min) + (d.max > d.min ? "–" + "★".repeat(d.max) : "") : "");
+const stageCodes = computed(() => data.value.stages.map((s) => s.code ?? ""));
 
 const visible = computed(() => {
   let items = data.value[tab.value];
@@ -40,13 +61,13 @@ async function load() {
         headers: { Authorization: `Bearer ${apiKey.value}` },
       });
       if (!res.ok) throw new Error(`${t.key}: HTTP ${res.status}（請確認 API key）`);
-      const body = await res.json();
+      const body = (await res.json()) as { results: MaterialItem[]; version: string };
       data.value[t.key] = body.results;
       version.value = body.version;
     }
     selected.value = data.value.combos[4] || data.value.combos[0] || null;
   } catch (e) {
-    error.value = String(e.message || e);
+    error.value = e instanceof Error ? e.message : String(e);
   }
 }
 

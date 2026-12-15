@@ -1,9 +1,14 @@
-<script setup>
-defineProps({
-  state: { type: String, default: "upcoming" },
-  x: { type: Number, default: 0 },
-  y: { type: Number, default: 50 },
-});
+<script setup lang="ts">
+import type { TrackStopState } from "../../../composables/useTrackProgress";
+
+withDefaults(
+  defineProps<{
+    state?: TrackStopState;
+    x?: number;
+    y?: number;
+  }>(),
+  { state: "upcoming", x: 0, y: 50 },
+);
 </script>
 
 <template>

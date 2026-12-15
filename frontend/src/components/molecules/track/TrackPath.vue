@@ -1,10 +1,13 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from "vue";
 
-const props = defineProps({
-  shape: { type: String, default: "straight" },
-  skin: { type: String, default: "plain" },
-});
+const props = withDefaults(
+  defineProps<{
+    shape?: "straight" | "arc";
+    skin?: "plain" | "railway";
+  }>(),
+  { shape: "straight", skin: "plain" },
+);
 
 const pathD = computed(() =>
   props.shape === "arc" ? "M 2 20 Q 50 -6 98 20" : "M 2 12 L 98 12",

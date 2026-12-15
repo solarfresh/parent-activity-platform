@@ -5,13 +5,21 @@ import { computed, onBeforeUnmount, ref } from "vue";
  * The script flow decides when to move; this only animates progress
  * between stops and reports arrival through onArrive.
  */
-export function useTrackProgress({ stopCount, duration = 2400, onArrive } = {}) {
+export type TrackStopState = "passed" | "current" | "upcoming";
+
+export interface UseTrackProgressOptions {
+  stopCount: number;
+  duration?: number;
+  onArrive?: (index: number) => void;
+}
+
+export function useTrackProgress({ stopCount, duration = 2400, onArrive }: UseTrackProgressOptions) {
   const progress = ref(0);
   const currentIndex = ref(0);
   const moving = ref(false);
-  let frame = null;
+  let frame: number | null = null;
 
-  const stopProgress = (index) =>
+  const stopProgress = (index: number) =>
     stopCount > 1 ? index / (stopCount - 1) : 0;
 
   function cancel() {
@@ -20,7 +28,7 @@ export function useTrackProgress({ stopCount, duration = 2400, onArrive } = {}) 
     moving.value = false;
   }
 
-  function advanceTo(index) {
+  function advanceTo(index: number) {
     const target = Math.min(Math.max(index, 0), stopCount - 1);
     const from = progress.value;
     const to = stopProgress(target);
@@ -32,7 +40,7 @@ export function useTrackProgress({ stopCount, duration = 2400, onArrive } = {}) 
     }
     moving.value = true;
     const start = performance.now();
-    const step = (now) => {
+    const step = (now: number) => {
       const ratio = Math.min((now - start) / duration, 1);
       const eased = ratio < 0.5
         ? 2 * ratio * ratio
@@ -56,7 +64,7 @@ export function useTrackProgress({ stopCount, duration = 2400, onArrive } = {}) 
     currentIndex.value = 0;
   }
 
-  const stopState = computed(() => (index) =>
+  const stopState = computed(() => (index: number): TrackStopState =>
     index < currentIndex.value
       ? "passed"
       : index === currentIndex.value
