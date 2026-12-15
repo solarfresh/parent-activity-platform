@@ -37,3 +37,15 @@
   --scene-flight-easing: ease-in-out;
   --scene-flight-picture-size: clamp(44px, 10vw, 72px);
 }
+
+:root {
+  /* Controls domain tokens (T23). */
+  --controls-button-min-size: clamp(72px, 16vw, 112px);
+  --controls-picture-size: clamp(40px, 9vw, 64px);
+  --controls-press-duration: 200ms;
+  --controls-bubble-duration: 350ms;
+  --controls-option-min-size: clamp(96px, 22vw, 152px);
+  --controls-option-picture-size: clamp(52px, 12vw, 84px);
+  --controls-option-gap: clamp(12px, 3vw, 28px);
+  --controls-state-duration: 350ms;
+}
