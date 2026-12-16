@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+
+import type { ScriptScene } from "@/interfaces/flow";
+import {
+  fillRecord,
+  rabbitAppearance,
+  sceneStageMode,
+} from "@/state/interactiveCartoonState";
+
+/**
+ * Pure state-mapping tests (issue #54): placeholder filling and
+ * the vocabulary-to-prop mappings the assembly page relies on.
+ * Playthrough-level coverage lives in useScriptFlow.test.ts.
+ */
+
+describe("fillRecord", () => {
+  it("fills placeholders with the declared label when one is tracked", () => {
+    expect(
+      fillRecord(
+        "你想要{want}，變成{product}了！",
+        { want: "egg-tart", product: "milk-custard" },
+        { want: "蛋塔", product: "奶酪" },
+      ),
+    ).toBe("你想要蛋塔，變成奶酪了！");
+  });
+
+  it("falls back to the raw record value without a label", () => {
+    expect(fillRecord("選了{method}", { method: "bake" })).toBe("選了bake");
+  });
+
+  it("fills an unset record with empty text, never a raw placeholder", () => {
+    expect(fillRecord("配{drink}。", {})).toBe("配。");
+  });
+});
+
+describe("sceneStageMode", () => {
+  const scene = (stageMode: string): ScriptScene => ({
+    id: "s",
+    backgroundId: "kitchen",
+    stageMode,
+    characters: ["rabbit"],
+    segments: [],
+  });
+
+  it("passes the known stage modes through", () => {
+    expect(sceneStageMode(scene("warm"))).toBe("warm");
+    expect(sceneStageMode(scene("cool"))).toBe("cool");
+    expect(sceneStageMode(scene("magic"))).toBe("magic");
+    expect(sceneStageMode(scene("garden"))).toBe("garden");
+  });
+
+  it("keeps the warm kitchen for unknown modes and no scene", () => {
+    expect(sceneStageMode(scene("underwater"))).toBe("warm");
+    expect(sceneStageMode(null)).toBe("warm");
+  });
+});
+
+describe("rabbitAppearance", () => {
+  it("maps the appearance record to the outfit", () => {
+    expect(rabbitAppearance({ appearance: "dress" })).toEqual({
+      outfit: "dress",
+    });
+  });
+
+  it("keeps the default outfit for missing or unknown values", () => {
+    expect(rabbitAppearance({})).toEqual({});
+    expect(rabbitAppearance({ appearance: "spacesuit" })).toEqual({});
+  });
+});
