@@ -3,8 +3,11 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET
 
 from .auth import require_api_key
-from .models import Activity, Combo, Service, Stage
-from .serializers import activity_dict, combo_dict, service_dict, stage_dict
+from .models import Activity, Combo, Episode, Service, Stage, VocabularyItem
+from .serializers import (
+    activity_dict, combo_dict, episode_summary_dict, service_dict, stage_dict,
+    vocabulary_dict,
+)
 
 
 def _list_response(items, version):
@@ -79,3 +82,35 @@ def combo_detail(request, slug):
 def service_list(request):
     items = [service_dict(s) for s in Service.objects.all()]
     return _list_response(items, items[0]["version"] if items else None)
+
+
+@require_GET
+@require_api_key
+def episode_list(request):
+    episodes = Episode.objects.filter(status=Episode.Status.PUBLISHED)
+    items = [episode_summary_dict(e) for e in episodes]
+    return _list_response(items, None)
+
+
+@require_GET
+@require_api_key
+def episode_script(request, slug):
+    # The response body is the script document itself, in the player's
+    # ScriptData shape, so the frontend swaps its mock for this endpoint
+    # without the player changing. Unpublished episodes are not visible.
+    episode = get_object_or_404(
+        Episode, slug=slug, status=Episode.Status.PUBLISHED)
+    return JsonResponse(episode.script)
+
+
+@require_GET
+@require_api_key
+def vocabulary_list(request):
+    items = VocabularyItem.objects.filter(status=VocabularyItem.Status.PUBLISHED)
+    kind = request.GET.get("kind")
+    if kind:
+        if kind not in VocabularyItem.Kind.values:
+            return JsonResponse({"error": f"unknown vocabulary kind: {kind}"}, status=400)
+        items = items.filter(kind=kind)
+    results = [vocabulary_dict(item) for item in items]
+    return _list_response(results, None)

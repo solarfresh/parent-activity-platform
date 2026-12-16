@@ -38,3 +38,17 @@ def service_dict(service):
         "description": service.description, "pairing": service.pairing,
         "version": service.version,
     }
+
+
+def episode_summary_dict(episode):
+    return {
+        "id": episode.slug, "title": episode.title, "status": episode.status,
+        "revision": episode.revision, "format_version": episode.format_version,
+    }
+
+
+def vocabulary_dict(item):
+    return {
+        "kind": item.kind, "id": item.vocab_id, "name": item.name,
+        "status": item.status, "data": item.data,
+    }
