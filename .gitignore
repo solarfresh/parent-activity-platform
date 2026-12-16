@@ -1,3 +1,8 @@
+# Application specific
+docker-compose.override.yml
+docker-vars.override.env
+pytest.ini
+
 __pycache__/
 *.pyc
 .venv/
