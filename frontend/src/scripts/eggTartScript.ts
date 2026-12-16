@@ -10,7 +10,9 @@ import type { ScriptData } from "@/interfaces/flow";
  *
  * R2a shape migration (2026-12-16): the flat segment list became
  * scenes, practice content moved into the word table, and option
- * pictures gained prop vocabulary ids. Content and behaviour are
+ * pictures gained prop vocabulary ids (the transitional emoji
+ * display field was removed when R4 rendered the ids as
+ * illustrations). Content and behaviour are
  * unchanged; restoring the full prototype script is R3. Scene
  * grouping follows the story beats already in the segments:
  * making the snack (s01-s05), the reveal (s06a/s06b-s07),
@@ -64,14 +66,12 @@ export const eggTartScript: ScriptData = {
             {
               id: "egg-tart",
               pictureId: "egg-tart",
-              picture: "🥧",
               name: "蛋塔",
               next: "s03",
             },
             {
               id: "milk-custard",
               pictureId: "milk-custard",
-              picture: "🍮",
               name: "奶酪",
               next: "s03",
             },
@@ -95,14 +95,12 @@ export const eggTartScript: ScriptData = {
             {
               id: "bake",
               pictureId: "oven",
-              picture: "🔥",
               name: "放進烤箱烤",
               next: "s05",
             },
             {
               id: "chill",
               pictureId: "refrigerator",
-              picture: "🧊",
               name: "放進冰箱冰",
               next: "s05",
             },
@@ -118,7 +116,6 @@ export const eggTartScript: ScriptData = {
             {
               id: "egg-tart",
               pictureId: "egg-tart",
-              picture: "🥧",
               name: "蛋塔",
               next: [
                 { when: { want: "egg-tart", method: "bake" }, next: "s06a" },
@@ -132,7 +129,6 @@ export const eggTartScript: ScriptData = {
             {
               id: "milk-custard",
               pictureId: "milk-custard",
-              picture: "🍮",
               name: "奶酪",
               next: [
                 { when: { want: "egg-tart", method: "bake" }, next: "s06a" },
@@ -198,14 +194,12 @@ export const eggTartScript: ScriptData = {
             {
               id: "strawberry",
               pictureId: "strawberry-sauce",
-              picture: "🍓",
               name: "草莓醬",
               next: "s09",
             },
             {
               id: "caramel",
               pictureId: "caramel-sauce",
-              picture: "🍯",
               name: "焦糖醬",
               next: "s09",
             },
@@ -221,14 +215,12 @@ export const eggTartScript: ScriptData = {
             {
               id: "milk",
               pictureId: "milk",
-              picture: "🥛",
               name: "牛奶",
               next: "s10",
             },
             {
               id: "juice",
               pictureId: "juice",
-              picture: "🧃",
               name: "果汁",
               next: "s10",
             },

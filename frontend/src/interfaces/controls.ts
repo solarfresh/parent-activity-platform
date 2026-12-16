@@ -27,8 +27,9 @@ export type OptionState = "available" | "selected" | "locked";
 
 export interface ChoiceOptionData {
   id: string;
-  /** Picture shown to the child, e.g. an emoji or symbol. */
-  picture: string;
+  /** Prop vocabulary id of the illustration shown to the child;
+   *  PropPicture renders it, script data never carries emoji. */
+  pictureId: string;
   /** Name spoken aloud; small text is for the co-viewing parent. */
   name: string;
 }
