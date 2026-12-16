@@ -99,7 +99,8 @@ export interface ResolvedProp {
 }
 
 /** An effect after parameter resolution (R2b). The flow exposes
- *  the current segment's effects as state; rendering them is R5. */
+ *  the current segment's effects as state; the effect layer
+ *  renders them (R5). */
 export interface ResolvedEffect {
   id: string;
   params: Record<string, string>;
@@ -359,7 +360,7 @@ export interface UseScriptFlowReturn {
    *  null` clears it. Null when the centre stage is empty. */
   centreProp: Ref<ResolvedProp | null>;
   /** Effects triggered by entering the current segment, parameters
-   *  resolved. State only for now; rendering is R5. */
+   *  resolved; rendered centrally by the effect layer (R5). */
   effects: Ref<ResolvedEffect[]>;
   waitingFor: Ref<WaitingSignal | null>;
   practicePhase: Ref<PracticePhase>;
@@ -402,6 +403,11 @@ export interface UseSpeechOptions {
 
 export interface UseSpeechReturn {
   speaking: Ref<boolean>;
+  /** Parent sound toggle (R5): muted lines keep their pacing
+   *  (a timed pause) but make no sound, so the flow advances
+   *  exactly as it would with voice. */
+  muted: Ref<boolean>;
+  toggleMuted: () => void;
   /** Speak a line. Resolves true when it finishes, false when
    *  cancelled — a cancelled line never reports completion. */
   speak: (source: SpeechSource, options?: { rate?: number }) => Promise<boolean>;

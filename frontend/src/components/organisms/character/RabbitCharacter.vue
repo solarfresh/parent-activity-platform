@@ -131,7 +131,10 @@ onBeforeUnmount(() => {
   transition: transform var(--character-action-duration) var(--character-action-easing);
 }
 .is-stirring .arm-right {
-  animation: rabbit-stir var(--character-action-duration) var(--character-action-easing);
+  /* Keeps stirring for the whole segment (R5), matching the
+     bowl's spoon; a one-shot stir read as waving. */
+  animation: rabbit-stir var(--character-action-duration) var(--character-action-easing)
+    infinite;
 }
 .is-waving .arm-right {
   animation: rabbit-wave var(--character-action-duration) var(--character-action-easing);

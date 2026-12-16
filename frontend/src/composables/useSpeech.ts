@@ -23,7 +23,9 @@ export function useSpeech({
   lang = "zh-TW",
 }: UseSpeechOptions = {}): UseSpeechReturn {
   const speaking = ref(false);
+  const muted = ref(false);
   let settle: ((finished: boolean) => void) | null = null;
+  let muteTimer: ReturnType<typeof setTimeout> | undefined;
 
   function pickVoice(): SpeechSynthesisVoice | null {
     if (typeof speechSynthesis === "undefined") return null;
@@ -37,9 +39,40 @@ export function useSpeech({
 
   function cancel() {
     if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    clearTimeout(muteTimer);
     speaking.value = false;
     settle?.(false);
     settle = null;
+  }
+
+  /** Parent sound toggle (R5). Muting mid-line finishes the line
+   *  as heard so the flow advances instead of stalling; muted
+   *  lines then pace themselves with a timed pause. */
+  function toggleMuted() {
+    muted.value = !muted.value;
+    if (muted.value && speaking.value) {
+      if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+      clearTimeout(muteTimer);
+      speaking.value = false;
+      settle?.(true);
+      settle = null;
+    }
+  }
+
+  /** Silent pacing for a muted line: roughly the time the voice
+   *  would have taken, so scenes do not flash past. */
+  function speakMuted(text: string): Promise<boolean> {
+    cancel();
+    speaking.value = true;
+    const ms = Math.min(4200, Math.max(900, text.length * 190));
+    return new Promise<boolean>((resolve) => {
+      settle = resolve;
+      muteTimer = setTimeout(() => {
+        speaking.value = false;
+        settle = null;
+        resolve(true);
+      }, ms);
+    });
   }
 
   function speak(
@@ -52,11 +85,12 @@ export function useSpeech({
         new Error("Recorded speech source is reserved, not implemented"),
       );
     }
+    const text = source.zhuyin ? `${source.text}，${source.zhuyin}` : source.text;
+    if (muted.value) return speakMuted(text);
     if (typeof speechSynthesis === "undefined") {
       return Promise.resolve(false);
     }
     cancel();
-    const text = source.zhuyin ? `${source.text}，${source.zhuyin}` : source.text;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = lang;
     utterance.rate = options.rate ?? rate;
@@ -89,5 +123,5 @@ export function useSpeech({
 
   onBeforeUnmount(cancel);
 
-  return { speaking, speak, speakZhuyin, cancel };
+  return { speaking, muted, toggleMuted, speak, speakZhuyin, cancel };
 }
