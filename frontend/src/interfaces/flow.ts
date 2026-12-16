@@ -5,19 +5,29 @@
  * state and report events; the flow is the only place story state
  * lives.
  *
- * Decisions (2026-12-15):
- * - Script data is a forward segment list. Each segment carries its
- *   own `next`; a choice segment's options each carry theirs.
- *   Branching and convergence form a DAG shape. Re-asking, retrying,
- *   and replaying are callbacks handled by the flow — they never
- *   appear as back-edges in the data and do not form a cyclic graph.
+ * Decisions (2026-12-15, shape revised 2026-12-16 R2a):
+ * - Script data is cut into scenes; each scene holds a forward
+ *   segment list. Each segment carries its own `next`; a choice
+ *   segment's options each carry theirs. Branching and convergence
+ *   form a DAG shape. Re-asking, retrying, and replaying are
+ *   callbacks handled by the flow — they never appear as back-edges
+ *   in the data and do not form a cyclic graph.
+ * - A scene carries the persistent stage setting (background,
+ *   stage mode, characters present, step label); a segment carries
+ *   what changes (speaker and action, centre prop, effects). A
+ *   segment that does not name a prop keeps the previous segment's
+ *   prop; `prop: null` clears it.
+ * - Every vocabulary item — word, prop, background, character,
+ *   effect — is referenced by a stable id. Script data stores ids
+ *   and mappings only, so the same ids can later key vocabulary
+ *   tables in the backend DB without changing the script shape.
  * - A practice round is a segment type, not a component. Its rhythm
  *   (demonstrate, stop and practise, parent confirms, story reacts)
  *   lives in useScriptFlow, so any script that marks a segment as
  *   practice gets the same rhythm. Practice fields stay generic
- *   (content, demonstration mode, confirmation), never one episode's
- *   content, so the conversion layer (Backlog US-019) can target
- *   segment types as its vocabulary.
+ *   (word reference, demonstration mode, confirmation), never one
+ *   episode's content, so the conversion layer (Backlog US-019) can
+ *   target segment types as its vocabulary.
  * - Speech starts as computer voice; the interface reserves a
  *   recorded-audio source so swapping implementation later does not
  *   change callers.
@@ -48,11 +58,49 @@ export interface BranchRule {
 /** Where a segment goes next: a segment id, or branch rules. */
 export type NextTarget = string | BranchRule[];
 
-interface SegmentBase {
-  id: string;
+/** A value taken from the choice record at play time, e.g. a prop
+ *  parameter that follows the child's sauce choice. Resolving these
+ *  references is flow work (R2b); R2a only fixes the shape. */
+export interface RecordRef {
+  fromRecord: string;
 }
 
-/** A character speaks; the flow advances when the voice finishes. */
+/** A prop parameter: a literal vocabulary id, or a record reference
+ *  resolved when the segment plays. */
+export type PropParamValue = string | RecordRef;
+
+/** Centre-stage prop for a segment: vocabulary id plus parameters,
+ *  e.g. `{ id: "snack", params: { kind: { fromRecord: "product" },
+ *  sauce: { fromRecord: "sauce" } } }`. Components render the id;
+ *  script data never carries drawing instructions. */
+export interface PropRef {
+  id: string;
+  params?: Record<string, PropParamValue>;
+}
+
+/** One-shot effect triggered when a segment is entered, e.g.
+ *  hearts, confetti, or a slogan whose text rides in `params`.
+ *  Persistent ambience (snow, heat shimmer) belongs to the scene's
+ *  stage mode, not here. */
+export interface EffectRef {
+  id: string;
+  params?: Record<string, PropParamValue>;
+}
+
+interface SegmentBase {
+  id: string;
+  /** Centre prop change for this segment. Omitted keeps the
+   *  previous segment's prop; null clears the centre stage. */
+  prop?: PropRef | null;
+  /** Effects triggered on entering this segment. */
+  effects?: EffectRef[];
+}
+
+/** A character speaks; the flow advances when the voice finishes.
+ *  Text may reference recorded choices and derivations as `{key}`
+ *  placeholders, filled with the declared label at play time (for
+ *  example a recap line naming what the child wanted, chose, and
+ *  got). Filling placeholders is flow work (R2b). */
 export interface LineSegment extends SegmentBase {
   type: "line";
   speaker: SpeakerId;
@@ -66,8 +114,14 @@ export interface LineSegment extends SegmentBase {
 
 export interface ChoiceOptionSegmentData {
   id: string;
+  /** Prop vocabulary id for the option's picture. Rendering option
+   *  pictures from prop ids is R4 illustration work. */
+  pictureId: string;
+  /** Transitional display glyph (emoji) kept only until R4 renders
+   *  `pictureId`; the one transitional field in the R2a shape,
+   *  removed in R4. */
   picture: string;
-  /** Name spoken aloud. */
+  /** Name spoken aloud; also the label `{key}` placeholders fill. */
   name: string;
   next: NextTarget;
 }
@@ -85,14 +139,23 @@ export interface ChoiceSegment extends SegmentBase {
   options: ChoiceOptionSegmentData[];
 }
 
-/** Generic practice content: what is practised, not which episode.
- *  `symbols` are the units the track shows (zhuyin symbols, letters,
- *  numbers); `word` is the familiar word they anchor to. */
-export interface PracticeContent {
+/** One entry in a script's word table: the familiar word, the
+ *  units the track shows (zhuyin symbols, letters, numbers), and
+ *  the prop vocabulary id of its picture. Keyed by word id in
+ *  ScriptData.words; the same ids later key the DB word table. */
+export interface WordEntry {
   word: string;
   symbols: string[];
-  picture?: string;
+  pictureId?: string;
 }
+
+/** Which word a practice segment practises: a fixed word id, or a
+ *  mapping from a recorded choice to word ids (the practised word
+ *  follows what the child chose). Resolving the mapping is flow
+ *  work (R2b); R2a consumers read fixed word ids only. */
+export type PracticeWordRef =
+  | { wordId: string }
+  | { fromRecord: string; map: Record<string, string> };
 
 /** A practice round as a segment type. `demo` demonstrates first,
  *  then stops for the child; `challenge` skips the demonstration
@@ -101,7 +164,7 @@ export interface PracticeSegment extends SegmentBase {
   type: "practice";
   speaker: SpeakerId;
   prompt: string;
-  content: PracticeContent;
+  word: PracticeWordRef;
   mode: "demo" | "challenge";
   next: NextTarget;
 }
@@ -145,13 +208,62 @@ export type ScriptSegment =
   | ReactionSegment
   | EndingSegment;
 
-/** One episode as the player eats it: a forward segment list. */
+/** One scene: the persistent stage setting plus its segments.
+ *  Entering a scene sets the stage once; segments inside only
+ *  carry what changes. */
+export interface ScriptScene {
+  id: string;
+  /** Background vocabulary id, e.g. "kitchen", "garden". */
+  backgroundId: string;
+  /** Stage mode vocabulary id (colour and persistent ambience),
+   *  e.g. "warm", "cool", "magic", "garden". */
+  stageMode: string;
+  /** Characters present in this scene, by vocabulary id. */
+  characters: SpeakerId[];
+  /** Parent-facing progress step label for this scene. */
+  stepLabel?: string;
+  segments: ScriptSegment[];
+}
+
+/** A declared derivation: the script states how a recorded choice
+ *  maps to an outcome record (for example the chosen method
+ *  determines the finished product), and the player computes it
+ *  from this table instead of hardcoding episode logic. `labels`
+ *  names each outcome for `{key}` placeholder filling. Computing
+ *  derivations is flow work (R2b). */
+export interface Derivation {
+  /** Record key the outcome is stored under, e.g. "product". */
+  recordAs: string;
+  /** Record key the outcome is derived from, e.g. "method". */
+  fromRecord: string;
+  /** Source value -> outcome id. */
+  map: Record<string, string>;
+  /** Outcome id -> spoken label. */
+  labels?: Record<string, string>;
+}
+
+/** One episode as the player eats it: scenes of segments, a word
+ *  table, and declared derivations. All vocabulary is referenced
+ *  by id so the shape can move to backend DB tables unchanged. */
 export interface ScriptData {
   id: string;
   title: string;
   /** First segment id. */
   start: string;
-  segments: ScriptSegment[];
+  /** Word table, by word id. */
+  words: Record<string, WordEntry>;
+  derivations?: Derivation[];
+  scenes: ScriptScene[];
+}
+
+/** Static word lookup for R2a consumers: resolves a fixed word id
+ *  against the word table. Record-mapped practice words resolve in
+ *  the flow (R2b) and return undefined here. */
+export function staticPracticeWord(
+  words: Record<string, WordEntry>,
+  segment: PracticeSegment,
+): WordEntry | undefined {
+  return "wordId" in segment.word ? words[segment.word.wordId] : undefined;
 }
 
 /** Choices the child has made, by record key. Later segments branch

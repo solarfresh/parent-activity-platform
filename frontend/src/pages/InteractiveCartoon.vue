@@ -16,7 +16,11 @@ import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
-import type { ChoiceRecord, ScriptData } from "@/interfaces/flow";
+import {
+  staticPracticeWord,
+  type ChoiceRecord,
+  type ScriptData,
+} from "@/interfaces/flow";
 import type { FlightRequest } from "@/interfaces/scene";
 import {
   bowlContents,
@@ -56,7 +60,7 @@ const started = ref(false);
 const ended = ref(false);
 const seenReaction = ref(false);
 const flight = ref<FlightRequest | null>(null);
-const segmentSpeech = useSegmentSpeech(speech);
+const segmentSpeech = useSegmentSpeech(speech, props.script.words);
 const { speechFailed, trackTarget } = segmentSpeech;
 
 const flow = useScriptFlow({
@@ -138,7 +142,9 @@ function onContinue() {
 
 const focus = computed(() => stageFocus(segment.value));
 const bubble = computed(() => bubbleText(segment.value, records.value));
-const zhuyin = computed(() => bubbleZhuyin(segment.value));
+const zhuyin = computed(() =>
+  bubbleZhuyin(segment.value, props.script.words),
+);
 const rabbit = computed(() =>
   rabbitAction(segment.value, speech.speaking.value),
 );
@@ -148,7 +154,9 @@ const mother = computed(() =>
 const showMother = computed(() => motherVisible(segment.value));
 const showTrack = computed(() => segment.value?.type === "practice");
 const trackStops = computed(() =>
-  segment.value?.type === "practice" ? segment.value.content.symbols : [],
+  segment.value?.type === "practice"
+    ? (staticPracticeWord(props.script.words, segment.value)?.symbols ?? [])
+    : [],
 );
 const mode = computed(() => trackMode(segment.value, flow.practicePhase.value));
 const showChoices = computed(() => segment.value?.type === "choice");
