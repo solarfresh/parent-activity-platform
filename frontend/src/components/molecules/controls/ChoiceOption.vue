@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PropPicture from "@/components/molecules/props/PropPicture.vue";
 import type {
   ChoiceOptionEmits,
   ChoiceOptionProps,
@@ -33,7 +34,9 @@ function onTap() {
     :aria-pressed="state === 'selected'"
     @click="onTap"
   >
-    <span class="choice-option__picture" aria-hidden="true">{{ option.picture }}</span>
+    <span class="choice-option__picture" aria-hidden="true">
+      <PropPicture :picture-id="option.pictureId" />
+    </span>
     <span class="choice-option__name">{{ option.name }}</span>
     <span v-if="state === 'selected'" class="choice-option__badge" aria-hidden="true">✓</span>
   </button>
@@ -60,8 +63,8 @@ function onTap() {
     border-color var(--controls-state-duration) ease;
 }
 .choice-option__picture {
-  font-size: var(--controls-option-picture-size);
-  line-height: 1.1;
+  width: calc(var(--controls-option-picture-size) * 1.5);
+  aspect-ratio: 5 / 4;
 }
 .choice-option__name {
   font-size: 0.9rem;
