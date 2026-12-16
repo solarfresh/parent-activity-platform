@@ -36,7 +36,7 @@
           "ㄊ",
           "ㄤˊ"
         ],
-        "pictureId": "candy"
+        "pictureId": "caramel-sauce"
       }
     },
     {
@@ -178,18 +178,193 @@
       "name": "吃",
       "status": "published",
       "data": {}
+    },
+    {
+      "kind": "word",
+      "id": "nai",
+      "name": "奶",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄋ",
+          "ㄞˇ"
+        ],
+        "pictureId": "milk-custard"
+      }
+    },
+    {
+      "kind": "word",
+      "id": "kao",
+      "name": "烤",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄎ",
+          "ㄠˇ"
+        ],
+        "pictureId": "oven"
+      }
+    },
+    {
+      "kind": "word",
+      "id": "bing",
+      "name": "冰",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄅ",
+          "ㄧㄥ"
+        ],
+        "pictureId": "refrigerator"
+      }
+    },
+    {
+      "kind": "word",
+      "id": "mei",
+      "name": "莓",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄇ",
+          "ㄟˊ"
+        ],
+        "pictureId": "strawberry-sauce"
+      }
+    },
+    {
+      "kind": "word",
+      "id": "bai",
+      "name": "擺",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄅ",
+          "ㄞˇ"
+        ],
+        "pictureId": "plate"
+      }
+    },
+    {
+      "kind": "word",
+      "id": "mai",
+      "name": "麥",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄇ",
+          "ㄞˋ"
+        ],
+        "pictureId": "barley-tea"
+      }
+    },
+    {
+      "kind": "word",
+      "id": "hong",
+      "name": "紅",
+      "status": "published",
+      "data": {
+        "symbols": [
+          "ㄏ",
+          "ㄨㄥˊ"
+        ],
+        "pictureId": "black-tea"
+      }
+    },
+    {
+      "kind": "prop",
+      "id": "plate",
+      "name": "盤子",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "barley-tea",
+      "name": "麥茶",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "black-tea",
+      "name": "紅茶",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "stage_mode",
+      "id": "cool",
+      "name": "涼爽",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "effect",
+      "id": "slogan",
+      "name": "口號",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "effect",
+      "id": "hearts",
+      "name": "愛心",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "effect",
+      "id": "confetti",
+      "name": "彩帶",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "effect",
+      "id": "snow",
+      "name": "雪花",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "effect",
+      "id": "heat",
+      "name": "熱氣",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "waving",
+      "name": "揮手",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "pointing",
+      "name": "指",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "receiving",
+      "name": "接",
+      "status": "published",
+      "data": {}
     }
   ],
   "episodes": [
     {
       "slug": "egg-tart-transformation",
-      "title": "蛋塔奶酪變身",
+      "title": "小兔子做點心給媽媽",
       "status": "published",
       "format_version": "1",
       "script": {
         "id": "egg-tart-transformation",
-        "title": "蛋塔奶酪變身",
-        "start": "s01",
+        "title": "小兔子做點心給媽媽",
+        "start": "s01-outfit",
         "words": {
           "ma": {
             "word": "媽",
@@ -207,13 +382,69 @@
             ],
             "pictureId": "egg-tart"
           },
+          "nai": {
+            "word": "奶",
+            "symbols": [
+              "ㄋ",
+              "ㄞˇ"
+            ],
+            "pictureId": "milk-custard"
+          },
+          "kao": {
+            "word": "烤",
+            "symbols": [
+              "ㄎ",
+              "ㄠˇ"
+            ],
+            "pictureId": "oven"
+          },
+          "bing": {
+            "word": "冰",
+            "symbols": [
+              "ㄅ",
+              "ㄧㄥ"
+            ],
+            "pictureId": "refrigerator"
+          },
+          "mei": {
+            "word": "莓",
+            "symbols": [
+              "ㄇ",
+              "ㄟˊ"
+            ],
+            "pictureId": "strawberry-sauce"
+          },
           "tang": {
             "word": "糖",
             "symbols": [
               "ㄊ",
               "ㄤˊ"
             ],
-            "pictureId": "candy"
+            "pictureId": "caramel-sauce"
+          },
+          "bai": {
+            "word": "擺",
+            "symbols": [
+              "ㄅ",
+              "ㄞˇ"
+            ],
+            "pictureId": "plate"
+          },
+          "mai": {
+            "word": "麥",
+            "symbols": [
+              "ㄇ",
+              "ㄞˋ"
+            ],
+            "pictureId": "barley-tea"
+          },
+          "hong": {
+            "word": "紅",
+            "symbols": [
+              "ㄏ",
+              "ㄨㄥˊ"
+            ],
+            "pictureId": "black-tea"
           }
         },
         "derivations": [
@@ -232,131 +463,307 @@
         ],
         "scenes": [
           {
-            "id": "making",
+            "id": "opening",
             "backgroundId": "kitchen",
             "stageMode": "warm",
             "characters": [
               "rabbit"
             ],
-            "stepLabel": "做點心",
+            "stepLabel": "暖身字",
             "segments": [
               {
-                "id": "s01",
+                "id": "s01-outfit",
+                "type": "choice",
+                "speaker": "rabbit",
+                "prompt": "先幫小兔子選衣服！",
+                "recordAs": "appearance",
+                "options": [
+                  {
+                    "id": "apron",
+                    "pictureId": "milk",
+                    "name": "圍裙",
+                    "next": "s02-opening"
+                  },
+                  {
+                    "id": "dress",
+                    "pictureId": "strawberry-sauce",
+                    "name": "粉紅洋裝",
+                    "next": "s02-opening"
+                  },
+                  {
+                    "id": "overalls",
+                    "pictureId": "juice",
+                    "name": "吊帶褲",
+                    "next": "s02-opening"
+                  }
+                ]
+              },
+              {
+                "id": "s02-opening",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "我是小兔子！今天我要做點心，送給媽媽。",
+                "next": "s03-warmup-intro",
+                "action": "waving",
+                "prop": null
+              },
+              {
+                "id": "s03-warmup-intro",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "先滑一個字，媽媽的媽。",
+                "next": "s04-warmup"
+              },
+              {
+                "id": "s04-warmup",
                 "type": "practice",
                 "speaker": "rabbit",
-                "prompt": "先暖身，跟我滑：媽",
+                "prompt": "跟我滑：媽",
                 "word": {
                   "wordId": "ma"
                 },
                 "mode": "demo",
-                "next": "s02"
+                "next": "s05-warmup-done"
               },
               {
-                "id": "s02",
+                "id": "s05-warmup-done",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "滑得好！這是媽媽的媽。",
+                "next": "s06-want",
+                "action": "happy"
+              }
+            ]
+          },
+          {
+            "id": "choosing-snack",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "選點心",
+            "segments": [
+              {
+                "id": "s06-want",
                 "type": "choice",
                 "speaker": "rabbit",
-                "prompt": "今天想做什麼點心？",
+                "prompt": "你想要我做哪一種點心呢？蛋塔，還是奶酪？",
                 "recordAs": "want",
                 "options": [
                   {
                     "id": "egg-tart",
                     "pictureId": "egg-tart",
                     "name": "蛋塔",
-                    "next": "s03"
+                    "next": "s07-want-word"
                   },
                   {
                     "id": "milk-custard",
                     "pictureId": "milk-custard",
                     "name": "奶酪",
-                    "next": "s03"
+                    "next": "s07-want-word"
                   }
                 ]
               },
               {
-                "id": "s03",
-                "type": "line",
+                "id": "s07-want-word",
+                "type": "practice",
                 "speaker": "rabbit",
-                "text": "好，我們先攪拌蛋液，慢慢攪喔。",
-                "action": "stirring",
-                "next": "s04"
+                "prompt": "跟我滑你想要的點心的字",
+                "word": {
+                  "fromRecord": "want",
+                  "map": {
+                    "egg-tart": "ta",
+                    "milk-custard": "nai"
+                  }
+                },
+                "mode": "demo",
+                "next": "s08-want-recap"
               },
               {
-                "id": "s04",
+                "id": "s08-want-recap",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "好！你想要{want}！",
+                "next": "s09-stir",
+                "action": "happy"
+              }
+            ]
+          },
+          {
+            "id": "stirring",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "攪拌",
+            "segments": [
+              {
+                "id": "s09-stir",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "不管做哪一種，都先攪拌牛奶和蛋液。攪一攪，攪一攪！",
+                "next": "s10-stir-done",
+                "action": "stirring",
+                "prop": null
+              },
+              {
+                "id": "s10-stir-done",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "攪好了，香香的！",
+                "next": "s11-method",
+                "action": "happy"
+              }
+            ]
+          },
+          {
+            "id": "choosing-method",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "選做法",
+            "segments": [
+              {
+                "id": "s11-method",
                 "type": "choice",
                 "speaker": "rabbit",
-                "prompt": "攪好了！要怎麼變成點心呢？",
+                "prompt": "接下來，倒進塔皮烤，會變金黃酥酥的喔。倒進杯子冰，會變滑滑的喔。你選哪一個？",
                 "recordAs": "method",
                 "options": [
                   {
                     "id": "bake",
                     "pictureId": "oven",
-                    "name": "放進烤箱烤",
-                    "next": "s05"
+                    "name": "倒進塔皮烤",
+                    "next": "s12-method-word"
                   },
                   {
                     "id": "chill",
                     "pictureId": "refrigerator",
-                    "name": "放進冰箱冰",
-                    "next": "s05"
+                    "name": "倒進杯子冰",
+                    "next": "s12-method-word"
                   }
                 ]
               },
               {
-                "id": "s05",
+                "id": "s12-method-word",
+                "type": "practice",
+                "speaker": "rabbit",
+                "prompt": "跟我滑做法的字",
+                "word": {
+                  "fromRecord": "method",
+                  "map": {
+                    "bake": "kao",
+                    "chill": "bing"
+                  }
+                },
+                "mode": "demo",
+                "next": [
+                  {
+                    "when": {
+                      "method": "bake"
+                    },
+                    "next": "s13-bake"
+                  },
+                  {
+                    "next": "s13-chill"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "baking",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "選做法",
+            "segments": [
+              {
+                "id": "s13-bake",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "倒進塔皮，送進烤箱，烤一烤。",
+                "next": "s14-guess",
+                "prop": {
+                  "id": "oven"
+                },
+                "effects": [
+                  {
+                    "id": "heat"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "chilling",
+            "backgroundId": "kitchen",
+            "stageMode": "cool",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "選做法",
+            "segments": [
+              {
+                "id": "s13-chill",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "倒進杯子，放進冰箱，冰一冰。",
+                "next": "s14-guess",
+                "prop": {
+                  "id": "refrigerator"
+                },
+                "effects": [
+                  {
+                    "id": "snow"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "guessing",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "猜一猜",
+            "segments": [
+              {
+                "id": "s14-guess",
                 "type": "choice",
                 "speaker": "rabbit",
-                "prompt": "先猜猜看，會變成什麼？",
+                "prompt": "等一下，等一下！你猜猜看，會變成什麼？蛋塔，還是奶酪？",
                 "recordAs": "guess",
                 "options": [
                   {
                     "id": "egg-tart",
                     "pictureId": "egg-tart",
                     "name": "蛋塔",
-                    "next": [
-                      {
-                        "when": {
-                          "want": "egg-tart",
-                          "method": "bake"
-                        },
-                        "next": "s06a"
-                      },
-                      {
-                        "when": {
-                          "want": "milk-custard",
-                          "method": "chill"
-                        },
-                        "next": "s06a"
-                      },
-                      {
-                        "next": "s06b"
-                      }
-                    ]
+                    "next": "s15-guess-recap"
                   },
                   {
                     "id": "milk-custard",
                     "pictureId": "milk-custard",
                     "name": "奶酪",
-                    "next": [
-                      {
-                        "when": {
-                          "want": "egg-tart",
-                          "method": "bake"
-                        },
-                        "next": "s06a"
-                      },
-                      {
-                        "when": {
-                          "want": "milk-custard",
-                          "method": "chill"
-                        },
-                        "next": "s06a"
-                      },
-                      {
-                        "next": "s06b"
-                      }
-                    ]
+                    "next": "s15-guess-recap"
                   }
-                ]
+                ],
+                "prop": null
+              },
+              {
+                "id": "s15-guess-recap",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "你猜是{guess}呀。我們一起看看！",
+                "next": "s16-slogan"
               }
             ]
           },
@@ -367,98 +774,390 @@
             "characters": [
               "rabbit"
             ],
-            "stepLabel": "變身揭曉",
+            "stepLabel": "變身",
             "segments": [
               {
-                "id": "s06a",
+                "id": "s16-slogan",
                 "type": "reaction",
                 "speaker": "rabbit",
-                "text": "變——變——變——就是你想要的點心！",
+                "text": "變、變、變——",
+                "next": [
+                  {
+                    "when": {
+                      "guess": "egg-tart",
+                      "method": "bake"
+                    },
+                    "next": "s17-guess-right"
+                  },
+                  {
+                    "when": {
+                      "guess": "milk-custard",
+                      "method": "chill"
+                    },
+                    "next": "s17-guess-right"
+                  },
+                  {
+                    "next": "s17-guess-surprise"
+                  }
+                ],
                 "action": "happy",
-                "next": "s07"
+                "effects": [
+                  {
+                    "id": "slogan",
+                    "params": {
+                      "text": "變——變——變——！"
+                    }
+                  }
+                ]
               },
               {
-                "id": "s06b",
+                "id": "s17-guess-right",
                 "type": "reaction",
                 "speaker": "rabbit",
-                "text": "變——變——變——咦？因為做法不一樣，它變身了！",
+                "text": "你猜對了！",
+                "next": [
+                  {
+                    "when": {
+                      "want": "egg-tart",
+                      "method": "bake"
+                    },
+                    "next": "s18-explain-match"
+                  },
+                  {
+                    "when": {
+                      "want": "milk-custard",
+                      "method": "chill"
+                    },
+                    "next": "s18-explain-match"
+                  },
+                  {
+                    "next": "s18-explain-transform"
+                  }
+                ],
                 "action": "happy",
-                "next": "s07"
+                "effects": [
+                  {
+                    "id": "hearts"
+                  }
+                ]
               },
               {
-                "id": "s07",
+                "id": "s17-guess-surprise",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "和你猜的不一樣，好驚喜喔！",
+                "next": [
+                  {
+                    "when": {
+                      "want": "egg-tart",
+                      "method": "bake"
+                    },
+                    "next": "s18-explain-match"
+                  },
+                  {
+                    "when": {
+                      "want": "milk-custard",
+                      "method": "chill"
+                    },
+                    "next": "s18-explain-match"
+                  },
+                  {
+                    "next": "s18-explain-transform"
+                  }
+                ],
+                "action": "happy",
+                "effects": [
+                  {
+                    "id": "hearts"
+                  }
+                ]
+              },
+              {
+                "id": "s18-explain-match",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "你想要{want}，又選了{method}，真的變成{product}了！",
+                "next": "s19-product-intro"
+              },
+              {
+                "id": "s18-explain-transform",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "你想要{want}，又選了{method}，所以變成{product}了！",
+                "next": "s19-product-intro"
+              },
+              {
+                "id": "s19-product-intro",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "再滑一次成品的字。",
+                "next": "s20-product-word"
+              },
+              {
+                "id": "s20-product-word",
                 "type": "practice",
                 "speaker": "rabbit",
-                "prompt": "你選了做法，所以變成這個。跟我滑成品的字",
+                "prompt": "跟我滑成品的字",
                 "word": {
-                  "wordId": "ta"
+                  "fromRecord": "product",
+                  "map": {
+                    "egg-tart": "ta",
+                    "milk-custard": "nai"
+                  }
                 },
                 "mode": "demo",
-                "next": "s08"
+                "next": "s21-product-done"
+              },
+              {
+                "id": "s21-product-done",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "對！這就是{product}！",
+                "next": "s22-sauce",
+                "action": "happy"
               }
             ]
           },
           {
-            "id": "decorating",
+            "id": "sauce",
             "backgroundId": "kitchen",
             "stageMode": "warm",
             "characters": [
               "rabbit"
             ],
-            "stepLabel": "裝飾擺盤",
+            "stepLabel": "選醬",
             "segments": [
               {
-                "id": "s08",
+                "id": "s22-sauce",
                 "type": "choice",
                 "speaker": "rabbit",
-                "prompt": "要加什麼醬？",
+                "prompt": "再淋上醬，會更好吃。草莓醬，還是焦糖醬？",
                 "recordAs": "sauce",
                 "options": [
                   {
                     "id": "strawberry",
                     "pictureId": "strawberry-sauce",
                     "name": "草莓醬",
-                    "next": "s09"
+                    "next": "s23-sauce-word"
                   },
                   {
                     "id": "caramel",
                     "pictureId": "caramel-sauce",
                     "name": "焦糖醬",
-                    "next": "s09"
+                    "next": "s23-sauce-word"
+                  }
+                ],
+                "prop": null
+              },
+              {
+                "id": "s23-sauce-word",
+                "type": "practice",
+                "speaker": "rabbit",
+                "prompt": "跟我滑醬的字",
+                "word": {
+                  "fromRecord": "sauce",
+                  "map": {
+                    "strawberry": "mei",
+                    "caramel": "tang"
+                  }
+                },
+                "mode": "demo",
+                "next": [
+                  {
+                    "when": {
+                      "sauce": "strawberry"
+                    },
+                    "next": "s24-sauce-strawberry"
+                  },
+                  {
+                    "next": "s24-sauce-caramel"
                   }
                 ]
               },
               {
-                "id": "s09",
+                "id": "s24-sauce-strawberry",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "草莓醬淋上去，變成粉紅色的了！",
+                "next": "s25-plate-intro",
+                "prop": {
+                  "id": "strawberry-sauce",
+                  "params": {
+                    "kind": {
+                      "fromRecord": "product"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s24-sauce-caramel",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "焦糖醬淋上去，亮亮的，好香喔！",
+                "next": "s25-plate-intro",
+                "prop": {
+                  "id": "caramel-sauce",
+                  "params": {
+                    "kind": {
+                      "fromRecord": "product"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "plating",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "擺盤",
+            "segments": [
+              {
+                "id": "s25-plate-intro",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "把點心擺到盤子中間，愛心放中間。",
+                "next": "s26-plate-word",
+                "prop": null
+              },
+              {
+                "id": "s26-plate-word",
+                "type": "practice",
+                "speaker": "rabbit",
+                "prompt": "跟我滑：擺",
+                "word": {
+                  "wordId": "bai"
+                },
+                "mode": "demo",
+                "next": "s27-plate-done"
+              },
+              {
+                "id": "s27-plate-done",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "擺好了！愛心在中間，是送給媽媽的愛心。",
+                "next": "s28-drink",
+                "action": "happy",
+                "effects": [
+                  {
+                    "id": "hearts"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "drink",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "選飲料",
+            "segments": [
+              {
+                "id": "s28-drink",
                 "type": "choice",
                 "speaker": "rabbit",
-                "prompt": "擺好盤，配什麼飲料？",
+                "prompt": "再配一杯飲料。麥茶，還是紅茶？",
                 "recordAs": "drink",
                 "options": [
                   {
-                    "id": "milk",
+                    "id": "barley",
                     "pictureId": "milk",
-                    "name": "牛奶",
-                    "next": "s10"
+                    "name": "麥茶",
+                    "next": "s29-drink-word"
                   },
                   {
-                    "id": "juice",
+                    "id": "black-tea",
                     "pictureId": "juice",
-                    "name": "果汁",
-                    "next": "s10"
+                    "name": "紅茶",
+                    "next": "s29-drink-word"
                   }
                 ]
               },
               {
-                "id": "s10",
+                "id": "s29-drink-word",
                 "type": "practice",
                 "speaker": "rabbit",
-                "prompt": "最後挑戰，不示範，自己滑滑看：糖",
+                "prompt": "跟我滑飲料的字",
                 "word": {
-                  "wordId": "tang"
+                  "fromRecord": "drink",
+                  "map": {
+                    "barley": "mai",
+                    "black-tea": "hong"
+                  }
+                },
+                "mode": "demo",
+                "next": "s30-drink-recap"
+              },
+              {
+                "id": "s30-drink-recap",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "{drink}配點心，好好喝！",
+                "next": "s31-challenge-intro",
+                "action": "happy"
+              }
+            ]
+          },
+          {
+            "id": "challenge",
+            "backgroundId": "kitchen",
+            "stageMode": "warm",
+            "characters": [
+              "rabbit"
+            ],
+            "stepLabel": "挑戰",
+            "segments": [
+              {
+                "id": "s31-challenge-intro",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "最後挑戰！這次不示範，自己滑滑看。",
+                "next": "s32-challenge-product"
+              },
+              {
+                "id": "s32-challenge-product",
+                "type": "practice",
+                "speaker": "rabbit",
+                "prompt": "自己滑成品的字",
+                "word": {
+                  "fromRecord": "product",
+                  "map": {
+                    "egg-tart": "ta",
+                    "milk-custard": "nai"
+                  }
                 },
                 "mode": "challenge",
-                "next": "s11"
+                "next": "s33-challenge-ma"
+              },
+              {
+                "id": "s33-challenge-ma",
+                "type": "practice",
+                "speaker": "rabbit",
+                "prompt": "自己滑：媽",
+                "word": {
+                  "wordId": "ma"
+                },
+                "mode": "challenge",
+                "next": "s34-challenge-done"
+              },
+              {
+                "id": "s34-challenge-done",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "你自己滑出來了，好厲害！",
+                "next": "s35-give",
+                "action": "happy",
+                "effects": [
+                  {
+                    "id": "confetti"
+                  }
+                ]
               }
             ]
           },
@@ -473,11 +1172,50 @@
             "stepLabel": "送給媽媽",
             "segments": [
               {
-                "id": "s11",
-                "type": "ending",
+                "id": "s35-give",
+                "type": "line",
+                "speaker": "rabbit",
+                "text": "媽媽，這是我做的點心，送給你！",
+                "next": "s36-mother",
+                "prop": null,
+                "effects": [
+                  {
+                    "id": "hearts"
+                  }
+                ]
+              },
+              {
+                "id": "s36-mother",
+                "type": "reaction",
                 "speaker": "mother",
-                "text": "謝謝你做的點心，你選的做法讓它變成這樣，真好吃！",
+                "text": "哇！你選了{method}，做出{product}，媽媽好喜歡！謝謝你！",
+                "next": "s37-happy",
                 "action": "eating"
+              },
+              {
+                "id": "s37-happy",
+                "type": "reaction",
+                "speaker": "rabbit",
+                "text": "媽媽喜歡，我好開心！",
+                "next": "s38-ending",
+                "action": "happy",
+                "effects": [
+                  {
+                    "id": "confetti"
+                  }
+                ]
+              },
+              {
+                "id": "s38-ending",
+                "type": "ending",
+                "speaker": "rabbit",
+                "text": "做好了：{product}！想要{want}，選了{method}，變成{product}，加{sauce}，配{drink}。今天滑過好多字！",
+                "action": "happy",
+                "effects": [
+                  {
+                    "id": "hearts"
+                  }
+                ]
               }
             ]
           }
