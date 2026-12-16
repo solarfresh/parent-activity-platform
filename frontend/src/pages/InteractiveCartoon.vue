@@ -12,6 +12,8 @@ import BowlContents from "@/components/organisms/props/BowlContents.vue";
 import MaterialTray from "@/components/organisms/props/MaterialTray.vue";
 import SnackPlate from "@/components/organisms/props/SnackPlate.vue";
 import CartoonStage from "@/components/organisms/scene/CartoonStage.vue";
+import EffectLayer from "@/components/organisms/scene/EffectLayer.vue";
+import ParentBar from "@/components/organisms/controls/ParentBar.vue";
 import KitchenScene from "@/components/organisms/scene/KitchenScene.vue";
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
@@ -54,6 +56,13 @@ import {
  * verification until the amusement-park entry (T15) replaces it.
  * Visual problems are listed after the user's local run and fixed
  * per domain, not patched over here.
+ *
+ * R5 (2026-12-16): segment effects render through the central
+ * EffectLayer (D09), the centre prop pops in on change (dome
+ * shakes, reveal spins and glows with the slogan), and the
+ * ParentBar carries progress, step label, sound toggle, and
+ * restart; practice confirmation is the prototype's two parent
+ * buttons (done / practise again via the replay callback).
  *
  * R2b (2026-12-16): script interpretation is resolved centrally
  * in the flow; this page wires the resolved scene (background
@@ -168,6 +177,21 @@ const centreProp = flow.centreProp;
 const effectIds = computed(() =>
   flow.effects.value.map((effect) => effect.id).join(" "),
 );
+const sceneIndex = computed(() =>
+  Math.max(
+    0,
+    props.script.scenes.findIndex((scene) => scene.id === flow.scene.value?.id),
+  ),
+);
+const centrePropKey = computed(() =>
+  centreProp.value
+    ? `${centreProp.value.id}:${JSON.stringify(centreProp.value.params)}`
+    : "",
+);
+const centrePropClass = computed(() => ({
+  "is-dome": centreProp.value?.id === "dome",
+  "is-reveal": flow.effects.value.some((effect) => effect.id === "slogan"),
+}));
 const rabbit = computed(() =>
   rabbitAction(segment.value, speech.speaking.value),
 );
@@ -282,7 +306,12 @@ onBeforeUnmount(() => {
            segment keeps the previous prop, null clears it. The
            drawing is the registered picture for the prop id, with
            resolved parameters forwarded (R4b: snack kind/sauce). -->
-      <div v-if="centreProp" class="pos-prop">
+      <div
+        v-if="centreProp"
+        :key="centrePropKey"
+        class="pos-prop"
+        :class="centrePropClass"
+      >
         <PropPicture
           :picture-id="centreProp.id"
           :params="centreProp.params"
@@ -319,9 +348,21 @@ onBeforeUnmount(() => {
           </p>
         </div>
 
-        <div v-if="started && !ended && currentStepLabel" class="pos-step">
-          {{ currentStepLabel }}
-        </div>
+        <EffectLayer
+          v-if="started"
+          :effects="flow.effects.value"
+          :segment-key="segment?.id"
+        />
+
+        <ParentBar
+          v-if="started"
+          :step-label="ended ? undefined : currentStepLabel"
+          :scene-index="sceneIndex"
+          :scene-count="script.scenes.length"
+          :sound-on="!speech.muted.value"
+          @toggle-sound="speech.toggleMuted()"
+          @restart="restart"
+        />
 
         <div v-if="started && !ended && bubble" class="pos-bubble">
           <SpeechBubble
@@ -341,13 +382,17 @@ onBeforeUnmount(() => {
           />
         </div>
 
-        <div v-if="showConfirm" class="pos-parent">
-          <PictureButton
-            picture="👍"
-            name="家長確認"
-            audience="parent"
-            @press="onParentConfirm"
-          />
+        <div v-if="showConfirm" class="pos-parent pos-parent--practice">
+          <button type="button" class="practice-button" @click="flow.replay()">
+            🔁 再練一次
+          </button>
+          <button
+            type="button"
+            class="practice-button practice-button--done"
+            @click="onParentConfirm"
+          >
+            👍 他滑好了
+          </button>
         </div>
 
         <div v-else-if="showContinue" class="pos-parent">
@@ -436,17 +481,60 @@ onBeforeUnmount(() => {
   width: min(26%, 260px);
   aspect-ratio: 5 / 4;
   transform: translateX(-50%);
+  /* Pop in whenever the centre prop changes (keyed above). */
+  animation: prop-pop 520ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
-.pos-step {
-  position: absolute;
-  left: 3%;
-  top: 3%;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 253, 247, 0.85);
-  font-size: 15px;
-  font-weight: 700;
-  color: #5b4a3a;
+.pos-prop.is-dome {
+  /* The covered dome wiggles while the child guesses. */
+  animation:
+    prop-pop 520ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    dome-shake 1.6s ease-in-out 560ms infinite;
+}
+.pos-prop.is-reveal {
+  /* Reveal: the finished snack spins in with a glow under the
+     slogan (R5). */
+  animation: prop-reveal 1100ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  filter: drop-shadow(0 0 26px rgba(255, 217, 59, 0.9));
+}
+@keyframes prop-pop {
+  0% {
+    transform: translateX(-50%) scale(0.3);
+    opacity: 0;
+  }
+  70% {
+    transform: translateX(-50%) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes dome-shake {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-52%) rotate(-2.4deg);
+  }
+  75% {
+    transform: translateX(-48%) rotate(2.4deg);
+  }
+}
+@keyframes prop-reveal {
+  0% {
+    transform: translateX(-50%) scale(0.2) rotate(-180deg);
+    opacity: 0;
+  }
+  70% {
+    transform: translateX(-50%) scale(1.18) rotate(14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
 }
 .pos-tray {
   left: 24%;
@@ -466,7 +554,7 @@ onBeforeUnmount(() => {
 .pos-bubble {
   position: absolute;
   left: 26%;
-  top: 4%;
+  top: 9%;
   width: min(58%, 560px);
 }
 .pos-choices {
@@ -479,6 +567,28 @@ onBeforeUnmount(() => {
   position: absolute;
   right: 3%;
   bottom: 4%;
+}
+.pos-parent--practice {
+  display: flex;
+  gap: 10px;
+}
+.practice-button {
+  padding: 12px 18px;
+  border: 3px solid #3d2c29;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.95);
+  box-shadow: 0 4px 0 #3d2c29;
+  font-size: clamp(16px, 2.6vw, 20px);
+  font-weight: 900;
+  color: #3d2c29;
+  cursor: pointer;
+}
+.practice-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3d2c29;
+}
+.practice-button--done {
+  background: #ffd93b;
 }
 .pos-panel {
   position: absolute;
