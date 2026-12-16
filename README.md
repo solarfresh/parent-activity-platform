@@ -114,7 +114,8 @@ curl -H "Authorization: Bearer <key>" localhost:8000/api/v1/combos/combo-5-engli
 
 ```bash
 cd backend && python manage.py test
-cd frontend && npm run build
+cd frontend && npm test          # Vitest flow-layer tests
+cd frontend && npm run build     # typecheck + bundle
 ```
 
 ## Scope
