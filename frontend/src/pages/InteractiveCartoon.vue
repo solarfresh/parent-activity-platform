@@ -325,6 +325,14 @@ onBeforeUnmount(() => {
   left: 35%;
   right: 35%;
   top: 23%;
+  /* Backing card (US-022): the zhuyin was plain black text over
+     the kitchen background. The card lives in the assembly layout
+     with the track position; SlideTrack itself stays presentation
+     of stops and guide only. */
+  padding: 12px 20px;
+  border-radius: var(--slide-track-card-radius);
+  background: var(--slide-track-card-bg);
+  box-shadow: var(--slide-track-card-shadow);
 }
 .pos-tray {
   left: 24%;

@@ -21,6 +21,11 @@
   /* SlideTrack assembly tokens (T20). */
   --slide-track-height: clamp(140px, 26vh, 220px);
   --slide-track-guide-size: clamp(36px, 7vw, 64px);
+  /* Backing card behind the zhuyin (US-022): plain black text over
+     the kitchen background was unreadable. */
+  --slide-track-card-bg: rgba(255, 253, 247, 0.9);
+  --slide-track-card-radius: 24px;
+  --slide-track-card-shadow: 0 8px 32px rgba(60, 48, 24, 0.25);
 }
 
 :root {
