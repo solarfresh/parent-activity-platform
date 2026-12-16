@@ -28,6 +28,7 @@ export function useScriptFlow({
   script,
   noResponseMs = 8000,
   reduceAfterReasks = 2,
+  maxReasks = 0,
   onSegment,
   onReplay,
   onEnd,
@@ -59,9 +60,15 @@ export function useScriptFlow({
 
   /** No-response callback: re-ask the same question. The segment
    *  does not change and nothing is recorded; after enough re-asks
-   *  the options reduce to two (visibleOptions). */
+   *  the options reduce to two (visibleOptions). Automatic re-asks
+   *  are capped by the reserved maxReasks setting (US-020, default
+   *  0 = never re-ask automatically): once the count reaches the
+   *  setting no timer is armed and the segment simply waits.
+   *  Manual replay() is not capped. The count resets when a new
+   *  segment is entered. */
   function armNoResponse() {
     clearNoResponse();
+    if (reaskCount.value >= maxReasks) return;
     if (waitingFor.value !== "select" && practicePhase.value !== "practise") {
       return;
     }
