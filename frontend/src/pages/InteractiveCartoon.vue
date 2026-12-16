@@ -216,16 +216,6 @@ onBeforeUnmount(() => {
         />
       </div>
 
-      <div v-if="showTrack" class="pos-track">
-        <SlideTrack
-          :key="`${segment?.id}-${trackStops.join('')}`"
-          :stops="trackStops"
-          :mode="mode"
-          :target-index="trackTarget"
-          @complete="flow.actionDone()"
-        />
-      </div>
-
       <AnchorBox v-if="showTray" anchor-id="tray" class="pos-tray">
         <MaterialTray
           :items="trayItems"
@@ -247,6 +237,19 @@ onBeforeUnmount(() => {
       </AnchorBox>
 
       <template #overlay>
+        <!-- Practice track lives in the overlay, above the dim
+             layer: background and characters dim for focus, but
+             the zhuyin symbols stay full-bright (tracker item 1). -->
+        <div v-if="showTrack" class="pos-track">
+          <SlideTrack
+            :key="`${segment?.id}-${trackStops.join('')}`"
+            :stops="trackStops"
+            :mode="mode"
+            :target-index="trackTarget"
+            @complete="flow.actionDone()"
+          />
+        </div>
+
         <div v-if="started && !ended && bubble" class="pos-bubble">
           <SpeechBubble
             :text="bubble"

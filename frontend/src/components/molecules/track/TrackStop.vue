@@ -34,6 +34,9 @@ withDefaults(defineProps<TrackStopProps>(), {
 /* Each symbol is its own card, as in the prototype practice
    overlay: translucent fill, white border, white glyph. */
 .track-stop__content {
+  /* A symbol plus its tone mark (ㄚˇ, ㄤˊ) is two characters;
+     never break between them at the track's right edge. */
+  white-space: nowrap;
   padding: 4px 20px 10px;
   border: 5px solid var(--track-symbol-border);
   border-radius: 28px;
@@ -62,7 +65,7 @@ withDefaults(defineProps<TrackStopProps>(), {
   border-color: var(--track-stop-color);
   background: var(--track-stop-color);
 }
-.track-stop--passed { opacity: 0.8; }
+/* Passed stops stay full-bright; only the marker differs. */
 .track-stop--passed .track-stop__marker {
   border-color: var(--track-stop-color);
   background: transparent;
