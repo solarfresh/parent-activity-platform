@@ -322,14 +322,16 @@ onBeforeUnmount(() => {
   /* Centre-top, below the bubble; the sides belong to the two
      characters (US-021: the old 14%-86% span put the zhuyin ends
      on both characters). */
-  left: 35%;
-  right: 35%;
-  top: 23%;
-  /* Backing card (US-022): the zhuyin was plain black text over
-     the kitchen background. The card lives in the assembly layout
-     with the track position; SlideTrack itself stays presentation
-     of stops and guide only. */
-  padding: 12px 20px;
+  left: 22%;
+  right: 22%;
+  top: 24%;
+  /* Dark practice backing, as in the prototype overlay: white
+     zhuyin symbol cards on dark translucent fill (US-022: plain
+     black text over the kitchen background was unreadable). The
+     backing lives in the assembly layout with the track position;
+     SlideTrack itself stays presentation of stops and guide only. */
+  padding: 12px 16px;
+  backdrop-filter: blur(2px);
   border-radius: var(--slide-track-card-radius);
   background: var(--slide-track-card-bg);
   box-shadow: var(--slide-track-card-shadow);

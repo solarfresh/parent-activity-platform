@@ -38,7 +38,10 @@ watch(
   (index) => advanceTo(index),
 );
 
-/** Stop positions match the guide/path coordinate space (2%..98%). */
+/** Stop positions match the guide/path coordinate space (2%..98%);
+ *  the whole track is inset by margin below so the symbol cards at
+ *  the end stops stay inside the backing card instead of spilling
+ *  past its edges. */
 const stopX = (index: number) =>
   props.stops.length > 1 ? 2 + (index / (props.stops.length - 1)) * 96 : 50;
 const stopY = (index: number) => {
@@ -71,15 +74,20 @@ const showGuide = computed(() => props.mode !== "challenge");
 <style scoped>
 .slide-track {
   position: relative;
-  width: 100%;
+  /* Inset so end-stop symbol cards (centred on 2%/98%) do not
+     overflow the dark backing card; path, stops, and hand guide
+     share the inset coordinate space. */
+  width: calc(100% - 24%);
+  margin-inline: 12%;
   height: var(--slide-track-height);
 }
 .slide-track__path {
   position: absolute;
   inset: 0;
   /* The line stays faint so it is never misread as the zhuyin "ㄧ"
-     between two symbols; it only reads as a path while sliding. */
-  opacity: 0.55;
+     between two symbols; it only reads as a path while sliding.
+     On the dark backing it needs a little more presence. */
+  opacity: 0.7;
 }
 .slide-track__hand {
   display: block;
@@ -88,9 +96,9 @@ const showGuide = computed(() => props.mode !== "challenge");
   transform: translateY(-55%) rotate(-12deg);
 }
 .is-practice :deep(.track-stop) {
-  font-size: calc(var(--track-zhuyin-font-size) * 1.25);
+  font-size: var(--track-zhuyin-font-size);
 }
 .is-challenge :deep(.track-stop) {
-  font-size: calc(var(--track-zhuyin-font-size) * 1.25);
+  font-size: var(--track-zhuyin-font-size);
 }
 </style>

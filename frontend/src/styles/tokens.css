@@ -2,11 +2,20 @@
   /* Track animation tokens (T16). General tokens are added by T10. */
   --track-slide-duration: 2400ms;
   --track-slide-easing: ease-in-out;
-  /* Sized for the narrowed centre-top track (US-021): the old
-     14vw glyphs reached both characters. */
-  --track-zhuyin-font-size: clamp(40px, 8.5vw, 96px);
-  --track-line-color: #d8d2c4;
-  --track-stop-color: #2f6f4e;
+  /* Prototype practice size (egg-tart prototype .symbol:
+     clamp(76px,17vw,132px)); scaled to the centre track width so
+     the symbol cards stay clear of both characters. */
+  --track-zhuyin-font-size: clamp(52px, 11vw, 124px);
+  --track-line-color: rgba(255, 255, 255, 0.45);
+  --track-stop-color: #ffd93b;
+  /* Symbol cards on the dark practice backing, as in the prototype:
+     translucent card, white border and glyph, lit yellow when the
+     slide reaches the stop. */
+  --track-symbol-bg: rgba(255, 255, 255, 0.13);
+  --track-symbol-border: rgba(255, 255, 255, 0.55);
+  --track-symbol-color: #fff;
+  --track-symbol-lit-bg: #ffd93b;
+  --track-symbol-lit-color: #3d2c29;
 }
 
 :root {
@@ -19,11 +28,12 @@
 
 :root {
   /* SlideTrack assembly tokens (T20). */
-  --slide-track-height: clamp(140px, 26vh, 220px);
+  --slide-track-height: clamp(170px, 28vh, 240px);
   --slide-track-guide-size: clamp(36px, 7vw, 64px);
-  /* Backing card behind the zhuyin (US-022): plain black text over
-     the kitchen background was unreadable. */
-  --slide-track-card-bg: rgba(255, 253, 247, 0.9);
+  /* Dark practice backing, as in the prototype overlay
+     (rgba(38,24,48,.78)): white zhuyin on dark, not black text
+     over the kitchen background (US-022). */
+  --slide-track-card-bg: rgba(38, 24, 48, 0.78);
   --slide-track-card-radius: 24px;
   --slide-track-card-shadow: 0 8px 32px rgba(60, 48, 24, 0.25);
 }
