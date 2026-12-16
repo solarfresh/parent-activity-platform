@@ -33,7 +33,13 @@ export function useScriptFlow({
   onReplay,
   onEnd,
 }: UseScriptFlowOptions): UseScriptFlowReturn {
-  const byId = new Map(script.segments.map((segment) => [segment.id, segment]));
+  // Scenes flatten into one segment map; scene settings are stage
+  // state for the assembly, not flow state (R2a shape migration).
+  const byId = new Map(
+    script.scenes.flatMap((scene) =>
+      scene.segments.map((segment) => [segment.id, segment] as const),
+    ),
+  );
 
   const current = ref<ScriptSegment | null>(null);
   const records = ref<ChoiceRecord>({});

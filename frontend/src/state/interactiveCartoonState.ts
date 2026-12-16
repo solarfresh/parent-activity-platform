@@ -1,10 +1,12 @@
 import type { MotherAction, RabbitAction } from "@/interfaces/character";
 import type { OptionState } from "@/interfaces/controls";
-import type {
-  ChoiceRecord,
-  PracticePhase,
-  ScriptData,
-  ScriptSegment,
+import {
+  staticPracticeWord,
+  type ChoiceRecord,
+  type PracticePhase,
+  type ScriptData,
+  type ScriptSegment,
+  type WordEntry,
 } from "@/interfaces/flow";
 import type { MaterialItem, MaterialState } from "@/interfaces/props";
 import type { StageFocus } from "@/interfaces/scene";
@@ -47,11 +49,16 @@ export function bubbleText(
   }
 }
 
-export function bubbleZhuyin(segment: ScriptSegment | null): string | undefined {
+export function bubbleZhuyin(
+  segment: ScriptSegment | null,
+  words: Record<string, WordEntry>,
+): string | undefined {
   if (segment?.type === "line" || segment?.type === "choice") {
     return segment.zhuyin;
   }
-  if (segment?.type === "practice") return segment.content.symbols.join("");
+  if (segment?.type === "practice") {
+    return staticPracticeWord(words, segment)?.symbols.join("");
+  }
   return undefined;
 }
 
@@ -168,9 +175,11 @@ export function materialStates(
 /** All material items a script defines, by id (for bowl/plate). */
 export function scriptMaterials(script: ScriptData): Map<string, MaterialItem> {
   const items = new Map<string, MaterialItem>();
-  for (const segment of script.segments) {
-    if (segment.type === "material") {
-      for (const item of segment.items) items.set(item.id, item);
+  for (const scene of script.scenes) {
+    for (const segment of scene.segments) {
+      if (segment.type === "material") {
+        for (const item of segment.items) items.set(item.id, item);
+      }
     }
   }
   return items;

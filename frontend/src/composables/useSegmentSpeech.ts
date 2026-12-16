@@ -1,9 +1,11 @@
 import { ref, type Ref } from "vue";
 
-import type {
-  PracticePhase,
-  ScriptSegment,
-  UseSpeechReturn,
+import {
+  staticPracticeWord,
+  type PracticePhase,
+  type ScriptSegment,
+  type UseSpeechReturn,
+  type WordEntry,
 } from "@/interfaces/flow";
 
 /**
@@ -50,6 +52,7 @@ export interface UseSegmentSpeechReturn {
 
 export function useSegmentSpeech(
   speech: UseSpeechReturn,
+  words: Record<string, WordEntry>,
 ): UseSegmentSpeechReturn {
   const speechFailed = ref(false);
   const trackTarget = ref(0);
@@ -91,10 +94,11 @@ export function useSegmentSpeech(
         trackTarget.value = 0;
         await new Promise((resolve) => setTimeout(resolve, 350));
         if (!current()) return;
-        trackTarget.value = seg.content.symbols.length - 1;
+        const entry = staticPracticeWord(words, seg);
+        trackTarget.value = (entry?.symbols.length ?? 1) - 1;
         const ok = await speech.speakZhuyin(
-          seg.content.symbols,
-          seg.content.word,
+          entry?.symbols ?? [],
+          entry?.word,
         );
         if (!current()) return;
         if (ok && practicePhase === "demo") onSpeechDone();
