@@ -84,8 +84,11 @@ def service_list(request):
     return _list_response(items, items[0]["version"] if items else None)
 
 
+# Published episodes are public reading material (US-024 B2, decided
+# 2026-12-16): the browser player has no login and must not carry the
+# family API key, which stays for Muse access and future writes.
+# Draft and in-review episodes are never exposed here.
 @require_GET
-@require_api_key
 def episode_list(request):
     episodes = Episode.objects.filter(status=Episode.Status.PUBLISHED)
     items = [episode_summary_dict(e) for e in episodes]
@@ -93,11 +96,9 @@ def episode_list(request):
 
 
 @require_GET
-@require_api_key
 def episode_script(request, slug):
     # The response body is the script document itself, in the player's
-    # ScriptData shape, so the frontend swaps its mock for this endpoint
-    # without the player changing. Unpublished episodes are not visible.
+    # ScriptData shape. Unpublished episodes are not visible.
     episode = get_object_or_404(
         Episode, slug=slug, status=Episode.Status.PUBLISHED)
     return JsonResponse(episode.script)
