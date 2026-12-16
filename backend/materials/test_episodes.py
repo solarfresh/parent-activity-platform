@@ -91,17 +91,26 @@ class EpisodeApiTests(TestCase):
         headers = {"HTTP_AUTHORIZATION": f"Bearer {key}"} if key is not None else {}
         return self.client.get(url, **headers)
 
-    def test_episode_list(self):
-        data = self.get("/api/v1/episodes", self.raw_key).json()
+    def test_episode_list_public_without_key(self):
+        data = self.get("/api/v1/episodes").json()
         self.assertEqual(data["count"], 1)
         self.assertEqual(data["results"][0]["id"], "egg-tart-transformation")
         self.assertEqual(data["results"][0]["title"], "蛋塔奶酪變身")
         self.assertEqual(data["results"][0]["format_version"], "1")
 
-    def test_episode_script_shape_matches_seed_document(self):
-        response = self.get("/api/v1/episodes/egg-tart-transformation", self.raw_key)
+    def test_episode_script_public_shape_matches_seed_document(self):
+        response = self.get("/api/v1/episodes/egg-tart-transformation")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), seed_document())
+
+    def test_unpublished_episode_not_exposed(self):
+        upsert_episode("draft-episode", "草稿集", "draft", "1", seed_document())
+        upsert_episode("review-episode", "待審集", "in_review", "1", seed_document())
+        slugs = {item["id"] for item in self.get("/api/v1/episodes").json()["results"]}
+        self.assertNotIn("draft-episode", slugs)
+        self.assertNotIn("review-episode", slugs)
+        self.assertEqual(self.get("/api/v1/episodes/draft-episode").status_code, 404)
+        self.assertEqual(self.get("/api/v1/episodes/review-episode").status_code, 404)
 
     def test_vocabulary_kind_filter(self):
         data = self.get("/api/v1/vocabulary?kind=prop", self.raw_key).json()
@@ -116,13 +125,9 @@ class EpisodeApiTests(TestCase):
         response = self.get("/api/v1/vocabulary?kind=nope", self.raw_key)
         self.assertEqual(response.status_code, 400)
 
-    def test_missing_and_wrong_key_401(self):
-        self.assertEqual(self.get("/api/v1/episodes").status_code, 401)
-        self.assertEqual(self.get("/api/v1/episodes", "pap_wrong").status_code, 401)
-        self.assertEqual(
-            self.get("/api/v1/episodes/egg-tart-transformation").status_code, 401)
+    def test_vocabulary_still_requires_key_401(self):
         self.assertEqual(self.get("/api/v1/vocabulary").status_code, 401)
+        self.assertEqual(self.get("/api/v1/vocabulary", "pap_wrong").status_code, 401)
 
     def test_unknown_episode_404(self):
-        self.assertEqual(
-            self.get("/api/v1/episodes/nope", self.raw_key).status_code, 404)
+        self.assertEqual(self.get("/api/v1/episodes/nope").status_code, 404)

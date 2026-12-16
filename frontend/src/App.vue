@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 
-import { getEpisodeScript } from "@/api/mockEpisodeApi";
+import { getEpisodeScript } from "@/api/episodeApi";
 import type { ScriptData } from "@/interfaces/flow";
 import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 
@@ -9,8 +9,8 @@ import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 // episode directly so visual and voice can be verified on a real
 // device. The previous four-tab material page is in git history;
 // the amusement-park entry (T15) replaces this. The script comes
-// through the mock episode API (src/api/), the future REST
-// boundary, never by importing script data directly.
+// from the backend DB through the episode API (src/api/,
+// US-024 B2), never by importing script data directly.
 const script = ref<ScriptData | null>(null);
 const loadError = ref<string | null>(null);
 
