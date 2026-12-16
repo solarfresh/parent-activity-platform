@@ -1,0 +1,33 @@
+# Development override: hot reload instead of rebuilding images.
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Frontend: http://localhost:5555 (Vite dev server, HMR)
+# Backend:  http://localhost:8000 (Django runserver, auto-reload)
+# After `git pull`, code changes apply via HMR/auto-reload; only
+# dependency changes (package.json / requirements.txt) need a rebuild:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  backend:
+    environment:
+      DJANGO_DEBUG: "1"
+    volumes:
+      - ./backend:/app
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+      python manage.py import_slice &&
+      python manage.py runserver 0.0.0.0:8000"
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      # Vite proxy target inside the compose network (see vite.config.ts).
+      API_PROXY_TARGET: http://backend:8000
+      # Poll for file changes so HMR also works when the repo lives on a
+      # filesystem that does not deliver inotify events into the container.
+      VITE_USE_POLLING: "1"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports: !override
+      - "5555:5555"
