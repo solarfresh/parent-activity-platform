@@ -69,9 +69,12 @@ export interface FlightRequest {
   to: string;
 }
 
+export type StageMode = "warm" | "cool" | "magic" | "garden";
+
 export interface KitchenSceneProps {
-  /** Lighting tone; daytime kitchen by default. */
-  lighting?: "day" | "warm" | "evening";
+  /** Saturated stage palette selected by the scene's stage-mode
+   *  vocabulary id; unknown modes fall back to the warm kitchen. */
+  mode?: StageMode;
 }
 
 /** KitchenScene is presentation only and emits nothing. */

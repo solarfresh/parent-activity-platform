@@ -68,6 +68,8 @@ export interface SpeechBubbleProps {
   text: string;
   /** Optional zhuyin line shown with the text. */
   zhuyin?: string;
+  /** Parent-facing speaker label shown as a pill above the line. */
+  speaker?: string;
   /** Which side the tail points to, toward the speaker. */
   tail?: "left" | "right";
   /** Hidden by the flow; defaults to shown. */

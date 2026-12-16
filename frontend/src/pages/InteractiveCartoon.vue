@@ -22,6 +22,7 @@ import type { ChoiceRecord, ScriptData } from "@/interfaces/flow";
 import type { FlightRequest } from "@/interfaces/scene";
 import {
   bowlContents,
+  bubbleSpeaker,
   bubbleText,
   bubbleZhuyin,
   choiceStates,
@@ -34,7 +35,7 @@ import {
   rabbitAction,
   rabbitAppearance,
   rabbitVisible,
-  sceneLighting,
+  sceneStageMode,
   stageFocus,
   stepLabel,
   trackMode,
@@ -159,7 +160,8 @@ const bubble = computed(() =>
 const zhuyin = computed(() =>
   bubbleZhuyin(segment.value, flow.practiceWord.value),
 );
-const lighting = computed(() => sceneLighting(flow.scene.value));
+const stageMode = computed(() => sceneStageMode(flow.scene.value));
+const speaker = computed(() => bubbleSpeaker(segment.value));
 const currentStepLabel = computed(() => stepLabel(flow.scene.value));
 const appearance = computed(() => rabbitAppearance(records.value));
 const centreProp = flow.centreProp;
@@ -227,7 +229,7 @@ onBeforeUnmount(() => {
       @flight-done="onFlightDone"
     >
       <template #background>
-        <KitchenScene :lighting="lighting" />
+        <KitchenScene :mode="stageMode" />
       </template>
 
       <AnchorBox v-if="showRabbit" anchor-id="character" class="pos-rabbit">
@@ -304,7 +306,8 @@ onBeforeUnmount(() => {
           <SpeechBubble
             :text="bubble"
             :zhuyin="zhuyin"
-            tail="left"
+            :speaker="speaker"
+            :tail="speaker === '兔媽媽' ? 'right' : 'left'"
             @replay="flow.replay()"
           />
         </div>
