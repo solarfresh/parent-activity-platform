@@ -2,7 +2,9 @@
   /* Track animation tokens (T16). General tokens are added by T10. */
   --track-slide-duration: 2400ms;
   --track-slide-easing: ease-in-out;
-  --track-zhuyin-font-size: clamp(56px, 14vw, 120px);
+  /* Sized for the narrowed centre-top track (US-021): the old
+     14vw glyphs reached both characters. */
+  --track-zhuyin-font-size: clamp(40px, 8.5vw, 96px);
   --track-line-color: #d8d2c4;
   --track-stop-color: #2f6f4e;
 }
@@ -17,8 +19,13 @@
 
 :root {
   /* SlideTrack assembly tokens (T20). */
-  --slide-track-height: clamp(160px, 32vh, 260px);
-  --slide-track-guide-size: clamp(40px, 9vw, 72px);
+  --slide-track-height: clamp(140px, 26vh, 220px);
+  --slide-track-guide-size: clamp(36px, 7vw, 64px);
+  /* Backing card behind the zhuyin (US-022): plain black text over
+     the kitchen background was unreadable. */
+  --slide-track-card-bg: rgba(255, 253, 247, 0.9);
+  --slide-track-card-radius: 24px;
+  --slide-track-card-shadow: 0 8px 32px rgba(60, 48, 24, 0.25);
 }
 
 :root {

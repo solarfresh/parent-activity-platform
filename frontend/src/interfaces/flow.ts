@@ -178,6 +178,13 @@ export interface UseScriptFlowOptions {
   noResponseMs?: number;
   /** After this many re-asks, options reduce to two. Default 2. */
   reduceAfterReasks?: number;
+  /** Reserved setting (US-020, decided 2026-12-16): how many times
+   *  a waiting segment re-asks itself automatically after no
+   *  response. Default 0 — no automatic repeats; the segment waits
+   *  for parent confirmation or a manual replay tap, which is never
+   *  limited by this setting. Raising the value later changes only
+   *  the setting, not the flow logic. */
+  maxReasks?: number;
   /** Called when a segment becomes current, e.g. to play its voice. */
   onSegment?: (segment: ScriptSegment, records: ChoiceRecord) => void;
   /** Called on a replay callback (bubble tapped): repeat the voice
