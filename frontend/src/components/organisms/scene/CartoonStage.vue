@@ -13,7 +13,9 @@ import type {
  * (2026-12-15: no separate template layer). Assembly only: fixed
  * layering — background, content, dim overlay, flight layer,
  * overlay slot on top so parent text and buttons stay readable
- * while dimmed — plus dimmed focus and scene cross-fades.
+ * while dimmed, and practice elements that must stay bright
+ * above the dim layer (the zhuyin track) belong there too —
+ * plus dimmed focus and scene cross-fades.
  *
  * Anchor registration and flight logic live in useAnchorRegistry
  * and useFlight (split 2026-12-15); this component wires them to
