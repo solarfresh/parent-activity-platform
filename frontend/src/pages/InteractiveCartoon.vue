@@ -197,8 +197,23 @@ const bowl = computed(() => bowlContents(props.script, flow.materials.value));
 const showBowl = computed(
   () => showTray.value || bowl.value.length > 0,
 );
-const showPlate = computed(() =>
-  plateVisible(segment.value, seenReaction.value),
+const showPlate = computed(
+  () =>
+    // The centre prop carries the finished snack since R4b; the
+    // old plate only shows for scripts without a centre prop, so
+    // the two never overlap (tracker item 6).
+    !centreProp.value &&
+    plateVisible(segment.value, seenReaction.value),
+);
+const practicePictureId = computed(() =>
+  segment.value?.type === "practice"
+    ? flow.practiceWord.value?.pictureId
+    : undefined,
+);
+const practiceParentWord = computed(() =>
+  segment.value?.type === "practice"
+    ? flow.practiceWord.value?.word
+    : undefined,
 );
 const plateContents = computed(() => bowl.value);
 const plateColor = computed(() => decorationColor(records.value));
@@ -265,15 +280,13 @@ onBeforeUnmount(() => {
 
       <!-- Centre prop resolved by the flow (R2b): omitted in a
            segment keeps the previous prop, null clears it. The
-           drawing is the registered picture for the prop id;
-           resolved parameters ride as data until drawings take
-           parameters (R4). -->
-      <div
-        v-if="centreProp"
-        class="pos-prop"
-        :data-prop-params="JSON.stringify(centreProp.params)"
-      >
-        <PropPicture :picture-id="centreProp.id" />
+           drawing is the registered picture for the prop id, with
+           resolved parameters forwarded (R4b: snack kind/sauce). -->
+      <div v-if="centreProp" class="pos-prop">
+        <PropPicture
+          :picture-id="centreProp.id"
+          :params="centreProp.params"
+        />
       </div>
 
       <AnchorBox v-if="showPlate" anchor-id="plate" class="pos-plate">
@@ -289,6 +302,11 @@ onBeforeUnmount(() => {
              layer: background and characters dim for focus, but
              the zhuyin symbols stay full-bright (tracker item 1). -->
         <div v-if="showTrack" class="pos-track">
+          <!-- Practice picture (R4b): the word's registered picture
+               above the track, as in the prototype overlay. -->
+          <div v-if="practicePictureId" class="pos-track__picture">
+            <PropPicture :picture-id="practicePictureId" />
+          </div>
           <SlideTrack
             :key="`${segment?.id}-${trackStops.join('')}`"
             :stops="trackStops"
@@ -296,6 +314,9 @@ onBeforeUnmount(() => {
             :target-index="trackTarget"
             @complete="flow.actionDone()"
           />
+          <p v-if="practiceParentWord" class="pos-track__parent">
+            家長看：{{ practiceParentWord }}
+          </p>
         </div>
 
         <div v-if="started && !ended && currentStepLabel" class="pos-step">
@@ -378,9 +399,12 @@ onBeforeUnmount(() => {
   /* Centre-top, below the bubble; the sides belong to the two
      characters (US-021: the old 14%-86% span put the zhuyin ends
      on both characters). */
-  left: 22%;
-  right: 22%;
-  top: 24%;
+  /* Narrower and lower than the first layout (Q04): the backing
+     stays clear of the rabbit's ear on the left and the parent
+     button on the right, and below the speech bubble. */
+  left: 27%;
+  right: 27%;
+  top: 21%;
   /* Dark practice backing, as in the prototype overlay: white
      zhuyin symbol cards on dark translucent fill (US-022: plain
      black text over the kitchen background was unreadable). The
@@ -391,6 +415,19 @@ onBeforeUnmount(() => {
   border-radius: var(--slide-track-card-radius);
   background: var(--slide-track-card-bg);
   box-shadow: var(--slide-track-card-shadow);
+}
+.pos-track__picture {
+  width: min(34%, 150px);
+  aspect-ratio: 5 / 4;
+  margin: 0 auto;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.4));
+}
+.pos-track__parent {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
 }
 .pos-prop {
   position: absolute;

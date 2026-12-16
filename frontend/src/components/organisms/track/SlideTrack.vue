@@ -62,9 +62,8 @@ const showGuide = computed(() => props.mode !== "challenge");
       :state="stopState(index)"
       :x="stopX(index)"
       :y="stopY(index)"
-    >
-      {{ label }}
-    </TrackStop>
+      :label="label"
+    />
     <TrackGuide v-if="showGuide" :progress="progress" :shape="shape">
       <span class="slide-track__hand" aria-hidden="true">✋</span>
     </TrackGuide>

@@ -1,9 +1,20 @@
 import type { Component } from "vue";
+import BarleyTeaPicture from "./pictures/BarleyTeaPicture.vue";
+import BlackTeaPicture from "./pictures/BlackTeaPicture.vue";
 import CaramelSaucePicture from "./pictures/CaramelSaucePicture.vue";
+import DomePicture from "./pictures/DomePicture.vue";
 import EggTartPicture from "./pictures/EggTartPicture.vue";
 import JuicePicture from "./pictures/JuicePicture.vue";
 import MilkCustardPicture from "./pictures/MilkCustardPicture.vue";
 import MilkPicture from "./pictures/MilkPicture.vue";
+import MixingBowlPicture from "./pictures/MixingBowlPicture.vue";
+import OutfitApronPicture from "./pictures/OutfitApronPicture.vue";
+import OutfitDressPicture from "./pictures/OutfitDressPicture.vue";
+import OutfitOverallsPicture from "./pictures/OutfitOverallsPicture.vue";
+import PlatePicture from "./pictures/PlatePicture.vue";
+import PlatedSnackPicture from "./pictures/PlatedSnackPicture.vue";
+import RabbitPicture from "./pictures/RabbitPicture.vue";
+import SnackPicture from "./pictures/SnackPicture.vue";
 import OvenPicture from "./pictures/OvenPicture.vue";
 import RefrigeratorPicture from "./pictures/RefrigeratorPicture.vue";
 import StrawberrySaucePicture from "./pictures/StrawberrySaucePicture.vue";
@@ -15,6 +26,8 @@ import StrawberrySaucePicture from "./pictures/StrawberrySaucePicture.vue";
  * component that draws it. Drawings stay component templates — no
  * SVG strings, no v-html — so parameters and animation can be
  * added to a drawing later without changing the registry shape.
+ * Since R4b a drawing may take parameters (the finished snack's
+ * kind and sauce, D06); PropPicture forwards them as props.
  *
  * The id list is enumerable (`propPictureIds`) for load-time id
  * validation (R2b) and for matching the DB vocabulary table later:
@@ -55,6 +68,48 @@ export const propPictures = {
   },
   milk: { label: "牛奶", viewBox: "0 0 200 160", component: MilkPicture },
   juice: { label: "果汁", viewBox: "0 0 200 160", component: JuicePicture },
+  // R4b: dedicated pictures replacing the borrowed option pictures,
+  // plus centre props and the practice word picture. `snack` and
+  // `plated-snack` take kind/sauce parameters (D06).
+  "outfit-apron": {
+    label: "圍裙",
+    viewBox: "0 0 200 160",
+    component: OutfitApronPicture,
+  },
+  "outfit-dress": {
+    label: "粉紅洋裝",
+    viewBox: "0 0 200 160",
+    component: OutfitDressPicture,
+  },
+  "outfit-overalls": {
+    label: "吊帶褲",
+    viewBox: "0 0 200 160",
+    component: OutfitOverallsPicture,
+  },
+  "barley-tea": {
+    label: "麥茶",
+    viewBox: "0 0 200 160",
+    component: BarleyTeaPicture,
+  },
+  "black-tea": {
+    label: "紅茶",
+    viewBox: "0 0 200 160",
+    component: BlackTeaPicture,
+  },
+  "mixing-bowl": {
+    label: "攪拌碗",
+    viewBox: "0 0 200 160",
+    component: MixingBowlPicture,
+  },
+  dome: { label: "蓋子", viewBox: "0 0 200 160", component: DomePicture },
+  plate: { label: "盤子", viewBox: "0 0 200 160", component: PlatePicture },
+  rabbit: { label: "兔子", viewBox: "0 0 200 160", component: RabbitPicture },
+  snack: { label: "點心", viewBox: "0 0 200 160", component: SnackPicture },
+  "plated-snack": {
+    label: "擺好的點心",
+    viewBox: "0 0 200 160",
+    component: PlatedSnackPicture,
+  },
 } as const satisfies Record<string, PropPictureEntry>;
 
 /** A picture id that exists in the registry. Script data keeps

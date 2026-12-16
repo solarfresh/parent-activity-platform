@@ -20,6 +20,9 @@ export type TrackStopState = "passed" | "current" | "upcoming";
 
 export interface TrackStopProps {
   state?: TrackStopState;
+  /** Symbol shown on the stop card, e.g. "ㄚˇ"; tone marks render
+   *  superscript via ZhuyinText (Q04). Slot content overrides. */
+  label?: string;
   /** Horizontal position along the track, in percent. */
   x?: number;
   /** Vertical position, in percent. */

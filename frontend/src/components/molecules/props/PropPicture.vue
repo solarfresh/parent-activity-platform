@@ -16,12 +16,16 @@ import { getPropPicture } from "./propPictures";
  * a script referencing a picture that does not exist yet is visible
  * to the co-viewing parent instead of silently blank. Formal
  * load-time id validation is flow work (R2b), against the registry
- * id list.
+ * id list. R4b: parameters (snack kind/sauce) forward to the
+ * drawing component.
  */
 const props = defineProps<{
   /** Prop vocabulary id, e.g. "egg-tart", "oven". Kept as string:
    *  script ids come from data and unknown ids get a placeholder. */
   pictureId: string;
+  /** Resolved prop parameters (D06), forwarded to the drawing as
+   *  props; drawings that take none ignore them. */
+  params?: Record<string, string>;
 }>();
 
 const entry = computed(() => getPropPicture(props.pictureId));
@@ -35,7 +39,7 @@ const entry = computed(() => getPropPicture(props.pictureId));
     :aria-label="entry?.label ?? pictureId"
     aria-hidden="true"
   >
-    <component :is="entry.component" v-if="entry" />
+    <component :is="entry.component" v-if="entry" v-bind="params" />
 
     <!-- Unknown id: explicit placeholder for the co-viewing parent. -->
     <g v-else class="prop-picture-ink">
