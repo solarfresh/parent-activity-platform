@@ -114,13 +114,10 @@ export interface LineSegment extends SegmentBase {
 
 export interface ChoiceOptionSegmentData {
   id: string;
-  /** Prop vocabulary id for the option's picture. Rendering option
-   *  pictures from prop ids is R4 illustration work. */
+  /** Prop vocabulary id for the option's picture, rendered by
+   *  PropPicture (R4 first batch removed the transitional emoji
+   *  display field). */
   pictureId: string;
-  /** Transitional display glyph (emoji) kept only until R4 renders
-   *  `pictureId`; the one transitional field in the R2a shape,
-   *  removed in R4. */
-  picture: string;
   /** Name spoken aloud; also the label `{key}` placeholders fill. */
   name: string;
   next: NextTarget;
