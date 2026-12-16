@@ -1,11 +1,10 @@
 import { ref, type Ref } from "vue";
 
-import {
-  staticPracticeWord,
-  type PracticePhase,
-  type ScriptSegment,
-  type UseSpeechReturn,
-  type WordEntry,
+import type {
+  PracticePhase,
+  ScriptSegment,
+  UseSpeechReturn,
+  WordEntry,
 } from "@/interfaces/flow";
 
 /**
@@ -28,6 +27,8 @@ import {
 export interface SegmentSpeechContext {
   /** Fill choice-record placeholders in a line before speaking. */
   fillText: (text: string) => string;
+  /** Practice word resolved by the flow from the record (R2b). */
+  practiceWord?: WordEntry;
   practicePhase: PracticePhase;
   isReplay?: boolean;
   onSpeechDone: () => void;
@@ -52,7 +53,6 @@ export interface UseSegmentSpeechReturn {
 
 export function useSegmentSpeech(
   speech: UseSpeechReturn,
-  words: Record<string, WordEntry>,
 ): UseSegmentSpeechReturn {
   const speechFailed = ref(false);
   const trackTarget = ref(0);
@@ -60,7 +60,13 @@ export function useSegmentSpeech(
 
   async function speakSegment(
     seg: ScriptSegment,
-    { fillText, practicePhase, isReplay = false, onSpeechDone }: SegmentSpeechContext,
+    {
+      fillText,
+      practiceWord,
+      practicePhase,
+      isReplay = false,
+      onSpeechDone,
+    }: SegmentSpeechContext,
   ) {
     const seq = ++speechSeq;
     const current = () => seq === speechSeq;
@@ -80,21 +86,21 @@ export function useSegmentSpeech(
       }
       case "choice":
       case "material":
-        await speech.speak({ kind: "tts", text: seg.prompt });
+        await speech.speak({ kind: "tts", text: fillText(seg.prompt) });
         break;
       case "practice": {
         if (seg.mode === "challenge" && !isReplay) {
-          await speech.speak({ kind: "tts", text: seg.prompt });
+          await speech.speak({ kind: "tts", text: fillText(seg.prompt) });
           break;
         }
-        await speech.speak({ kind: "tts", text: seg.prompt });
+        await speech.speak({ kind: "tts", text: fillText(seg.prompt) });
         if (!current()) return;
         // Slide with the lengthened zhuyin demonstration. Replay
         // steps back first, matching the hand-slide motion.
         trackTarget.value = 0;
         await new Promise((resolve) => setTimeout(resolve, 350));
         if (!current()) return;
-        const entry = staticPracticeWord(words, seg);
+        const entry = practiceWord;
         trackTarget.value = (entry?.symbols.length ?? 1) - 1;
         const ok = await speech.speakZhuyin(
           entry?.symbols ?? [],

@@ -6,6 +6,8 @@ import PictureButton from "@/components/molecules/controls/PictureButton.vue";
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import MotherCharacter from "@/components/organisms/character/MotherCharacter.vue";
 import RabbitCharacter from "@/components/organisms/character/RabbitCharacter.vue";
+import PropPicture from "@/components/molecules/props/PropPicture.vue";
+import { propPictureIds } from "@/components/molecules/props/propPictures";
 import BowlContents from "@/components/organisms/props/BowlContents.vue";
 import MaterialTray from "@/components/organisms/props/MaterialTray.vue";
 import SnackPlate from "@/components/organisms/props/SnackPlate.vue";
@@ -16,11 +18,7 @@ import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
-import {
-  staticPracticeWord,
-  type ChoiceRecord,
-  type ScriptData,
-} from "@/interfaces/flow";
+import type { ChoiceRecord, ScriptData } from "@/interfaces/flow";
 import type { FlightRequest } from "@/interfaces/scene";
 import {
   bowlContents,
@@ -34,7 +32,11 @@ import {
   motherVisible,
   plateVisible,
   rabbitAction,
+  rabbitAppearance,
+  rabbitVisible,
+  sceneLighting,
   stageFocus,
+  stepLabel,
   trackMode,
 } from "@/state/interactiveCartoonState";
 
@@ -51,6 +53,13 @@ import {
  * verification until the amusement-park entry (T15) replaces it.
  * Visual problems are listed after the user's local run and fixed
  * per domain, not patched over here.
+ *
+ * R2b (2026-12-16): script interpretation is resolved centrally
+ * in the flow; this page wires the resolved scene (background
+ * lighting, characters present, step label), centre prop, effect
+ * state, appearance record, and record-mapped practice word onto
+ * components, and passes the propPictures registry ids so load
+ * validation can reject unknown picture ids.
  */
 const props = defineProps<{ script: ScriptData }>();
 const emit = defineEmits<{ finished: [records: ChoiceRecord] }>();
@@ -60,11 +69,12 @@ const started = ref(false);
 const ended = ref(false);
 const seenReaction = ref(false);
 const flight = ref<FlightRequest | null>(null);
-const segmentSpeech = useSegmentSpeech(speech, props.script.words);
+const segmentSpeech = useSegmentSpeech(speech);
 const { speechFailed, trackTarget } = segmentSpeech;
 
 const flow = useScriptFlow({
   script: props.script,
+  knownPictureIds: propPictureIds,
   onSegment: (segment) => {
     if (segment.type === "reaction") seenReaction.value = true;
     segmentSpeech.resetForSegment();
@@ -87,7 +97,9 @@ const records = flow.records;
  *  is assembled here instead of captured at creation. */
 function speechContext(isReplay = false) {
   return {
-    fillText: (text: string) => fillRecord(text, records.value),
+    fillText: (text: string) =>
+      fillRecord(text, records.value, flow.recordLabels.value),
+    practiceWord: flow.practiceWord.value,
     practicePhase: flow.practicePhase.value,
     isReplay,
     onSpeechDone: () => flow.speechDone(),
@@ -141,9 +153,18 @@ function onContinue() {
 }
 
 const focus = computed(() => stageFocus(segment.value));
-const bubble = computed(() => bubbleText(segment.value, records.value));
+const bubble = computed(() =>
+  bubbleText(segment.value, records.value, flow.recordLabels.value),
+);
 const zhuyin = computed(() =>
-  bubbleZhuyin(segment.value, props.script.words),
+  bubbleZhuyin(segment.value, flow.practiceWord.value),
+);
+const lighting = computed(() => sceneLighting(flow.scene.value));
+const currentStepLabel = computed(() => stepLabel(flow.scene.value));
+const appearance = computed(() => rabbitAppearance(records.value));
+const centreProp = flow.centreProp;
+const effectIds = computed(() =>
+  flow.effects.value.map((effect) => effect.id).join(" "),
 );
 const rabbit = computed(() =>
   rabbitAction(segment.value, speech.speaking.value),
@@ -151,11 +172,14 @@ const rabbit = computed(() =>
 const mother = computed(() =>
   motherAction(segment.value, speech.speaking.value),
 );
-const showMother = computed(() => motherVisible(segment.value));
+const showRabbit = computed(() => rabbitVisible(flow.scene.value));
+const showMother = computed(() =>
+  motherVisible(segment.value, flow.scene.value),
+);
 const showTrack = computed(() => segment.value?.type === "practice");
 const trackStops = computed(() =>
   segment.value?.type === "practice"
-    ? (staticPracticeWord(props.script.words, segment.value)?.symbols ?? [])
+    ? (flow.practiceWord.value?.symbols ?? [])
     : [],
 );
 const mode = computed(() => trackMode(segment.value, flow.practicePhase.value));
@@ -195,20 +219,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="interactive-cartoon">
+  <div class="interactive-cartoon" :data-effects="effectIds">
     <CartoonStage
       :focus="focus"
-      scene-key="kitchen"
+      :scene-key="flow.scene.value?.id ?? 'kitchen'"
       :flight="flight"
       @flight-done="onFlightDone"
     >
       <template #background>
-        <KitchenScene lighting="day" />
+        <KitchenScene :lighting="lighting" />
       </template>
 
-      <AnchorBox anchor-id="character" class="pos-rabbit">
+      <AnchorBox v-if="showRabbit" anchor-id="character" class="pos-rabbit">
         <RabbitCharacter
           :action="rabbit"
+          :appearance="appearance"
           facing="right"
           @action-done="flow.actionDone()"
           @tap="flow.replay()"
@@ -236,6 +261,19 @@ onBeforeUnmount(() => {
         <BowlContents :contents="bowl" />
       </AnchorBox>
 
+      <!-- Centre prop resolved by the flow (R2b): omitted in a
+           segment keeps the previous prop, null clears it. The
+           drawing is the registered picture for the prop id;
+           resolved parameters ride as data until drawings take
+           parameters (R4). -->
+      <div
+        v-if="centreProp"
+        class="pos-prop"
+        :data-prop-params="JSON.stringify(centreProp.params)"
+      >
+        <PropPicture :picture-id="centreProp.id" />
+      </div>
+
       <AnchorBox v-if="showPlate" anchor-id="plate" class="pos-plate">
         <SnackPlate
           :contents="plateContents"
@@ -256,6 +294,10 @@ onBeforeUnmount(() => {
             :target-index="trackTarget"
             @complete="flow.actionDone()"
           />
+        </div>
+
+        <div v-if="started && !ended && currentStepLabel" class="pos-step">
+          {{ currentStepLabel }}
         </div>
 
         <div v-if="started && !ended && bubble" class="pos-bubble">
@@ -346,6 +388,25 @@ onBeforeUnmount(() => {
   border-radius: var(--slide-track-card-radius);
   background: var(--slide-track-card-bg);
   box-shadow: var(--slide-track-card-shadow);
+}
+.pos-prop {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: min(26%, 260px);
+  aspect-ratio: 5 / 4;
+  transform: translateX(-50%);
+}
+.pos-step {
+  position: absolute;
+  left: 3%;
+  top: 3%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.85);
+  font-size: 15px;
+  font-weight: 700;
+  color: #5b4a3a;
 }
 .pos-tray {
   left: 24%;
