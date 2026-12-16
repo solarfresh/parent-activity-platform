@@ -47,82 +47,50 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <svg
-    class="rabbit"
-    :class="[`is-${action}`, { 'faces-left': facing === 'left' }]"
-    viewBox="0 0 200 240"
-    role="img"
-    aria-label="小兔子"
-    @click="emit('tap')"
-  >
-    <!-- body layer -->
-    <g class="layer-body">
-      <ellipse cx="72" cy="52" rx="15" ry="46" fill="#f4f1ea" />
-      <ellipse cx="72" cy="56" rx="7" ry="34" fill="#f6c9d4" />
-      <ellipse cx="128" cy="52" rx="15" ry="46" fill="#f4f1ea" />
-      <ellipse cx="128" cy="56" rx="7" ry="34" fill="#f6c9d4" />
-      <ellipse cx="100" cy="112" rx="46" ry="42" fill="#fbf9f4" />
-      <ellipse cx="100" cy="196" rx="42" ry="40" fill="#fbf9f4" />
-      <ellipse cx="76" cy="234" rx="18" ry="7" fill="#f4f1ea" />
-      <ellipse cx="124" cy="234" rx="18" ry="7" fill="#f4f1ea" />
+  <svg class="rabbit" :class="[`is-${action}`, { 'faces-left': facing === 'left' }]" viewBox="0 0 200 240" role="img" aria-label="小兔子" @click="emit('tap')">
+    <g class="layer-body" stroke="#3d2c29" stroke-width="4">
+      <ellipse cx="70" cy="52" rx="16" ry="47" fill="#fffdf7" transform="rotate(-7 70 52)" />
+      <ellipse cx="130" cy="52" rx="16" ry="47" fill="#fffdf7" transform="rotate(7 130 52)" />
+      <ellipse cx="70" cy="57" rx="7" ry="34" fill="#ffb3c7" stroke="none" transform="rotate(-7 70 57)" />
+      <ellipse cx="130" cy="57" rx="7" ry="34" fill="#ffb3c7" stroke="none" transform="rotate(7 130 57)" />
+      <ellipse cx="100" cy="112" rx="47" ry="43" fill="#fffdf7" />
+      <ellipse cx="100" cy="197" rx="43" ry="40" fill="#fffdf7" />
+      <ellipse cx="75" cy="233" rx="19" ry="8" fill="#fff3d6" />
+      <ellipse cx="125" cy="233" rx="19" ry="8" fill="#fff3d6" />
     </g>
-
-    <!-- outfit layer -->
-    <g v-if="outfit === 'apron'" class="layer-outfit">
-      <path d="M68 168 L132 168 L140 228 L60 228 Z" fill="#7fb069" />
-      <path d="M82 150 L118 150 L124 172 L76 172 Z" fill="#95c47f" />
-      <path
-        d="M100 196 c-6-10-24-4-24 6 c0 10 14 14 24 22 c10-8 24-12 24-22 c0-10-18-16-24-6"
-        fill="#e63946"
-      />
+    <g v-if="outfit === 'apron'" class="layer-outfit" stroke="#3d2c29" stroke-width="4" stroke-linejoin="round">
+      <path d="M64 158 h72 l10 72 H54 Z" fill="#2fbf71" />
+      <circle cx="76" cy="176" r="5" fill="#ffd93b" stroke="none"/><circle cx="124" cy="176" r="5" fill="#ffd93b" stroke="none"/><circle cx="100" cy="222" r="5" fill="#ffd93b" stroke="none"/>
+      <path d="M76 168 h48 l7 62 H69 Z" fill="#fff8ec" />
+      <path d="M100 203 c-5-9-21-4-21 5 c0 9 12 13 21 20 c9-7 21-11 21-20 c0-9-16-14-21-5" fill="#e83e6b" />
     </g>
-    <g v-else-if="outfit === 'dress'" class="layer-outfit">
-      <path d="M100 148 L142 230 L58 230 Z" fill="#f28bb4" />
-      <circle cx="100" cy="152" r="8" fill="#e63946" />
+    <g v-else-if="outfit === 'dress'" class="layer-outfit" stroke="#3d2c29" stroke-width="4" stroke-linejoin="round">
+      <path d="M76 152 h48 l24 80 H52 Z" fill="#ef6f9c" />
+      <path d="M76 152 h48 l5 20 H71 Z" fill="#ffb3c7" />
+      <path d="M76 199 c-3-6-14-3-14 3 c0 6 8 9 14 13 c6-4 14-7 14-13 c0-6-11-9-14-3M124 199 c-3-6-14-3-14 3 c0 6 8 9 14 13 c6-4 14-7 14-13 c0-6-11-9-14-3" fill="#fff3d6" stroke-width="3"/>
+      <circle cx="100" cy="158" r="8" fill="#e83e6b" />
     </g>
-    <g v-else class="layer-outfit">
-      <path d="M66 176 L134 176 L134 230 L108 230 L100 204 L92 230 L66 230 Z" fill="#4a7fb5" />
-      <rect x="76" y="150" width="12" height="30" fill="#4a7fb5" />
-      <rect x="112" y="150" width="12" height="30" fill="#4a7fb5" />
-      <rect x="66" y="168" width="68" height="12" fill="#3c6a99" />
+    <g v-else class="layer-outfit" stroke="#3d2c29" stroke-width="4" stroke-linejoin="round">
+      <path d="M68 152 h18 v28 H68 Z M114 152 h18 v28 h-18 Z" fill="#2e8fc4" />
+      <path d="M62 176 h76 v56 h-27 l-11-28 l-11 28 H62 Z" fill="#2e8fc4" />
+      <path d="M62 188 h76 M76 176 v18 M124 176 v18" fill="none" stroke="#bfe6f5" stroke-width="5"/>
+      <circle cx="77" cy="183" r="5" fill="#ffd93b"/><circle cx="123" cy="183" r="5" fill="#ffd93b"/>
+      <rect x="86" y="202" width="28" height="20" rx="4" fill="#1b6f9e" />
     </g>
-
-    <!-- face layer -->
     <g class="layer-face">
-      <template v-if="action === 'happy'">
-        <path d="M70 108 q8-8 16 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
-        <path d="M114 108 q8-8 16 0" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round" />
-      </template>
-      <template v-else>
-        <circle cx="78" cy="108" r="5" fill="#333" />
-        <circle cx="122" cy="108" r="5" fill="#333" />
-      </template>
-      <ellipse cx="100" cy="120" rx="6" ry="4" fill="#f28bb4" />
-      <ellipse v-if="action === 'speaking'" class="mouth-speaking" cx="100" cy="134" rx="7" ry="9" fill="#8a4b5c" />
-      <path
-        v-else-if="action === 'happy'"
-        d="M86 130 q14 12 28 0"
-        stroke="#8a4b5c"
-        stroke-width="3"
-        fill="none"
-        stroke-linecap="round"
-      />
-      <path
-        v-else
-        d="M92 132 q8 6 16 0"
-        stroke="#8a4b5c"
-        stroke-width="3"
-        fill="none"
-        stroke-linecap="round"
-      />
-      <circle cx="64" cy="126" r="8" fill="#f9d3dd" />
-      <circle cx="136" cy="126" r="8" fill="#f9d3dd" />
-    </g>
+      <circle cx="62" cy="127" r="10" fill="#ffb3c7" opacity=".85"/><circle cx="138" cy="127" r="10" fill="#ffb3c7" opacity=".85"/>
+      <template v-if="action === 'happy'"><path d="M68 108 q10-10 20 0M112 108 q10-10 20 0" stroke="#3d2c29" stroke-width="4" fill="none" stroke-linecap="round"/></template>
 
-    <!-- arms layer -->
-    <g class="layer-arms">
-      <path class="arm arm-left" d="M62 176 q-24 10-28 34" stroke="#f4f1ea" stroke-width="16" fill="none" stroke-linecap="round" />
-      <path class="arm arm-right" d="M138 176 q24 10 28 34" stroke="#f4f1ea" stroke-width="16" fill="none" stroke-linecap="round" />
+      <template v-else><circle cx="78" cy="108" r="6" fill="#3d2c29"/><circle cx="122" cy="108" r="6" fill="#3d2c29"/><circle cx="80" cy="106" r="2" fill="#fff"/><circle cx="124" cy="106" r="2" fill="#fff"/></template>
+      <ellipse cx="100" cy="120" rx="7" ry="5" fill="#ef6f9c" stroke="#3d2c29" stroke-width="3"/>
+      <ellipse v-if="action === 'speaking'" class="mouth-speaking" cx="100" cy="136" rx="8" ry="10" fill="#8a4b5c" stroke="#3d2c29" stroke-width="3"/>
+      <path v-else d="M88 132 q12 10 24 0" stroke="#3d2c29" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M94 137 h12 v10 q-6 4-12 0 Z" fill="#fff" stroke="#3d2c29" stroke-width="3" stroke-linejoin="round"/><path d="M100 137 v11" stroke="#3d2c29" stroke-width="2"/>
+    </g>
+    <g transform="translate(137 72) rotate(16)" stroke="#3d2c29" stroke-width="3.5" stroke-linejoin="round"><path d="M0 0 L-25-14 V14 Z M0 0 L25-14 V14 Z" fill="#e83e6b"/><circle r="7" fill="#ffd93b"/></g>
+    <g class="layer-arms" fill="none" stroke-linecap="round">
+      <path class="arm arm-left" d="M62 176 q-25 10-29 35" stroke="#3d2c29" stroke-width="21"/><path class="arm arm-left" d="M62 176 q-25 10-29 35" stroke="#fffdf7" stroke-width="14"/>
+      <path class="arm arm-right" d="M138 176 q25 10 29 35" stroke="#3d2c29" stroke-width="21"/><path class="arm arm-right" d="M138 176 q25 10 29 35" stroke="#fffdf7" stroke-width="14"/>
     </g>
   </svg>
 </template>
@@ -133,6 +101,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: auto;
   cursor: pointer;
+  filter: drop-shadow(0 10px 10px rgba(61, 44, 41, 0.25));
   transform-origin: 50% 100%;
 }
 .rabbit.faces-left {

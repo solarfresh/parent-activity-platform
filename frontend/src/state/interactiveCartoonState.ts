@@ -13,7 +13,7 @@ import type {
   WordEntry,
 } from "@/interfaces/flow";
 import type { MaterialItem, MaterialState } from "@/interfaces/props";
-import type { StageFocus } from "@/interfaces/scene";
+import type { StageFocus, StageMode } from "@/interfaces/scene";
 import type { SlideTrackMode } from "@/interfaces/track";
 
 /**
@@ -78,21 +78,27 @@ export function bubbleZhuyin(
   return undefined;
 }
 
-/** Kitchen lighting from the scene's stage mode (R2b): the scene
- *  carries the persistent stage setting, segments only carry what
- *  changes. Saturated stage colours per mode are R4; this maps
- *  the mode onto the lighting the kitchen already supports. */
-export function sceneLighting(
-  scene: ScriptScene | null,
-): "day" | "warm" | "evening" {
+/** Saturated stage palette from the scene's stage mode (R4a).
+ *  The scene carries the persistent setting; unknown vocabulary
+ *  ids keep the warm kitchen rather than blanking the stage. */
+export function sceneStageMode(scene: ScriptScene | null): StageMode {
   switch (scene?.stageMode) {
-    case "warm":
-      return "warm";
+    case "cool":
     case "magic":
-      return "evening";
+    case "garden":
+      return scene.stageMode;
     default:
-      return "day";
+      return "warm";
   }
+}
+
+/** Parent-facing label for the current speaker. Character ids are
+ *  vocabulary; this player knows its two recurring speakers and
+ *  leaves any future id readable instead of hiding it. */
+export function bubbleSpeaker(segment: ScriptSegment | null): string {
+  if (segment?.speaker === "mother") return "兔媽媽";
+  if (segment?.speaker === "rabbit") return "小兔子";
+  return segment?.speaker ?? "";
 }
 
 /** Parent-facing progress step label declared by the scene. */
