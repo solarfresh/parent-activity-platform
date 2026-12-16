@@ -319,9 +319,12 @@ onBeforeUnmount(() => {
 }
 .pos-track {
   position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 30%;
+  /* Centre-top, below the bubble; the sides belong to the two
+     characters (US-021: the old 14%-86% span put the zhuyin ends
+     on both characters). */
+  left: 35%;
+  right: 35%;
+  top: 23%;
 }
 .pos-tray {
   left: 24%;
