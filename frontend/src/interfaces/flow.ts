@@ -5,7 +5,11 @@
  * state and report events; the flow is the only place story state
  * lives.
  *
- * Decisions (2026-12-15, shape revised 2026-12-16 R2a):
+ * Decisions (2026-12-15, shape revised 2026-12-16 R2a, resolution
+ * wired 2026-12-16 R2b — resolution is centralised in the flow:
+ * record-mapped practice words, prop/effect parameter filling,
+ * placeholder labels, derivations, scene and centre-prop state;
+ * components and the assembly page only receive resolved state):
  * - Script data is cut into scenes; each scene holds a forward
  *   segment list. Each segment carries its own `next`; a choice
  *   segment's options each carry theirs. Branching and convergence
@@ -59,8 +63,8 @@ export interface BranchRule {
 export type NextTarget = string | BranchRule[];
 
 /** A value taken from the choice record at play time, e.g. a prop
- *  parameter that follows the child's sauce choice. Resolving these
- *  references is flow work (R2b); R2a only fixes the shape. */
+ *  parameter that follows the child's sauce choice. The flow
+ *  resolves these references when the segment is entered (R2b). */
 export interface RecordRef {
   fromRecord: string;
 }
@@ -87,6 +91,20 @@ export interface EffectRef {
   params?: Record<string, PropParamValue>;
 }
 
+/** A centre prop after the flow resolved its parameters against
+ *  the choice record (R2b). Components receive plain values. */
+export interface ResolvedProp {
+  id: string;
+  params: Record<string, string>;
+}
+
+/** An effect after parameter resolution (R2b). The flow exposes
+ *  the current segment's effects as state; rendering them is R5. */
+export interface ResolvedEffect {
+  id: string;
+  params: Record<string, string>;
+}
+
 interface SegmentBase {
   id: string;
   /** Centre prop change for this segment. Omitted keeps the
@@ -100,7 +118,7 @@ interface SegmentBase {
  *  Text may reference recorded choices and derivations as `{key}`
  *  placeholders, filled with the declared label at play time (for
  *  example a recap line naming what the child wanted, chose, and
- *  got). Filling placeholders is flow work (R2b). */
+ *  got). The flow tracks each record's label for filling (R2b). */
 export interface LineSegment extends SegmentBase {
   type: "line";
   speaker: SpeakerId;
@@ -148,8 +166,8 @@ export interface WordEntry {
 
 /** Which word a practice segment practises: a fixed word id, or a
  *  mapping from a recorded choice to word ids (the practised word
- *  follows what the child chose). Resolving the mapping is flow
- *  work (R2b); R2a consumers read fixed word ids only. */
+ *  follows what the child chose). The flow resolves the mapping
+ *  against the record (R2b). */
 export type PracticeWordRef =
   | { wordId: string }
   | { fromRecord: string; map: Record<string, string> };
@@ -226,8 +244,8 @@ export interface ScriptScene {
  *  maps to an outcome record (for example the chosen method
  *  determines the finished product), and the player computes it
  *  from this table instead of hardcoding episode logic. `labels`
- *  names each outcome for `{key}` placeholder filling. Computing
- *  derivations is flow work (R2b). */
+ *  names each outcome for `{key}` placeholder filling. The flow
+ *  computes derivations whenever a record changes (R2b). */
 export interface Derivation {
   /** Record key the outcome is stored under, e.g. "product". */
   recordAs: string;
@@ -253,14 +271,22 @@ export interface ScriptData {
   scenes: ScriptScene[];
 }
 
-/** Static word lookup for R2a consumers: resolves a fixed word id
- *  against the word table. Record-mapped practice words resolve in
- *  the flow (R2b) and return undefined here. */
-export function staticPracticeWord(
+/** Resolve a practice segment's word against the word table and
+ *  the choice record (R2b): a fixed word id reads the table
+ *  directly; a record mapping follows what the child chose (for
+ *  example the finished-product word follows the method record).
+ *  Returns undefined when the record has no value yet or the
+ *  mapping has no entry for it — load-time validation guarantees
+ *  every referenced word id exists in the table. */
+export function resolvePracticeWord(
   words: Record<string, WordEntry>,
   segment: PracticeSegment,
+  records: ChoiceRecord,
 ): WordEntry | undefined {
-  return "wordId" in segment.word ? words[segment.word.wordId] : undefined;
+  if ("wordId" in segment.word) return words[segment.word.wordId];
+  const value = records[segment.word.fromRecord];
+  const wordId = value ? segment.word.map[value] : undefined;
+  return wordId ? words[wordId] : undefined;
 }
 
 /** Choices the child has made, by record key. Later segments branch
@@ -282,6 +308,14 @@ export type PracticePhase = "demo" | "practise" | "reaction" | null;
 
 export interface UseScriptFlowOptions {
   script: ScriptData;
+  /** Picture ids the frontend can render (the propPictures
+   *  registry). When given, load-time validation rejects a script
+   *  whose option pictures or centre props reference an unknown
+   *  picture id, instead of silently showing a placeholder (R2b).
+   *  Word-table picture ids are not validated yet: practice
+   *  pictures are not rendered until R4, and the seed words
+   *  reference drawings that do not exist yet. */
+  knownPictureIds?: readonly string[];
   /** No-response time before the character re-asks (flow parameter,
    *  not script data). Default 8000ms. */
   noResponseMs?: number;
@@ -306,7 +340,24 @@ export interface UseScriptFlowOptions {
 export interface UseScriptFlowReturn {
   /** Segment currently playing; null before start. */
   current: Ref<ScriptSegment | null>;
+  /** Scene the current segment belongs to (background, stage
+   *  mode, characters present, step label); null before start. */
+  scene: Ref<ScriptScene | null>;
   records: Ref<ChoiceRecord>;
+  /** Spoken label per record key, for `{key}` placeholder filling:
+   *  the chosen option's name, or a derivation outcome's declared
+   *  label. Records without a label fill with their raw value. */
+  recordLabels: Ref<ChoiceRecord>;
+  /** Word the current practice segment practises, resolved from
+   *  the record; undefined outside practice segments. */
+  practiceWord: Ref<WordEntry | undefined>;
+  /** Centre-stage prop with parameters resolved; a segment that
+   *  does not name a prop keeps the previous segment's, `prop:
+   *  null` clears it. Null when the centre stage is empty. */
+  centreProp: Ref<ResolvedProp | null>;
+  /** Effects triggered by entering the current segment, parameters
+   *  resolved. State only for now; rendering is R5. */
+  effects: Ref<ResolvedEffect[]>;
   waitingFor: Ref<WaitingSignal | null>;
   practicePhase: Ref<PracticePhase>;
   /** How many times the current question has been re-asked. */

@@ -1,12 +1,16 @@
-import type { MotherAction, RabbitAction } from "@/interfaces/character";
+import type {
+  MotherAction,
+  RabbitAction,
+  RabbitAppearance,
+} from "@/interfaces/character";
 import type { OptionState } from "@/interfaces/controls";
-import {
-  staticPracticeWord,
-  type ChoiceRecord,
-  type PracticePhase,
-  type ScriptData,
-  type ScriptSegment,
-  type WordEntry,
+import type {
+  ChoiceRecord,
+  PracticePhase,
+  ScriptData,
+  ScriptScene,
+  ScriptSegment,
+  WordEntry,
 } from "@/interfaces/flow";
 import type { MaterialItem, MaterialState } from "@/interfaces/props";
 import type { StageFocus } from "@/interfaces/scene";
@@ -20,46 +24,98 @@ import type { SlideTrackMode } from "@/interfaces/track";
  * the flow. Story state lives in useScriptFlow, never here.
  *
  * This package plus the episode API (src/api/) is the player's
- * data boundary: script data arrives through the API (mock today,
- * backend DB later), and this mapping is the only place that turns
- * segment state into component props, so swapping the mock for the
- * real API does not touch the assembly page.
+ * data boundary: script data arrives through the API (backend DB
+ * since US-024), and this mapping is the only place that turns
+ * segment state into component props. Script interpretation
+ * (record-mapped words, derivations, scene and prop state) is
+ * resolved centrally in the flow (R2b); this package only maps
+ * that resolved state onto props.
  */
 
-/** Fill `{key}` placeholders in reaction text from the record. */
-export function fillRecord(text: string, records: ChoiceRecord): string {
-  return text.replace(/\{(\w+)\}/g, (_, key: string) => records[key] ?? "");
+/** Fill `{key}` placeholders from the record (R2b): the declared
+ *  label when the flow tracked one (chosen option name, derivation
+ *  outcome label), else the raw record value, else empty. */
+export function fillRecord(
+  text: string,
+  records: ChoiceRecord,
+  labels: ChoiceRecord = {},
+): string {
+  return text.replace(
+    /\{(\w+)\}/g,
+    (_, key: string) => labels[key] ?? records[key] ?? "",
+  );
 }
 
 /** Speech-bubble text for the current segment (parent-facing). */
 export function bubbleText(
   segment: ScriptSegment | null,
   records: ChoiceRecord,
+  labels: ChoiceRecord = {},
 ): string {
   if (!segment) return "";
   switch (segment.type) {
     case "line":
     case "reaction":
     case "ending":
-      return fillRecord(segment.text, records);
+      return fillRecord(segment.text, records, labels);
     case "choice":
     case "material":
     case "practice":
-      return segment.prompt;
+      return fillRecord(segment.prompt, records, labels);
   }
 }
 
 export function bubbleZhuyin(
   segment: ScriptSegment | null,
-  words: Record<string, WordEntry>,
+  practiceWord?: WordEntry,
 ): string | undefined {
   if (segment?.type === "line" || segment?.type === "choice") {
     return segment.zhuyin;
   }
   if (segment?.type === "practice") {
-    return staticPracticeWord(words, segment)?.symbols.join("");
+    return practiceWord?.symbols.join("");
   }
   return undefined;
+}
+
+/** Kitchen lighting from the scene's stage mode (R2b): the scene
+ *  carries the persistent stage setting, segments only carry what
+ *  changes. Saturated stage colours per mode are R4; this maps
+ *  the mode onto the lighting the kitchen already supports. */
+export function sceneLighting(
+  scene: ScriptScene | null,
+): "day" | "warm" | "evening" {
+  switch (scene?.stageMode) {
+    case "warm":
+      return "warm";
+    case "magic":
+      return "evening";
+    default:
+      return "day";
+  }
+}
+
+/** Parent-facing progress step label declared by the scene. */
+export function stepLabel(scene: ScriptScene | null): string | undefined {
+  return scene?.stepLabel;
+}
+
+const RABBIT_OUTFITS: NonNullable<RabbitAppearance["outfit"]>[] = [
+  "apron",
+  "dress",
+  "overalls",
+];
+
+/** Rabbit outfit from the appearance record (D11: the opening
+ *  outfit choice is a script choice recorded as appearance).
+ *  Unknown or missing values keep the default outfit. */
+export function rabbitAppearance(records: ChoiceRecord): RabbitAppearance {
+  const outfit = records.appearance;
+  return RABBIT_OUTFITS.includes(
+    outfit as NonNullable<RabbitAppearance["outfit"]>,
+  )
+    ? { outfit: outfit as RabbitAppearance["outfit"] }
+    : {};
 }
 
 /** Practice segments dim the stage so the track stands out. */
@@ -122,8 +178,17 @@ export function motherAction(
   return speaking ? "speaking" : "idle";
 }
 
-/** Mother appears when she speaks (the ending); the rabbit leads. */
-export function motherVisible(segment: ScriptSegment | null): boolean {
+/** Characters present come from the scene (R2b); before a scene
+ *  is entered the rabbit leads and the mother is absent. */
+export function rabbitVisible(scene: ScriptScene | null): boolean {
+  return !scene || scene.characters.includes("rabbit");
+}
+
+export function motherVisible(
+  segment: ScriptSegment | null,
+  scene?: ScriptScene | null,
+): boolean {
+  if (scene) return scene.characters.includes("mother");
   return segment?.speaker === "mother";
 }
 

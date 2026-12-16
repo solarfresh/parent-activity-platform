@@ -1,14 +1,21 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
-import type {
-  ChoiceOptionSegmentData,
-  ChoiceRecord,
-  NextTarget,
-  PracticePhase,
-  ScriptSegment,
-  UseScriptFlowOptions,
-  UseScriptFlowReturn,
-  WaitingSignal,
+import {
+  resolvePracticeWord,
+  type ChoiceOptionSegmentData,
+  type ChoiceRecord,
+  type NextTarget,
+  type PracticePhase,
+  type PropParamValue,
+  type ResolvedEffect,
+  type ResolvedProp,
+  type ScriptData,
+  type ScriptScene,
+  type ScriptSegment,
+  type UseScriptFlowOptions,
+  type UseScriptFlowReturn,
+  type WaitingSignal,
+  type WordEntry,
 } from "@/interfaces/flow";
 
 /**
@@ -23,9 +30,105 @@ import type {
  * Segment-level state is derived here (current segment, records,
  * waiting signal, practice phase, visible options); mapping that
  * state onto each component's props belongs to the assembling page.
+ *
+ * Resolution is centralised here (R2b, decided 2026-12-16): the
+ * flow interprets script references against the choice record —
+ * record-mapped practice words, prop and effect parameters,
+ * placeholder labels, declared derivations, scene state, and
+ * centre-prop inheritance — so components and the assembly page
+ * only receive resolved state and later episodes reuse the same
+ * interpretation. Load-time validation rejects unknown word and
+ * picture ids explicitly instead of playing blank.
  */
+
+/** Every jump target a NextTarget names. */
+function jumpTargets(target: NextTarget): string[] {
+  return typeof target === "string"
+    ? [target]
+    : target.map((rule) => rule.next);
+}
+
+/** Load-time validation (R2b): a script referencing a word or
+ *  picture the frontend cannot render fails loudly at load, with
+ *  every problem listed, instead of silently playing blank. The
+ *  backend import validation already guarantees DB vocabulary;
+ *  this checks the frontend-renderable subset — the script word
+ *  table and the propPictures registry ids the page passes in. */
+function validateScript(
+  script: ScriptData,
+  knownPictureIds?: readonly string[],
+): void {
+  const problems: string[] = [];
+  const segmentIds = new Set<string>();
+  for (const scene of script.scenes) {
+    for (const segment of scene.segments) {
+      if (segmentIds.has(segment.id)) {
+        problems.push(`duplicate segment id "${segment.id}"`);
+      }
+      segmentIds.add(segment.id);
+    }
+  }
+  if (!segmentIds.has(script.start)) {
+    problems.push(`start segment "${script.start}" does not exist`);
+  }
+  const knownPictures = knownPictureIds
+    ? new Set(knownPictureIds)
+    : undefined;
+  for (const scene of script.scenes) {
+    for (const segment of scene.segments) {
+      const targets =
+        segment.type === "choice"
+          ? segment.options.flatMap((option) => jumpTargets(option.next))
+          : segment.type === "ending"
+            ? []
+            : jumpTargets(segment.next);
+      for (const target of targets) {
+        if (!segmentIds.has(target)) {
+          problems.push(
+            `segment "${segment.id}" jumps to unknown segment "${target}"`,
+          );
+        }
+      }
+      if (segment.type === "practice") {
+        const wordIds =
+          "wordId" in segment.word
+            ? [segment.word.wordId]
+            : Object.values(segment.word.map);
+        for (const wordId of wordIds) {
+          if (!script.words[wordId]) {
+            problems.push(
+              `segment "${segment.id}" practises unknown word id "${wordId}"`,
+            );
+          }
+        }
+      }
+      if (knownPictures) {
+        if (segment.type === "choice") {
+          for (const option of segment.options) {
+            if (!knownPictures.has(option.pictureId)) {
+              problems.push(
+                `segment "${segment.id}" option "${option.id}" references unknown picture id "${option.pictureId}"`,
+              );
+            }
+          }
+        }
+        if (segment.prop && !knownPictures.has(segment.prop.id)) {
+          problems.push(
+            `segment "${segment.id}" centre prop references unknown picture id "${segment.prop.id}"`,
+          );
+        }
+      }
+    }
+  }
+  if (problems.length > 0) {
+    throw new Error(
+      `Invalid script "${script.id}":\n- ${problems.join("\n- ")}`,
+    );
+  }
+}
 export function useScriptFlow({
   script,
+  knownPictureIds,
   noResponseMs = 8000,
   reduceAfterReasks = 2,
   maxReasks = 0,
@@ -33,16 +136,26 @@ export function useScriptFlow({
   onReplay,
   onEnd,
 }: UseScriptFlowOptions): UseScriptFlowReturn {
-  // Scenes flatten into one segment map; scene settings are stage
-  // state for the assembly, not flow state (R2a shape migration).
+  validateScript(script, knownPictureIds);
+
+  // Scenes flatten into one segment map for jumping; the scene a
+  // segment belongs to stays reachable for stage state (R2b).
   const byId = new Map(
     script.scenes.flatMap((scene) =>
       scene.segments.map((segment) => [segment.id, segment] as const),
     ),
   );
+  const sceneBySegmentId = new Map(
+    script.scenes.flatMap((scene) =>
+      scene.segments.map((segment) => [segment.id, scene] as const),
+    ),
+  );
 
   const current = ref<ScriptSegment | null>(null);
   const records = ref<ChoiceRecord>({});
+  const recordLabels = ref<ChoiceRecord>({});
+  const centreProp = ref<ResolvedProp | null>(null);
+  const effects = ref<ResolvedEffect[]>([]);
   const waitingFor = ref<WaitingSignal | null>(null);
   const practicePhase = ref<PracticePhase>(null);
   const reaskCount = ref(0);
@@ -50,6 +163,18 @@ export function useScriptFlow({
   const pendingMaterial = ref<string | null>(null);
 
   let noResponseTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const scene = computed<ScriptScene | null>(() =>
+    current.value
+      ? (sceneBySegmentId.get(current.value.id) ?? null)
+      : null,
+  );
+
+  const practiceWord = computed<WordEntry | undefined>(() =>
+    current.value?.type === "practice"
+      ? resolvePracticeWord(script.words, current.value, records.value)
+      : undefined,
+  );
 
   const visibleOptions = computed<ChoiceOptionSegmentData[]>(() => {
     const segment = current.value;
@@ -85,6 +210,57 @@ export function useScriptFlow({
     }, noResponseMs);
   }
 
+  /** Write one record (and its spoken label), then compute every
+   *  declared derivation the new record completes (R2b). Derivations
+   *  chain: an outcome can feed another derivation, so repeat
+   *  until nothing changes. The finished-product logic lives in
+   *  the script's derivation table, never in this code. */
+  function setRecord(key: string, value: string, label?: string) {
+    records.value = { ...records.value, [key]: value };
+    if (label !== undefined) {
+      recordLabels.value = { ...recordLabels.value, [key]: label };
+    }
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const derivation of script.derivations ?? []) {
+        const source = records.value[derivation.fromRecord];
+        const outcome = source ? derivation.map[source] : undefined;
+        if (outcome && records.value[derivation.recordAs] !== outcome) {
+          records.value = {
+            ...records.value,
+            [derivation.recordAs]: outcome,
+          };
+          const outcomeLabel = derivation.labels?.[outcome];
+          if (outcomeLabel !== undefined) {
+            recordLabels.value = {
+              ...recordLabels.value,
+              [derivation.recordAs]: outcomeLabel,
+            };
+          }
+          changed = true;
+        }
+      }
+    }
+  }
+
+  /** Resolve prop/effect parameters: literals pass through, record
+   *  references fill from the choice record; a reference whose
+   *  record is not set yet is omitted rather than filled blank. */
+  function resolveParams(
+    params?: Record<string, PropParamValue>,
+  ): Record<string, string> {
+    const resolved: Record<string, string> = {};
+    for (const [key, value] of Object.entries(params ?? {})) {
+      if (typeof value === "string") {
+        resolved[key] = value;
+      } else if (records.value[value.fromRecord] !== undefined) {
+        resolved[key] = records.value[value.fromRecord];
+      }
+    }
+    return resolved;
+  }
+
   function resolveNext(target: NextTarget): string | null {
     if (typeof target === "string") return target;
     for (const rule of target) {
@@ -99,6 +275,18 @@ export function useScriptFlow({
 
   function enter(segment: ScriptSegment) {
     current.value = segment;
+    // Centre prop: omitted keeps the previous segment's prop,
+    // null clears the centre stage (D05). Effects trigger on
+    // entering the segment (D09); rendering them is R5.
+    if (segment.prop !== undefined) {
+      centreProp.value = segment.prop
+        ? { id: segment.prop.id, params: resolveParams(segment.prop.params) }
+        : null;
+    }
+    effects.value = (segment.effects ?? []).map((effect) => ({
+      id: effect.id,
+      params: resolveParams(effect.params),
+    }));
     reaskCount.value = 0;
     pendingMaterial.value = null;
     practicePhase.value = null;
@@ -135,6 +323,9 @@ export function useScriptFlow({
 
   function start() {
     records.value = {};
+    recordLabels.value = {};
+    centreProp.value = null;
+    effects.value = [];
     materials.value = [];
     const first = byId.get(script.start);
     if (first) enter(first);
@@ -144,6 +335,9 @@ export function useScriptFlow({
     clearNoResponse();
     current.value = null;
     records.value = {};
+    recordLabels.value = {};
+    centreProp.value = null;
+    effects.value = [];
     materials.value = [];
     waitingFor.value = null;
     practicePhase.value = null;
@@ -156,7 +350,7 @@ export function useScriptFlow({
     if (segment.type === "choice") {
       const option = visibleOptions.value.find((item) => item.id === id);
       if (!option) return;
-      records.value = { ...records.value, [segment.recordAs]: id };
+      setRecord(segment.recordAs, id, option.name);
       advance(option.next);
     } else if (segment.type === "material") {
       if (!segment.items.some((item) => item.id === id)) return;
@@ -229,10 +423,10 @@ export function useScriptFlow({
     if (segment?.type !== "material" || waitingFor.value !== "flight") return;
     if (pendingMaterial.value) {
       materials.value = [...materials.value, pendingMaterial.value];
-      records.value = {
-        ...records.value,
-        [segment.recordAs]: pendingMaterial.value,
-      };
+      const item = segment.items.find(
+        (entry) => entry.id === pendingMaterial.value,
+      );
+      setRecord(segment.recordAs, pendingMaterial.value, item?.name);
       pendingMaterial.value = null;
     }
     advance(segment.next);
@@ -242,7 +436,12 @@ export function useScriptFlow({
 
   return {
     current,
+    scene,
     records,
+    recordLabels,
+    practiceWord,
+    centreProp,
+    effects,
     waitingFor,
     practicePhase,
     reaskCount,
