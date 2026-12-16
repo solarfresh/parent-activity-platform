@@ -12,7 +12,10 @@ First slice: 線上引導・線下實作型 (guided online, hands-on offline) �
 (R1–R2, E1–E3, F1–F3), 5 activities, 5 combinations, 5 services.
 Material content is in Traditional Chinese (zh-TW) and de-privatized.
 
-## Run with Docker Compose (primary)
+## Production
+
+Run with Docker Compose. The frontend image is built and served by nginx;
+code changes require rebuilding the images (`--build`).
 
 ```bash
 docker compose up --build
@@ -24,7 +27,26 @@ Paste the printed key into the frontend "家庭 API key" field and load material
 The raw key is printed once; only its SHA-256 hash is stored.
 Revoke with `docker compose exec backend python manage.py revoke_api_key my-family`.
 
-## Run locally without Docker
+## Development
+
+### Docker Compose with hot reload
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# frontend: http://localhost:5555   backend: http://localhost:8000
+```
+
+The dev override mounts the source trees into the containers and runs the
+Vite dev server (HMR) plus Django `runserver` with `DJANGO_DEBUG=1`, so code
+changes — including after `git pull` — apply without rebuilding images.
+Rebuild only when dependencies change (`frontend/package.json` or
+`backend/requirements.txt`):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+### Run locally without Docker
 
 Backend (Python 3.12):
 
