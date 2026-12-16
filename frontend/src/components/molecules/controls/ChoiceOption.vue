@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import PropPicture from "@/components/molecules/props/PropPicture.vue";
+import ZhuyinText from "@/components/molecules/track/ZhuyinText.vue";
 import type {
   ChoiceOptionEmits,
   ChoiceOptionProps,
@@ -37,6 +38,9 @@ function onTap() {
     <span class="choice-option__picture" aria-hidden="true">
       <PropPicture :picture-id="option.pictureId" />
     </span>
+    <span v-if="option.zhuyin" class="choice-option__zhuyin">
+      <ZhuyinText :text="option.zhuyin" />
+    </span>
     <span class="choice-option__name">{{ option.name }}</span>
     <span v-if="state === 'selected'" class="choice-option__badge" aria-hidden="true">✓</span>
   </button>
@@ -52,9 +56,12 @@ function onTap() {
   min-width: var(--controls-option-min-size);
   min-height: var(--controls-option-min-size);
   padding: 14px;
-  border: 4px solid transparent;
+  /* Prototype choice card (R4b): white fill, thick dark border,
+     hard offset shadow. */
+  border: 5px solid #3d2c29;
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.85);
+  background: #fffdf7;
+  box-shadow: 0 7px 0 rgba(61, 44, 41, 0.85);
   cursor: pointer;
   transition:
     transform var(--controls-state-duration) ease,
@@ -65,6 +72,12 @@ function onTap() {
 .choice-option__picture {
   width: calc(var(--controls-option-picture-size) * 1.5);
   aspect-ratio: 5 / 4;
+}
+.choice-option__zhuyin {
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #3d2c29;
 }
 .choice-option__name {
   font-size: 0.9rem;
@@ -80,7 +93,8 @@ function onTap() {
 }
 .choice-option.is-available:hover { transform: scale(1.06); }
 .choice-option.is-selected {
-  border-color: #2f6f4e;
+  border-color: #e4572e;
+  background: #fff0d9;
   transform: scale(1.08);
   cursor: default;
 }

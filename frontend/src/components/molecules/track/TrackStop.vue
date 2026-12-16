@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ZhuyinText from "@/components/molecules/track/ZhuyinText.vue";
 import type { TrackStopProps } from "@/interfaces/track";
 
 withDefaults(defineProps<TrackStopProps>(), {
@@ -15,7 +16,9 @@ withDefaults(defineProps<TrackStopProps>(), {
     :style="{ left: `${x}%`, top: `${y}%` }"
   >
     <span class="track-stop__marker" aria-hidden="true" />
-    <span class="track-stop__content"><slot /></span>
+    <span class="track-stop__content"
+      ><slot><ZhuyinText v-if="label" :text="label" /></slot
+    ></span>
   </div>
 </template>
 

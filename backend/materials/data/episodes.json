@@ -83,29 +83,8 @@
     },
     {
       "kind": "prop",
-      "id": "milk",
-      "name": "牛奶",
-      "status": "published",
-      "data": {}
-    },
-    {
-      "kind": "prop",
-      "id": "juice",
-      "name": "果汁",
-      "status": "published",
-      "data": {}
-    },
-    {
-      "kind": "prop",
       "id": "rabbit",
       "name": "兔子",
-      "status": "published",
-      "data": {}
-    },
-    {
-      "kind": "prop",
-      "id": "candy",
-      "name": "糖果",
       "status": "published",
       "data": {}
     },
@@ -353,6 +332,55 @@
       "name": "接",
       "status": "published",
       "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "outfit-apron",
+      "name": "圍裙",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "outfit-dress",
+      "name": "粉紅洋裝",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "outfit-overalls",
+      "name": "吊帶褲",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "mixing-bowl",
+      "name": "攪拌碗",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "dome",
+      "name": "蓋子",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "snack",
+      "name": "點心",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "plated-snack",
+      "name": "擺好的點心",
+      "status": "published",
+      "data": {}
     }
   ],
   "episodes": [
@@ -480,19 +508,19 @@
                 "options": [
                   {
                     "id": "apron",
-                    "pictureId": "milk",
+                    "pictureId": "outfit-apron",
                     "name": "圍裙",
                     "next": "s02-opening"
                   },
                   {
                     "id": "dress",
-                    "pictureId": "strawberry-sauce",
+                    "pictureId": "outfit-dress",
                     "name": "粉紅洋裝",
                     "next": "s02-opening"
                   },
                   {
                     "id": "overalls",
-                    "pictureId": "juice",
+                    "pictureId": "outfit-overalls",
                     "name": "吊帶褲",
                     "next": "s02-opening"
                   }
@@ -555,13 +583,15 @@
                     "id": "egg-tart",
                     "pictureId": "egg-tart",
                     "name": "蛋塔",
-                    "next": "s07-want-word"
+                    "next": "s07-want-word",
+                    "zhuyin": "ㄊㄚˇ"
                   },
                   {
                     "id": "milk-custard",
                     "pictureId": "milk-custard",
                     "name": "奶酪",
-                    "next": "s07-want-word"
+                    "next": "s07-want-word",
+                    "zhuyin": "ㄋㄞˇ"
                   }
                 ]
               },
@@ -606,7 +636,9 @@
                 "text": "不管做哪一種，都先攪拌牛奶和蛋液。攪一攪，攪一攪！",
                 "next": "s10-stir-done",
                 "action": "stirring",
-                "prop": null
+                "prop": {
+                  "id": "mixing-bowl"
+                }
               },
               {
                 "id": "s10-stir-done",
@@ -638,13 +670,15 @@
                     "id": "bake",
                     "pictureId": "oven",
                     "name": "倒進塔皮烤",
-                    "next": "s12-method-word"
+                    "next": "s12-method-word",
+                    "zhuyin": "ㄎㄠˇ"
                   },
                   {
                     "id": "chill",
                     "pictureId": "refrigerator",
                     "name": "倒進杯子冰",
-                    "next": "s12-method-word"
+                    "next": "s12-method-word",
+                    "zhuyin": "ㄅㄧㄥ"
                   }
                 ]
               },
@@ -747,16 +781,20 @@
                     "id": "egg-tart",
                     "pictureId": "egg-tart",
                     "name": "蛋塔",
-                    "next": "s15-guess-recap"
+                    "next": "s15-guess-recap",
+                    "zhuyin": "ㄊㄚˇ"
                   },
                   {
                     "id": "milk-custard",
                     "pictureId": "milk-custard",
                     "name": "奶酪",
-                    "next": "s15-guess-recap"
+                    "next": "s15-guess-recap",
+                    "zhuyin": "ㄋㄞˇ"
                   }
                 ],
-                "prop": null
+                "prop": {
+                  "id": "dome"
+                }
               },
               {
                 "id": "s15-guess-recap",
@@ -808,7 +846,15 @@
                       "text": "變——變——變——！"
                     }
                   }
-                ]
+                ],
+                "prop": {
+                  "id": "snack",
+                  "params": {
+                    "kind": {
+                      "fromRecord": "product"
+                    }
+                  }
+                }
               },
               {
                 "id": "s17-guess-right",
@@ -938,16 +984,17 @@
                     "id": "strawberry",
                     "pictureId": "strawberry-sauce",
                     "name": "草莓醬",
-                    "next": "s23-sauce-word"
+                    "next": "s23-sauce-word",
+                    "zhuyin": "ㄇㄟˊ"
                   },
                   {
                     "id": "caramel",
                     "pictureId": "caramel-sauce",
                     "name": "焦糖醬",
-                    "next": "s23-sauce-word"
+                    "next": "s23-sauce-word",
+                    "zhuyin": "ㄊㄤˊ"
                   }
-                ],
-                "prop": null
+                ]
               },
               {
                 "id": "s23-sauce-word",
@@ -981,10 +1028,13 @@
                 "text": "草莓醬淋上去，變成粉紅色的了！",
                 "next": "s25-plate-intro",
                 "prop": {
-                  "id": "strawberry-sauce",
+                  "id": "snack",
                   "params": {
                     "kind": {
                       "fromRecord": "product"
+                    },
+                    "sauce": {
+                      "fromRecord": "sauce"
                     }
                   }
                 }
@@ -996,10 +1046,13 @@
                 "text": "焦糖醬淋上去，亮亮的，好香喔！",
                 "next": "s25-plate-intro",
                 "prop": {
-                  "id": "caramel-sauce",
+                  "id": "snack",
                   "params": {
                     "kind": {
                       "fromRecord": "product"
+                    },
+                    "sauce": {
+                      "fromRecord": "sauce"
                     }
                   }
                 }
@@ -1021,7 +1074,9 @@
                 "speaker": "rabbit",
                 "text": "把點心擺到盤子中間，愛心放中間。",
                 "next": "s26-plate-word",
-                "prop": null
+                "prop": {
+                  "id": "plate"
+                }
               },
               {
                 "id": "s26-plate-word",
@@ -1045,7 +1100,18 @@
                   {
                     "id": "hearts"
                   }
-                ]
+                ],
+                "prop": {
+                  "id": "plated-snack",
+                  "params": {
+                    "kind": {
+                      "fromRecord": "product"
+                    },
+                    "sauce": {
+                      "fromRecord": "sauce"
+                    }
+                  }
+                }
               }
             ]
           },
@@ -1067,15 +1133,17 @@
                 "options": [
                   {
                     "id": "barley",
-                    "pictureId": "milk",
+                    "pictureId": "barley-tea",
                     "name": "麥茶",
-                    "next": "s29-drink-word"
+                    "next": "s29-drink-word",
+                    "zhuyin": "ㄇㄞˋ"
                   },
                   {
                     "id": "black-tea",
-                    "pictureId": "juice",
+                    "pictureId": "black-tea",
                     "name": "紅茶",
-                    "next": "s29-drink-word"
+                    "next": "s29-drink-word",
+                    "zhuyin": "ㄏㄨㄥˊ"
                   }
                 ]
               },
@@ -1177,7 +1245,6 @@
                 "speaker": "rabbit",
                 "text": "媽媽，這是我做的點心，送給你！",
                 "next": "s36-mother",
-                "prop": null,
                 "effects": [
                   {
                     "id": "hearts"

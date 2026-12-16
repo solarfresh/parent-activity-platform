@@ -32,6 +32,8 @@ export interface ChoiceOptionData {
   pictureId: string;
   /** Name spoken aloud; small text is for the co-viewing parent. */
   name: string;
+  /** Large zhuyin under the picture (R4b); absent shows none. */
+  zhuyin?: string;
 }
 
 /** Who a picture button is for; presentation keeps parent actions

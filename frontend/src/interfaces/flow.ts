@@ -138,6 +138,10 @@ export interface ChoiceOptionSegmentData {
   pictureId: string;
   /** Name spoken aloud; also the label `{key}` placeholders fill. */
   name: string;
+  /** Large zhuyin shown under the picture (R4b, prototype choice
+   *  cards): the word this choice leads to practising. Optional —
+   *  choices without a word (outfits) show none. */
+  zhuyin?: string;
   next: NextTarget;
 }
 
@@ -312,9 +316,8 @@ export interface UseScriptFlowOptions {
    *  registry). When given, load-time validation rejects a script
    *  whose option pictures or centre props reference an unknown
    *  picture id, instead of silently showing a placeholder (R2b).
-   *  Word-table picture ids are not validated yet: practice
-   *  pictures are not rendered until R4, and the seed words
-   *  reference drawings that do not exist yet. */
+   *  Word-table picture ids are validated too since R4b renders
+   *  the practice picture. */
   knownPictureIds?: readonly string[];
   /** No-response time before the character re-asks (flow parameter,
    *  not script data). Default 8000ms. */

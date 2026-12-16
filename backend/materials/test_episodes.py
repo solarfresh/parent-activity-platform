@@ -83,6 +83,23 @@ class EpisodeImportTests(TestCase):
         self.assertEqual(
             [option["id"] for option in by_id["s28-drink"]["options"]],
             ["barley", "black-tea"])
+        # R4b: dedicated pictures replace the borrowed ones, choice
+        # cards carry large zhuyin, and the finished snack is one
+        # prop whose kind/sauce parameters follow the records.
+        self.assertEqual(
+            [o["pictureId"] for o in by_id["s01-outfit"]["options"]],
+            ["outfit-apron", "outfit-dress", "outfit-overalls"])
+        self.assertEqual(
+            [o["pictureId"] for o in by_id["s28-drink"]["options"]],
+            ["barley-tea", "black-tea"])
+        self.assertEqual(by_id["s06-want"]["options"][0]["zhuyin"], "ㄊㄚˇ")
+        self.assertEqual(by_id["s09-stir"]["prop"], {"id": "mixing-bowl"})
+        self.assertEqual(by_id["s14-guess"]["prop"], {"id": "dome"})
+        self.assertEqual(
+            by_id["s24-sauce-strawberry"]["prop"]["params"]["sauce"],
+            {"fromRecord": "sauce"})
+        self.assertEqual(by_id["s27-plate-done"]["prop"]["id"],
+                         "plated-snack")
         for placeholder in ("{want}", "{method}", "{product}"):
             self.assertIn(placeholder, by_id["s18-explain-transform"]["text"])
         self.assertIn("{method}", by_id["s36-mother"]["text"])

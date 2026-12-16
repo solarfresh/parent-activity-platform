@@ -74,6 +74,17 @@ function validateScript(
   const knownPictures = knownPictureIds
     ? new Set(knownPictureIds)
     : undefined;
+  if (knownPictures) {
+    // Practice pictures render since R4b, so word-table picture
+    // ids are validated like option and centre-prop ids.
+    for (const [wordId, entry] of Object.entries(script.words)) {
+      if (entry.pictureId && !knownPictures.has(entry.pictureId)) {
+        problems.push(
+          `word "${wordId}" references unknown picture id "${entry.pictureId}"`,
+        );
+      }
+    }
+  }
   for (const scene of script.scenes) {
     for (const segment of scene.segments) {
       const targets =

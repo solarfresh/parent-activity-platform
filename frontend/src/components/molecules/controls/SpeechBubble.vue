@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ZhuyinText from "@/components/molecules/track/ZhuyinText.vue";
 import type {
   SpeechBubbleEmits,
   SpeechBubbleProps,
@@ -30,7 +31,9 @@ const emit = defineEmits<SpeechBubbleEmits>();
   >
     <span v-if="speaker" class="speech-bubble__speaker">{{ speaker }}</span>
     <span class="speech-bubble__text">{{ text }}</span>
-    <span v-if="zhuyin" class="speech-bubble__zhuyin">{{ zhuyin }}</span>
+    <span v-if="zhuyin" class="speech-bubble__zhuyin"
+      ><ZhuyinText :text="zhuyin"
+    /></span>
   </button>
 </template>
 

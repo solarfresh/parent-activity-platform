@@ -1,3 +1,9 @@
+<script setup lang="ts">
+/** Sauce parameter (R4b): the finished snack carries the child's
+ *  sauce choice as a drizzle; no sauce before the sauce segment. */
+defineProps<{ sauce?: string }>();
+</script>
+
 <template>
   <!-- Egg tart: fluted golden crust, glossy custard centre. -->
   <g class="prop-picture-ink">
@@ -17,6 +23,18 @@
     <ellipse cx="82" cy="68" rx="16" ry="5" fill="#fff3c4" stroke="none" />
     <circle cx="118" cy="78" r="4" fill="#d98a2b" stroke="none" />
     <circle cx="96" cy="82" r="3" fill="#d98a2b" stroke="none" />
+    <path
+      v-if="sauce"
+      d="M52 74 Q68 62 84 74 Q100 86 116 74 Q132 62 148 74 Q132 90 116 84 Q100 96 84 84 Q68 90 52 74 Z"
+      :fill="sauce === 'strawberry' ? '#ff4d7e' : '#b85c1e'"
+      stroke="none"
+      fill-opacity="0.9"
+    />
+    <path
+      v-if="sauce === 'strawberry'"
+      d="M100 66 C90 56 88 46 95 42 C100 39 104 43 105 47 C107 42 113 40 117 45 C122 51 114 60 100 66 Z"
+      fill="#e4572e"
+    />
   
   </g>
 </template>
