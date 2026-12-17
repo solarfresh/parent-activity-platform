@@ -37,8 +37,9 @@ import {
  * placeholder labels, declared derivations, scene state, and
  * centre-prop inheritance — so components and the assembly page
  * only receive resolved state and later episodes reuse the same
- * interpretation. Load-time validation rejects unknown word and
- * picture ids explicitly instead of playing blank.
+ * interpretation. Load-time validation rejects unknown word,
+ * picture, and background ids explicitly instead of playing blank
+ * or silently substituting another background.
  */
 
 /** Every jump target a NextTarget names. */
@@ -57,8 +58,19 @@ function jumpTargets(target: NextTarget): string[] {
 function validateScript(
   script: ScriptData,
   knownPictureIds?: readonly string[],
+  knownBackgroundIds?: readonly string[],
 ): void {
   const problems: string[] = [];
+  if (knownBackgroundIds) {
+    const knownBackgrounds = new Set(knownBackgroundIds);
+    for (const scene of script.scenes) {
+      if (!knownBackgrounds.has(scene.backgroundId)) {
+        problems.push(
+          `scene "${scene.id}" references unknown background id "${scene.backgroundId}"`,
+        );
+      }
+    }
+  }
   const segmentIds = new Set<string>();
   for (const scene of script.scenes) {
     for (const segment of scene.segments) {
@@ -140,6 +152,7 @@ function validateScript(
 export function useScriptFlow({
   script,
   knownPictureIds,
+  knownBackgroundIds,
   noResponseMs = 8000,
   reduceAfterReasks = 2,
   maxReasks = 0,
@@ -147,7 +160,7 @@ export function useScriptFlow({
   onReplay,
   onEnd,
 }: UseScriptFlowOptions): UseScriptFlowReturn {
-  validateScript(script, knownPictureIds);
+  validateScript(script, knownPictureIds, knownBackgroundIds);
 
   // Scenes flatten into one segment map for jumping; the scene a
   // segment belongs to stays reachable for stage state (R2b).

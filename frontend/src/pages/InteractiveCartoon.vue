@@ -14,7 +14,10 @@ import SnackPlate from "@/components/organisms/props/SnackPlate.vue";
 import CartoonStage from "@/components/organisms/scene/CartoonStage.vue";
 import EffectLayer from "@/components/organisms/scene/EffectLayer.vue";
 import ParentBar from "@/components/organisms/controls/ParentBar.vue";
-import KitchenScene from "@/components/organisms/scene/KitchenScene.vue";
+import {
+  getSceneBackground,
+  sceneBackgroundIds,
+} from "@/components/organisms/scene/sceneBackgrounds";
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
@@ -37,6 +40,7 @@ import {
   rabbitAction,
   rabbitAppearance,
   rabbitVisible,
+  sceneBackgroundId,
   sceneStageMode,
   stageFocus,
   stepLabel,
@@ -65,11 +69,12 @@ import {
  * buttons (done / practise again via the replay callback).
  *
  * R2b (2026-12-16): script interpretation is resolved centrally
- * in the flow; this page wires the resolved scene (background
- * lighting, characters present, step label), centre prop, effect
- * state, appearance record, and record-mapped practice word onto
- * components, and passes the propPictures registry ids so load
- * validation can reject unknown picture ids.
+ * in the flow; this page wires the resolved scene (registered
+ * background by backgroundId, stage palette, characters present,
+ * step label), centre prop, effect state, appearance record, and
+ * record-mapped practice word onto components, and passes the
+ * propPictures and sceneBackgrounds registry ids so load
+ * validation can reject unknown picture and background ids.
  */
 const props = defineProps<{ script: ScriptData }>();
 const emit = defineEmits<{ finished: [records: ChoiceRecord] }>();
@@ -85,6 +90,7 @@ const { speechFailed, trackTarget } = segmentSpeech;
 const flow = useScriptFlow({
   script: props.script,
   knownPictureIds: propPictureIds,
+  knownBackgroundIds: sceneBackgroundIds,
   onSegment: (segment) => {
     if (segment.type === "reaction") seenReaction.value = true;
     segmentSpeech.resetForSegment();
@@ -170,6 +176,18 @@ const zhuyin = computed(() =>
   bubbleZhuyin(segment.value, flow.practiceWord.value),
 );
 const stageMode = computed(() => sceneStageMode(flow.scene.value));
+/** Registered background for the scene's backgroundId (issue #56).
+ *  Load validation already rejected unknown ids; if one still
+ *  reaches here it is a programming error, so fail loudly naming
+ *  the id instead of silently showing the kitchen. */
+const backgroundComponent = computed(() => {
+  const backgroundId = sceneBackgroundId(flow.scene.value);
+  const entry = getSceneBackground(backgroundId);
+  if (!entry) {
+    throw new Error(`Unknown scene background id "${backgroundId}"`);
+  }
+  return entry.component;
+});
 const speaker = computed(() => bubbleSpeaker(segment.value));
 const currentStepLabel = computed(() => stepLabel(flow.scene.value));
 const appearance = computed(() => rabbitAppearance(records.value));
@@ -268,7 +286,7 @@ onBeforeUnmount(() => {
       @flight-done="onFlightDone"
     >
       <template #background>
-        <KitchenScene :mode="stageMode" />
+        <component :is="backgroundComponent" :mode="stageMode" />
       </template>
 
       <AnchorBox v-if="showRabbit" anchor-id="character" class="pos-rabbit">

@@ -92,6 +92,16 @@ export function sceneStageMode(scene: ScriptScene | null): StageMode {
   }
 }
 
+/** Background vocabulary id for the current scene (issue #56):
+ *  the scene declares which place it is, and the assembly page
+ *  renders the registered background for that id. Before a scene
+ *  is entered (start panel) the kitchen shows. An unknown id
+ *  passes through untouched so load validation and the page can
+ *  reject it by name — never a silent fallback background. */
+export function sceneBackgroundId(scene: ScriptScene | null): string {
+  return scene?.backgroundId ?? "kitchen";
+}
+
 /** Parent-facing label for the current speaker. Character ids are
  *  vocabulary; this player knows its two recurring speakers and
  *  leaves any future id readable instead of hiding it. */

@@ -5,6 +5,7 @@ import { createRenderer, defineComponent, h } from "vue";
 import { describe, expect, it } from "vitest";
 
 import { propPictureIds } from "@/components/molecules/props/propPictures";
+import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { useScriptFlow } from "@/composables/useScriptFlow";
 import type {
   ResolvedProp,
@@ -14,6 +15,7 @@ import type {
 import {
   bubbleText,
   rabbitAppearance,
+  sceneBackgroundId,
   sceneStageMode,
 } from "@/state/interactiveCartoonState";
 
@@ -50,6 +52,8 @@ interface Playthrough {
   propBySegment: Map<string, ResolvedProp | null>;
   /** Stage modes seen across the playthrough. */
   stageModes: Set<string>;
+  /** Background ids seen across the playthrough. */
+  backgroundIds: Set<string>;
 }
 
 /** Create the flow inside a component setup (it registers an
@@ -81,7 +85,11 @@ function makeFlow(script: ScriptData): {
     defineComponent({
       setup() {
         try {
-          flow = useScriptFlow({ script, knownPictureIds: propPictureIds });
+          flow = useScriptFlow({
+            script,
+            knownPictureIds: propPictureIds,
+            knownBackgroundIds: sceneBackgroundIds,
+          });
         } catch (error) {
           // Load-time validation throws here; rethrow after mount
           // so tests see the original error, not a Vue warning.
@@ -109,6 +117,7 @@ function play(
   const bubbleBySegment = new Map<string, string>();
   const propBySegment = new Map<string, ResolvedProp | null>();
   const stageModes = new Set<string>();
+  const backgroundIds = new Set<string>();
 
   flow.start();
   for (let guard = 0; guard < 200; guard += 1) {
@@ -121,6 +130,7 @@ function play(
     );
     propBySegment.set(segment.id, flow.centreProp.value);
     stageModes.add(sceneStageMode(flow.scene.value));
+    backgroundIds.add(sceneBackgroundId(flow.scene.value));
 
     switch (segment.type) {
       case "choice": {
@@ -157,6 +167,7 @@ function play(
     bubbleBySegment,
     propBySegment,
     stageModes,
+    backgroundIds,
   };
 }
 
@@ -253,6 +264,10 @@ describe("seed episode playthroughs", () => {
       expect(run.stageModes).toContain("magic");
       expect(run.stageModes).toContain("garden");
       expect(run.stageModes.has("cool")).toBe(path.method === "chill");
+
+      // Backgrounds: the cooking scenes are the kitchen and the
+      // ending scene is the garden (issue #56), on every path.
+      expect(run.backgroundIds).toEqual(new Set(["kitchen", "garden"]));
 
       // Centre prop: the mixing bowl appears for stirring and is
       // inherited by the next segment, which names no prop.
@@ -420,6 +435,12 @@ describe("load-time validation", () => {
     const line = script.scenes[0].segments[1];
     if (line.type === "line") line.next = "no-such-segment";
     expect(load(script)).toThrow(/no-such-segment/);
+  });
+
+  it("rejects an unknown backgroundId, naming it", () => {
+    const script = syntheticScript();
+    script.scenes[0].backgroundId = "no-such-background";
+    expect(load(script)).toThrow(/no-such-background/);
   });
 
   it("rejects a duplicate segment id, naming it", () => {
