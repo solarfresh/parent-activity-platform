@@ -47,10 +47,10 @@ export interface CharacterEmits<Action extends string = CharacterAction> {
 }
 
 /** Rabbit-specific actions on top of the common set (T19). */
-export type RabbitAction = CharacterAction | "pointing" | "stirring";
+export type RabbitAction = CharacterAction | "pointing" | "stirring" | "clapping" | "sitting";
 
 export interface RabbitAppearance {
-  outfit?: "apron" | "dress" | "overalls";
+  outfit?: "apron" | "dress" | "overalls" | "heart" | "star";
 }
 
 /** Mother-specific actions on top of the common set (T19). */
@@ -59,3 +59,7 @@ export type MotherAction = CharacterAction | "receiving" | "eating";
 export interface MotherAppearance {
   outfitColor?: string;
 }
+
+/** Bear/cat actions (park episode): shared social actions. */
+export type BearAction = CharacterAction | "clapping" | "sitting" | "covering-ears" | "tired";
+export type CatAction = CharacterAction | "clapping" | "sitting" | "covering-ears" | "tired";

@@ -381,6 +381,153 @@
       "name": "擺好的點心",
       "status": "published",
       "data": {}
+    },
+    {
+      "kind": "character",
+      "id": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+      "name": "小熊",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "character",
+      "id": "32123945-e527-5ff6-b5aa-a470087a3885",
+      "name": "小貓",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "background",
+      "id": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+      "name": "公園",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "a9c0868f-4c3a-5912-89f5-39c10094015f",
+      "name": "球",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
+      "name": "跑進去搶球",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "9c5e505c-8780-50d9-82f4-446116bd345e",
+      "name": "揮手等待",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "48cfbd82-3254-5efc-8229-2a0a156c1789",
+      "name": "大聲叫停",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "4e9aeea3-5d8e-5c0f-851c-5f7265dc10d7",
+      "name": "開口問",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "be2f7643-3393-5eb4-b532-18ad74f6e823",
+      "name": "轉身走開",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "115abb5f-90a5-5cb9-a441-6dac5e7cbe46",
+      "name": "不理她",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "d8df1dea-27f2-5ea7-a0e9-39b9125670ef",
+      "name": "打招呼挪位置",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "eb679a45-cf0d-5a94-88c9-dbe816b66122",
+      "name": "把球藏起來",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "33c10fe5-ce4f-5fe6-8a4a-69d129ce639e",
+      "name": "繼續丟球",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "94cafede-52b4-54c8-95d8-6377c486e874",
+      "name": "大聲叫她起來",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "50b60e4f-89a9-57fe-8f49-05a9e5bee830",
+      "name": "陪她坐下",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "7faac5a6-5b97-509d-ade2-54385e6200cf",
+      "name": "紅色愛心衣",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "2d958dcd-4d63-54fa-9dc0-dd479b4d431e",
+      "name": "藍色星星衣",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "a074e2ad-78de-5f21-84cd-03e389ba1221",
+      "name": "拍手",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "131e6fee-2b59-5cc0-8db2-2dd0f9acc5c2",
+      "name": "坐下",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "c71d03c1-5a46-536e-a474-00d0aaa655f7",
+      "name": "摀耳朵",
+      "status": "published",
+      "data": {}
+    },
+    {
+      "kind": "action",
+      "id": "179b1786-17fa-5a30-9e1b-31ff2a508686",
+      "name": "累了",
+      "status": "published",
+      "data": {}
     }
   ],
   "episodes": [
@@ -1278,6 +1425,773 @@
                 "type": "ending",
                 "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "做好了：{product}！想要{want}，選了{method}，變成{product}，加{sauce}，配{drink}。今天滑過好多字！",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
+                "effects": [
+                  {
+                    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "08530b3e-197f-5066-95f1-5516b3541aa0",
+      "title": "先看一看，再問一問",
+      "location": "06da6c51-5a7e-5ff8-aa8d-dee21f68df8a",
+      "status": "published",
+      "format_version": "1",
+      "script": {
+        "id": "08530b3e-197f-5066-95f1-5516b3541aa0",
+        "title": "先看一看，再問一問",
+        "start": "p01-mom-key",
+        "words": {},
+        "derivations": [],
+        "scenes": [
+          {
+            "id": "park-entrance",
+            "backgroundId": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
+            "characters": [
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab"
+            ],
+            "stepLabel": "公園入口",
+            "segments": [
+              {
+                "id": "p01-mom-key",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "今天我們去公園玩。記得喔——先看一看，再問一問；朋友累了，陪他休息。",
+                "next": "p02-rabbit-arrive",
+                "prop": null
+              },
+              {
+                "id": "p02-rabbit-arrive",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "哇！公園到了！",
+                "next": "p03-outfit",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              },
+              {
+                "id": "p03-outfit",
+                "type": "choice",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "prompt": "出門前，先選一件衣服吧！",
+                "recordAs": "appearance",
+                "options": [
+                  {
+                    "id": "heart",
+                    "pictureId": "7faac5a6-5b97-509d-ade2-54385e6200cf",
+                    "name": "紅色愛心衣",
+                    "next": "p04-outfit-done"
+                  },
+                  {
+                    "id": "star",
+                    "pictureId": "2d958dcd-4d63-54fa-9dc0-dd479b4d431e",
+                    "name": "藍色星星衣",
+                    "next": "p04-outfit-done"
+                  }
+                ]
+              },
+              {
+                "id": "p04-outfit-done",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "我穿這件！出發！",
+                "next": "p05-mom-bench",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              },
+              {
+                "id": "p05-mom-bench",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "媽媽在長椅這邊，看你玩。",
+                "next": "p06-bear-wall"
+              }
+            ]
+          },
+          {
+            "id": "beside-ball",
+            "backgroundId": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
+            "characters": [
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+              "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9"
+            ],
+            "stepLabel": "丟球旁邊",
+            "segments": [
+              {
+                "id": "p06-bear-wall",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "丟過去，接回來！",
+                "next": "p07-rabbit-comment",
+                "prop": {
+                  "id": "a9c0868f-4c3a-5912-89f5-39c10094015f"
+                }
+              },
+              {
+                "id": "p07-rabbit-comment",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "哇，球丟得好高喔！",
+                "next": "p08-mom-prompt"
+              },
+              {
+                "id": "p08-mom-prompt",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "他玩得正專心，還沒看到你。先看一看，再問一問。小兔子現在怎麼做比較好？",
+                "next": "p09-choice-watch"
+              },
+              {
+                "id": "p09-choice-watch",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "小兔子要怎麼做呢？",
+                "recordAs": "watchReaction",
+                "options": [
+                  {
+                    "id": "grab",
+                    "pictureId": "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
+                    "name": "跑進去搶球",
+                    "next": "p10-grab-bear"
+                  },
+                  {
+                    "id": "wave",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "站在旁邊揮手等",
+                    "next": "p16-wave-rabbit"
+                  },
+                  {
+                    "id": "shout",
+                    "pictureId": "48cfbd82-3254-5efc-8229-2a0a156c1789",
+                    "name": "大聲叫停",
+                    "next": "p13-shout-rabbit"
+                  }
+                ]
+              },
+              {
+                "id": "p10-grab-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "哇！嚇我一跳……",
+                "next": "p11-grab-mom",
+                "action": "179b1786-17fa-5a30-9e1b-31ff2a508686"
+              },
+              {
+                "id": "p11-grab-mom",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "直接搶，朋友會嚇一跳。我們把球還給他，退到旁邊揮手。",
+                "next": "p12-grab-greet"
+              },
+              {
+                "id": "p12-grab-greet",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "嗨！慢慢來喔。",
+                "next": "p19-mom-soft",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p13-shout-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "停——！不要丟了！",
+                "next": "p14-shout-bear"
+              },
+              {
+                "id": "p14-shout-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "哇，好大聲！",
+                "next": "p15-shout-sorry",
+                "action": "c71d03c1-5a46-536e-a474-00d0aaa655f7"
+              },
+              {
+                "id": "p15-shout-sorry",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "對不起，我小小聲。",
+                "next": "p16b-shout-greet"
+              },
+              {
+                "id": "p16b-shout-greet",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "嗨！小小聲就好。",
+                "next": "p19-mom-soft",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p16-wave-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "嗨——！",
+                "next": "p17-wave-bear",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p17-wave-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "嗨！你好！",
+                "next": "p19-mom-soft",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              }
+            ]
+          },
+          {
+            "id": "want-to-join",
+            "backgroundId": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
+            "characters": [
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+              "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9"
+            ],
+            "stepLabel": "想加入",
+            "segments": [
+              {
+                "id": "p19-mom-soft",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "先看一看，再問一問。小兔子想一起玩，現在怎麼做比較好？",
+                "next": "p20-want-join"
+              },
+              {
+                "id": "p20-want-join",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "我也想一起玩。",
+                "next": "p21-choice-join"
+              },
+              {
+                "id": "p21-choice-join",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "小兔子要怎麼做呢？",
+                "recordAs": "joinReaction",
+                "options": [
+                  {
+                    "id": "take",
+                    "pictureId": "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
+                    "name": "直接跑進去拿球",
+                    "next": "p22-take-bear"
+                  },
+                  {
+                    "id": "ask",
+                    "pictureId": "4e9aeea3-5d8e-5c0f-851c-5f7265dc10d7",
+                    "name": "站在旁邊問：我可以一起玩嗎",
+                    "next": "p27-ask-rabbit"
+                  },
+                  {
+                    "id": "away",
+                    "pictureId": "be2f7643-3393-5eb4-b532-18ad74f6e823",
+                    "name": "轉身走開",
+                    "next": "p25-away-bear"
+                  }
+                ]
+              },
+              {
+                "id": "p22-take-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "欸？",
+                "next": "p23-take-mom",
+                "action": "179b1786-17fa-5a30-9e1b-31ff2a508686"
+              },
+              {
+                "id": "p23-take-mom",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "直接拿，朋友還沒準備好。我們退回來，用問的。",
+                "next": "p24-take-ask"
+              },
+              {
+                "id": "p24-take-ask",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "我可以一起玩嗎？",
+                "next": "p28-bear-wait"
+              },
+              {
+                "id": "p25-away-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "欸！等一下！你想一起玩嗎？",
+                "next": "p26-away-rabbit",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p26-away-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "想！我可以一起玩嗎？",
+                "next": "p28-bear-wait"
+              },
+              {
+                "id": "p27-ask-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "我可以一起玩嗎？",
+                "next": "p28-bear-wait"
+              },
+              {
+                "id": "p28-bear-wait",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "等我一下下，這一球丟完。",
+                "next": "p29-bear-invite"
+              },
+              {
+                "id": "p29-bear-invite",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "好啦！一起玩！",
+                "next": "p30-clap-intro",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              },
+              {
+                "id": "p30-clap-intro",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "拍拍手，數一數！",
+                "next": "p31-clap-1",
+                "action": "a074e2ad-78de-5f21-84cd-03e389ba1221"
+              },
+              {
+                "id": "p31-clap-1",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "拍手數數，第1次！",
+                "recordAs": "clap1",
+                "options": [
+                  {
+                    "id": "clap",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "拍手",
+                    "next": "p32-count-1"
+                  }
+                ]
+              },
+              {
+                "id": "p32-count-1",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "1！",
+                "next": "p33-clap-2",
+                "action": "a074e2ad-78de-5f21-84cd-03e389ba1221"
+              },
+              {
+                "id": "p33-clap-2",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "拍手數數，第2次！",
+                "recordAs": "clap2",
+                "options": [
+                  {
+                    "id": "clap",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "拍手",
+                    "next": "p34-count-2"
+                  }
+                ]
+              },
+              {
+                "id": "p34-count-2",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "2！",
+                "next": "p35-clap-3",
+                "action": "a074e2ad-78de-5f21-84cd-03e389ba1221"
+              },
+              {
+                "id": "p35-clap-3",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "拍手數數，第3次！",
+                "recordAs": "clap3",
+                "options": [
+                  {
+                    "id": "clap",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "拍手",
+                    "next": "p36-count-3"
+                  }
+                ]
+              },
+              {
+                "id": "p36-count-3",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "3！",
+                "next": "p37-clap-4",
+                "action": "a074e2ad-78de-5f21-84cd-03e389ba1221"
+              },
+              {
+                "id": "p37-clap-4",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "拍手數數，第4次！",
+                "recordAs": "clap4",
+                "options": [
+                  {
+                    "id": "clap",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "拍手",
+                    "next": "p38-count-4"
+                  }
+                ]
+              },
+              {
+                "id": "p38-count-4",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "4！",
+                "next": "p39-clap-5",
+                "action": "a074e2ad-78de-5f21-84cd-03e389ba1221"
+              },
+              {
+                "id": "p39-clap-5",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "拍手數數，第5次！",
+                "recordAs": "clap5",
+                "options": [
+                  {
+                    "id": "clap",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "拍手",
+                    "next": "p40-count-5"
+                  }
+                ]
+              },
+              {
+                "id": "p40-count-5",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "5！",
+                "next": "p42-clap-done",
+                "action": "a074e2ad-78de-5f21-84cd-03e389ba1221"
+              },
+              {
+                "id": "p42-clap-done",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "五次！我們好厲害！",
+                "next": "p43-cat-comment",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              }
+            ]
+          },
+          {
+            "id": "cat-joins",
+            "backgroundId": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
+            "characters": [
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+              "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+              "32123945-e527-5ff6-b5aa-a470087a3885"
+            ],
+            "stepLabel": "小貓加入",
+            "segments": [
+              {
+                "id": "p43-cat-comment",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "球丟得好高喔！",
+                "next": "p44-rabbit-key",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p44-rabbit-key",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "先看一看，再問一問。",
+                "next": "p45-choice-cat"
+              },
+              {
+                "id": "p45-choice-cat",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "小貓也想玩，小兔子要怎麼做呢？",
+                "recordAs": "catReaction",
+                "options": [
+                  {
+                    "id": "ignore",
+                    "pictureId": "115abb5f-90a5-5cb9-a441-6dac5e7cbe46",
+                    "name": "繼續丟球不理她",
+                    "next": "p46-ignore-cat"
+                  },
+                  {
+                    "id": "greet",
+                    "pictureId": "d8df1dea-27f2-5ea7-a0e9-39b9125670ef",
+                    "name": "學小熊打招呼，挪出位置",
+                    "next": "p52-greet-rabbit"
+                  },
+                  {
+                    "id": "hide",
+                    "pictureId": "eb679a45-cf0d-5a94-88c9-dbe816b66122",
+                    "name": "把球藏起來",
+                    "next": "p49-hide-cat"
+                  }
+                ]
+              },
+              {
+                "id": "p46-ignore-cat",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "……",
+                "next": "p47-ignore-bear",
+                "action": "179b1786-17fa-5a30-9e1b-31ff2a508686"
+              },
+              {
+                "id": "p47-ignore-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "她也想玩。",
+                "next": "p48-ignore-rabbit"
+              },
+              {
+                "id": "p48-ignore-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "我們邀請她吧！",
+                "next": "p52-greet-rabbit"
+              },
+              {
+                "id": "p49-hide-cat",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "球呢？",
+                "next": "p50-hide-bear",
+                "action": "179b1786-17fa-5a30-9e1b-31ff2a508686"
+              },
+              {
+                "id": "p50-hide-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "藏起來，大家就沒得玩了。",
+                "next": "p51-hide-rabbit"
+              },
+              {
+                "id": "p51-hide-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "對不起，我們一起玩！",
+                "next": "p52-greet-rabbit"
+              },
+              {
+                "id": "p52-greet-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "嗨！來這邊，一起玩！",
+                "next": "p53-cat-ask",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p53-cat-ask",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "我可以一起玩嗎？",
+                "next": "p54-bear-yes"
+              },
+              {
+                "id": "p54-bear-yes",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "當然可以！",
+                "next": "p55-three-play",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              },
+              {
+                "id": "p55-three-play",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "好好玩！",
+                "next": "p56-cat-tired",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              }
+            ]
+          },
+          {
+            "id": "signal-changes",
+            "backgroundId": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
+            "characters": [
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+              "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+              "32123945-e527-5ff6-b5aa-a470087a3885"
+            ],
+            "stepLabel": "訊號變化",
+            "segments": [
+              {
+                "id": "p56-cat-tired",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "我累了，想休息一下。",
+                "next": "p57-rabbit-key-b",
+                "action": "179b1786-17fa-5a30-9e1b-31ff2a508686"
+              },
+              {
+                "id": "p57-rabbit-key-b",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "朋友累了，陪他休息。",
+                "next": "p58-choice-rest"
+              },
+              {
+                "id": "p58-choice-rest",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "朋友累了，小兔子要怎麼做呢？",
+                "recordAs": "restReaction",
+                "options": [
+                  {
+                    "id": "keep",
+                    "pictureId": "33c10fe5-ce4f-5fe6-8a4a-69d129ce639e",
+                    "name": "繼續丟球給她",
+                    "next": "p59-keep-bear"
+                  },
+                  {
+                    "id": "shout",
+                    "pictureId": "94cafede-52b4-54c8-95d8-6377c486e874",
+                    "name": "大聲叫她起來玩",
+                    "next": "p61-shout-cat"
+                  },
+                  {
+                    "id": "sit",
+                    "pictureId": "50b60e4f-89a9-57fe-8f49-05a9e5bee830",
+                    "name": "停下來陪她坐",
+                    "next": "p64-sit-cat"
+                  }
+                ]
+              },
+              {
+                "id": "p59-keep-bear",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "小貓看起來好累。",
+                "next": "p60-keep-rabbit"
+              },
+              {
+                "id": "p60-keep-rabbit",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "我們陪她休息吧。",
+                "next": "p64-sit-cat"
+              },
+              {
+                "id": "p61-shout-cat",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "好大聲……",
+                "next": "p62-shout-sorry",
+                "action": "c71d03c1-5a46-536e-a474-00d0aaa655f7"
+              },
+              {
+                "id": "p62-shout-sorry",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "對不起，我小小聲。陪你坐。",
+                "next": "p63-shout-cat-line"
+              },
+              {
+                "id": "p63-shout-cat-line",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "小小聲就好。",
+                "next": "p64-sit-cat",
+                "action": "131e6fee-2b59-5cc0-8db2-2dd0f9acc5c2"
+              },
+              {
+                "id": "p64-sit-cat",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "謝謝你陪我。",
+                "next": "p65-cat-rested",
+                "action": "131e6fee-2b59-5cc0-8db2-2dd0f9acc5c2"
+              },
+              {
+                "id": "p65-cat-rested",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "我休息好了！",
+                "next": "p66-bear-tomorrow",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
+              }
+            ]
+          },
+          {
+            "id": "ending",
+            "backgroundId": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
+            "characters": [
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+              "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+              "32123945-e527-5ff6-b5aa-a470087a3885"
+            ],
+            "stepLabel": "結尾",
+            "segments": [
+              {
+                "id": "p66-bear-tomorrow",
+                "type": "line",
+                "speaker": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+                "text": "明天再一起玩，好嗎？",
+                "next": "p67-cat-tomorrow"
+              },
+              {
+                "id": "p67-cat-tomorrow",
+                "type": "line",
+                "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+                "text": "好！明天見！",
+                "next": "p68-wave-choice"
+              },
+              {
+                "id": "p68-wave-choice",
+                "type": "choice",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "prompt": "揮揮手，說拜拜！",
+                "recordAs": "goodbye",
+                "options": [
+                  {
+                    "id": "wave",
+                    "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
+                    "name": "揮手說拜拜",
+                    "next": "p69-rabbit-bye"
+                  }
+                ]
+              },
+              {
+                "id": "p69-rabbit-bye",
+                "type": "line",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "拜拜！明天見！",
+                "next": "p70-mom-recap",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e"
+              },
+              {
+                "id": "p70-mom-recap",
+                "type": "line",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+                "text": "先看一看，再問一問；朋友累了，陪他休息。",
+                "next": "p71-ending"
+              },
+              {
+                "id": "p71-ending",
+                "type": "ending",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+                "text": "先看一看，再問一問。",
                 "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {

@@ -20,6 +20,20 @@ import SnackPicture from "./pictures/SnackPicture.vue";
 import OvenPicture from "./pictures/OvenPicture.vue";
 import RefrigeratorPicture from "./pictures/RefrigeratorPicture.vue";
 import StrawberrySaucePicture from "./pictures/StrawberrySaucePicture.vue";
+import BallPicture from "./pictures/BallPicture.vue";
+import GrabBallPicture from "./pictures/GrabBallPicture.vue";
+import WaveHandPicture from "./pictures/WaveHandPicture.vue";
+import ShoutPicture from "./pictures/ShoutPicture.vue";
+import AskPicture from "./pictures/AskPicture.vue";
+import WalkAwayPicture from "./pictures/WalkAwayPicture.vue";
+import IgnorePicture from "./pictures/IgnorePicture.vue";
+import GreetMovePicture from "./pictures/GreetMovePicture.vue";
+import HideBallPicture from "./pictures/HideBallPicture.vue";
+import KeepThrowPicture from "./pictures/KeepThrowPicture.vue";
+import ShoutWakePicture from "./pictures/ShoutWakePicture.vue";
+import SitTogetherPicture from "./pictures/SitTogetherPicture.vue";
+import OutfitHeartPicture from "./pictures/OutfitHeartPicture.vue";
+import OutfitStarPicture from "./pictures/OutfitStarPicture.vue";
 
 /**
  * Prop picture registry: the platform's illustration vocabulary as
@@ -112,6 +126,20 @@ export const propPictures = {
     viewBox: "0 0 200 160",
     component: PlatedSnackPicture,
   },
+  [propIds.ball]: { label: "球", viewBox: "0 0 200 160", component: BallPicture },
+  [propIds.grabBall]: { label: "跑進去搶球", viewBox: "0 0 200 160", component: GrabBallPicture },
+  [propIds.waveHand]: { label: "揮手等待", viewBox: "0 0 200 160", component: WaveHandPicture },
+  [propIds.shout]: { label: "大聲叫停", viewBox: "0 0 200 160", component: ShoutPicture },
+  [propIds.ask]: { label: "開口問", viewBox: "0 0 200 160", component: AskPicture },
+  [propIds.walkAway]: { label: "轉身走開", viewBox: "0 0 200 160", component: WalkAwayPicture },
+  [propIds.ignore]: { label: "不理她", viewBox: "0 0 200 160", component: IgnorePicture },
+  [propIds.greetMove]: { label: "打招呼挪位置", viewBox: "0 0 200 160", component: GreetMovePicture },
+  [propIds.hideBall]: { label: "把球藏起來", viewBox: "0 0 200 160", component: HideBallPicture },
+  [propIds.keepThrow]: { label: "繼續丟球", viewBox: "0 0 200 160", component: KeepThrowPicture },
+  [propIds.shoutWake]: { label: "大聲叫她起來", viewBox: "0 0 200 160", component: ShoutWakePicture },
+  [propIds.sitTogether]: { label: "陪她坐下", viewBox: "0 0 200 160", component: SitTogetherPicture },
+  [propIds.outfitHeart]: { label: "紅色愛心衣", viewBox: "0 0 200 160", component: OutfitHeartPicture },
+  [propIds.outfitStar]: { label: "藍色星星衣", viewBox: "0 0 200 160", component: OutfitStarPicture },
 } as const satisfies Record<string, PropPictureEntry>;
 
 /** A picture id that exists in the registry. Script data keeps

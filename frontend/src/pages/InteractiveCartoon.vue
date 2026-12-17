@@ -6,6 +6,8 @@ import PictureButton from "@/components/molecules/controls/PictureButton.vue";
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import MotherCharacter from "@/components/organisms/character/MotherCharacter.vue";
 import RabbitCharacter from "@/components/organisms/character/RabbitCharacter.vue";
+import BearCharacter from "@/components/organisms/character/BearCharacter.vue";
+import CatCharacter from "@/components/organisms/character/CatCharacter.vue";
 import PropPicture from "@/components/molecules/props/PropPicture.vue";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import BowlContents from "@/components/organisms/props/BowlContents.vue";
@@ -21,16 +23,20 @@ import {
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
-import { effectIds as effectVocabularyIds } from "@/vocabularyIds";
+import { effectIds as effectVocabularyIds, propIds } from "@/vocabularyIds";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
 import type { ChoiceRecord, ScriptData } from "@/interfaces/flow";
 import type { FlightRequest } from "@/interfaces/scene";
 import {
+  bearAction,
+  bearVisible,
   bowlContents,
   bubbleSpeaker,
   bubbleText,
   bubbleZhuyin,
+  catAction,
+  catVisible,
   choiceStates,
   decorationColor,
   fillRecord,
@@ -208,7 +214,8 @@ const centrePropKey = computed(() =>
     : "",
 );
 const centrePropClass = computed(() => ({
-  "is-dome": centreProp.value?.id === "dome",
+  "is-dome": centreProp.value?.id === propIds.dome,
+  "is-ball": centreProp.value?.id === propIds.ball,
   "is-reveal": flow.effects.value.some((effect) => effect.id === effectVocabularyIds.slogan),
 }));
 const rabbit = computed(() =>
@@ -217,6 +224,10 @@ const rabbit = computed(() =>
 const mother = computed(() =>
   motherAction(segment.value, speech.speaking.value),
 );
+const bear = computed(() => bearAction(segment.value, speech.speaking.value));
+const cat = computed(() => catAction(segment.value, speech.speaking.value));
+const showBear = computed(() => bearVisible(flow.scene.value));
+const showCat = computed(() => catVisible(flow.scene.value));
 const showRabbit = computed(() => rabbitVisible(flow.scene.value));
 const showMother = computed(() =>
   motherVisible(segment.value, flow.scene.value),
@@ -300,7 +311,13 @@ onBeforeUnmount(() => {
         />
       </AnchorBox>
 
-      <div v-if="showMother" class="pos-mother">
+      <div v-if="showBear" class="pos-bear">
+        <BearCharacter :action="bear" facing="left" @action-done="flow.actionDone()" @tap="flow.replay()" />
+      </div>
+      <div v-if="showCat" class="pos-cat">
+        <CatCharacter :action="cat" facing="left" @action-done="flow.actionDone()" @tap="flow.replay()" />
+      </div>
+      <div v-if="showMother" class="pos-mother" :class="{ 'pos-mother--park': showBear }">
         <MotherCharacter
           :action="mother"
           facing="left"
@@ -452,6 +469,9 @@ onBeforeUnmount(() => {
   bottom: 8%;
   width: min(30%, 300px);
 }
+.pos-bear { position:absolute; right:18%; bottom:8%; width:min(24%,240px); }
+.pos-cat { position:absolute; right:38%; bottom:8%; width:min(22%,220px); }
+.pos-mother--park { right:1%; width:min(17%,170px); opacity:.96; }
 .pos-mother {
   position: absolute;
   right: 4%;
@@ -503,6 +523,8 @@ onBeforeUnmount(() => {
   /* Pop in whenever the centre prop changes (keyed above). */
   animation: prop-pop 520ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
+.pos-prop.is-ball { width:min(13%,130px); bottom:30%; animation: ball-toss 1.8s ease-in-out infinite; }
+@keyframes ball-toss { 0%,100%{transform:translateX(-140%) translateY(0)} 50%{transform:translateX(40%) translateY(-90px)} }
 .pos-prop.is-dome {
   /* The covered dome wiggles while the child guesses. */
   animation:

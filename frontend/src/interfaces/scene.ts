@@ -90,6 +90,9 @@ export interface GardenSceneProps {
 /** GardenScene is presentation only and emits nothing. */
 export type GardenSceneEmits = Record<never, never>;
 
+export interface ParkSceneProps { mode?: StageMode; }
+export type ParkSceneEmits = Record<never, never>;
+
 export interface CartoonStageProps {
   focus?: StageFocus;
   /** Changing this key cross-fades to the next scene; the same key

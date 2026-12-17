@@ -12,18 +12,22 @@
 /** Episode ids. Display title: eggTartTransformation = 小兔子做點心給媽媽. */
 export const episodeIds = {
   eggTartTransformation: "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
+  lookThenAsk: "08530b3e-197f-5066-95f1-5516b3541aa0",
 } as const;
 
 /** Character vocabulary ids (display names in bubbleSpeaker). */
 export const characterIds = {
   rabbit: "695fc148-450a-5b82-8196-79acaf99b8b9",
   mother: "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+  bear: "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+  cat: "32123945-e527-5ff6-b5aa-a470087a3885",
 } as const;
 
 /** Background vocabulary ids (labels in sceneBackgrounds). */
 export const backgroundIds = {
   kitchen: "b06edc92-45bc-5153-a9b9-5c660301dbe6",
   garden: "87ae0b06-8689-5d6b-b211-d5602efa2452",
+  park: "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
 } as const;
 
 /** Stage-mode vocabulary ids; sceneStageMode maps them to palettes. */
@@ -51,6 +55,10 @@ export const actionIds = {
   waving: "b74b6e56-82d8-555b-a092-13cf6781546e",
   pointing: "d8f43cdd-3ad8-58c0-a71f-b292a5161add",
   receiving: "ca3da334-fcd0-5fc6-b3d1-06b3eefaffd8",
+  clapping: "a074e2ad-78de-5f21-84cd-03e389ba1221",
+  sitting: "131e6fee-2b59-5cc0-8db2-2dd0f9acc5c2",
+  coveringEars: "c71d03c1-5a46-536e-a474-00d0aaa655f7",
+  tired: "179b1786-17fa-5a30-9e1b-31ff2a508686",
 } as const;
 
 /** Prop vocabulary ids (labels and drawings in propPictures). milk/juice are registered pictures without vocabulary rows yet (US-036). */
@@ -74,4 +82,18 @@ export const propIds = {
   rabbit: "2627f331-2774-56d6-8d68-91bbd1fa462c",
   snack: "ddec6c63-8922-5464-8dc6-10e8c6753e36",
   platedSnack: "758e177a-d931-5e53-b82e-db39374073b0",
+  ball: "a9c0868f-4c3a-5912-89f5-39c10094015f",
+  grabBall: "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
+  waveHand: "9c5e505c-8780-50d9-82f4-446116bd345e",
+  shout: "48cfbd82-3254-5efc-8229-2a0a156c1789",
+  ask: "4e9aeea3-5d8e-5c0f-851c-5f7265dc10d7",
+  walkAway: "be2f7643-3393-5eb4-b532-18ad74f6e823",
+  ignore: "115abb5f-90a5-5cb9-a441-6dac5e7cbe46",
+  greetMove: "d8df1dea-27f2-5ea7-a0e9-39b9125670ef",
+  hideBall: "eb679a45-cf0d-5a94-88c9-dbe816b66122",
+  keepThrow: "33c10fe5-ce4f-5fe6-8a4a-69d129ce639e",
+  shoutWake: "94cafede-52b4-54c8-95d8-6377c486e874",
+  sitTogether: "50b60e4f-89a9-57fe-8f49-05a9e5bee830",
+  outfitHeart: "7faac5a6-5b97-509d-ade2-54385e6200cf",
+  outfitStar: "2d958dcd-4d63-54fa-9dc0-dd479b4d431e",
 } as const;
