@@ -1,56 +1,44 @@
 <script setup lang="ts">
-import { onErrorCaptured, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 
-import { getEpisodeScript } from "@/api/episodeApi";
-import { propPictureIds } from "@/components/molecules/props/propPictures";
-import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
-import { validateScript } from "@/composables/useScriptFlow";
-import type { ScriptData } from "@/interfaces/flow";
-import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
-import { episodeIds } from "@/vocabularyIds";
+import { getLocations } from "@/api/locationApi";
+import TownMap from "@/components/organisms/map/TownMap.vue";
+import type { LocationSummary } from "@/interfaces/map";
 
-// Temporary (T25, decided 2026-12-15): App plays the egg-tart
-// episode directly so visual and voice can be verified on a real
-// device. The previous four-tab material page is in git history;
-// the amusement-park entry (T15) replaces this. The script comes
-// from the backend DB through the episode API (src/api/,
-// US-024 B2), never by importing script data directly.
-const script = ref<ScriptData | null>(null);
+// F1 (US-013 D08): opening the platform shows the Strawberry Town
+// map directly. Selecting a place is the F2 episode-picking entry;
+// until F2 lands the selection is announced on the map so the flow
+// is visible end to end without pretending playback is wired (F3).
+const locations = ref<LocationSummary[] | null>(null);
 const loadError = ref<string | null>(null);
+const selected = ref<LocationSummary | null>(null);
 
 async function load() {
   loadError.value = null;
   try {
-    const fetched = await getEpisodeScript(episodeIds.eggTartTransformation);
-    // Validate before mounting (candidate 3): an invalid script
-    // (unknown picture/background/word id, bad jump, duplicate
-    // segment id) lands on the load-error screen with the full
-    // problem list instead of throwing inside the player setup
-    // and leaving a blank page.
-    validateScript(fetched, propPictureIds, sceneBackgroundIds);
-    script.value = fetched;
+    locations.value = await getLocations();
   } catch (error) {
     loadError.value =
-      error instanceof Error ? error.message : "劇本載入失敗";
+      error instanceof Error ? error.message : "地圖載入失敗";
   }
 }
 
-// Fallback boundary: anything else thrown while the player mounts
-// or plays goes to the same load-error screen, never a blank page.
-onErrorCaptured((error) => {
-  loadError.value =
-    error instanceof Error ? error.message : "劇本載入失敗";
-  script.value = null;
-  return false;
-});
+function onSelectLocation(location: LocationSummary) {
+  selected.value = location;
+}
 
 onMounted(load);
 </script>
 
 <template>
-  <InteractiveCartoon v-if="script" :script="script" />
+  <template v-if="locations">
+    <TownMap :locations="locations" @select-location="onSelectLocation" />
+    <p v-if="selected" class="selected-note" role="status">
+      選了「{{ selected.name }}」，選集即將推出
+    </p>
+  </template>
   <div v-else-if="loadError" class="app-load-state">
-    <p class="app-load-error">劇本載入失敗：{{ loadError }}</p>
+    <p class="app-load-error">地圖載入失敗：{{ loadError }}</p>
     <button type="button" @click="load">再試一次</button>
   </div>
   <div v-else class="app-load-state">
@@ -66,10 +54,21 @@ onMounted(load);
   min-height: 100dvh;
   font-size: 20px;
 }
-
-/* The validation problem list is one problem per line; keep the
-   line breaks so a parent can screenshot and report it. */
 .app-load-error {
   white-space: pre-line;
+}
+.selected-note {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 22px;
+  border: 3px solid #3d2c29;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #3d2c29;
+  font-size: 20px;
+  font-weight: 800;
 }
 </style>
