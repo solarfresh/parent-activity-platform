@@ -1,4 +1,6 @@
 import type {
+  BearAction,
+  CatAction,
   MotherAction,
   RabbitAction,
   RabbitAppearance,
@@ -117,6 +119,8 @@ export function sceneBackgroundId(scene: ScriptScene | null): string {
 export function bubbleSpeaker(segment: ScriptSegment | null): string {
   if (segment?.speaker === characterIds.mother) return "兔媽媽";
   if (segment?.speaker === characterIds.rabbit) return "小兔子";
+  if (segment?.speaker === characterIds.bear) return "小熊";
+  if (segment?.speaker === characterIds.cat) return "小貓";
   return "";
 }
 
@@ -129,6 +133,8 @@ const RABBIT_OUTFITS: NonNullable<RabbitAppearance["outfit"]>[] = [
   "apron",
   "dress",
   "overalls",
+  "heart",
+  "star",
 ];
 
 /** Rabbit outfit from the appearance record (D11: the opening
@@ -154,6 +160,8 @@ const RABBIT_ACTIONS: Record<string, RabbitAction> = {
   [actionIds.waving]: "waving",
   [actionIds.pointing]: "pointing",
   [actionIds.stirring]: "stirring",
+  [actionIds.clapping]: "clapping",
+  [actionIds.sitting]: "sitting",
 };
 
 /** Rabbit action: the segment's action vocabulary when she is the
@@ -209,6 +217,44 @@ export function motherVisible(
 ): boolean {
   if (scene) return scene.characters.includes(characterIds.mother);
   return segment?.speaker === characterIds.mother;
+}
+
+const SOCIAL_ACTIONS: Record<string, BearAction> = {
+  [actionIds.happy]: "happy",
+  [actionIds.waving]: "waving",
+  [actionIds.clapping]: "clapping",
+  [actionIds.sitting]: "sitting",
+  [actionIds.coveringEars]: "covering-ears",
+  [actionIds.tired]: "tired",
+};
+
+function socialAction(
+  segment: ScriptSegment | null,
+  speaking: boolean,
+  speakerId: string,
+): BearAction {
+  if (!segment || segment.speaker !== speakerId) {
+    // A tired/sitting cat keeps resting while others speak in the
+    // rest scene; the segment action still names her state there.
+    return "idle";
+  }
+  if ("action" in segment && segment.action && SOCIAL_ACTIONS[segment.action]) {
+    return SOCIAL_ACTIONS[segment.action];
+  }
+  return speaking ? "speaking" : "idle";
+}
+
+export function bearAction(segment: ScriptSegment | null, speaking: boolean): BearAction {
+  return socialAction(segment, speaking, characterIds.bear);
+}
+export function catAction(segment: ScriptSegment | null, speaking: boolean): CatAction {
+  return socialAction(segment, speaking, characterIds.cat);
+}
+export function bearVisible(scene: ScriptScene | null): boolean {
+  return Boolean(scene?.characters.includes(characterIds.bear));
+}
+export function catVisible(scene: ScriptScene | null): boolean {
+  return Boolean(scene?.characters.includes(characterIds.cat));
 }
 
 /** Track presentation mode from the practice phase. */

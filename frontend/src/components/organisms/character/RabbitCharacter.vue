@@ -27,6 +27,8 @@ const ACTIONS: RabbitAction[] = [
   "waving",
   "pointing",
   "stirring",
+  "clapping",
+  "sitting",
 ];
 const FINITE_MS = 1200;
 
@@ -69,6 +71,11 @@ onBeforeUnmount(() => {
       <path d="M76 152 h48 l5 20 H71 Z" fill="#ffb3c7" />
       <path d="M76 199 c-3-6-14-3-14 3 c0 6 8 9 14 13 c6-4 14-7 14-13 c0-6-11-9-14-3M124 199 c-3-6-14-3-14 3 c0 6 8 9 14 13 c6-4 14-7 14-13 c0-6-11-9-14-3" fill="#fff3d6" stroke-width="3"/>
       <circle cx="100" cy="158" r="8" fill="#e83e6b" />
+    </g>
+    <g v-else-if="outfit === 'heart' || outfit === 'star'" class="layer-outfit" stroke="#3d2c29" stroke-width="4" stroke-linejoin="round">
+      <path d="M58 150 Q100 132 142 150 L148 228 Q100 246 52 228 Z" :fill="outfit === 'heart' ? '#ef5d6a' : '#2e7fd9'" />
+      <path v-if="outfit === 'heart'" d="M100 176 C88 162 74 170 74 182 C74 194 88 202 100 212 C112 202 126 194 126 182 C126 170 112 162 100 176 Z" fill="#fffdf6" />
+      <path v-else d="M100 162 l8 17 19 2 -14 13 4 19 -17 -10 -17 10 4 -19 -14 -13 19 -2 Z" fill="#ffd93b" />
     </g>
     <g v-else class="layer-outfit" stroke="#3d2c29" stroke-width="4" stroke-linejoin="round">
       <path d="M68 152 h18 v28 H68 Z M114 152 h18 v28 h-18 Z" fill="#2e8fc4" />
@@ -136,6 +143,9 @@ onBeforeUnmount(() => {
   animation: rabbit-stir var(--character-action-duration) var(--character-action-easing)
     infinite;
 }
+.rabbit.is-sitting { transform: translateY(18px) scaleY(.88); }
+.is-clapping .arm-left { transform: rotate(38deg); }
+.is-clapping .arm-right { transform: rotate(-38deg); }
 .is-waving .arm-right {
   animation: rabbit-wave var(--character-action-duration) var(--character-action-easing);
 }

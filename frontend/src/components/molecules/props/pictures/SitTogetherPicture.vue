@@ -1,0 +1,4 @@
+<template>
+  <!-- SitTogetherPicture: dedicated prototype pictogram, thick outline. -->
+  <g class="prop-picture-ink" transform="translate(10 5) scale(1.5)"><rect x="12" y="62" width="96" height="12" rx="6" fill="#a9714b"/><rect x="20" y="74" width="10" height="18" fill="#7c4f2e"/><rect x="90" y="74" width="10" height="18" fill="#7c4f2e"/><circle cx="40" cy="34" r="16" fill="#fff7ec"/><ellipse cx="32" cy="12" rx="6" ry="13" fill="#fff7ec" transform="rotate(-10 32 12)"/><ellipse cx="48" cy="12" rx="6" ry="13" fill="#fff7ec" transform="rotate(10 48 12)"/><circle cx="80" cy="34" r="16" fill="#f7a94b"/><path d="M66 24 L62 6 L78 16 Z M94 24 L98 6 L82 16 Z" fill="#f59b3c"/><path d="M60 46 C54 38 44 42 44 49 C44 55 54 59 60 64 C66 59 76 55 76 49 C76 42 66 38 60 46 Z" fill="#ef5d8f"/></g>
+</template>

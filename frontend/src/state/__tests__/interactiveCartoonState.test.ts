@@ -86,7 +86,7 @@ describe("sceneBackgroundId and the background registry", () => {
   it("resolves kitchen and garden to distinct registered backgrounds", () => {
     expect(sceneBackgroundId(scene(backgroundIds.kitchen))).toBe(backgroundIds.kitchen);
     expect(sceneBackgroundId(scene(backgroundIds.garden))).toBe(backgroundIds.garden);
-    expect(sceneBackgroundIds).toEqual([backgroundIds.kitchen, backgroundIds.garden]);
+    expect(sceneBackgroundIds).toEqual([backgroundIds.kitchen, backgroundIds.garden, backgroundIds.park]);
     const kitchen = getSceneBackground(backgroundIds.kitchen);
     const garden = getSceneBackground(backgroundIds.garden);
     expect(kitchen?.label).toBe("廚房");
@@ -94,6 +94,10 @@ describe("sceneBackgroundId and the background registry", () => {
     expect(kitchen?.component).toBeDefined();
     expect(garden?.component).toBeDefined();
     expect(garden?.component).not.toBe(kitchen?.component);
+    const park = getSceneBackground(backgroundIds.park);
+    expect(park?.label).toBe("公園");
+    expect(park?.component).toBeDefined();
+    expect(park?.component).not.toBe(garden?.component);
   });
 
   it("shows the kitchen before a scene is entered", () => {

@@ -4,6 +4,7 @@ import { backgroundIds } from "@/vocabularyIds";
 
 import GardenScene from "./GardenScene.vue";
 import KitchenScene from "./KitchenScene.vue";
+import ParkScene from "./ParkScene.vue";
 
 /**
  * Scene background registry (issue #56): the background vocabulary
@@ -36,6 +37,7 @@ export interface SceneBackgroundEntry {
 export const sceneBackgrounds = {
   [backgroundIds.kitchen]: { label: "廚房", component: KitchenScene },
   [backgroundIds.garden]: { label: "花園", component: GardenScene },
+  [backgroundIds.park]: { label: "公園", component: ParkScene },
 } as const satisfies Record<string, SceneBackgroundEntry>;
 
 /** A background id that exists in the registry. Script data keeps

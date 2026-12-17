@@ -46,6 +46,29 @@ class EpisodeImportTests(TestCase):
                     ("word", "擺"), ("word", "紅")]:
             self.assertIn(key, indexed_names)
 
+    def test_park_episode_imported_at_park_with_six_scenes(self):
+        call_command("import_locations")
+        call_command("import_episodes")
+        episode = Episode.objects.get(title="先看一看，再問一問")
+        self.assertEqual(episode.location.name, "公園")
+        self.assertEqual(episode.status, Episode.Status.PUBLISHED)
+        scenes = episode.script["scenes"]
+        self.assertEqual(len(scenes), 6)
+        segments = [s for scene in scenes for s in scene["segments"]]
+        choices = [s for s in segments if s["type"] == "choice"
+                   and s["recordAs"] in ("watchReaction", "joinReaction",
+                                         "catReaction", "restReaction")]
+        self.assertEqual([len(s["options"]) for s in choices], [3, 3, 3, 3])
+        text = "".join(s.get("text", "") + s.get("prompt", "") for s in segments)
+        self.assertGreaterEqual(text.count("先看一看，再問一問"), 6)
+        self.assertIn("朋友累了，陪他休息", text)
+        indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
+                         for ref in episode.vocabulary_references.select_related("vocabulary")}
+        for key in [("character", "小熊"), ("character", "小貓"),
+                    ("background", "公園"), ("prop", "球"),
+                    ("action", "拍手"), ("action", "坐下")]:
+            self.assertIn(key, indexed_names)
+
     def test_reimport_unchanged_keeps_revision(self):
         call_command("import_locations")
         call_command("import_episodes")
@@ -123,7 +146,7 @@ class EpisodeImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
         self.assertIn("no-such-prop", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 1)
+        self.assertEqual(Episode.objects.count(), 2)
 
     def test_invalid_jump_rejected_not_written(self):
         call_command("import_locations")
@@ -133,7 +156,7 @@ class EpisodeImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
         self.assertIn("s99", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 1)
+        self.assertEqual(Episode.objects.count(), 2)
 
     def test_unknown_start_rejected(self):
         call_command("import_locations")
@@ -142,7 +165,7 @@ class EpisodeImportTests(TestCase):
         document["start"] = "nowhere"
         with self.assertRaises(ScriptValidationError):
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
-        self.assertEqual(Episode.objects.count(), 1)
+        self.assertEqual(Episode.objects.count(), 2)
 
     def test_unsupported_format_version_rejected_not_written(self):
         call_command("import_locations")
@@ -150,7 +173,7 @@ class EpisodeImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "99", seed_document(), home_id())
         self.assertIn("99", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 1)
+        self.assertEqual(Episode.objects.count(), 2)
 
     def test_unknown_location_rejected_not_written(self):
         call_command("import_locations")
@@ -159,7 +182,7 @@ class EpisodeImportTests(TestCase):
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
                            seed_document(), str(uuid.uuid4()))
         self.assertIn("unknown location", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 1)
+        self.assertEqual(Episode.objects.count(), 2)
 
     def test_missing_location_rejected_not_written(self):
         call_command("import_locations")
@@ -168,7 +191,7 @@ class EpisodeImportTests(TestCase):
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
                            seed_document(), None)
         self.assertIn("missing", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 1)
+        self.assertEqual(Episode.objects.count(), 2)
 
     def test_location_field_required_without_default(self):
         field = Episode._meta.get_field("location")
@@ -189,13 +212,17 @@ class EpisodeApiTests(TestCase):
 
     def test_episode_list_public_without_key(self):
         data = self.get("/api/v1/episodes").json()
-        self.assertEqual(data["count"], 1)
-        uuid.UUID(data["results"][0]["id"])  # id is a UUID, not a slug
-        self.assertEqual(data["results"][0]["title"], "小兔子做點心給媽媽")
-        self.assertEqual(data["results"][0]["format_version"], "1")
+        self.assertEqual(data["count"], 2)
+        for item in data["results"]:
+            uuid.UUID(item["id"])  # id is a UUID, not a slug
+            self.assertEqual(item["format_version"], "1")
+        self.assertEqual({item["title"] for item in data["results"]},
+                         {"小兔子做點心給媽媽", "先看一看，再問一問"})
 
     def test_episode_script_public_shape_matches_seed_document(self):
-        episode_id = self.get("/api/v1/episodes").json()["results"][0]["id"]
+        episode_id = next(item["id"] for item in
+                          self.get("/api/v1/episodes").json()["results"]
+                          if item["title"] == "小兔子做點心給媽媽")
         response = self.get(f"/api/v1/episodes/{episode_id}")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), seed_document())
