@@ -5,6 +5,7 @@ import {
   sceneBackgroundIds,
 } from "@/components/organisms/scene/sceneBackgrounds";
 import type { ScriptScene } from "@/interfaces/flow";
+import { backgroundIds, characterIds, stageModeIds } from "@/vocabularyIds";
 import {
   fillRecord,
   rabbitAppearance,
@@ -41,17 +42,17 @@ describe("fillRecord", () => {
 describe("sceneStageMode", () => {
   const scene = (stageMode: string): ScriptScene => ({
     id: "s",
-    backgroundId: "kitchen",
+    backgroundId: backgroundIds.kitchen,
     stageMode,
-    characters: ["rabbit"],
+    characters: [characterIds.rabbit],
     segments: [],
   });
 
   it("passes the known stage modes through", () => {
-    expect(sceneStageMode(scene("warm"))).toBe("warm");
-    expect(sceneStageMode(scene("cool"))).toBe("cool");
-    expect(sceneStageMode(scene("magic"))).toBe("magic");
-    expect(sceneStageMode(scene("garden"))).toBe("garden");
+    expect(sceneStageMode(scene(stageModeIds.warm))).toBe("warm");
+    expect(sceneStageMode(scene(stageModeIds.cool))).toBe("cool");
+    expect(sceneStageMode(scene(stageModeIds.magic))).toBe("magic");
+    expect(sceneStageMode(scene(stageModeIds.garden))).toBe("garden");
   });
 
   it("keeps the warm kitchen for unknown modes and no scene", () => {
@@ -77,17 +78,17 @@ describe("sceneBackgroundId and the background registry", () => {
   const scene = (backgroundId: string): ScriptScene => ({
     id: "s",
     backgroundId,
-    stageMode: "warm",
-    characters: ["rabbit"],
+    stageMode: stageModeIds.warm,
+    characters: [characterIds.rabbit],
     segments: [],
   });
 
   it("resolves kitchen and garden to distinct registered backgrounds", () => {
-    expect(sceneBackgroundId(scene("kitchen"))).toBe("kitchen");
-    expect(sceneBackgroundId(scene("garden"))).toBe("garden");
-    expect(sceneBackgroundIds).toEqual(["kitchen", "garden"]);
-    const kitchen = getSceneBackground("kitchen");
-    const garden = getSceneBackground("garden");
+    expect(sceneBackgroundId(scene(backgroundIds.kitchen))).toBe(backgroundIds.kitchen);
+    expect(sceneBackgroundId(scene(backgroundIds.garden))).toBe(backgroundIds.garden);
+    expect(sceneBackgroundIds).toEqual([backgroundIds.kitchen, backgroundIds.garden]);
+    const kitchen = getSceneBackground(backgroundIds.kitchen);
+    const garden = getSceneBackground(backgroundIds.garden);
     expect(kitchen?.label).toBe("廚房");
     expect(garden?.label).toBe("花園");
     expect(kitchen?.component).toBeDefined();
@@ -96,7 +97,7 @@ describe("sceneBackgroundId and the background registry", () => {
   });
 
   it("shows the kitchen before a scene is entered", () => {
-    expect(sceneBackgroundId(null)).toBe("kitchen");
+    expect(sceneBackgroundId(null)).toBe(backgroundIds.kitchen);
   });
 
   it("passes unknown ids through for validation, never a fallback", () => {

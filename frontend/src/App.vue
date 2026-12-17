@@ -7,6 +7,7 @@ import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackground
 import { validateScript } from "@/composables/useScriptFlow";
 import type { ScriptData } from "@/interfaces/flow";
 import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
+import { episodeIds } from "@/vocabularyIds";
 
 // Temporary (T25, decided 2026-12-15): App plays the egg-tart
 // episode directly so visual and voice can be verified on a real
@@ -20,7 +21,7 @@ const loadError = ref<string | null>(null);
 async function load() {
   loadError.value = null;
   try {
-    const fetched = await getEpisodeScript("egg-tart-transformation");
+    const fetched = await getEpisodeScript(episodeIds.eggTartTransformation);
     // Validate before mounting (candidate 3): an invalid script
     // (unknown picture/background/word id, bad jump, duplicate
     // segment id) lands on the load-error screen with the full

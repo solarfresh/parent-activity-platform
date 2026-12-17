@@ -15,6 +15,12 @@ import type {
 import type { MaterialItem, MaterialState } from "@/interfaces/props";
 import type { StageFocus, StageMode } from "@/interfaces/scene";
 import type { SlideTrackMode } from "@/interfaces/track";
+import {
+  actionIds,
+  backgroundIds,
+  characterIds,
+  stageModeIds,
+} from "@/vocabularyIds";
 
 /**
  * State package for the interactive-cartoon player (T25): current
@@ -83,10 +89,12 @@ export function bubbleZhuyin(
  *  ids keep the warm kitchen rather than blanking the stage. */
 export function sceneStageMode(scene: ScriptScene | null): StageMode {
   switch (scene?.stageMode) {
-    case "cool":
-    case "magic":
-    case "garden":
-      return scene.stageMode;
+    case stageModeIds.cool:
+      return "cool";
+    case stageModeIds.magic:
+      return "magic";
+    case stageModeIds.garden:
+      return "garden";
     default:
       return "warm";
   }
@@ -99,16 +107,17 @@ export function sceneStageMode(scene: ScriptScene | null): StageMode {
  *  passes through untouched so load validation and the page can
  *  reject it by name — never a silent fallback background. */
 export function sceneBackgroundId(scene: ScriptScene | null): string {
-  return scene?.backgroundId ?? "kitchen";
+  return scene?.backgroundId ?? backgroundIds.kitchen;
 }
 
 /** Parent-facing label for the current speaker. Character ids are
- *  vocabulary; this player knows its two recurring speakers and
- *  leaves any future id readable instead of hiding it. */
+ *  UUID vocabulary; this player knows its two recurring speakers by
+ *  name (vocabularyIds) and shows no label for a future character
+ *  until it is registered there — never the raw UUID. */
 export function bubbleSpeaker(segment: ScriptSegment | null): string {
-  if (segment?.speaker === "mother") return "兔媽媽";
-  if (segment?.speaker === "rabbit") return "小兔子";
-  return segment?.speaker ?? "";
+  if (segment?.speaker === characterIds.mother) return "兔媽媽";
+  if (segment?.speaker === characterIds.rabbit) return "小兔子";
+  return "";
 }
 
 /** Parent-facing progress step label declared by the scene. */
@@ -139,14 +148,13 @@ export function stageFocus(segment: ScriptSegment | null): StageFocus {
   return segment?.type === "practice" ? "dimmed" : "normal";
 }
 
-const RABBIT_ACTIONS: RabbitAction[] = [
-  "idle",
-  "speaking",
-  "happy",
-  "waving",
-  "pointing",
-  "stirring",
-];
+/** Action vocabulary UUID -> rabbit component action. */
+const RABBIT_ACTIONS: Record<string, RabbitAction> = {
+  [actionIds.happy]: "happy",
+  [actionIds.waving]: "waving",
+  [actionIds.pointing]: "pointing",
+  [actionIds.stirring]: "stirring",
+};
 
 /** Rabbit action: the segment's action vocabulary when she is the
  *  speaker, pointing while asking, speaking while voice plays. */
@@ -156,40 +164,35 @@ export function rabbitAction(
 ): RabbitAction {
   if (!segment) return "idle";
   if (
-    segment.speaker === "rabbit" &&
+    segment.speaker === characterIds.rabbit &&
     "action" in segment &&
     segment.action &&
-    RABBIT_ACTIONS.includes(segment.action as RabbitAction)
+    RABBIT_ACTIONS[segment.action]
   ) {
-    return segment.action as RabbitAction;
+    return RABBIT_ACTIONS[segment.action];
   }
   if (segment.type === "choice" || segment.type === "material") {
     return "pointing";
   }
-  if (speaking && segment.speaker === "rabbit") return "speaking";
+  if (speaking && segment.speaker === characterIds.rabbit) return "speaking";
   return "idle";
 }
 
-const MOTHER_ACTIONS: MotherAction[] = [
-  "idle",
-  "speaking",
-  "happy",
-  "waving",
-  "receiving",
-  "eating",
-];
+/** Action vocabulary UUID -> mother component action. */
+const MOTHER_ACTIONS: Record<string, MotherAction> = {
+  [actionIds.happy]: "happy",
+  [actionIds.waving]: "waving",
+  [actionIds.receiving]: "receiving",
+  [actionIds.eating]: "eating",
+};
 
 export function motherAction(
   segment: ScriptSegment | null,
   speaking: boolean,
 ): MotherAction {
-  if (!segment || segment.speaker !== "mother") return "idle";
-  if (
-    "action" in segment &&
-    segment.action &&
-    MOTHER_ACTIONS.includes(segment.action as MotherAction)
-  ) {
-    return segment.action as MotherAction;
+  if (!segment || segment.speaker !== characterIds.mother) return "idle";
+  if ("action" in segment && segment.action && MOTHER_ACTIONS[segment.action]) {
+    return MOTHER_ACTIONS[segment.action];
   }
   return speaking ? "speaking" : "idle";
 }
@@ -197,15 +200,15 @@ export function motherAction(
 /** Characters present come from the scene (R2b); before a scene
  *  is entered the rabbit leads and the mother is absent. */
 export function rabbitVisible(scene: ScriptScene | null): boolean {
-  return !scene || scene.characters.includes("rabbit");
+  return !scene || scene.characters.includes(characterIds.rabbit);
 }
 
 export function motherVisible(
   segment: ScriptSegment | null,
   scene?: ScriptScene | null,
 ): boolean {
-  if (scene) return scene.characters.includes("mother");
-  return segment?.speaker === "mother";
+  if (scene) return scene.characters.includes(characterIds.mother);
+  return segment?.speaker === characterIds.mother;
 }
 
 /** Track presentation mode from the practice phase. */

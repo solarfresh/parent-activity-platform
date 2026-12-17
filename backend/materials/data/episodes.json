@@ -2,7 +2,7 @@
   "vocabulary": [
     {
       "kind": "word",
-      "id": "ma",
+      "id": "7419183f-fe6c-57b2-82c3-4a1f5f7598d5",
       "name": "媽",
       "status": "published",
       "data": {
@@ -10,12 +10,12 @@
           "ㄇ",
           "ㄚ"
         ],
-        "pictureId": "rabbit"
+        "pictureId": "2627f331-2774-56d6-8d68-91bbd1fa462c"
       }
     },
     {
       "kind": "word",
-      "id": "ta",
+      "id": "bbd5f9d2-9a64-5fbf-8cbf-cf1b780b9162",
       "name": "塔",
       "status": "published",
       "data": {
@@ -23,12 +23,12 @@
           "ㄊ",
           "ㄚˇ"
         ],
-        "pictureId": "egg-tart"
+        "pictureId": "ff416774-58ff-5e71-a187-3598d074625a"
       }
     },
     {
       "kind": "word",
-      "id": "tang",
+      "id": "785f97ad-3b25-5284-b816-38fa00d4e2cf",
       "name": "糖",
       "status": "published",
       "data": {
@@ -36,131 +36,131 @@
           "ㄊ",
           "ㄤˊ"
         ],
-        "pictureId": "caramel-sauce"
+        "pictureId": "83c338a2-5269-5538-8cb7-89c43c268a79"
       }
     },
     {
       "kind": "prop",
-      "id": "egg-tart",
+      "id": "ff416774-58ff-5e71-a187-3598d074625a",
       "name": "蛋塔",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "milk-custard",
+      "id": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
       "name": "奶酪",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "oven",
+      "id": "c9467bcd-7b78-56c6-8891-77c4a74ba006",
       "name": "烤箱",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "refrigerator",
+      "id": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",
       "name": "冰箱",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "strawberry-sauce",
+      "id": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956",
       "name": "草莓醬",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "caramel-sauce",
+      "id": "83c338a2-5269-5538-8cb7-89c43c268a79",
       "name": "焦糖醬",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "rabbit",
+      "id": "2627f331-2774-56d6-8d68-91bbd1fa462c",
       "name": "兔子",
       "status": "published",
       "data": {}
     },
     {
       "kind": "background",
-      "id": "kitchen",
+      "id": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
       "name": "廚房",
       "status": "published",
       "data": {}
     },
     {
       "kind": "background",
-      "id": "garden",
+      "id": "87ae0b06-8689-5d6b-b211-d5602efa2452",
       "name": "花園",
       "status": "published",
       "data": {}
     },
     {
       "kind": "character",
-      "id": "rabbit",
+      "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
       "name": "小兔子",
       "status": "published",
       "data": {}
     },
     {
       "kind": "character",
-      "id": "mother",
+      "id": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
       "name": "兔媽媽",
       "status": "published",
       "data": {}
     },
     {
       "kind": "stage_mode",
-      "id": "warm",
+      "id": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
       "name": "溫暖",
       "status": "published",
       "data": {}
     },
     {
       "kind": "stage_mode",
-      "id": "magic",
+      "id": "728d5670-c5d2-5598-bcd8-f17ce85a8543",
       "name": "魔法",
       "status": "published",
       "data": {}
     },
     {
       "kind": "stage_mode",
-      "id": "garden",
+      "id": "791e3adf-d557-55be-92bf-77ec40481ee1",
       "name": "花園",
       "status": "published",
       "data": {}
     },
     {
       "kind": "action",
-      "id": "stirring",
+      "id": "46bf4512-6daa-583a-83e3-9345c9de4945",
       "name": "攪拌",
       "status": "published",
       "data": {}
     },
     {
       "kind": "action",
-      "id": "happy",
+      "id": "081c3597-5972-5909-af20-9119c067e7d1",
       "name": "開心",
       "status": "published",
       "data": {}
     },
     {
       "kind": "action",
-      "id": "eating",
+      "id": "32646584-1833-523f-8b4d-dc8fe367bf9d",
       "name": "吃",
       "status": "published",
       "data": {}
     },
     {
       "kind": "word",
-      "id": "nai",
+      "id": "99ec5750-78be-5509-a491-8d144a390ef9",
       "name": "奶",
       "status": "published",
       "data": {
@@ -168,12 +168,12 @@
           "ㄋ",
           "ㄞˇ"
         ],
-        "pictureId": "milk-custard"
+        "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a"
       }
     },
     {
       "kind": "word",
-      "id": "kao",
+      "id": "df0c6e7e-284e-587c-8303-38559fbfa445",
       "name": "烤",
       "status": "published",
       "data": {
@@ -181,12 +181,12 @@
           "ㄎ",
           "ㄠˇ"
         ],
-        "pictureId": "oven"
+        "pictureId": "c9467bcd-7b78-56c6-8891-77c4a74ba006"
       }
     },
     {
       "kind": "word",
-      "id": "bing",
+      "id": "8d94e2fe-6433-5b5c-b56c-0e961645037e",
       "name": "冰",
       "status": "published",
       "data": {
@@ -194,12 +194,12 @@
           "ㄅ",
           "ㄧㄥ"
         ],
-        "pictureId": "refrigerator"
+        "pictureId": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9"
       }
     },
     {
       "kind": "word",
-      "id": "mei",
+      "id": "88176be9-4501-5247-82bb-ca32a2f9e419",
       "name": "莓",
       "status": "published",
       "data": {
@@ -207,12 +207,12 @@
           "ㄇ",
           "ㄟˊ"
         ],
-        "pictureId": "strawberry-sauce"
+        "pictureId": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956"
       }
     },
     {
       "kind": "word",
-      "id": "bai",
+      "id": "f479adbd-9977-52c6-8529-644c83b8de48",
       "name": "擺",
       "status": "published",
       "data": {
@@ -220,12 +220,12 @@
           "ㄅ",
           "ㄞˇ"
         ],
-        "pictureId": "plate"
+        "pictureId": "9e79c7f2-6793-5e55-9ebf-6d67641fda60"
       }
     },
     {
       "kind": "word",
-      "id": "mai",
+      "id": "7b77e146-9bc6-52ad-be3b-5c4ecf9f09e8",
       "name": "麥",
       "status": "published",
       "data": {
@@ -233,12 +233,12 @@
           "ㄇ",
           "ㄞˋ"
         ],
-        "pictureId": "barley-tea"
+        "pictureId": "1aff3ffb-598c-5a88-9c12-4090d73d3961"
       }
     },
     {
       "kind": "word",
-      "id": "hong",
+      "id": "3f2e81b4-0bd6-5343-8a84-b77d7a4dcdd5",
       "name": "紅",
       "status": "published",
       "data": {
@@ -246,138 +246,138 @@
           "ㄏ",
           "ㄨㄥˊ"
         ],
-        "pictureId": "black-tea"
+        "pictureId": "52154593-3ef6-5aad-b9ef-8325d6afe37b"
       }
     },
     {
       "kind": "prop",
-      "id": "plate",
+      "id": "9e79c7f2-6793-5e55-9ebf-6d67641fda60",
       "name": "盤子",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "barley-tea",
+      "id": "1aff3ffb-598c-5a88-9c12-4090d73d3961",
       "name": "麥茶",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "black-tea",
+      "id": "52154593-3ef6-5aad-b9ef-8325d6afe37b",
       "name": "紅茶",
       "status": "published",
       "data": {}
     },
     {
       "kind": "stage_mode",
-      "id": "cool",
+      "id": "87101a7f-c9fd-5378-92a2-512c5fa2debd",
       "name": "涼爽",
       "status": "published",
       "data": {}
     },
     {
       "kind": "effect",
-      "id": "slogan",
+      "id": "08d04c67-4a08-55db-bd8b-02a1de803947",
       "name": "口號",
       "status": "published",
       "data": {}
     },
     {
       "kind": "effect",
-      "id": "hearts",
+      "id": "c5a6a551-d469-567b-b279-79ab40ccaa84",
       "name": "愛心",
       "status": "published",
       "data": {}
     },
     {
       "kind": "effect",
-      "id": "confetti",
+      "id": "fe0a43ba-4484-50df-b136-a190e04e3d7b",
       "name": "彩帶",
       "status": "published",
       "data": {}
     },
     {
       "kind": "effect",
-      "id": "snow",
+      "id": "1efdc6ea-585d-5e01-be56-308660c9f041",
       "name": "雪花",
       "status": "published",
       "data": {}
     },
     {
       "kind": "effect",
-      "id": "heat",
+      "id": "4422c7ec-4794-575b-b26c-eed567aa6ce3",
       "name": "熱氣",
       "status": "published",
       "data": {}
     },
     {
       "kind": "action",
-      "id": "waving",
+      "id": "b74b6e56-82d8-555b-a092-13cf6781546e",
       "name": "揮手",
       "status": "published",
       "data": {}
     },
     {
       "kind": "action",
-      "id": "pointing",
+      "id": "d8f43cdd-3ad8-58c0-a71f-b292a5161add",
       "name": "指",
       "status": "published",
       "data": {}
     },
     {
       "kind": "action",
-      "id": "receiving",
+      "id": "ca3da334-fcd0-5fc6-b3d1-06b3eefaffd8",
       "name": "接",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "outfit-apron",
+      "id": "104fff6c-4eae-508a-99d1-c418476a529e",
       "name": "圍裙",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "outfit-dress",
+      "id": "ed2f0684-fddc-5b80-845c-8a4fee935695",
       "name": "粉紅洋裝",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "outfit-overalls",
+      "id": "5ea834fd-9f7d-59a3-bc1c-0d753a32ab62",
       "name": "吊帶褲",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "mixing-bowl",
+      "id": "af86680e-e7f6-5f44-98d0-321002308377",
       "name": "攪拌碗",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "dome",
+      "id": "e8dda2de-ff4d-5eb2-97dd-47d150ffaa37",
       "name": "蓋子",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "snack",
+      "id": "ddec6c63-8922-5464-8dc6-10e8c6753e36",
       "name": "點心",
       "status": "published",
       "data": {}
     },
     {
       "kind": "prop",
-      "id": "plated-snack",
+      "id": "758e177a-d931-5e53-b82e-db39374073b0",
       "name": "擺好的點心",
       "status": "published",
       "data": {}
@@ -385,95 +385,95 @@
   ],
   "episodes": [
     {
-      "slug": "egg-tart-transformation",
+      "id": "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
       "title": "小兔子做點心給媽媽",
-      "location": "home",
+      "location": "12fbc506-ccf9-5dd0-9259-2151ccc3f03b",
       "status": "published",
       "format_version": "1",
       "script": {
-        "id": "egg-tart-transformation",
+        "id": "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
         "title": "小兔子做點心給媽媽",
         "start": "s01-outfit",
         "words": {
-          "ma": {
+          "7419183f-fe6c-57b2-82c3-4a1f5f7598d5": {
             "word": "媽",
             "symbols": [
               "ㄇ",
               "ㄚ"
             ],
-            "pictureId": "rabbit"
+            "pictureId": "2627f331-2774-56d6-8d68-91bbd1fa462c"
           },
-          "ta": {
+          "bbd5f9d2-9a64-5fbf-8cbf-cf1b780b9162": {
             "word": "塔",
             "symbols": [
               "ㄊ",
               "ㄚˇ"
             ],
-            "pictureId": "egg-tart"
+            "pictureId": "ff416774-58ff-5e71-a187-3598d074625a"
           },
-          "nai": {
+          "99ec5750-78be-5509-a491-8d144a390ef9": {
             "word": "奶",
             "symbols": [
               "ㄋ",
               "ㄞˇ"
             ],
-            "pictureId": "milk-custard"
+            "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a"
           },
-          "kao": {
+          "df0c6e7e-284e-587c-8303-38559fbfa445": {
             "word": "烤",
             "symbols": [
               "ㄎ",
               "ㄠˇ"
             ],
-            "pictureId": "oven"
+            "pictureId": "c9467bcd-7b78-56c6-8891-77c4a74ba006"
           },
-          "bing": {
+          "8d94e2fe-6433-5b5c-b56c-0e961645037e": {
             "word": "冰",
             "symbols": [
               "ㄅ",
               "ㄧㄥ"
             ],
-            "pictureId": "refrigerator"
+            "pictureId": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9"
           },
-          "mei": {
+          "88176be9-4501-5247-82bb-ca32a2f9e419": {
             "word": "莓",
             "symbols": [
               "ㄇ",
               "ㄟˊ"
             ],
-            "pictureId": "strawberry-sauce"
+            "pictureId": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956"
           },
-          "tang": {
+          "785f97ad-3b25-5284-b816-38fa00d4e2cf": {
             "word": "糖",
             "symbols": [
               "ㄊ",
               "ㄤˊ"
             ],
-            "pictureId": "caramel-sauce"
+            "pictureId": "83c338a2-5269-5538-8cb7-89c43c268a79"
           },
-          "bai": {
+          "f479adbd-9977-52c6-8529-644c83b8de48": {
             "word": "擺",
             "symbols": [
               "ㄅ",
               "ㄞˇ"
             ],
-            "pictureId": "plate"
+            "pictureId": "9e79c7f2-6793-5e55-9ebf-6d67641fda60"
           },
-          "mai": {
+          "7b77e146-9bc6-52ad-be3b-5c4ecf9f09e8": {
             "word": "麥",
             "symbols": [
               "ㄇ",
               "ㄞˋ"
             ],
-            "pictureId": "barley-tea"
+            "pictureId": "1aff3ffb-598c-5a88-9c12-4090d73d3961"
           },
-          "hong": {
+          "3f2e81b4-0bd6-5343-8a84-b77d7a4dcdd5": {
             "word": "紅",
             "symbols": [
               "ㄏ",
               "ㄨㄥˊ"
             ],
-            "pictureId": "black-tea"
+            "pictureId": "52154593-3ef6-5aad-b9ef-8325d6afe37b"
           }
         },
         "derivations": [
@@ -481,47 +481,47 @@
             "recordAs": "product",
             "fromRecord": "method",
             "map": {
-              "bake": "egg-tart",
-              "chill": "milk-custard"
+              "bake": "ff416774-58ff-5e71-a187-3598d074625a",
+              "chill": "f96a97c3-50ea-5002-bbec-4e69efd5732a"
             },
             "labels": {
-              "egg-tart": "蛋塔",
-              "milk-custard": "奶酪"
+              "ff416774-58ff-5e71-a187-3598d074625a": "蛋塔",
+              "f96a97c3-50ea-5002-bbec-4e69efd5732a": "奶酪"
             }
           }
         ],
         "scenes": [
           {
             "id": "opening",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "暖身字",
             "segments": [
               {
                 "id": "s01-outfit",
                 "type": "choice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "先幫小兔子選衣服！",
                 "recordAs": "appearance",
                 "options": [
                   {
                     "id": "apron",
-                    "pictureId": "outfit-apron",
+                    "pictureId": "104fff6c-4eae-508a-99d1-c418476a529e",
                     "name": "圍裙",
                     "next": "s02-opening"
                   },
                   {
                     "id": "dress",
-                    "pictureId": "outfit-dress",
+                    "pictureId": "ed2f0684-fddc-5b80-845c-8a4fee935695",
                     "name": "粉紅洋裝",
                     "next": "s02-opening"
                   },
                   {
                     "id": "overalls",
-                    "pictureId": "outfit-overalls",
+                    "pictureId": "5ea834fd-9f7d-59a3-bc1c-0d753a32ab62",
                     "name": "吊帶褲",
                     "next": "s02-opening"
                   }
@@ -530,26 +530,26 @@
               {
                 "id": "s02-opening",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "我是小兔子！今天我要做點心，送給媽媽。",
                 "next": "s03-warmup-intro",
-                "action": "waving",
+                "action": "b74b6e56-82d8-555b-a092-13cf6781546e",
                 "prop": null
               },
               {
                 "id": "s03-warmup-intro",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "先滑一個字，媽媽的媽。",
                 "next": "s04-warmup"
               },
               {
                 "id": "s04-warmup",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑：媽",
                 "word": {
-                  "wordId": "ma"
+                  "wordId": "7419183f-fe6c-57b2-82c3-4a1f5f7598d5"
                 },
                 "mode": "demo",
                 "next": "s05-warmup-done"
@@ -557,39 +557,39 @@
               {
                 "id": "s05-warmup-done",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "滑得好！這是媽媽的媽。",
                 "next": "s06-want",
-                "action": "happy"
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
               }
             ]
           },
           {
             "id": "choosing-snack",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選點心",
             "segments": [
               {
                 "id": "s06-want",
                 "type": "choice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "你想要我做哪一種點心呢？蛋塔，還是奶酪？",
                 "recordAs": "want",
                 "options": [
                   {
                     "id": "egg-tart",
-                    "pictureId": "egg-tart",
+                    "pictureId": "ff416774-58ff-5e71-a187-3598d074625a",
                     "name": "蛋塔",
                     "next": "s07-want-word",
                     "zhuyin": "ㄊㄚˇ"
                   },
                   {
                     "id": "milk-custard",
-                    "pictureId": "milk-custard",
+                    "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
                     "name": "奶酪",
                     "next": "s07-want-word",
                     "zhuyin": "ㄋㄞˇ"
@@ -599,13 +599,13 @@
               {
                 "id": "s07-want-word",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑你想要的點心的字",
                 "word": {
                   "fromRecord": "want",
                   "map": {
-                    "egg-tart": "ta",
-                    "milk-custard": "nai"
+                    "egg-tart": "bbd5f9d2-9a64-5fbf-8cbf-cf1b780b9162",
+                    "milk-custard": "99ec5750-78be-5509-a491-8d144a390ef9"
                   }
                 },
                 "mode": "demo",
@@ -614,69 +614,69 @@
               {
                 "id": "s08-want-recap",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "好！你想要{want}！",
                 "next": "s09-stir",
-                "action": "happy"
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
               }
             ]
           },
           {
             "id": "stirring",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "攪拌",
             "segments": [
               {
                 "id": "s09-stir",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "不管做哪一種，都先攪拌牛奶和蛋液。攪一攪，攪一攪！",
                 "next": "s10-stir-done",
-                "action": "stirring",
+                "action": "46bf4512-6daa-583a-83e3-9345c9de4945",
                 "prop": {
-                  "id": "mixing-bowl"
+                  "id": "af86680e-e7f6-5f44-98d0-321002308377"
                 }
               },
               {
                 "id": "s10-stir-done",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "攪好了，香香的！",
                 "next": "s11-method",
-                "action": "happy"
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
               }
             ]
           },
           {
             "id": "choosing-method",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選做法",
             "segments": [
               {
                 "id": "s11-method",
                 "type": "choice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "接下來，倒進塔皮烤，會變金黃酥酥的喔。倒進杯子冰，會變滑滑的喔。你選哪一個？",
                 "recordAs": "method",
                 "options": [
                   {
                     "id": "bake",
-                    "pictureId": "oven",
+                    "pictureId": "c9467bcd-7b78-56c6-8891-77c4a74ba006",
                     "name": "倒進塔皮烤",
                     "next": "s12-method-word",
                     "zhuyin": "ㄎㄠˇ"
                   },
                   {
                     "id": "chill",
-                    "pictureId": "refrigerator",
+                    "pictureId": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",
                     "name": "倒進杯子冰",
                     "next": "s12-method-word",
                     "zhuyin": "ㄅㄧㄥ"
@@ -686,13 +686,13 @@
               {
                 "id": "s12-method-word",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑做法的字",
                 "word": {
                   "fromRecord": "method",
                   "map": {
-                    "bake": "kao",
-                    "chill": "bing"
+                    "bake": "df0c6e7e-284e-587c-8303-38559fbfa445",
+                    "chill": "8d94e2fe-6433-5b5c-b56c-0e961645037e"
                   }
                 },
                 "mode": "demo",
@@ -712,25 +712,25 @@
           },
           {
             "id": "baking",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選做法",
             "segments": [
               {
                 "id": "s13-bake",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "倒進塔皮，送進烤箱，烤一烤。",
                 "next": "s14-guess",
                 "prop": {
-                  "id": "oven"
+                  "id": "c9467bcd-7b78-56c6-8891-77c4a74ba006"
                 },
                 "effects": [
                   {
-                    "id": "heat"
+                    "id": "4422c7ec-4794-575b-b26c-eed567aa6ce3"
                   }
                 ]
               }
@@ -738,25 +738,25 @@
           },
           {
             "id": "chilling",
-            "backgroundId": "kitchen",
-            "stageMode": "cool",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "87101a7f-c9fd-5378-92a2-512c5fa2debd",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選做法",
             "segments": [
               {
                 "id": "s13-chill",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "倒進杯子，放進冰箱，冰一冰。",
                 "next": "s14-guess",
                 "prop": {
-                  "id": "refrigerator"
+                  "id": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9"
                 },
                 "effects": [
                   {
-                    "id": "snow"
+                    "id": "1efdc6ea-585d-5e01-be56-308660c9f041"
                   }
                 ]
               }
@@ -764,43 +764,43 @@
           },
           {
             "id": "guessing",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "猜一猜",
             "segments": [
               {
                 "id": "s14-guess",
                 "type": "choice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "等一下，等一下！你猜猜看，會變成什麼？蛋塔，還是奶酪？",
                 "recordAs": "guess",
                 "options": [
                   {
                     "id": "egg-tart",
-                    "pictureId": "egg-tart",
+                    "pictureId": "ff416774-58ff-5e71-a187-3598d074625a",
                     "name": "蛋塔",
                     "next": "s15-guess-recap",
                     "zhuyin": "ㄊㄚˇ"
                   },
                   {
                     "id": "milk-custard",
-                    "pictureId": "milk-custard",
+                    "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
                     "name": "奶酪",
                     "next": "s15-guess-recap",
                     "zhuyin": "ㄋㄞˇ"
                   }
                 ],
                 "prop": {
-                  "id": "dome"
+                  "id": "e8dda2de-ff4d-5eb2-97dd-47d150ffaa37"
                 }
               },
               {
                 "id": "s15-guess-recap",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "你猜是{guess}呀。我們一起看看！",
                 "next": "s16-slogan"
               }
@@ -808,17 +808,17 @@
           },
           {
             "id": "reveal",
-            "backgroundId": "kitchen",
-            "stageMode": "magic",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "728d5670-c5d2-5598-bcd8-f17ce85a8543",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "變身",
             "segments": [
               {
                 "id": "s16-slogan",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "變、變、變——",
                 "next": [
                   {
@@ -839,17 +839,17 @@
                     "next": "s17-guess-surprise"
                   }
                 ],
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "slogan",
+                    "id": "08d04c67-4a08-55db-bd8b-02a1de803947",
                     "params": {
                       "text": "變——變——變——！"
                     }
                   }
                 ],
                 "prop": {
-                  "id": "snack",
+                  "id": "ddec6c63-8922-5464-8dc6-10e8c6753e36",
                   "params": {
                     "kind": {
                       "fromRecord": "product"
@@ -860,7 +860,7 @@
               {
                 "id": "s17-guess-right",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "你猜對了！",
                 "next": [
                   {
@@ -881,17 +881,17 @@
                     "next": "s18-explain-transform"
                   }
                 ],
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "hearts"
+                    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84"
                   }
                 ]
               },
               {
                 "id": "s17-guess-surprise",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "和你猜的不一樣，好驚喜喔！",
                 "next": [
                   {
@@ -912,44 +912,44 @@
                     "next": "s18-explain-transform"
                   }
                 ],
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "hearts"
+                    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84"
                   }
                 ]
               },
               {
                 "id": "s18-explain-match",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "你想要{want}，又選了{method}，真的變成{product}了！",
                 "next": "s19-product-intro"
               },
               {
                 "id": "s18-explain-transform",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "你想要{want}，又選了{method}，所以變成{product}了！",
                 "next": "s19-product-intro"
               },
               {
                 "id": "s19-product-intro",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "再滑一次成品的字。",
                 "next": "s20-product-word"
               },
               {
                 "id": "s20-product-word",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑成品的字",
                 "word": {
                   "fromRecord": "product",
                   "map": {
-                    "egg-tart": "ta",
-                    "milk-custard": "nai"
+                    "ff416774-58ff-5e71-a187-3598d074625a": "bbd5f9d2-9a64-5fbf-8cbf-cf1b780b9162",
+                    "f96a97c3-50ea-5002-bbec-4e69efd5732a": "99ec5750-78be-5509-a491-8d144a390ef9"
                   }
                 },
                 "mode": "demo",
@@ -958,39 +958,39 @@
               {
                 "id": "s21-product-done",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "對！這就是{product}！",
                 "next": "s22-sauce",
-                "action": "happy"
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
               }
             ]
           },
           {
             "id": "sauce",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選醬",
             "segments": [
               {
                 "id": "s22-sauce",
                 "type": "choice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "再淋上醬，會更好吃。草莓醬，還是焦糖醬？",
                 "recordAs": "sauce",
                 "options": [
                   {
                     "id": "strawberry",
-                    "pictureId": "strawberry-sauce",
+                    "pictureId": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956",
                     "name": "草莓醬",
                     "next": "s23-sauce-word",
                     "zhuyin": "ㄇㄟˊ"
                   },
                   {
                     "id": "caramel",
-                    "pictureId": "caramel-sauce",
+                    "pictureId": "83c338a2-5269-5538-8cb7-89c43c268a79",
                     "name": "焦糖醬",
                     "next": "s23-sauce-word",
                     "zhuyin": "ㄊㄤˊ"
@@ -1000,13 +1000,13 @@
               {
                 "id": "s23-sauce-word",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑醬的字",
                 "word": {
                   "fromRecord": "sauce",
                   "map": {
-                    "strawberry": "mei",
-                    "caramel": "tang"
+                    "strawberry": "88176be9-4501-5247-82bb-ca32a2f9e419",
+                    "caramel": "785f97ad-3b25-5284-b816-38fa00d4e2cf"
                   }
                 },
                 "mode": "demo",
@@ -1025,11 +1025,11 @@
               {
                 "id": "s24-sauce-strawberry",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "草莓醬淋上去，變成粉紅色的了！",
                 "next": "s25-plate-intro",
                 "prop": {
-                  "id": "snack",
+                  "id": "ddec6c63-8922-5464-8dc6-10e8c6753e36",
                   "params": {
                     "kind": {
                       "fromRecord": "product"
@@ -1043,11 +1043,11 @@
               {
                 "id": "s24-sauce-caramel",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "焦糖醬淋上去，亮亮的，好香喔！",
                 "next": "s25-plate-intro",
                 "prop": {
-                  "id": "snack",
+                  "id": "ddec6c63-8922-5464-8dc6-10e8c6753e36",
                   "params": {
                     "kind": {
                       "fromRecord": "product"
@@ -1062,30 +1062,30 @@
           },
           {
             "id": "plating",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "擺盤",
             "segments": [
               {
                 "id": "s25-plate-intro",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "把點心擺到盤子中間，愛心放中間。",
                 "next": "s26-plate-word",
                 "prop": {
-                  "id": "plate"
+                  "id": "9e79c7f2-6793-5e55-9ebf-6d67641fda60"
                 }
               },
               {
                 "id": "s26-plate-word",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑：擺",
                 "word": {
-                  "wordId": "bai"
+                  "wordId": "f479adbd-9977-52c6-8529-644c83b8de48"
                 },
                 "mode": "demo",
                 "next": "s27-plate-done"
@@ -1093,17 +1093,17 @@
               {
                 "id": "s27-plate-done",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "擺好了！愛心在中間，是送給媽媽的愛心。",
                 "next": "s28-drink",
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "hearts"
+                    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84"
                   }
                 ],
                 "prop": {
-                  "id": "plated-snack",
+                  "id": "758e177a-d931-5e53-b82e-db39374073b0",
                   "params": {
                     "kind": {
                       "fromRecord": "product"
@@ -1118,30 +1118,30 @@
           },
           {
             "id": "drink",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選飲料",
             "segments": [
               {
                 "id": "s28-drink",
                 "type": "choice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "再配一杯飲料。麥茶，還是紅茶？",
                 "recordAs": "drink",
                 "options": [
                   {
                     "id": "barley",
-                    "pictureId": "barley-tea",
+                    "pictureId": "1aff3ffb-598c-5a88-9c12-4090d73d3961",
                     "name": "麥茶",
                     "next": "s29-drink-word",
                     "zhuyin": "ㄇㄞˋ"
                   },
                   {
                     "id": "black-tea",
-                    "pictureId": "black-tea",
+                    "pictureId": "52154593-3ef6-5aad-b9ef-8325d6afe37b",
                     "name": "紅茶",
                     "next": "s29-drink-word",
                     "zhuyin": "ㄏㄨㄥˊ"
@@ -1151,13 +1151,13 @@
               {
                 "id": "s29-drink-word",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "跟我滑飲料的字",
                 "word": {
                   "fromRecord": "drink",
                   "map": {
-                    "barley": "mai",
-                    "black-tea": "hong"
+                    "barley": "7b77e146-9bc6-52ad-be3b-5c4ecf9f09e8",
+                    "black-tea": "3f2e81b4-0bd6-5343-8a84-b77d7a4dcdd5"
                   }
                 },
                 "mode": "demo",
@@ -1166,39 +1166,39 @@
               {
                 "id": "s30-drink-recap",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "{drink}配點心，好好喝！",
                 "next": "s31-challenge-intro",
-                "action": "happy"
+                "action": "081c3597-5972-5909-af20-9119c067e7d1"
               }
             ]
           },
           {
             "id": "challenge",
-            "backgroundId": "kitchen",
-            "stageMode": "warm",
+            "backgroundId": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+            "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
             "characters": [
-              "rabbit"
+              "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "挑戰",
             "segments": [
               {
                 "id": "s31-challenge-intro",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "最後挑戰！這次不示範，自己滑滑看。",
                 "next": "s32-challenge-product"
               },
               {
                 "id": "s32-challenge-product",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "自己滑成品的字",
                 "word": {
                   "fromRecord": "product",
                   "map": {
-                    "egg-tart": "ta",
-                    "milk-custard": "nai"
+                    "ff416774-58ff-5e71-a187-3598d074625a": "bbd5f9d2-9a64-5fbf-8cbf-cf1b780b9162",
+                    "f96a97c3-50ea-5002-bbec-4e69efd5732a": "99ec5750-78be-5509-a491-8d144a390ef9"
                   }
                 },
                 "mode": "challenge",
@@ -1207,10 +1207,10 @@
               {
                 "id": "s33-challenge-ma",
                 "type": "practice",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "prompt": "自己滑：媽",
                 "word": {
-                  "wordId": "ma"
+                  "wordId": "7419183f-fe6c-57b2-82c3-4a1f5f7598d5"
                 },
                 "mode": "challenge",
                 "next": "s34-challenge-done"
@@ -1218,13 +1218,13 @@
               {
                 "id": "s34-challenge-done",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "你自己滑出來了，好厲害！",
                 "next": "s35-give",
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "confetti"
+                    "id": "fe0a43ba-4484-50df-b136-a190e04e3d7b"
                   }
                 ]
               }
@@ -1232,56 +1232,56 @@
           },
           {
             "id": "giving",
-            "backgroundId": "garden",
-            "stageMode": "garden",
+            "backgroundId": "87ae0b06-8689-5d6b-b211-d5602efa2452",
+            "stageMode": "791e3adf-d557-55be-92bf-77ec40481ee1",
             "characters": [
-              "rabbit",
-              "mother"
+              "695fc148-450a-5b82-8196-79acaf99b8b9",
+              "6efbda8e-f0f4-5871-ae13-2a842f4d35ab"
             ],
             "stepLabel": "送給媽媽",
             "segments": [
               {
                 "id": "s35-give",
                 "type": "line",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "媽媽，這是我做的點心，送給你！",
                 "next": "s36-mother",
                 "effects": [
                   {
-                    "id": "hearts"
+                    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84"
                   }
                 ]
               },
               {
                 "id": "s36-mother",
                 "type": "reaction",
-                "speaker": "mother",
+                "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
                 "text": "哇！你選了{method}，做出{product}，媽媽好喜歡！謝謝你！",
                 "next": "s37-happy",
-                "action": "eating"
+                "action": "32646584-1833-523f-8b4d-dc8fe367bf9d"
               },
               {
                 "id": "s37-happy",
                 "type": "reaction",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "媽媽喜歡，我好開心！",
                 "next": "s38-ending",
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "confetti"
+                    "id": "fe0a43ba-4484-50df-b136-a190e04e3d7b"
                   }
                 ]
               },
               {
                 "id": "s38-ending",
                 "type": "ending",
-                "speaker": "rabbit",
+                "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
                 "text": "做好了：{product}！想要{want}，選了{method}，變成{product}，加{sauce}，配{drink}。今天滑過好多字！",
-                "action": "happy",
+                "action": "081c3597-5972-5909-af20-9119c067e7d1",
                 "effects": [
                   {
-                    "id": "hearts"
+                    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84"
                   }
                 ]
               }

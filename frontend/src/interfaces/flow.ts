@@ -45,8 +45,8 @@
 
 import type { Ref } from "vue";
 
-/** Who is speaking or acting, by vocabulary id (e.g. "rabbit",
- *  "mother"). The assembling page maps ids to character components. */
+/** Who is speaking or acting, by UUID vocabulary id (characterIds
+ *  in vocabularyIds). The assembling page maps ids to components. */
 export type SpeakerId = string;
 
 /** A conditional jump: taken when every recorded choice in `when`
@@ -74,7 +74,7 @@ export interface RecordRef {
 export type PropParamValue = string | RecordRef;
 
 /** Centre-stage prop for a segment: vocabulary id plus parameters,
- *  e.g. `{ id: "snack", params: { kind: { fromRecord: "product" },
+ *  e.g. `{ id: propIds.snack, params: { kind: { fromRecord: "product" },
  *  sauce: { fromRecord: "sauce" } } }`. Components render the id;
  *  script data never carries drawing instructions. */
 export interface PropRef {
@@ -233,10 +233,10 @@ export type ScriptSegment =
  *  carry what changes. */
 export interface ScriptScene {
   id: string;
-  /** Background vocabulary id, e.g. "kitchen", "garden". */
+  /** Background UUID vocabulary id (backgroundIds: kitchen, garden). */
   backgroundId: string;
-  /** Stage mode vocabulary id (colour and persistent ambience),
-   *  e.g. "warm", "cool", "magic", "garden". */
+  /** Stage mode UUID vocabulary id (stageModeIds: warm, cool,
+   *  magic, garden; colour and persistent ambience). */
   stageMode: string;
   /** Characters present in this scene, by vocabulary id. */
   characters: SpeakerId[];

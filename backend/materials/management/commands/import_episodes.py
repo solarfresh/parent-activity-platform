@@ -40,7 +40,7 @@ class Command(BaseCommand):
                     if item.get("status", "published") not in Episode.Status.values:
                         raise CommandError(f"unknown episode status: {item.get('status')!r}")
                     upsert_episode(
-                        item["slug"], item["title"], item.get("status", "published"),
+                        item["id"], item["title"], item.get("status", "published"),
                         item["format_version"], item["script"],
                         item.get("location"))
         except ScriptValidationError as error:

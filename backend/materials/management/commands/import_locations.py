@@ -12,7 +12,7 @@ DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "locations.json"
 class Command(BaseCommand):
     help = (
         "Import town-map locations from locations.json (idempotent "
-        "upsert by slug). Separate from import_episodes and "
+        "upsert by UUID id). Separate from import_episodes and "
         "import_slice: locations are map structure, not episode "
         "scripts or slice materials."
     )
@@ -26,7 +26,7 @@ class Command(BaseCommand):
         with transaction.atomic():
             for item in locations:
                 Location.objects.update_or_create(
-                    slug=item["slug"],
+                    id=item["id"],
                     defaults={
                         "name": item["name"],
                         "world_id": item["world_id"],

@@ -1,19 +1,22 @@
 import type { Component } from "vue";
 
+import { backgroundIds } from "@/vocabularyIds";
+
 import GardenScene from "./GardenScene.vue";
 import KitchenScene from "./KitchenScene.vue";
 
 /**
  * Scene background registry (issue #56): the background vocabulary
  * as data, modelled on the propPictures registry. A script scene
- * references its background by stable id (`backgroundId`); this
+ * references its background by UUID id (`backgroundId`, vocabularyIds); this
  * object maps each id to its information (label) and to the
  * component that draws it. Drawings stay component templates — no
  * SVG strings, no v-html.
  *
  * Background identity and stage palette are separate vocabulary:
  * `backgroundId` decides what place the scene is (kitchen, garden),
- * `stageMode` decides the colour mood (warm, cool, magic, garden)
+ * `stageMode` decides the colour mood (warm, cool, magic, garden);
+ * both are UUID vocabulary ids bound to names in vocabularyIds
  * and is passed to the background component as its mode.
  *
  * The id list is enumerable (`sceneBackgroundIds`) for load-time
@@ -31,8 +34,8 @@ export interface SceneBackgroundEntry {
 }
 
 export const sceneBackgrounds = {
-  kitchen: { label: "廚房", component: KitchenScene },
-  garden: { label: "花園", component: GardenScene },
+  [backgroundIds.kitchen]: { label: "廚房", component: KitchenScene },
+  [backgroundIds.garden]: { label: "花園", component: GardenScene },
 } as const satisfies Record<string, SceneBackgroundEntry>;
 
 /** A background id that exists in the registry. Script data keeps
