@@ -41,7 +41,8 @@ class Command(BaseCommand):
                         raise CommandError(f"unknown episode status: {item.get('status')!r}")
                     upsert_episode(
                         item["slug"], item["title"], item.get("status", "published"),
-                        item["format_version"], item["script"])
+                        item["format_version"], item["script"],
+                        item.get("location"))
         except ScriptValidationError as error:
             raise CommandError(str(error)) from error
         self.stdout.write(self.style.SUCCESS(

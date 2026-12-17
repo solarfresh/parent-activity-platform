@@ -93,6 +93,10 @@ class Episode(models.Model):
 
     slug = models.SlugField(unique=True)
     title = models.CharField(max_length=128)
+    # Required with no default: a default would silently hide a missing
+    # location on a future episode instead of failing loudly (B2b).
+    location = models.ForeignKey(
+        "Location", on_delete=models.PROTECT, related_name="episodes")
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     revision = models.PositiveIntegerField(default=1)
     format_version = models.CharField(max_length=16)

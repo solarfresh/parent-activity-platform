@@ -387,6 +387,7 @@
     {
       "slug": "egg-tart-transformation",
       "title": "小兔子做點心給媽媽",
+      "location": "home",
       "status": "published",
       "format_version": "1",
       "script": {
