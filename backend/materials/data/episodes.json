@@ -735,14 +735,20 @@
                     "pictureId": "ff416774-58ff-5e71-a187-3598d074625a",
                     "name": "蛋塔",
                     "next": "s07-want-word",
-                    "zhuyin": "ㄊㄚˇ"
+                    "zhuyin": "ㄊㄚˇ",
+                    "unlockEventIds": [
+                      "d378a26b-722c-5dcc-a874-10199acb951c"
+                    ]
                   },
                   {
                     "id": "milk-custard",
                     "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
                     "name": "奶酪",
                     "next": "s07-want-word",
-                    "zhuyin": "ㄋㄞˇ"
+                    "zhuyin": "ㄋㄞˇ",
+                    "unlockEventIds": [
+                      "d378a26b-722c-5dcc-a874-10199acb951c"
+                    ]
                   }
                 ]
               },
@@ -828,14 +834,20 @@
                     "pictureId": "c9467bcd-7b78-56c6-8891-77c4a74ba006",
                     "name": "倒進塔皮烤",
                     "next": "s12-method-word",
-                    "zhuyin": "ㄎㄠˇ"
+                    "zhuyin": "ㄎㄠˇ",
+                    "unlockEventIds": [
+                      "12480378-1c4d-54e7-a37d-b594354411f6"
+                    ]
                   },
                   {
                     "id": "chill",
                     "pictureId": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",
                     "name": "倒進杯子冰",
                     "next": "s12-method-word",
-                    "zhuyin": "ㄅㄧㄥ"
+                    "zhuyin": "ㄅㄧㄥ",
+                    "unlockEventIds": [
+                      "12480378-1c4d-54e7-a37d-b594354411f6"
+                    ]
                   }
                 ]
               },
@@ -1157,14 +1169,20 @@
                     "pictureId": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956",
                     "name": "草莓醬",
                     "next": "s23-sauce-word",
-                    "zhuyin": "ㄇㄟˊ"
+                    "zhuyin": "ㄇㄟˊ",
+                    "unlockEventIds": [
+                      "fbae20fe-5872-51cf-a2bf-e5888e508ed1"
+                    ]
                   },
                   {
                     "id": "caramel",
                     "pictureId": "83c338a2-5269-5538-8cb7-89c43c268a79",
                     "name": "焦糖醬",
                     "next": "s23-sauce-word",
-                    "zhuyin": "ㄊㄤˊ"
+                    "zhuyin": "ㄊㄤˊ",
+                    "unlockEventIds": [
+                      "fbae20fe-5872-51cf-a2bf-e5888e508ed1"
+                    ]
                   }
                 ]
               },
@@ -1596,7 +1614,10 @@
                     "id": "wave",
                     "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
                     "name": "站在旁邊揮手等",
-                    "next": "p16-wave-rabbit"
+                    "next": "p16-wave-rabbit",
+                    "unlockEventIds": [
+                      "d1c8ec3d-508d-59bf-adb6-1d4ed37ead39"
+                    ]
                   },
                   {
                     "id": "shout",
@@ -1722,7 +1743,10 @@
                     "id": "ask",
                     "pictureId": "4e9aeea3-5d8e-5c0f-851c-5f7265dc10d7",
                     "name": "站在旁邊問：我可以一起玩嗎",
-                    "next": "p27-ask-rabbit"
+                    "next": "p27-ask-rabbit",
+                    "unlockEventIds": [
+                      "d1c8ec3d-508d-59bf-adb6-1d4ed37ead39"
+                    ]
                   },
                   {
                     "id": "away",
@@ -1971,7 +1995,10 @@
                     "id": "greet",
                     "pictureId": "d8df1dea-27f2-5ea7-a0e9-39b9125670ef",
                     "name": "學小熊打招呼，挪出位置",
-                    "next": "p52-greet-rabbit"
+                    "next": "p52-greet-rabbit",
+                    "unlockEventIds": [
+                      "8efcd78f-a677-5a84-96bc-daa4427d7e91"
+                    ]
                   },
                   {
                     "id": "hide",
@@ -2111,7 +2138,10 @@
                     "id": "sit",
                     "pictureId": "50b60e4f-89a9-57fe-8f49-05a9e5bee830",
                     "name": "停下來陪她坐",
-                    "next": "p64-sit-cat"
+                    "next": "p64-sit-cat",
+                    "unlockEventIds": [
+                      "388cd4b1-fefc-5ad3-8137-932a342a8123"
+                    ]
                   }
                 ]
               },

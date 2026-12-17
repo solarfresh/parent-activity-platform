@@ -22,6 +22,8 @@ The document shape is the player's ScriptData (frontend
   (fixed ``wordId`` and record-mapped values) -> word
 - derivation outcome ids (``map`` values) -> prop
 - scene ``eventIds`` -> story events (missing means no events)
+- choice option ``unlockEventIds`` -> story events the option unlocks
+  (missing means it unlocks nothing)
 
 Literal prop/effect parameter values are not validated: a parameter may
 hold a choice value (for example a sauce id) rather than a vocabulary id,
@@ -96,7 +98,8 @@ def validate_script_document(document, format_version, vocabulary_keys, event_id
 
     ``vocabulary_keys`` is the set of (kind, id) pairs that exist;
     ``event_ids`` is the set of story-event ids that exist (scene
-    ``eventIds``; a missing field means the scene holds no events).
+    ``eventIds`` and choice option ``unlockEventIds``; a missing field
+    means no events / unlocks nothing).
     Raises ScriptValidationError listing every problem found.
     """
     problems = []
@@ -157,6 +160,29 @@ def validate_script_document(document, format_version, vocabulary_keys, event_id
             if event_id not in known_events:
                 problems.append(
                     f"scene {scene.get('id')!r} references unknown event id: {event_id}")
+        for segment in scene.get("segments") or []:
+            if not isinstance(segment, dict):
+                continue
+            for option in segment.get("options") or []:
+                if not isinstance(option, dict):
+                    continue
+                unlocks = option.get("unlockEventIds")
+                if unlocks is None:
+                    continue
+                if not isinstance(unlocks, list) or not all(
+                        isinstance(event_id, str) and event_id
+                        for event_id in unlocks):
+                    problems.append(
+                        f"segment {segment.get('id')!r} option "
+                        f"{option.get('id')!r} unlockEventIds must be a "
+                        f"list of event ids")
+                    continue
+                for event_id in unlocks:
+                    if event_id not in known_events:
+                        problems.append(
+                            f"segment {segment.get('id')!r} option "
+                            f"{option.get('id')!r} unlocks unknown event "
+                            f"id: {event_id}")
 
     references = extract_references(document)
     for kind, item_id in sorted(references - set(vocabulary_keys)):
