@@ -20,14 +20,13 @@ code changes require rebuilding the images (`--build`).
 ```bash
 docker compose up --build
 # frontend: http://localhost:5173   backend: http://localhost:8000
-docker compose exec backend python manage.py import_episodes
 docker compose exec backend python manage.py create_api_key my-family
 ```
 
-On startup the backend container runs `migrate` then `import_slice`
-automatically; `import_episodes` (episode scripts and vocabulary) is run
-manually as above. Both imports are idempotent, so re-running them after an
-update is safe.
+On startup the backend container runs `migrate`, `import_slice`, then
+`import_episodes` (episode scripts and vocabulary) automatically, so the
+seed data is current after every start. Both imports are idempotent, so
+re-running them after an update is safe.
 
 Paste the printed key into the frontend "家庭 API key" field and load materials.
 The raw key is printed once; only its SHA-256 hash is stored.
@@ -40,13 +39,11 @@ Revoke with `docker compose exec backend python manage.py revoke_api_key my-fami
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 # frontend: http://localhost:5555   backend: http://localhost:8000
-docker compose -f docker-compose.yml -f docker-compose.dev.yml \
-  exec backend python manage.py import_episodes
 ```
 
-As in production, the backend container runs `migrate` then `import_slice`
-on startup; run `import_episodes` once (and again after seed changes) so
-the episode scripts are in the database for the player to load.
+As in production, the backend container runs `migrate`, `import_slice`, then
+`import_episodes` on startup, so the episode scripts are in the database for
+the player to load without a manual import step.
 
 The dev override mounts the source trees into the containers and runs the
 Vite dev server (HMR) plus Django `runserver` with `DJANGO_DEBUG=1`, so code
