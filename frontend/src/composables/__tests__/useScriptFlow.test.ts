@@ -6,7 +6,10 @@ import { describe, expect, it } from "vitest";
 
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
-import { useScriptFlow } from "@/composables/useScriptFlow";
+import {
+  useScriptFlow,
+  validateScript,
+} from "@/composables/useScriptFlow";
 import type {
   ResolvedProp,
   ScriptData,
@@ -441,6 +444,42 @@ describe("load-time validation", () => {
     const script = syntheticScript();
     script.scenes[0].backgroundId = "no-such-background";
     expect(load(script)).toThrow(/no-such-background/);
+  });
+
+  // App validates before mounting (candidate 3), so the exported
+  // validateScript is called directly, not only through the flow.
+  it("accepts the seed episode when called directly", () => {
+    expect(() =>
+      validateScript(episode, propPictureIds, sceneBackgroundIds),
+    ).not.toThrow();
+  });
+
+  it("rejects an unknown option pictureId when called directly", () => {
+    const script = syntheticScript();
+    const choice = script.scenes[0].segments[0];
+    if (choice.type === "choice") {
+      choice.options[0].pictureId = "no-such-picture";
+    }
+    expect(() =>
+      validateScript(script, propPictureIds, sceneBackgroundIds),
+    ).toThrow(/no-such-picture/);
+  });
+
+  it("lists every problem at once for the load-error screen", () => {
+    const script = syntheticScript();
+    script.scenes[0].backgroundId = "no-such-background";
+    const choice = script.scenes[0].segments[0];
+    if (choice.type === "choice") {
+      choice.options[0].pictureId = "no-such-picture";
+    }
+    let message = "";
+    try {
+      validateScript(script, propPictureIds, sceneBackgroundIds);
+    } catch (error) {
+      message = error instanceof Error ? error.message : "";
+    }
+    expect(message).toContain("no-such-background");
+    expect(message).toContain("no-such-picture");
   });
 
   it("rejects a duplicate segment id, naming it", () => {

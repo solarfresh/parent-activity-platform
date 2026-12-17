@@ -54,8 +54,11 @@ function jumpTargets(target: NextTarget): string[] {
  *  every problem listed, instead of silently playing blank. The
  *  backend import validation already guarantees DB vocabulary;
  *  this checks the frontend-renderable subset — the script word
- *  table and the propPictures registry ids the page passes in. */
-function validateScript(
+ *  table and the propPictures registry ids the page passes in.
+ *  Exported so App can validate before mounting the player and
+ *  show the load-error screen instead of a blank page (candidate
+ *  3); useScriptFlow still runs it as its own guard. */
+export function validateScript(
   script: ScriptData,
   knownPictureIds?: readonly string[],
   knownBackgroundIds?: readonly string[],

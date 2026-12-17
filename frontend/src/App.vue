@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onErrorCaptured, onMounted, ref } from "vue";
 
 import { getEpisodeScript } from "@/api/episodeApi";
+import { propPictureIds } from "@/components/molecules/props/propPictures";
+import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
+import { validateScript } from "@/composables/useScriptFlow";
 import type { ScriptData } from "@/interfaces/flow";
 import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 
@@ -17,12 +20,28 @@ const loadError = ref<string | null>(null);
 async function load() {
   loadError.value = null;
   try {
-    script.value = await getEpisodeScript("egg-tart-transformation");
+    const fetched = await getEpisodeScript("egg-tart-transformation");
+    // Validate before mounting (candidate 3): an invalid script
+    // (unknown picture/background/word id, bad jump, duplicate
+    // segment id) lands on the load-error screen with the full
+    // problem list instead of throwing inside the player setup
+    // and leaving a blank page.
+    validateScript(fetched, propPictureIds, sceneBackgroundIds);
+    script.value = fetched;
   } catch (error) {
     loadError.value =
       error instanceof Error ? error.message : "劇本載入失敗";
   }
 }
+
+// Fallback boundary: anything else thrown while the player mounts
+// or plays goes to the same load-error screen, never a blank page.
+onErrorCaptured((error) => {
+  loadError.value =
+    error instanceof Error ? error.message : "劇本載入失敗";
+  script.value = null;
+  return false;
+});
 
 onMounted(load);
 </script>
@@ -30,7 +49,7 @@ onMounted(load);
 <template>
   <InteractiveCartoon v-if="script" :script="script" />
   <div v-else-if="loadError" class="app-load-state">
-    <p>劇本載入失敗：{{ loadError }}</p>
+    <p class="app-load-error">劇本載入失敗：{{ loadError }}</p>
     <button type="button" @click="load">再試一次</button>
   </div>
   <div v-else class="app-load-state">
@@ -45,5 +64,11 @@ onMounted(load);
   gap: 12px;
   min-height: 100dvh;
   font-size: 20px;
+}
+
+/* The validation problem list is one problem per line; keep the
+   line breaks so a parent can screenshot and report it. */
+.app-load-error {
+  white-space: pre-line;
 }
 </style>
