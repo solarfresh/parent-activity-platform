@@ -28,8 +28,10 @@ On startup the backend container runs `migrate`, `import_slice`, then
 seed data is current after every start. Both imports are idempotent, so
 re-running them after an update is safe.
 
-Paste the printed key into the frontend "家庭 API key" field and load materials.
-The raw key is printed once; only its SHA-256 hash is stored.
+The printed key is for Muse / API access to the key-protected endpoints;
+the frontend needs no key — published episodes are public reading material
+and the player loads them directly. The raw key is printed once; only its
+SHA-256 hash is stored, and it must not ship in the browser.
 Revoke with `docker compose exec backend python manage.py revoke_api_key my-family`.
 
 ## Development
