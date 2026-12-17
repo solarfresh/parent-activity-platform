@@ -187,6 +187,65 @@ class EpisodeImportTests(TestCase):
         self.assertTrue(all("eventIds" not in scene
                             for scene in episode.script["scenes"]))
 
+    def test_seed_options_unlock_only_enacting_choices(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+        names = {str(event.id): event.name for event in Event.objects.all()}
+        unlocks = {}
+        for episode in Episode.objects.all():
+            for scene in episode.script["scenes"]:
+                for segment in scene["segments"]:
+                    for option in segment.get("options") or []:
+                        for event_id in option.get("unlockEventIds", []):
+                            unlocks.setdefault(episode.title, {})[
+                                (segment["id"], option["id"])] = names[event_id]
+        self.assertEqual(unlocks["小兔子做點心給媽媽"], {
+            ("s06-want", "egg-tart"): "選點心",
+            ("s06-want", "milk-custard"): "選點心",
+            ("s11-method", "bake"): "烤/冰變身",
+            ("s11-method", "chill"): "烤/冰變身",
+            ("s22-sauce", "strawberry"): "淋醬擺盤",
+            ("s22-sauce", "caramel"): "淋醬擺盤"})
+        self.assertEqual(unlocks["先看一看，再問一問"], {
+            ("p09-choice-watch", "wave"): "在公園交到小熊朋友",
+            ("p21-choice-join", "ask"): "在公園交到小熊朋友",
+            ("p45-choice-cat", "greet"): "在公園交到小貓朋友",
+            ("p58-choice-rest", "sit"): "陪累了的朋友休息"})
+
+    def test_unknown_unlock_event_id_rejected_not_written(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+        document = copy.deepcopy(seed_document())
+        unknown = str(uuid.uuid4())
+        for scene in document["scenes"]:
+            for segment in scene["segments"]:
+                for option in segment.get("options") or []:
+                    if "unlockEventIds" in option:
+                        option["unlockEventIds"] = [unknown]
+        with self.assertRaises(ScriptValidationError) as caught:
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+        self.assertIn(unknown, str(caught.exception))
+        self.assertEqual(Episode.objects.count(), 2)
+
+    def test_missing_unlock_event_ids_treated_as_unlocks_nothing(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+        document = copy.deepcopy(seed_document())
+        for scene in document["scenes"]:
+            for segment in scene["segments"]:
+                for option in segment.get("options") or []:
+                    option.pop("unlockEventIds", None)
+        episode = upsert_episode(str(uuid.uuid4()), "無解鎖集", "published", "1",
+                                 document, home_id())
+        self.assertTrue(all(
+            "unlockEventIds" not in option
+            for scene in episode.script["scenes"]
+            for segment in scene["segments"]
+            for option in segment.get("options") or []))
+
     def test_unknown_vocabulary_id_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")

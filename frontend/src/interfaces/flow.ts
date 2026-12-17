@@ -143,6 +143,9 @@ export interface ChoiceOptionSegmentData {
    *  cards): the word this choice leads to practising. Optional —
    *  choices without a word (outfits) show none. */
   zhuyin?: string;
+  /** Story events picking this option unlocks (B4c; missing means it
+   *  unlocks nothing). Only options that enact the event carry it. */
+  unlockEventIds?: string[];
   next: NextTarget;
 }
 
