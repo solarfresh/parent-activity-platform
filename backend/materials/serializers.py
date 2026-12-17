@@ -48,6 +48,15 @@ def episode_summary_dict(episode):
     }
 
 
+def location_dict(location):
+    return {
+        "id": str(location.id), "name": location.name,
+        "world_id": str(location.world_id),
+        "learning_goal": location.learning_goal,
+        "sort_order": location.sort_order,
+    }
+
+
 def vocabulary_dict(item):
     return {
         "kind": item.kind, "id": str(item.id), "name": item.name,

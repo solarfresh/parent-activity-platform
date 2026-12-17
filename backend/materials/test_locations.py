@@ -4,7 +4,9 @@ from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
+from .episodes import upsert_episode
 from .models import Location
+from .test_episodes import seed_document
 
 
 class LocationImportTests(TestCase):
@@ -45,3 +47,52 @@ class LocationImportTests(TestCase):
         call_command("import_locations")
         call_command("import_locations")
         self.assertEqual(Location.objects.count(), 2)
+
+
+class LocationApiTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+
+    def test_location_list_public_sorted_with_labels(self):
+        response = self.client.get("/api/v1/locations")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["count"], 2)
+        self.assertEqual([item["name"] for item in data["results"]],
+                         ["家", "公園"])
+        self.assertEqual([item["learning_goal"] for item in data["results"]],
+                         ["注音二拼", "社會參照"])
+        self.assertEqual([item["sort_order"] for item in data["results"]],
+                         sorted(item["sort_order"] for item in data["results"]))
+        for item in data["results"]:
+            uuid.UUID(item["id"])
+            uuid.UUID(item["world_id"])
+
+    def test_location_episodes_only_published(self):
+        home = Location.objects.get(name="家")
+        draft_id = str(uuid.uuid4())
+        upsert_episode(draft_id, "草稿集", "draft", "1", seed_document(),
+                       str(home.id))
+        data = self.client.get(f"/api/v1/locations/{home.id}/episodes").json()
+        titles = {item["title"] for item in data["results"]}
+        self.assertEqual(titles, {"小兔子做點心給媽媽"})
+        for item in data["results"]:
+            uuid.UUID(item["id"])
+            self.assertEqual(item["location_id"], str(home.id))
+
+        park = Location.objects.get(name="公園")
+        park_data = self.client.get(
+            f"/api/v1/locations/{park.id}/episodes").json()
+        self.assertEqual({item["title"] for item in park_data["results"]},
+                         {"先看一看，再問一問"})
+
+    def test_unknown_location_404(self):
+        self.assertEqual(
+            self.client.get(f"/api/v1/locations/{uuid.uuid4()}/episodes")
+            .status_code, 404)
+        self.assertEqual(
+            self.client.get("/api/v1/locations/nope/episodes").status_code,
+            404)

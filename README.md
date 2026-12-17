@@ -85,7 +85,8 @@ npm run dev   # http://localhost:5173, proxies /api to localhost:8000
 
 ## API (read-only)
 
-Published episodes are public reading material: the episode endpoints need
+Published episodes and town map places are public reading material: the
+episode and location endpoints need
 no key, and draft or in-review episodes are never exposed (404). Every
 other endpoint requires a family API key (`Authorization: Bearer <key>`),
 which stays for Muse access and future co-editing writes — it must not
@@ -95,6 +96,8 @@ ship in the browser.
 | --- | --- | --- |
 | `GET /api/v1/episodes` | public | published episode list (id, title, revision) |
 | `GET /api/v1/episodes/{id}` | public | published episode script document (player `ScriptData` shape) |
+| `GET /api/v1/locations` | public | town map places (id, name, learning goal, sort order) |
+| `GET /api/v1/locations/{id}/episodes` | public | published episodes at a place (id, title); unknown place 404 |
 | `GET /api/v1/vocabulary?kind=prop` | API key | published vocabulary, filter by kind (`word`/`prop`/`background`/`character`/`effect`/`action`/`stage_mode`) |
 | `GET /api/v1/stages?direction=R` | API key | stage list, filter by direction |
 | `GET /api/v1/stages/{id}` | API key | stage definition + observation indicators |

@@ -12,5 +12,7 @@ urlpatterns = [
     path("api/v1/services", views.service_list),
     path("api/v1/episodes", views.episode_list),
     path("api/v1/episodes/<uuid:id>", views.episode_script),
+    path("api/v1/locations", views.location_list),
+    path("api/v1/locations/<uuid:id>/episodes", views.location_episodes),
     path("api/v1/vocabulary", views.vocabulary_list),
 ]
