@@ -62,9 +62,10 @@ import {
  * events back into the flow. Layout positions all live here as CSS
  * proportions; anchors register actual elements for flights.
  *
- * Decisions (2026-12-15): page lives in pages/, eats script data,
- * App.vue plays the egg-tart episode directly for visual/voice
- * verification until the amusement-park entry (T15) replaces it.
+ * Decisions: page lives in pages/ and eats script data; since F3
+ * App.vue loads the episode the child picked on the Strawberry
+ * Town map and hands it here, and the ending panel reports
+ * back-to-map / replay to App (D10).
  * Visual problems are listed after the user's local run and fixed
  * per domain, not patched over here.
  *
@@ -84,7 +85,14 @@ import {
  * validation can reject unknown picture and background ids.
  */
 const props = defineProps<{ script: ScriptData }>();
-const emit = defineEmits<{ finished: [records: ChoiceRecord] }>();
+const emit = defineEmits<{
+  finished: [records: ChoiceRecord];
+  /** Ending panel (F3, D10): parent returns to the town map. */
+  backToMap: [];
+  /** Ending panel (F3, D10 option A): App reloads the script and
+   *  remounts the player instead of resetting flow state here. */
+  replay: [];
+}>();
 
 const speech = useSpeech();
 const started = ref(false);
@@ -447,12 +455,20 @@ onBeforeUnmount(() => {
 
         <div v-else-if="ended" class="pos-panel">
           <p class="panel-title">🎉 播完了</p>
-          <PictureButton
-            picture="🔁"
-            name="再播一次"
-            audience="parent"
-            @press="restart"
-          />
+          <div class="panel-actions">
+            <PictureButton
+              picture="🗺️"
+              name="回地圖"
+              audience="parent"
+              @press="emit('backToMap')"
+            />
+            <PictureButton
+              picture="🔁"
+              name="再播一次"
+              audience="parent"
+              @press="emit('replay')"
+            />
+          </div>
         </div>
       </template>
     </CartoonStage>
@@ -644,6 +660,10 @@ onBeforeUnmount(() => {
   border-radius: 20px;
   background: rgba(255, 253, 247, 0.92);
   box-shadow: 0 8px 32px rgba(60, 48, 24, 0.25);
+}
+.panel-actions {
+  display: flex;
+  gap: 12px;
 }
 .panel-title {
   margin: 0;
