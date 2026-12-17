@@ -8,7 +8,7 @@ from django.test import TestCase
 
 from .auth import create_api_key
 from .episodes import upsert_episode
-from .models import Episode, EpisodeVocabularyReference, Location, VocabularyItem
+from .models import Episode, EpisodeVocabularyReference, Event, Location, VocabularyItem
 from .script_validation import ScriptValidationError, extract_references
 
 SEED_PATH = Path(__file__).parent / "data" / "episodes.json"
@@ -26,6 +26,7 @@ def seed_document():
 class EpisodeImportTests(TestCase):
     def test_import_success_and_reference_index(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         episode = Episode.objects.get(title="小兔子做點心給媽媽")
         self.assertEqual(episode.status, Episode.Status.PUBLISHED)
@@ -48,6 +49,7 @@ class EpisodeImportTests(TestCase):
 
     def test_park_episode_imported_at_park_with_six_scenes(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         episode = Episode.objects.get(title="先看一看，再問一問")
         self.assertEqual(episode.location.name, "公園")
@@ -71,8 +73,10 @@ class EpisodeImportTests(TestCase):
 
     def test_reimport_unchanged_keeps_revision(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         episode = Episode.objects.get(title="小兔子做點心給媽媽")
         self.assertEqual(episode.revision, 1)
@@ -138,8 +142,54 @@ class EpisodeImportTests(TestCase):
         self.assertIn("{sauce}", by_id["s38-ending"]["text"])
         self.assertIn("{drink}", by_id["s38-ending"]["text"])
 
+    def test_seed_scenes_reference_known_events(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+        names = {str(event.id): event.name for event in Event.objects.all()}
+        tagged = {}
+        for episode in Episode.objects.all():
+            for scene in episode.script["scenes"]:
+                for event_id in scene.get("eventIds", []):
+                    tagged.setdefault(episode.title, {})[scene["id"]] = names[event_id]
+        self.assertEqual(tagged["小兔子做點心給媽媽"], {
+            "choosing-snack": "選點心", "stirring": "攪拌",
+            "choosing-method": "烤/冰變身", "baking": "烤/冰變身",
+            "chilling": "烤/冰變身", "guessing": "烤/冰變身",
+            "reveal": "烤/冰變身", "sauce": "淋醬擺盤", "plating": "淋醬擺盤"})
+        self.assertEqual(tagged["先看一看，再問一問"], {
+            "beside-ball": "在公園交到小熊朋友",
+            "want-to-join": "在公園交到小熊朋友",
+            "cat-joins": "在公園交到小貓朋友",
+            "signal-changes": "陪累了的朋友休息"})
+
+    def test_unknown_event_id_rejected_not_written(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+        document = copy.deepcopy(seed_document())
+        unknown = str(uuid.uuid4())
+        document["scenes"][1]["eventIds"] = [unknown]
+        with self.assertRaises(ScriptValidationError) as caught:
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+        self.assertIn(unknown, str(caught.exception))
+        self.assertEqual(Episode.objects.count(), 2)
+
+    def test_missing_event_ids_treated_as_no_events(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_episodes")
+        document = copy.deepcopy(seed_document())
+        for scene in document["scenes"]:
+            scene.pop("eventIds", None)
+        episode = upsert_episode(str(uuid.uuid4()), "無事件集", "published", "1",
+                                 document, home_id())
+        self.assertTrue(all("eventIds" not in scene
+                            for scene in episode.script["scenes"]))
+
     def test_unknown_vocabulary_id_rejected_not_written(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][0]["options"][0]["pictureId"] = "no-such-prop"
@@ -150,6 +200,7 @@ class EpisodeImportTests(TestCase):
 
     def test_invalid_jump_rejected_not_written(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][1]["next"] = "s99"
@@ -160,6 +211,7 @@ class EpisodeImportTests(TestCase):
 
     def test_unknown_start_rejected(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         document = copy.deepcopy(seed_document())
         document["start"] = "nowhere"
@@ -169,6 +221,7 @@ class EpisodeImportTests(TestCase):
 
     def test_unsupported_format_version_rejected_not_written(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         with self.assertRaises(ScriptValidationError) as caught:
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "99", seed_document(), home_id())
@@ -177,6 +230,7 @@ class EpisodeImportTests(TestCase):
 
     def test_unknown_location_rejected_not_written(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         with self.assertRaises(ScriptValidationError) as caught:
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
@@ -186,6 +240,7 @@ class EpisodeImportTests(TestCase):
 
     def test_missing_location_rejected_not_written(self):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         with self.assertRaises(ScriptValidationError) as caught:
             upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
@@ -203,6 +258,7 @@ class EpisodeApiTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("import_locations")
+        call_command("import_events")
         call_command("import_episodes")
         cls.raw_key = create_api_key("test-family")
 

@@ -21,6 +21,7 @@ The document shape is the player's ScriptData (frontend
 - word-table entry ``pictureId`` -> prop; practice word references
   (fixed ``wordId`` and record-mapped values) -> word
 - derivation outcome ids (``map`` values) -> prop
+- scene ``eventIds`` -> story events (missing means no events)
 
 Literal prop/effect parameter values are not validated: a parameter may
 hold a choice value (for example a sauce id) rather than a vocabulary id,
@@ -90,10 +91,12 @@ def extract_references(document):
     return references
 
 
-def validate_script_document(document, format_version, vocabulary_keys):
+def validate_script_document(document, format_version, vocabulary_keys, event_ids=None):
     """Validate one script document; return its reference set.
 
-    ``vocabulary_keys`` is the set of (kind, id) pairs that exist.
+    ``vocabulary_keys`` is the set of (kind, id) pairs that exist;
+    ``event_ids`` is the set of story-event ids that exist (scene
+    ``eventIds``; a missing field means the scene holds no events).
     Raises ScriptValidationError listing every problem found.
     """
     problems = []
@@ -136,6 +139,24 @@ def validate_script_document(document, format_version, vocabulary_keys):
     for segment_id, target in jumps:
         if target not in seen:
             problems.append(f"segment {segment_id} jumps to unknown segment: {target!r}")
+
+    known_events = set(event_ids or ())
+    for scene in document.get("scenes") or []:
+        if not isinstance(scene, dict):
+            continue
+        scene_events = scene.get("eventIds")
+        if scene_events is None:
+            continue
+        if not isinstance(scene_events, list) or not all(
+                isinstance(event_id, str) and event_id
+                for event_id in scene_events):
+            problems.append(
+                f"scene {scene.get('id')!r} eventIds must be a list of event ids")
+            continue
+        for event_id in scene_events:
+            if event_id not in known_events:
+                problems.append(
+                    f"scene {scene.get('id')!r} references unknown event id: {event_id}")
 
     references = extract_references(document)
     for kind, item_id in sorted(references - set(vocabulary_keys)):
