@@ -11,8 +11,8 @@ revision mismatch instead of silently overwriting it.
 
 from django.db import transaction
 
-from .models import Episode, EpisodeVocabularyReference, VocabularyItem
-from .script_validation import validate_script_document
+from .models import Episode, EpisodeVocabularyReference, Location, VocabularyItem
+from .script_validation import ScriptValidationError, validate_script_document
 
 
 def upsert_vocabulary(kind, vocab_id, name, status, data=None):
@@ -22,24 +22,33 @@ def upsert_vocabulary(kind, vocab_id, name, status, data=None):
     return item
 
 
-def upsert_episode(slug, title, status, format_version, document):
+def upsert_episode(slug, title, status, format_version, document, location_slug):
     """Validate and store one episode; return the Episode row.
 
     Raises ScriptValidationError before writing anything when the
     document references unknown vocabulary, jumps to an unknown segment,
-    or carries an unsupported format version.
+    or carries an unsupported format version, and when ``location_slug``
+    is missing or names no known town-map location.
     """
+    if not location_slug:
+        raise ScriptValidationError(f"episode {slug!r} is missing its location")
+    location = Location.objects.filter(slug=location_slug).first()
+    if location is None:
+        raise ScriptValidationError(
+            f"episode {slug!r} references unknown location {location_slug!r}")
     vocabulary = {(item.kind, item.vocab_id): item for item in VocabularyItem.objects.all()}
     references = validate_script_document(document, format_version, set(vocabulary))
     with transaction.atomic():
         episode = Episode.objects.filter(slug=slug).first()
         if episode is None:
             episode = Episode.objects.create(
-                slug=slug, title=title, status=status,
+                slug=slug, title=title, location=location, status=status,
                 format_version=format_version, script=document)
-        elif (episode.title, episode.status, episode.format_version, episode.script) != (
-                title, status, format_version, document):
+        elif (episode.title, episode.location_id, episode.status,
+              episode.format_version, episode.script) != (
+                title, location.id, status, format_version, document):
             episode.title = title
+            episode.location = location
             episode.status = status
             episode.format_version = format_version
             episode.script = document
