@@ -21,6 +21,7 @@ import {
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
+import { effectIds as effectVocabularyIds } from "@/vocabularyIds";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
 import type { ChoiceRecord, ScriptData } from "@/interfaces/flow";
@@ -208,7 +209,7 @@ const centrePropKey = computed(() =>
 );
 const centrePropClass = computed(() => ({
   "is-dome": centreProp.value?.id === "dome",
-  "is-reveal": flow.effects.value.some((effect) => effect.id === "slogan"),
+  "is-reveal": flow.effects.value.some((effect) => effect.id === effectVocabularyIds.slogan),
 }));
 const rabbit = computed(() =>
   rabbitAction(segment.value, speech.speaking.value),

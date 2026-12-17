@@ -2,6 +2,7 @@
 import { computed } from "vue";
 
 import type { ResolvedEffect } from "@/interfaces/flow";
+import { effectIds } from "@/vocabularyIds";
 
 /**
  * Effect layer (R5): renders the current segment's effect list
@@ -11,8 +12,9 @@ import type { ResolvedEffect } from "@/interfaces/flow";
  * not invent their own effects, so a later episode reuses the
  * same vocabulary by writing the same ids.
  *
- * Known ids: `slogan` (big text from `params.text`, the reveal
- * chant), `hearts`, `confetti`, `snow`, `heat`. Particles are
+ * Known ids (UUIDs bound to names in vocabularyIds): slogan
+ * (big text from `params.text`, the reveal chant), hearts,
+ * confetti, snow, heat. Particles are
  * deterministic (position/delay derived from the index) so the
  * layer renders identically on replay and in tests. Unknown ids
  * render nothing visible but stay on the DOM as data attributes,
@@ -27,7 +29,7 @@ const props = defineProps<{
 }>();
 
 const slogan = computed(
-  () => props.effects.find((effect) => effect.id === "slogan")?.params.text,
+  () => props.effects.find((effect) => effect.id === effectIds.slogan)?.params.text,
 );
 const has = (id: string) => props.effects.some((effect) => effect.id === id);
 
@@ -43,7 +45,7 @@ function spread(count: number, make: (i: number) => Particle): Particle[] {
 }
 
 const hearts = computed(() =>
-  has("hearts")
+  has(effectIds.hearts)
     ? spread(14, (i) => ({
         glyph: "♥",
         style: {
@@ -57,7 +59,7 @@ const hearts = computed(() =>
 );
 
 const confetti = computed(() =>
-  has("confetti")
+  has(effectIds.confetti)
     ? spread(28, (i) => ({
         style: {
           left: `${3 + ((i * 29) % 94)}%`,
@@ -72,7 +74,7 @@ const confetti = computed(() =>
 );
 
 const snow = computed(() =>
-  has("snow")
+  has(effectIds.snow)
     ? spread(30, (i) => ({
         glyph: "❄",
         style: {
@@ -86,7 +88,7 @@ const snow = computed(() =>
 );
 
 const heat = computed(() =>
-  has("heat")
+  has(effectIds.heat)
     ? spread(9, (i) => ({
         glyph: "〰",
         style: {

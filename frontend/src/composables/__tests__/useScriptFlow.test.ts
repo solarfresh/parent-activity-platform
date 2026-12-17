@@ -7,6 +7,12 @@ import { describe, expect, it } from "vitest";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import {
+  backgroundIds as backgroundVocabularyIds,
+  characterIds,
+  propIds,
+  stageModeIds,
+} from "@/vocabularyIds";
+import {
   useScriptFlow,
   validateScript,
 } from "@/composables/useScriptFlow";
@@ -176,8 +182,9 @@ function play(
 
 const wantWord = { "egg-tart": "塔", "milk-custard": "奶" } as const;
 const methodWord = { bake: "烤", chill: "冰" } as const;
-const productOf = { bake: "egg-tart", chill: "milk-custard" } as const;
-const productWord = { "egg-tart": "塔", "milk-custard": "奶" } as const;
+const productOf = { bake: propIds.eggTart, chill: propIds.milkCustard } as const;
+const guessOf = { bake: "egg-tart", chill: "milk-custard" } as const;
+const productWord = { [propIds.eggTart]: "塔", [propIds.milkCustard]: "奶" } as const;
 
 describe("seed episode playthroughs", () => {
   // Sauce, drink, and outfit vary across the four paths so both
@@ -228,7 +235,7 @@ describe("seed episode playthroughs", () => {
         appearance: path.appearance,
         want: path.want,
         method: path.method,
-        guess: product,
+        guess: guessOf[path.method],
         sauce: path.sauce,
         drink: path.drink,
       });
@@ -270,18 +277,20 @@ describe("seed episode playthroughs", () => {
 
       // Backgrounds: the cooking scenes are the kitchen and the
       // ending scene is the garden (issue #56), on every path.
-      expect(run.backgroundIds).toEqual(new Set(["kitchen", "garden"]));
+      expect(run.backgroundIds).toEqual(
+        new Set([backgroundVocabularyIds.kitchen, backgroundVocabularyIds.garden]),
+      );
 
       // Centre prop: the mixing bowl appears for stirring and is
       // inherited by the next segment, which names no prop.
-      expect(run.propBySegment.get("s09-stir")?.id).toBe("mixing-bowl");
+      expect(run.propBySegment.get("s09-stir")?.id).toBe(propIds.mixingBowl);
       expect(run.propBySegment.get("s10-stir-done")?.id).toBe(
-        "mixing-bowl",
+        propIds.mixingBowl,
       );
       // The reveal shows the finished snack, kind from the derived
       // product record.
       expect(run.propBySegment.get("s16-slogan")).toEqual({
-        id: "snack",
+        id: propIds.snack,
         params: { kind: product },
       });
 
@@ -289,7 +298,7 @@ describe("seed episode playthroughs", () => {
       // raw {key} survives into parent-facing text.
       const ending = run.bubbleBySegment.get("s38-ending") ?? "";
       expect(ending).not.toContain("{");
-      expect(ending).toContain(product === "egg-tart" ? "蛋塔" : "奶酪");
+      expect(ending).toContain(product === propIds.eggTart ? "蛋塔" : "奶酪");
       const explain =
         run.bubbleBySegment.get("s18-explain-match") ??
         run.bubbleBySegment.get("s18-explain-transform") ??
@@ -331,27 +340,27 @@ function syntheticScript(): ScriptData {
     scenes: [
       {
         id: "only",
-        backgroundId: "kitchen",
-        stageMode: "warm",
-        characters: ["rabbit"],
+        backgroundId: backgroundVocabularyIds.kitchen,
+        stageMode: stageModeIds.warm,
+        characters: [characterIds.rabbit],
         segments: [
           {
             id: "a-choose",
             type: "choice",
-            speaker: "rabbit",
+            speaker: characterIds.rabbit,
             prompt: "選做法",
             recordAs: "method",
-            prop: { id: "mixing-bowl" },
+            prop: { id: propIds.mixingBowl },
             options: [
               {
                 id: "bake",
-                pictureId: "oven",
+                pictureId: propIds.oven,
                 name: "烤",
                 next: "b-inherit",
               },
               {
                 id: "chill",
-                pictureId: "refrigerator",
+                pictureId: propIds.refrigerator,
                 name: "冰",
                 next: "b-inherit",
               },
@@ -361,7 +370,7 @@ function syntheticScript(): ScriptData {
             // No prop named: inherits the mixing bowl.
             id: "b-inherit",
             type: "line",
-            speaker: "rabbit",
+            speaker: characterIds.rabbit,
             text: "變成{product}，{served}！",
             next: "c-clear",
           },
@@ -369,7 +378,7 @@ function syntheticScript(): ScriptData {
             // prop: null clears the centre stage.
             id: "c-clear",
             type: "line",
-            speaker: "rabbit",
+            speaker: characterIds.rabbit,
             text: "收起來了。",
             prop: null,
             next: "d-end",
@@ -377,7 +386,7 @@ function syntheticScript(): ScriptData {
           {
             id: "d-end",
             type: "ending",
-            speaker: "rabbit",
+            speaker: characterIds.rabbit,
             text: "結束。",
           },
         ],
@@ -398,8 +407,8 @@ describe("resolution rules", () => {
 
   it("inherits the centre prop when a segment names none, clears on null", () => {
     const run = play(syntheticScript(), { method: "chill" });
-    expect(run.propBySegment.get("a-choose")?.id).toBe("mixing-bowl");
-    expect(run.propBySegment.get("b-inherit")?.id).toBe("mixing-bowl");
+    expect(run.propBySegment.get("a-choose")?.id).toBe(propIds.mixingBowl);
+    expect(run.propBySegment.get("b-inherit")?.id).toBe(propIds.mixingBowl);
     expect(run.propBySegment.get("c-clear")).toBeNull();
     expect(run.propBySegment.get("d-end")).toBeNull();
   });
@@ -415,7 +424,7 @@ describe("load-time validation", () => {
     script.scenes[0].segments.splice(1, 0, {
       id: "x-practice",
       type: "practice",
-      speaker: "rabbit",
+      speaker: characterIds.rabbit,
       prompt: "滑",
       word: { wordId: "no-such-word" },
       mode: "demo",
@@ -487,7 +496,7 @@ describe("load-time validation", () => {
     script.scenes[0].segments.push({
       id: "b-inherit",
       type: "line",
-      speaker: "rabbit",
+      speaker: characterIds.rabbit,
       text: "重複。",
       next: "d-end",
     });
