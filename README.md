@@ -25,7 +25,8 @@ docker compose exec backend python manage.py create_api_key my-family
 
 On startup the backend container runs `migrate`, `import_slice`,
 `import_locations` (town-map locations), `import_events`
-(story events), then `import_episodes` (episode scripts and vocabulary) automatically, so the seed data is current after
+(story events), then `import_episodes` (episode scripts and
+vocabulary) automatically, so the seed data is current after
 every start. All imports are idempotent, so
 re-running them after an update is safe.
 
