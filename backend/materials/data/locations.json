@@ -1,0 +1,18 @@
+{
+  "locations": [
+    {
+      "slug": "home",
+      "name": "家",
+      "world_id": "strawberry-town",
+      "learning_goal": "注音二拼",
+      "sort_order": 1
+    },
+    {
+      "slug": "park",
+      "name": "公園",
+      "world_id": "strawberry-town",
+      "learning_goal": "社會參照",
+      "sort_order": 2
+    }
+  ]
+}

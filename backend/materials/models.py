@@ -163,3 +163,23 @@ class EpisodeVocabularyReference(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["episode", "vocabulary"], name="unique_episode_vocabulary_ref"),
         ]
+
+
+class Location(models.Model):
+    """One place on the town map (Strawberry Town, world_id
+    ``strawberry-town``): home, park, later school/forest/shops.
+
+    Zones on the map are living places, not learning-goal categories;
+    ``learning_goal`` is the small label shown to parents. Episodes will
+    reference a location by slug (B2); artwork stays a frontend registry
+    concern, so no picture/coordinate fields here yet.
+    """
+
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=128)
+    world_id = models.CharField(max_length=64)
+    learning_goal = models.CharField(max_length=128)
+    sort_order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ["sort_order", "slug"]
