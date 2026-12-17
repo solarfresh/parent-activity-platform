@@ -24,8 +24,9 @@ docker compose exec backend python manage.py create_api_key my-family
 ```
 
 On startup the backend container runs `migrate`, `import_slice`,
-`import_locations` (town-map locations), then `import_episodes` (episode
-scripts and vocabulary) automatically, so the seed data is current after
+`import_locations` (town-map locations), `import_events`
+(story events), then `import_episodes` (episode scripts and
+vocabulary) automatically, so the seed data is current after
 every start. All imports are idempotent, so
 re-running them after an update is safe.
 
@@ -43,7 +44,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 ```
 
 As in production, the backend container runs `migrate`, `import_slice`,
-`import_locations`, then `import_episodes` on startup, so the episode
+`import_locations`, `import_events`, then `import_episodes` on startup, so the episode
 scripts are in the database for
 the player to load without a manual import step.
 
@@ -68,6 +69,7 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py import_slice
 python manage.py import_locations
+python manage.py import_events
 python manage.py import_episodes
 python manage.py create_api_key my-family
 python manage.py runserver
