@@ -1,7 +1,10 @@
+import uuid
+
 from django.db import models
 
 
 class Stage(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     code = models.CharField(max_length=8, unique=True)
     direction = models.CharField(max_length=8)
     direction_name = models.CharField(max_length=64)
@@ -20,6 +23,7 @@ class Stage(models.Model):
 
 
 class Activity(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
     category = models.CharField(max_length=128)
@@ -34,10 +38,11 @@ class Activity(models.Model):
     version = models.CharField(max_length=32)
 
     class Meta:
-        ordering = ["id"]
+        ordering = ["name"]
 
 
 class Combo(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
     scenario = models.CharField(max_length=128)
@@ -51,10 +56,11 @@ class Combo(models.Model):
     version = models.CharField(max_length=32)
 
     class Meta:
-        ordering = ["id"]
+        ordering = ["name"]
 
 
 class Service(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
     activity_slugs = models.JSONField(default=list)
@@ -63,10 +69,11 @@ class Service(models.Model):
     version = models.CharField(max_length=32)
 
     class Meta:
-        ordering = ["id"]
+        ordering = ["name"]
 
 
 class ApiKey(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=128)
     key_hash = models.CharField(max_length=64, unique=True)
     is_active = models.BooleanField(default=True)
@@ -91,6 +98,7 @@ class Episode(models.Model):
         IN_REVIEW = "in_review", "待審核"
         PUBLISHED = "published", "已發布"
 
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(unique=True)
     title = models.CharField(max_length=128)
     # Required with no default: a default would silently hide a missing
@@ -105,7 +113,7 @@ class Episode(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["id"]
+        ordering = ["title"]
 
 
 class VocabularyItem(models.Model):
@@ -134,6 +142,7 @@ class VocabularyItem(models.Model):
         IN_REVIEW = "in_review", "待審核"
         PUBLISHED = "published", "已發布"
 
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     kind = models.CharField(max_length=16, choices=Kind.choices)
     vocab_id = models.CharField(max_length=64)
     name = models.CharField(max_length=128)
@@ -158,6 +167,7 @@ class EpisodeVocabularyReference(models.Model):
     without scanning every document.
     """
 
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     episode = models.ForeignKey(Episode, on_delete=models.CASCADE, related_name="vocabulary_references")
     vocabulary = models.ForeignKey(
         VocabularyItem, on_delete=models.CASCADE, related_name="episode_references")
@@ -179,6 +189,7 @@ class Location(models.Model):
     concern, so no picture/coordinate fields here yet.
     """
 
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
     world_id = models.CharField(max_length=64)
