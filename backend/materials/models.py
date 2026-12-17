@@ -189,3 +189,24 @@ class Location(models.Model):
 
     class Meta:
         ordering = ["sort_order", "name"]
+
+
+class Event(models.Model):
+    """One story event in the town world (Strawberry Town).
+
+    A scene can hold several events; script continuity is triggered by
+    whether an event has been unlocked, not by which option was picked
+    (choices can be re-asked/replayed, so the option itself is not a
+    stable record). Only event-id associations are recorded, with no
+    personal information. ``world_id`` is the town's UUID, required
+    with no default so a missing world fails loudly instead of being
+    silently filled in.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=128)
+    world_id = models.UUIDField()
+    sort_order = models.IntegerField(default=0)
+
+    class Meta:
+        ordering = ["sort_order", "name"]
