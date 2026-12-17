@@ -242,6 +242,8 @@ export interface ScriptScene {
   characters: SpeakerId[];
   /** Parent-facing progress step label for this scene. */
   stepLabel?: string;
+  /** Story events this scene holds; missing means none. */
+  eventIds?: string[];
   segments: ScriptSegment[];
 }
 

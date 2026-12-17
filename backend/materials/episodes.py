@@ -12,7 +12,7 @@ revision mismatch instead of silently overwriting it.
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
-from .models import Episode, EpisodeVocabularyReference, Location, VocabularyItem
+from .models import Episode, EpisodeVocabularyReference, Event, Location, VocabularyItem
 from .script_validation import ScriptValidationError, validate_script_document
 
 
@@ -28,7 +28,8 @@ def upsert_episode(episode_id, title, status, format_version, document, location
     """Validate and store one episode; return the Episode row.
 
     Raises ScriptValidationError before writing anything when the
-    document references unknown vocabulary, jumps to an unknown segment,
+    document references unknown vocabulary or story events, jumps to an
+    unknown segment,
     or carries an unsupported format version, and when ``location_id``
     is missing or names no known town-map location. Ids are UUIDs;
     a malformed id is reported the same way, never defaulted.
@@ -44,7 +45,9 @@ def upsert_episode(episode_id, title, status, format_version, document, location
             f"episode {episode_id!r} references unknown location {location_id!r}")
     vocabulary = {(item.kind, str(item.id)): item
                   for item in VocabularyItem.objects.all()}
-    references = validate_script_document(document, format_version, set(vocabulary))
+    references = validate_script_document(
+        document, format_version, set(vocabulary),
+        {str(event_id) for event_id in Event.objects.values_list("id", flat=True)})
     with transaction.atomic():
         episode = Episode.objects.filter(id=episode_id).first()
         if episode is None:

@@ -719,6 +719,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選點心",
+            "eventIds": [
+              "d378a26b-722c-5dcc-a874-10199acb951c"
+            ],
             "segments": [
               {
                 "id": "s06-want",
@@ -776,6 +779,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "攪拌",
+            "eventIds": [
+              "c286cffc-e64c-5d8c-94e0-0d6051ac9761"
+            ],
             "segments": [
               {
                 "id": "s09-stir",
@@ -806,6 +812,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選做法",
+            "eventIds": [
+              "12480378-1c4d-54e7-a37d-b594354411f6"
+            ],
             "segments": [
               {
                 "id": "s11-method",
@@ -865,6 +874,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選做法",
+            "eventIds": [
+              "12480378-1c4d-54e7-a37d-b594354411f6"
+            ],
             "segments": [
               {
                 "id": "s13-bake",
@@ -891,6 +903,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選做法",
+            "eventIds": [
+              "12480378-1c4d-54e7-a37d-b594354411f6"
+            ],
             "segments": [
               {
                 "id": "s13-chill",
@@ -917,6 +932,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "猜一猜",
+            "eventIds": [
+              "12480378-1c4d-54e7-a37d-b594354411f6"
+            ],
             "segments": [
               {
                 "id": "s14-guess",
@@ -961,6 +979,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "變身",
+            "eventIds": [
+              "12480378-1c4d-54e7-a37d-b594354411f6"
+            ],
             "segments": [
               {
                 "id": "s16-slogan",
@@ -1120,6 +1141,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "選醬",
+            "eventIds": [
+              "fbae20fe-5872-51cf-a2bf-e5888e508ed1"
+            ],
             "segments": [
               {
                 "id": "s22-sauce",
@@ -1215,6 +1239,9 @@
               "695fc148-450a-5b82-8196-79acaf99b8b9"
             ],
             "stepLabel": "擺盤",
+            "eventIds": [
+              "fbae20fe-5872-51cf-a2bf-e5888e508ed1"
+            ],
             "segments": [
               {
                 "id": "s25-plate-intro",
@@ -1524,6 +1551,9 @@
               "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9"
             ],
             "stepLabel": "丟球旁邊",
+            "eventIds": [
+              "d1c8ec3d-508d-59bf-adb6-1d4ed37ead39"
+            ],
             "segments": [
               {
                 "id": "p06-bear-wall",
@@ -1657,6 +1687,9 @@
               "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9"
             ],
             "stepLabel": "想加入",
+            "eventIds": [
+              "d1c8ec3d-508d-59bf-adb6-1d4ed37ead39"
+            ],
             "segments": [
               {
                 "id": "p19-mom-soft",
@@ -1902,6 +1935,9 @@
               "32123945-e527-5ff6-b5aa-a470087a3885"
             ],
             "stepLabel": "小貓加入",
+            "eventIds": [
+              "8efcd78f-a677-5a84-96bc-daa4427d7e91"
+            ],
             "segments": [
               {
                 "id": "p43-cat-comment",
@@ -2033,6 +2069,9 @@
               "32123945-e527-5ff6-b5aa-a470087a3885"
             ],
             "stepLabel": "訊號變化",
+            "eventIds": [
+              "388cd4b1-fefc-5ad3-8137-932a342a8123"
+            ],
             "segments": [
               {
                 "id": "p56-cat-tired",
