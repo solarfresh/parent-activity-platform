@@ -44,12 +44,12 @@ def _next_targets(next_value):
 
 
 def extract_references(document):
-    """Return the set of (kind, vocab_id) pairs a script document uses."""
+    """Return the set of (kind, id) pairs a script document uses."""
     references = set()
 
-    def add(kind, vocab_id):
-        if isinstance(vocab_id, str) and vocab_id:
-            references.add((kind, vocab_id))
+    def add(kind, item_id):
+        if isinstance(item_id, str) and item_id:
+            references.add((kind, item_id))
 
     for entry in (document.get("words") or {}).values():
         if isinstance(entry, dict):
@@ -93,7 +93,7 @@ def extract_references(document):
 def validate_script_document(document, format_version, vocabulary_keys):
     """Validate one script document; return its reference set.
 
-    ``vocabulary_keys`` is the set of (kind, vocab_id) pairs that exist.
+    ``vocabulary_keys`` is the set of (kind, id) pairs that exist.
     Raises ScriptValidationError listing every problem found.
     """
     problems = []
@@ -138,8 +138,8 @@ def validate_script_document(document, format_version, vocabulary_keys):
             problems.append(f"segment {segment_id} jumps to unknown segment: {target!r}")
 
     references = extract_references(document)
-    for kind, vocab_id in sorted(references - set(vocabulary_keys)):
-        problems.append(f"references unknown {kind} vocabulary id: {vocab_id}")
+    for kind, item_id in sorted(references - set(vocabulary_keys)):
+        problems.append(f"references unknown {kind} vocabulary id: {item_id}")
 
     if problems:
         raise ScriptValidationError("\n".join(problems))

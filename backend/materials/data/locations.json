@@ -1,16 +1,16 @@
 {
   "locations": [
     {
-      "slug": "home",
+      "id": "12fbc506-ccf9-5dd0-9259-2151ccc3f03b",
       "name": "家",
-      "world_id": "strawberry-town",
+      "world_id": "a5abe7f0-643b-57e3-9807-52e7f55e7a1c",
       "learning_goal": "注音二拼",
       "sort_order": 1
     },
     {
-      "slug": "park",
+      "id": "06da6c51-5a7e-5ff8-aa8d-dee21f68df8a",
       "name": "公園",
-      "world_id": "strawberry-town",
+      "world_id": "a5abe7f0-643b-57e3-9807-52e7f55e7a1c",
       "learning_goal": "社會參照",
       "sort_order": 2
     }

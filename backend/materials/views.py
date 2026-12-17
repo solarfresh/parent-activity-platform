@@ -1,3 +1,5 @@
+import uuid
+
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET
@@ -8,6 +10,16 @@ from .serializers import (
     activity_dict, combo_dict, episode_summary_dict, service_dict, stage_dict,
     vocabulary_dict,
 )
+
+
+def _filter_by_stage(queryset, stage):
+    # An unparseable stage id matches nothing rather than raising:
+    # ids are UUIDs, anything else is simply not a stage.
+    try:
+        stage_id = uuid.UUID(stage)
+    except (ValueError, AttributeError, TypeError):
+        return queryset.none()
+    return queryset.filter(stages__id=stage_id)
 
 
 def _list_response(items, version):
@@ -27,8 +39,8 @@ def stage_list(request):
 
 @require_GET
 @require_api_key
-def stage_detail(request, code):
-    return JsonResponse(stage_dict(get_object_or_404(Stage, code=code)))
+def stage_detail(request, id):
+    return JsonResponse(stage_dict(get_object_or_404(Stage, id=id)))
 
 
 @require_GET
@@ -37,7 +49,7 @@ def activity_list(request):
     activities = Activity.objects.prefetch_related("stages").all()
     stage = request.GET.get("stage")
     if stage:
-        activities = activities.filter(stages__code=stage)
+        activities = _filter_by_stage(activities, stage)
     category = request.GET.get("category")
     if category:
         activities = activities.filter(category=category)
@@ -54,8 +66,8 @@ def activity_list(request):
 
 @require_GET
 @require_api_key
-def activity_detail(request, slug):
-    activity = get_object_or_404(Activity.objects.prefetch_related("stages"), slug=slug)
+def activity_detail(request, id):
+    activity = get_object_or_404(Activity.objects.prefetch_related("stages"), id=id)
     return JsonResponse(activity_dict(activity))
 
 
@@ -65,15 +77,15 @@ def combo_list(request):
     combos = Combo.objects.prefetch_related("stages").all()
     stage = request.GET.get("stage")
     if stage:
-        combos = combos.filter(stages__code=stage)
+        combos = _filter_by_stage(combos, stage)
     items = [combo_dict(c) for c in combos.distinct()]
     return _list_response(items, items[0]["version"] if items else None)
 
 
 @require_GET
 @require_api_key
-def combo_detail(request, slug):
-    combo = get_object_or_404(Combo.objects.prefetch_related("stages"), slug=slug)
+def combo_detail(request, id):
+    combo = get_object_or_404(Combo.objects.prefetch_related("stages"), id=id)
     return JsonResponse(combo_dict(combo))
 
 
@@ -96,11 +108,11 @@ def episode_list(request):
 
 
 @require_GET
-def episode_script(request, slug):
+def episode_script(request, id):
     # The response body is the script document itself, in the player's
     # ScriptData shape. Unpublished episodes are not visible.
     episode = get_object_or_404(
-        Episode, slug=slug, status=Episode.Status.PUBLISHED)
+        Episode, id=id, status=Episode.Status.PUBLISHED)
     return JsonResponse(episode.script)
 
 
