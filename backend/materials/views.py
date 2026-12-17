@@ -5,10 +5,12 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_GET
 
 from .auth import require_api_key
-from .models import Activity, Combo, Episode, Service, Stage, VocabularyItem
+from .models import (
+    Activity, Combo, Episode, Location, Service, Stage, VocabularyItem,
+)
 from .serializers import (
-    activity_dict, combo_dict, episode_summary_dict, service_dict, stage_dict,
-    vocabulary_dict,
+    activity_dict, combo_dict, episode_summary_dict, location_dict, service_dict,
+    stage_dict, vocabulary_dict,
 )
 
 
@@ -114,6 +116,25 @@ def episode_script(request, id):
     episode = get_object_or_404(
         Episode, id=id, status=Episode.Status.PUBLISHED)
     return JsonResponse(episode.script)
+
+
+# Map places are public like published episodes: the town map is the
+# first screen and the browser carries no family API key. Episodes at a
+# place are fetched separately (option B) so the location list does not
+# grow with every episode; only published episodes are exposed.
+@require_GET
+def location_list(request):
+    items = [location_dict(location) for location in Location.objects.all()]
+    return _list_response(items, None)
+
+
+@require_GET
+def location_episodes(request, id):
+    location = get_object_or_404(Location, id=id)
+    episodes = Episode.objects.filter(
+        location=location, status=Episode.Status.PUBLISHED)
+    items = [episode_summary_dict(e) for e in episodes]
+    return _list_response(items, None)
 
 
 @require_GET
