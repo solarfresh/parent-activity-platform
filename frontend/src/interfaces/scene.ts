@@ -80,6 +80,16 @@ export interface KitchenSceneProps {
 /** KitchenScene is presentation only and emits nothing. */
 export type KitchenSceneEmits = Record<never, never>;
 
+export interface GardenSceneProps {
+  /** Stage palette mood; the garden decor itself comes from the
+   *  scene's backgroundId vocabulary (issue #56), so an unknown or
+   *  non-garden mode only tints the garden, never replaces it. */
+  mode?: StageMode;
+}
+
+/** GardenScene is presentation only and emits nothing. */
+export type GardenSceneEmits = Record<never, never>;
+
 export interface CartoonStageProps {
   focus?: StageFocus;
   /** Changing this key cross-fades to the next scene; the same key

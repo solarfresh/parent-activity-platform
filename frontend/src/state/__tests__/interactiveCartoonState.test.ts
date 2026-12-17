@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
 
+import {
+  getSceneBackground,
+  sceneBackgroundIds,
+} from "@/components/organisms/scene/sceneBackgrounds";
 import type { ScriptScene } from "@/interfaces/flow";
 import {
   fillRecord,
   rabbitAppearance,
+  sceneBackgroundId,
   sceneStageMode,
 } from "@/state/interactiveCartoonState";
 
@@ -65,5 +70,37 @@ describe("rabbitAppearance", () => {
   it("keeps the default outfit for missing or unknown values", () => {
     expect(rabbitAppearance({})).toEqual({});
     expect(rabbitAppearance({ appearance: "spacesuit" })).toEqual({});
+  });
+});
+
+describe("sceneBackgroundId and the background registry", () => {
+  const scene = (backgroundId: string): ScriptScene => ({
+    id: "s",
+    backgroundId,
+    stageMode: "warm",
+    characters: ["rabbit"],
+    segments: [],
+  });
+
+  it("resolves kitchen and garden to distinct registered backgrounds", () => {
+    expect(sceneBackgroundId(scene("kitchen"))).toBe("kitchen");
+    expect(sceneBackgroundId(scene("garden"))).toBe("garden");
+    expect(sceneBackgroundIds).toEqual(["kitchen", "garden"]);
+    const kitchen = getSceneBackground("kitchen");
+    const garden = getSceneBackground("garden");
+    expect(kitchen?.label).toBe("廚房");
+    expect(garden?.label).toBe("花園");
+    expect(kitchen?.component).toBeDefined();
+    expect(garden?.component).toBeDefined();
+    expect(garden?.component).not.toBe(kitchen?.component);
+  });
+
+  it("shows the kitchen before a scene is entered", () => {
+    expect(sceneBackgroundId(null)).toBe("kitchen");
+  });
+
+  it("passes unknown ids through for validation, never a fallback", () => {
+    expect(sceneBackgroundId(scene("underwater"))).toBe("underwater");
+    expect(getSceneBackground("underwater")).toBeUndefined();
   });
 });

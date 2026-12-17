@@ -320,6 +320,11 @@ export interface UseScriptFlowOptions {
    *  Word-table picture ids are validated too since R4b renders
    *  the practice picture. */
   knownPictureIds?: readonly string[];
+  /** Background ids the frontend can render (the sceneBackgrounds
+   *  registry). When given, load-time validation rejects a script
+   *  whose scene references an unknown backgroundId, naming it,
+   *  instead of silently playing another background (issue #56). */
+  knownBackgroundIds?: readonly string[];
   /** No-response time before the character re-asks (flow parameter,
    *  not script data). Default 8000ms. */
   noResponseMs?: number;
