@@ -38,3 +38,28 @@ export interface TownMapEmits {
   /** The child tapped a place; F2 episode picking takes it from here. */
   "select-location": [location: LocationSummary];
 }
+
+/** One published episode at a place, as the location-episodes API
+ *  returns it (B3 episode summary shape). The title is the display
+ *  and spoken text; the UUID keys the picture registry and F3
+ *  playback. */
+export interface EpisodeSummary {
+  id: string;
+  title: string;
+  status: string;
+  location_id: string;
+  revision: number;
+  format_version: string;
+}
+
+export interface EpisodePickerProps {
+  location: LocationSummary;
+  episodes: EpisodeSummary[];
+}
+
+export interface EpisodePickerEmits {
+  /** The child tapped an episode picture; F3 playback takes it. */
+  "select-episode": [episode: EpisodeSummary];
+  /** Back to the town map without choosing. */
+  "back-to-map": [];
+}
