@@ -1,24 +1,41 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 
+import { getEpisodeScript } from "@/api/episodeApi";
 import { getLocationEpisodes, getLocations } from "@/api/locationApi";
 import EpisodePicker from "@/components/organisms/map/EpisodePicker.vue";
 import TownMap from "@/components/organisms/map/TownMap.vue";
+import type { ScriptData } from "@/interfaces/flow";
 import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
+import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
+import {
+  backToMap as navBackToMap,
+  initialNavigation,
+  playerKey,
+  replayEpisode,
+  scriptLoaded,
+  selectEpisode,
+  selectLocation,
+  type AppNavigation,
+} from "@/state/appNavigation";
 
-// F1+F2 (US-013 D08/D09): opening the platform shows the Strawberry
-// Town map directly; tapping a place opens episode picking for that
-// place. Selecting an episode is the F3 playback entry; until F3
-// lands the selection is announced so the flow is visible end to
-// end without pretending playback is wired.
+// F1-F3 (US-013 D08-D10): opening the platform shows the
+// Strawberry Town map directly; tapping a place opens episode
+// picking; tapping an episode loads its script into the player.
+// Playback stops at the ending and the parent goes back to the
+// map or replays — replay reloads the script (option A) so the
+// player remounts with fresh flow state. Screen transitions live
+// in state/appNavigation.ts; this component fetches and renders.
+const nav = ref<AppNavigation>(initialNavigation);
+
 const locations = ref<LocationSummary[] | null>(null);
 const loadError = ref<string | null>(null);
 
-const pickerLocation = ref<LocationSummary | null>(null);
 const pickerEpisodes = ref<EpisodeSummary[] | null>(null);
 const pickerError = ref<string | null>(null);
 
-const selectedEpisode = ref<EpisodeSummary | null>(null);
+const script = ref<ScriptData | null>(null);
+const scriptError = ref<string | null>(null);
 
 async function load() {
   loadError.value = null;
@@ -31,10 +48,9 @@ async function load() {
 }
 
 async function onSelectLocation(location: LocationSummary) {
-  pickerLocation.value = location;
+  nav.value = selectLocation(nav.value, location);
   pickerEpisodes.value = null;
   pickerError.value = null;
-  selectedEpisode.value = null;
   try {
     pickerEpisodes.value = await getLocationEpisodes(location.id);
   } catch (error) {
@@ -44,28 +60,73 @@ async function onSelectLocation(location: LocationSummary) {
 }
 
 function retryPicker() {
-  if (pickerLocation.value) void onSelectLocation(pickerLocation.value);
+  if (nav.value.location) void onSelectLocation(nav.value.location);
 }
 
 function backToMap() {
-  pickerLocation.value = null;
+  nav.value = navBackToMap(nav.value);
   pickerEpisodes.value = null;
   pickerError.value = null;
-  selectedEpisode.value = null;
+  script.value = null;
+  scriptError.value = null;
+}
+
+/** Fetch the current episode's script (first play and replay
+ *  alike); a response that arrives after back-to-map is dropped
+ *  by the navigation state instead of resurrecting playback. */
+async function loadScript() {
+  const episode = nav.value.episode;
+  if (!episode) return;
+  const loadCount = nav.value.loadCount;
+  script.value = null;
+  scriptError.value = null;
+  try {
+    const loaded = await getEpisodeScript(episode.id);
+    if (nav.value.loadCount !== loadCount) return;
+    script.value = loaded;
+    nav.value = scriptLoaded(nav.value);
+  } catch (error) {
+    if (nav.value.loadCount !== loadCount) return;
+    scriptError.value =
+      error instanceof Error ? error.message : "劇本載入失敗";
+  }
 }
 
 function onSelectEpisode(episode: EpisodeSummary) {
-  selectedEpisode.value = episode;
+  nav.value = selectEpisode(nav.value, episode);
+  void loadScript();
+}
+
+function onReplay() {
+  nav.value = replayEpisode(nav.value);
+  void loadScript();
 }
 
 onMounted(load);
 </script>
 
 <template>
-  <template v-if="pickerLocation">
+  <InteractiveCartoon
+    v-if="nav.screen === 'playing' && script"
+    :key="playerKey(nav)"
+    :script="script"
+    @back-to-map="backToMap"
+    @replay="onReplay"
+  />
+  <template v-else-if="nav.screen === 'loading-script'">
+    <div v-if="scriptError" class="app-load-state">
+      <p class="app-load-error">劇本載入失敗：{{ scriptError }}</p>
+      <button type="button" @click="loadScript">再試一次</button>
+      <button type="button" @click="backToMap">回地圖</button>
+    </div>
+    <div v-else class="app-load-state">
+      <p>載入中…</p>
+    </div>
+  </template>
+  <template v-else-if="nav.screen === 'picker' && nav.location">
     <EpisodePicker
       v-if="pickerEpisodes"
-      :location="pickerLocation"
+      :location="nav.location"
       :episodes="pickerEpisodes"
       @select-episode="onSelectEpisode"
       @back-to-map="backToMap"
@@ -78,9 +139,6 @@ onMounted(load);
     <div v-else class="app-load-state">
       <p>載入中…</p>
     </div>
-    <p v-if="selectedEpisode" class="selected-note" role="status">
-      選了「{{ selectedEpisode.title }}」，播放即將推出
-    </p>
   </template>
   <template v-else-if="locations">
     <TownMap :locations="locations" @select-location="onSelectLocation" />
@@ -104,19 +162,5 @@ onMounted(load);
 }
 .app-load-error {
   white-space: pre-line;
-}
-.selected-note {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 10px 22px;
-  border: 3px solid #3d2c29;
-  border-radius: 999px;
-  background: #fffdf7;
-  color: #3d2c29;
-  font-size: 20px;
-  font-weight: 800;
 }
 </style>
