@@ -23,9 +23,10 @@ docker compose up --build
 docker compose exec backend python manage.py create_api_key my-family
 ```
 
-On startup the backend container runs `migrate`, `import_slice`, then
-`import_episodes` (episode scripts and vocabulary) automatically, so the
-seed data is current after every start. Both imports are idempotent, so
+On startup the backend container runs `migrate`, `import_slice`,
+`import_locations` (town-map locations), then `import_episodes` (episode
+scripts and vocabulary) automatically, so the seed data is current after
+every start. All imports are idempotent, so
 re-running them after an update is safe.
 
 Paste the printed key into the frontend "家庭 API key" field and load materials.
@@ -41,8 +42,9 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 # frontend: http://localhost:5555   backend: http://localhost:8000
 ```
 
-As in production, the backend container runs `migrate`, `import_slice`, then
-`import_episodes` on startup, so the episode scripts are in the database for
+As in production, the backend container runs `migrate`, `import_slice`,
+`import_locations`, then `import_episodes` on startup, so the episode
+scripts are in the database for
 the player to load without a manual import step.
 
 The dev override mounts the source trees into the containers and runs the
@@ -65,6 +67,7 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py import_slice
+python manage.py import_locations
 python manage.py import_episodes
 python manage.py create_api_key my-family
 python manage.py runserver
