@@ -20,7 +20,7 @@ import { getPropPicture } from "./propPictures";
  * drawing component.
  */
 const props = defineProps<{
-  /** Prop vocabulary id, e.g. "egg-tart", "oven". Kept as string:
+  /** Prop UUID vocabulary id (propIds: eggTart, oven). Kept as string:
    *  script ids come from data and unknown ids get a placeholder. */
   pictureId: string;
   /** Resolved prop parameters (D06), forwarded to the drawing as

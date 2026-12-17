@@ -1,4 +1,6 @@
 import type { Component } from "vue";
+
+import { propIds } from "@/vocabularyIds";
 import BarleyTeaPicture from "./pictures/BarleyTeaPicture.vue";
 import BlackTeaPicture from "./pictures/BlackTeaPicture.vue";
 import CaramelSaucePicture from "./pictures/CaramelSaucePicture.vue";
@@ -21,7 +23,7 @@ import StrawberrySaucePicture from "./pictures/StrawberrySaucePicture.vue";
 
 /**
  * Prop picture registry: the platform's illustration vocabulary as
- * data. Script data references a picture by stable id; this object
+ * data. Script data references a picture by its UUID id (vocabularyIds); this object
  * maps each id to its information (label, viewBox) and to the
  * component that draws it. Drawings stay component templates — no
  * SVG strings, no v-html — so parameters and animation can be
@@ -44,68 +46,68 @@ export interface PropPictureEntry {
 }
 
 export const propPictures = {
-  "egg-tart": { label: "蛋塔", viewBox: "0 0 200 160", component: EggTartPicture },
-  "milk-custard": {
+  [propIds.eggTart]: { label: "蛋塔", viewBox: "0 0 200 160", component: EggTartPicture },
+  [propIds.milkCustard]: {
     label: "奶酪",
     viewBox: "0 0 200 160",
     component: MilkCustardPicture,
   },
-  oven: { label: "烤箱", viewBox: "0 0 200 160", component: OvenPicture },
-  refrigerator: {
+  [propIds.oven]: { label: "烤箱", viewBox: "0 0 200 160", component: OvenPicture },
+  [propIds.refrigerator]: {
     label: "冰箱",
     viewBox: "0 0 200 160",
     component: RefrigeratorPicture,
   },
-  "strawberry-sauce": {
+  [propIds.strawberrySauce]: {
     label: "草莓醬",
     viewBox: "0 0 200 160",
     component: StrawberrySaucePicture,
   },
-  "caramel-sauce": {
+  [propIds.caramelSauce]: {
     label: "焦糖醬",
     viewBox: "0 0 200 160",
     component: CaramelSaucePicture,
   },
-  milk: { label: "牛奶", viewBox: "0 0 200 160", component: MilkPicture },
-  juice: { label: "果汁", viewBox: "0 0 200 160", component: JuicePicture },
+  [propIds.milk]: { label: "牛奶", viewBox: "0 0 200 160", component: MilkPicture },
+  [propIds.juice]: { label: "果汁", viewBox: "0 0 200 160", component: JuicePicture },
   // R4b: dedicated pictures replacing the borrowed option pictures,
   // plus centre props and the practice word picture. `snack` and
   // `plated-snack` take kind/sauce parameters (D06).
-  "outfit-apron": {
+  [propIds.outfitApron]: {
     label: "圍裙",
     viewBox: "0 0 200 160",
     component: OutfitApronPicture,
   },
-  "outfit-dress": {
+  [propIds.outfitDress]: {
     label: "粉紅洋裝",
     viewBox: "0 0 200 160",
     component: OutfitDressPicture,
   },
-  "outfit-overalls": {
+  [propIds.outfitOveralls]: {
     label: "吊帶褲",
     viewBox: "0 0 200 160",
     component: OutfitOverallsPicture,
   },
-  "barley-tea": {
+  [propIds.barleyTea]: {
     label: "麥茶",
     viewBox: "0 0 200 160",
     component: BarleyTeaPicture,
   },
-  "black-tea": {
+  [propIds.blackTea]: {
     label: "紅茶",
     viewBox: "0 0 200 160",
     component: BlackTeaPicture,
   },
-  "mixing-bowl": {
+  [propIds.mixingBowl]: {
     label: "攪拌碗",
     viewBox: "0 0 200 160",
     component: MixingBowlPicture,
   },
-  dome: { label: "蓋子", viewBox: "0 0 200 160", component: DomePicture },
-  plate: { label: "盤子", viewBox: "0 0 200 160", component: PlatePicture },
-  rabbit: { label: "兔子", viewBox: "0 0 200 160", component: RabbitPicture },
-  snack: { label: "點心", viewBox: "0 0 200 160", component: SnackPicture },
-  "plated-snack": {
+  [propIds.dome]: { label: "蓋子", viewBox: "0 0 200 160", component: DomePicture },
+  [propIds.plate]: { label: "盤子", viewBox: "0 0 200 160", component: PlatePicture },
+  [propIds.rabbit]: { label: "兔子", viewBox: "0 0 200 160", component: RabbitPicture },
+  [propIds.snack]: { label: "點心", viewBox: "0 0 200 160", component: SnackPicture },
+  [propIds.platedSnack]: {
     label: "擺好的點心",
     viewBox: "0 0 200 160",
     component: PlatedSnackPicture,
