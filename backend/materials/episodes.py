@@ -9,40 +9,47 @@ it, so a later whole-document write can detect a concurrent edit by
 revision mismatch instead of silently overwriting it.
 """
 
+from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from .models import Episode, EpisodeVocabularyReference, Location, VocabularyItem
 from .script_validation import ScriptValidationError, validate_script_document
 
 
-def upsert_vocabulary(kind, vocab_id, name, status, data=None):
+def upsert_vocabulary(kind, item_id, name, status, data=None):
     item, _ = VocabularyItem.objects.update_or_create(
-        kind=kind, vocab_id=vocab_id,
-        defaults={"name": name, "status": status, "data": data or {}})
+        id=item_id,
+        defaults={"kind": kind, "name": name, "status": status,
+                  "data": data or {}})
     return item
 
 
-def upsert_episode(slug, title, status, format_version, document, location_slug):
+def upsert_episode(episode_id, title, status, format_version, document, location_id):
     """Validate and store one episode; return the Episode row.
 
     Raises ScriptValidationError before writing anything when the
     document references unknown vocabulary, jumps to an unknown segment,
-    or carries an unsupported format version, and when ``location_slug``
-    is missing or names no known town-map location.
+    or carries an unsupported format version, and when ``location_id``
+    is missing or names no known town-map location. Ids are UUIDs;
+    a malformed id is reported the same way, never defaulted.
     """
-    if not location_slug:
-        raise ScriptValidationError(f"episode {slug!r} is missing its location")
-    location = Location.objects.filter(slug=location_slug).first()
+    if not location_id:
+        raise ScriptValidationError(f"episode {episode_id!r} is missing its location")
+    try:
+        location = Location.objects.filter(id=location_id).first()
+    except (ValidationError, ValueError):
+        location = None
     if location is None:
         raise ScriptValidationError(
-            f"episode {slug!r} references unknown location {location_slug!r}")
-    vocabulary = {(item.kind, item.vocab_id): item for item in VocabularyItem.objects.all()}
+            f"episode {episode_id!r} references unknown location {location_id!r}")
+    vocabulary = {(item.kind, str(item.id)): item
+                  for item in VocabularyItem.objects.all()}
     references = validate_script_document(document, format_version, set(vocabulary))
     with transaction.atomic():
-        episode = Episode.objects.filter(slug=slug).first()
+        episode = Episode.objects.filter(id=episode_id).first()
         if episode is None:
             episode = Episode.objects.create(
-                slug=slug, title=title, location=location, status=status,
+                id=episode_id, title=title, location=location, status=status,
                 format_version=format_version, script=document)
         elif (episode.title, episode.location_id, episode.status,
               episode.format_version, episode.script) != (

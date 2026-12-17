@@ -5,7 +5,6 @@ from django.db import models
 
 class Stage(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    code = models.CharField(max_length=8, unique=True)
     direction = models.CharField(max_length=8)
     direction_name = models.CharField(max_length=64)
     name = models.CharField(max_length=128)
@@ -19,12 +18,11 @@ class Stage(models.Model):
     version = models.CharField(max_length=32)
 
     class Meta:
-        ordering = ["sort_order", "code"]
+        ordering = ["sort_order", "name"]
 
 
 class Activity(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
     category = models.CharField(max_length=128)
     summary = models.TextField()
@@ -43,7 +41,6 @@ class Activity(models.Model):
 
 class Combo(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
     scenario = models.CharField(max_length=128)
     scenario_reason = models.TextField()
@@ -61,9 +58,8 @@ class Combo(models.Model):
 
 class Service(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
-    activity_slugs = models.JSONField(default=list)
+    activity_ids = models.JSONField(default=list)
     description = models.TextField()
     pairing = models.TextField()
     version = models.CharField(max_length=32)
@@ -88,7 +84,8 @@ class Episode(models.Model):
     script and vocabulary data format): scenes, segments and derivations
     belong to this episode only, so they stay in the document; vocabulary
     shared across episodes lives in VocabularyItem and is referenced by
-    stable id. ``revision`` guards future whole-document writes against
+    its UUID id (ids are UUIDs so they cannot be guessed; human-readable
+    text lives in name/title fields). ``revision`` guards future whole-document writes against
     silently overwriting a concurrent edit; ``format_version`` lets old
     episodes keep being interpreted after the document shape evolves.
     """
@@ -99,7 +96,6 @@ class Episode(models.Model):
         PUBLISHED = "published", "已發布"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    slug = models.SlugField(unique=True)
     title = models.CharField(max_length=128)
     # Required with no default: a default would silently hide a missing
     # location on a future episode instead of failing loudly (B2b).
@@ -123,9 +119,9 @@ class VocabularyItem(models.Model):
     character / effect / action / stage_mode): a new vocabulary kind is a
     new kind value, not a new table. ``data`` holds kind-specific
     structured content (for props, the drawing-description object of
-    backlog US-023 later). ``vocab_id`` plus ``kind`` is unique; the same
-    id may exist under different kinds (e.g. "rabbit" the character and
-    "rabbit" the prop picture).
+    backlog US-023 later). Identity is the UUID primary key alone; two
+    items that used to share a readable id under different kinds (the
+    rabbit character and the rabbit prop picture) are distinct UUIDs.
     """
 
     class Kind(models.TextChoices):
@@ -144,7 +140,6 @@ class VocabularyItem(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     kind = models.CharField(max_length=16, choices=Kind.choices)
-    vocab_id = models.CharField(max_length=64)
     name = models.CharField(max_length=128)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     data = models.JSONField(default=dict)
@@ -152,10 +147,7 @@ class VocabularyItem(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["kind", "vocab_id"]
-        constraints = [
-            models.UniqueConstraint(fields=["kind", "vocab_id"], name="unique_vocabulary_kind_id"),
-        ]
+        ordering = ["kind", "name"]
 
 
 class EpisodeVocabularyReference(models.Model):
@@ -180,21 +172,20 @@ class EpisodeVocabularyReference(models.Model):
 
 
 class Location(models.Model):
-    """One place on the town map (Strawberry Town, world_id
-    ``strawberry-town``): home, park, later school/forest/shops.
+    """One place on the town map (Strawberry Town): home, park, later
+    school/forest/shops. ``world_id`` is the town's UUID.
 
     Zones on the map are living places, not learning-goal categories;
-    ``learning_goal`` is the small label shown to parents. Episodes will
-    reference a location by slug (B2); artwork stays a frontend registry
-    concern, so no picture/coordinate fields here yet.
+    ``learning_goal`` is the small label shown to parents. Episodes
+    reference a location by its UUID id (B2); artwork stays a frontend
+    registry concern, so no picture/coordinate fields here yet.
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    slug = models.SlugField(unique=True)
     name = models.CharField(max_length=128)
-    world_id = models.CharField(max_length=64)
+    world_id = models.UUIDField()
     learning_goal = models.CharField(max_length=128)
     sort_order = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ["sort_order", "slug"]
+        ordering = ["sort_order", "name"]

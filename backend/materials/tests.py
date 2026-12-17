@@ -1,5 +1,6 @@
 import copy
 import json
+import uuid
 from pathlib import Path
 
 from django.core.management import call_command
@@ -29,20 +30,26 @@ class ApiTests(TestCase):
         data = response.json()
         self.assertEqual(data["count"], 8)
         self.assertTrue(data["version"])
-        self.assertEqual(data["results"][0]["code"], "R1")
+        self.assertEqual(data["results"][0]["name"], "聽完短故事")
+        uuid.UUID(data["results"][0]["id"])
         self.assertIn("observation", data["results"][0])
 
     def test_stages_filter_direction(self):
         data = self.get("/api/v1/stages?direction=E", self.raw_key).json()
-        self.assertEqual([s["code"] for s in data["results"]], ["E1", "E2", "E3"])
+        self.assertEqual([s["name"] for s in data["results"]],
+                         ["聽懂與反應", "跟唸短句", "主動使用"])
 
     def test_activities_filtered_by_stage(self):
-        data = self.get("/api/v1/activities?stage=E2", self.raw_key).json()
+        stages = self.get("/api/v1/stages?direction=E", self.raw_key).json()["results"]
+        stage_id = next(s["id"] for s in stages if s["name"] == "跟唸短句")
+        data = self.get(f"/api/v1/activities?stage={stage_id}", self.raw_key).json()
         names = {a["name"] for a in data["results"]}
         self.assertEqual(names, {"卡通延伸", "生活短句", "英文兒歌"})
 
     def test_combo_five_detail_includes_observation(self):
-        response = self.get("/api/v1/combos/combo-5-english-song-shared-reading", self.raw_key)
+        combos = self.get("/api/v1/combos", self.raw_key).json()["results"]
+        combo_id = next(c["id"] for c in combos if c["name"] == "英文兒歌＋共讀繪本")
+        response = self.get(f"/api/v1/combos/{combo_id}", self.raw_key)
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["name"], "英文兒歌＋共讀繪本")
@@ -51,6 +58,8 @@ class ApiTests(TestCase):
 
     def test_unknown_id_404(self):
         self.assertEqual(self.get("/api/v1/activities/nope", self.raw_key).status_code, 404)
+        self.assertEqual(
+            self.get(f"/api/v1/activities/{uuid.uuid4()}", self.raw_key).status_code, 404)
         self.assertEqual(self.get("/api/v1/stages/Z9", self.raw_key).status_code, 404)
 
     def test_missing_and_wrong_key_401(self):
@@ -82,6 +91,6 @@ class SeedValidationTests(TestCase):
     def test_unknown_stage_reference_fails(self):
         data = self.load()
         data = copy.deepcopy(data)
-        data["combos"][0]["stage_codes"] = ["R1", "Z9"]
+        data["combos"][0]["stage_ids"] = [data["stages"][0]["id"], str(uuid.uuid4())]
         with self.assertRaises(CommandError):
             validate(data)

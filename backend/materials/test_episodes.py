@@ -1,5 +1,6 @@
 import copy
 import json
+import uuid
 from pathlib import Path
 
 from django.core.management import call_command
@@ -7,10 +8,14 @@ from django.test import TestCase
 
 from .auth import create_api_key
 from .episodes import upsert_episode
-from .models import Episode, EpisodeVocabularyReference, VocabularyItem
+from .models import Episode, EpisodeVocabularyReference, Location, VocabularyItem
 from .script_validation import ScriptValidationError, extract_references
 
 SEED_PATH = Path(__file__).parent / "data" / "episodes.json"
+
+
+def home_id():
+    return str(Location.objects.get(name="家").id)
 
 
 def seed_document():
@@ -22,33 +27,31 @@ class EpisodeImportTests(TestCase):
     def test_import_success_and_reference_index(self):
         call_command("import_locations")
         call_command("import_episodes")
-        episode = Episode.objects.get(slug="egg-tart-transformation")
+        episode = Episode.objects.get(title="小兔子做點心給媽媽")
         self.assertEqual(episode.status, Episode.Status.PUBLISHED)
         self.assertEqual(episode.revision, 1)
         self.assertEqual(episode.format_version, "1")
-        self.assertEqual(episode.location.slug, "home")
-        indexed = {(ref.vocabulary.kind, ref.vocabulary.vocab_id)
+        self.assertEqual(episode.location.name, "家")
+        indexed = {(ref.vocabulary.kind, str(ref.vocabulary.id))
                    for ref in episode.vocabulary_references.select_related("vocabulary")}
         self.assertEqual(indexed, extract_references(episode.script))
-        # Spot-check each reference kind the seed script actually uses.
-        for key in [("prop", "oven"), ("prop", "egg-tart"), ("character", "mother"),
-                    ("background", "garden"), ("stage_mode", "magic"),
-                    ("stage_mode", "cool"), ("effect", "slogan"),
-                    ("action", "stirring"), ("word", "ta"), ("word", "nai"),
-                    ("word", "bai"), ("word", "hong")]:
-            self.assertIn(key, indexed)
-        # The index answers "which episodes use the oven" without scanning.
-        oven = VocabularyItem.objects.get(kind="prop", vocab_id="oven")
-        self.assertEqual(
-            [ref.episode.slug for ref in oven.episode_references.all()],
-            ["egg-tart-transformation"])
+        # Spot-check each reference kind the seed script actually uses,
+        # by display name (ids are UUIDs).
+        indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
+                         for ref in episode.vocabulary_references.select_related("vocabulary")}
+        for key in [("prop", "烤箱"), ("prop", "蛋塔"), ("character", "兔媽媽"),
+                    ("background", "花園"), ("stage_mode", "魔法"),
+                    ("stage_mode", "涼爽"), ("effect", "口號"),
+                    ("action", "攪拌"), ("word", "塔"), ("word", "奶"),
+                    ("word", "擺"), ("word", "紅")]:
+            self.assertIn(key, indexed_names)
 
     def test_reimport_unchanged_keeps_revision(self):
         call_command("import_locations")
         call_command("import_episodes")
         call_command("import_locations")
         call_command("import_episodes")
-        episode = Episode.objects.get(slug="egg-tart-transformation")
+        episode = Episode.objects.get(title="小兔子做點心給媽媽")
         self.assertEqual(episode.revision, 1)
         self.assertEqual(EpisodeVocabularyReference.objects.filter(episode=episode).count(),
                          len(extract_references(episode.script)))
@@ -70,18 +73,18 @@ class EpisodeImportTests(TestCase):
         # records rather than hardcoded per branch.
         practices = [s for s in segments if s["type"] == "practice"]
         self.assertEqual(len(practices), 9)
+        seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        word_ids = {item["name"]: item["id"] for item in seed["vocabulary"]
+                    if item["kind"] == "word"}
         self.assertEqual(
             by_id["s07-want-word"]["word"],
             {"fromRecord": "want",
-             "map": {"egg-tart": "ta", "milk-custard": "nai"}})
+             "map": {"egg-tart": word_ids["塔"], "milk-custard": word_ids["奶"]}})
         self.assertEqual(
             by_id["s20-product-word"]["word"]["fromRecord"], "product")
         self.assertEqual(by_id["s32-challenge-product"]["mode"], "challenge")
-        self.assertEqual(by_id["s33-challenge-ma"]["word"], {"wordId": "ma"})
-        self.assertEqual(
-            set(document["words"]),
-            {"ma", "ta", "nai", "kao", "bing", "mei", "tang", "bai",
-             "mai", "hong"})
+        self.assertEqual(by_id["s33-challenge-ma"]["word"], {"wordId": word_ids["媽"]})
+        self.assertEqual(set(document["words"]), set(word_ids.values()))
         # Drinks are barley / black tea again, and recap lines fill
         # placeholders from the choice and derivation records.
         self.assertEqual(
@@ -90,20 +93,22 @@ class EpisodeImportTests(TestCase):
         # R4b: dedicated pictures replace the borrowed ones, choice
         # cards carry large zhuyin, and the finished snack is one
         # prop whose kind/sauce parameters follow the records.
+        prop_ids = {item["name"]: item["id"] for item in seed["vocabulary"]
+                    if item["kind"] == "prop"}
         self.assertEqual(
             [o["pictureId"] for o in by_id["s01-outfit"]["options"]],
-            ["outfit-apron", "outfit-dress", "outfit-overalls"])
+            [prop_ids["圍裙"], prop_ids["粉紅洋裝"], prop_ids["吊帶褲"]])
         self.assertEqual(
             [o["pictureId"] for o in by_id["s28-drink"]["options"]],
-            ["barley-tea", "black-tea"])
+            [prop_ids["麥茶"], prop_ids["紅茶"]])
         self.assertEqual(by_id["s06-want"]["options"][0]["zhuyin"], "ㄊㄚˇ")
-        self.assertEqual(by_id["s09-stir"]["prop"], {"id": "mixing-bowl"})
-        self.assertEqual(by_id["s14-guess"]["prop"], {"id": "dome"})
+        self.assertEqual(by_id["s09-stir"]["prop"], {"id": prop_ids["攪拌碗"]})
+        self.assertEqual(by_id["s14-guess"]["prop"], {"id": prop_ids["蓋子"]})
         self.assertEqual(
             by_id["s24-sauce-strawberry"]["prop"]["params"]["sauce"],
             {"fromRecord": "sauce"})
         self.assertEqual(by_id["s27-plate-done"]["prop"]["id"],
-                         "plated-snack")
+                         prop_ids["擺好的點心"])
         for placeholder in ("{want}", "{method}", "{product}"):
             self.assertIn(placeholder, by_id["s18-explain-transform"]["text"])
         self.assertIn("{method}", by_id["s36-mother"]["text"])
@@ -116,9 +121,9 @@ class EpisodeImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][0]["options"][0]["pictureId"] = "no-such-prop"
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode("bad-episode", "壞集", "published", "1", document, "home")
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
         self.assertIn("no-such-prop", str(caught.exception))
-        self.assertFalse(Episode.objects.filter(slug="bad-episode").exists())
+        self.assertEqual(Episode.objects.count(), 1)
 
     def test_invalid_jump_rejected_not_written(self):
         call_command("import_locations")
@@ -126,9 +131,9 @@ class EpisodeImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][1]["next"] = "s99"
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode("bad-episode", "壞集", "published", "1", document, "home")
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
         self.assertIn("s99", str(caught.exception))
-        self.assertFalse(Episode.objects.filter(slug="bad-episode").exists())
+        self.assertEqual(Episode.objects.count(), 1)
 
     def test_unknown_start_rejected(self):
         call_command("import_locations")
@@ -136,34 +141,34 @@ class EpisodeImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         document["start"] = "nowhere"
         with self.assertRaises(ScriptValidationError):
-            upsert_episode("bad-episode", "壞集", "published", "1", document, "home")
-        self.assertFalse(Episode.objects.filter(slug="bad-episode").exists())
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+        self.assertEqual(Episode.objects.count(), 1)
 
     def test_unsupported_format_version_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_episodes")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode("bad-episode", "壞集", "published", "99", seed_document(), "home")
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "99", seed_document(), home_id())
         self.assertIn("99", str(caught.exception))
-        self.assertFalse(Episode.objects.filter(slug="bad-episode").exists())
+        self.assertEqual(Episode.objects.count(), 1)
 
     def test_unknown_location_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_episodes")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode("bad-episode", "壞集", "published", "1",
-                           seed_document(), "no-such-place")
-        self.assertIn("no-such-place", str(caught.exception))
-        self.assertFalse(Episode.objects.filter(slug="bad-episode").exists())
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
+                           seed_document(), str(uuid.uuid4()))
+        self.assertIn("unknown location", str(caught.exception))
+        self.assertEqual(Episode.objects.count(), 1)
 
     def test_missing_location_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_episodes")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode("bad-episode", "壞集", "published", "1",
+            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
                            seed_document(), None)
         self.assertIn("missing", str(caught.exception))
-        self.assertFalse(Episode.objects.filter(slug="bad-episode").exists())
+        self.assertEqual(Episode.objects.count(), 1)
 
     def test_location_field_required_without_default(self):
         field = Episode._meta.get_field("location")
@@ -185,35 +190,38 @@ class EpisodeApiTests(TestCase):
     def test_episode_list_public_without_key(self):
         data = self.get("/api/v1/episodes").json()
         self.assertEqual(data["count"], 1)
-        self.assertEqual(data["results"][0]["id"], "egg-tart-transformation")
+        uuid.UUID(data["results"][0]["id"])  # id is a UUID, not a slug
         self.assertEqual(data["results"][0]["title"], "小兔子做點心給媽媽")
         self.assertEqual(data["results"][0]["format_version"], "1")
 
     def test_episode_script_public_shape_matches_seed_document(self):
-        response = self.get("/api/v1/episodes/egg-tart-transformation")
+        episode_id = self.get("/api/v1/episodes").json()["results"][0]["id"]
+        response = self.get(f"/api/v1/episodes/{episode_id}")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), seed_document())
 
     def test_unpublished_episode_not_exposed(self):
-        upsert_episode("draft-episode", "草稿集", "draft", "1", seed_document(), "home")
-        upsert_episode("review-episode", "待審集", "in_review", "1", seed_document(), "home")
-        slugs = {item["id"] for item in self.get("/api/v1/episodes").json()["results"]}
-        self.assertNotIn("draft-episode", slugs)
-        self.assertNotIn("review-episode", slugs)
-        self.assertEqual(self.get("/api/v1/episodes/draft-episode").status_code, 404)
-        self.assertEqual(self.get("/api/v1/episodes/review-episode").status_code, 404)
+        draft_id, review_id = str(uuid.uuid4()), str(uuid.uuid4())
+        upsert_episode(draft_id, "草稿集", "draft", "1", seed_document(), home_id())
+        upsert_episode(review_id, "待審集", "in_review", "1", seed_document(), home_id())
+        ids = {item["id"] for item in self.get("/api/v1/episodes").json()["results"]}
+        self.assertNotIn(draft_id, ids)
+        self.assertNotIn(review_id, ids)
+        self.assertEqual(self.get(f"/api/v1/episodes/{draft_id}").status_code, 404)
+        self.assertEqual(self.get(f"/api/v1/episodes/{review_id}").status_code, 404)
 
     def test_vocabulary_kind_filter(self):
         data = self.get("/api/v1/vocabulary?kind=prop", self.raw_key).json()
-        ids = {item["id"] for item in data["results"]}
-        self.assertIn("egg-tart", ids)
-        self.assertIn("oven", ids)
+        names = {item["name"] for item in data["results"]}
+        self.assertIn("蛋塔", names)
+        self.assertIn("烤箱", names)
+        for item in data["results"]:
+            uuid.UUID(item["id"])
         self.assertTrue(all(item["kind"] == "prop" for item in data["results"]))
         words = self.get("/api/v1/vocabulary?kind=word", self.raw_key).json()
         self.assertEqual(
-            {item["id"] for item in words["results"]},
-            {"ma", "ta", "nai", "kao", "bing", "mei", "tang", "bai",
-             "mai", "hong"})
+            {item["name"] for item in words["results"]},
+            {"媽", "塔", "糖", "奶", "烤", "冰", "莓", "擺", "麥", "紅"})
 
     def test_vocabulary_unknown_kind_400(self):
         response = self.get("/api/v1/vocabulary?kind=nope", self.raw_key)
@@ -225,3 +233,5 @@ class EpisodeApiTests(TestCase):
 
     def test_unknown_episode_404(self):
         self.assertEqual(self.get("/api/v1/episodes/nope").status_code, 404)
+        self.assertEqual(
+            self.get(f"/api/v1/episodes/{uuid.uuid4()}").status_code, 404)

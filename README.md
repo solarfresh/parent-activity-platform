@@ -92,22 +92,23 @@ ship in the browser.
 | Endpoint | Auth | Notes |
 | --- | --- | --- |
 | `GET /api/v1/episodes` | public | published episode list (id, title, revision) |
-| `GET /api/v1/episodes/{slug}` | public | published episode script document (player `ScriptData` shape) |
+| `GET /api/v1/episodes/{id}` | public | published episode script document (player `ScriptData` shape) |
 | `GET /api/v1/vocabulary?kind=prop` | API key | published vocabulary, filter by kind (`word`/`prop`/`background`/`character`/`effect`/`action`/`stage_mode`) |
 | `GET /api/v1/stages?direction=R` | API key | stage list, filter by direction |
-| `GET /api/v1/stages/{code}` | API key | stage definition + observation indicators |
-| `GET /api/v1/activities?stage=E2&category=...&difficulty=2` | API key | filter by stage/category/difficulty |
+| `GET /api/v1/stages/{id}` | API key | stage definition + observation indicators |
+| `GET /api/v1/activities?stage={stage-id}&category=...&difficulty=2` | API key | filter by stage/category/difficulty |
 | `GET /api/v1/activities/{id}` | API key | activity detail with variants |
-| `GET /api/v1/combos?stage=R1` | API key | combination list |
+| `GET /api/v1/combos?stage={stage-id}` | API key | combination list |
 | `GET /api/v1/combos/{id}` | API key | combination steps, pairing tips, observation |
 | `GET /api/v1/services` | API key | pairable services |
 
-Material responses include the material `version`. There are no
+Ids are UUIDs (not guessable slugs); human-readable text is in the
+`name`/`title` fields. Material responses include the material `version`. There are no
 private-data endpoints.
 
 ```bash
-curl localhost:8000/api/v1/episodes/egg-tart-transformation
-curl -H "Authorization: Bearer <key>" localhost:8000/api/v1/combos/combo-5-english-song-shared-reading
+curl localhost:8000/api/v1/episodes/b89cabbd-36a9-5039-b0a0-46a0c274b9c3  # 小兔子做點心給媽媽
+curl -H "Authorization: Bearer <key>" localhost:8000/api/v1/combos/52f2dc50-e699-54d9-882d-9c44de730416  # 英文兒歌＋共讀繪本
 ```
 
 ## Tests
