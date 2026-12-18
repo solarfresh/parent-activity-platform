@@ -2,7 +2,7 @@
 # Usage:
 #   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 # Frontend: http://localhost:5555 (Vite dev server, HMR)
-# Backend:  http://localhost:8000 (Django runserver, auto-reload)
+# Backend:  http://localhost:8000 (uvicorn ASGI, auto-reload)
 # After `git pull`, code changes apply via HMR/auto-reload; only
 # dependency changes (package.json / requirements.txt) need a rebuild:
 #   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
@@ -18,7 +18,7 @@ services:
       python manage.py import_locations &&
       python manage.py import_events &&
       python manage.py import_episodes &&
-      python manage.py runserver 0.0.0.0:8000"
+      uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload"
   frontend:
     build:
       context: ./frontend

@@ -49,8 +49,8 @@ scripts are in the database for
 the player to load without a manual import step.
 
 The dev override mounts the source trees into the containers and runs the
-Vite dev server (HMR) plus Django `runserver` with `DJANGO_DEBUG=1`, so code
-changes — including after `git pull` — apply without rebuilding images.
+Vite dev server (HMR) plus uvicorn (ASGI, `--reload`) with
+`DJANGO_DEBUG=1`, so code changes — including after `git pull` — apply without rebuilding images.
 Rebuild only when dependencies change (`frontend/package.json` or
 `backend/requirements.txt`):
 
@@ -72,7 +72,7 @@ python manage.py import_locations
 python manage.py import_events
 python manage.py import_episodes
 python manage.py create_api_key my-family
-python manage.py runserver
+uvicorn config.asgi:application --port 8000 --reload
 ```
 
 Frontend (Node 22), in another terminal:
