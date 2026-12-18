@@ -3,8 +3,11 @@ import { onMounted, ref } from "vue";
 
 import { getEpisodeScript } from "@/api/episodeApi";
 import { getLocationEpisodes, getLocations } from "@/api/locationApi";
+import { propPictureIds } from "@/components/molecules/props/propPictures";
 import EpisodePicker from "@/components/organisms/map/EpisodePicker.vue";
 import TownMap from "@/components/organisms/map/TownMap.vue";
+import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
+import { validateScript } from "@/composables/useScriptFlow";
 import type { ScriptData } from "@/interfaces/flow";
 import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
 import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
@@ -26,6 +29,14 @@ import {
 // map or replays — replay reloads the script (option A) so the
 // player remounts with fresh flow state. Screen transitions live
 // in state/appNavigation.ts; this component fetches and renders.
+//
+// The player must not mount before the fetched script passes
+// validateScript against the frontend picture/background
+// registries (optimization T01): validation inside the player's
+// setup throws during mount and leaves a blank page, while
+// validating here routes an invalid script to the load-error
+// screen with retry and back-to-map. Do not drop this call when
+// rewiring App — it was lost once in the F3 rewrite.
 const nav = ref<AppNavigation>(initialNavigation);
 
 const locations = ref<LocationSummary[] | null>(null);
@@ -83,6 +94,9 @@ async function loadScript() {
   try {
     const loaded = await getEpisodeScript(episode.id);
     if (nav.value.loadCount !== loadCount) return;
+    // Validate before mounting the player (see header comment);
+    // a throw lands in the catch below and shows the error screen.
+    validateScript(loaded, propPictureIds, sceneBackgroundIds);
     script.value = loaded;
     nav.value = scriptLoaded(nav.value);
   } catch (error) {
