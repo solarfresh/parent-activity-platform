@@ -21,9 +21,10 @@ export interface LocationSummary {
 /** Where a place sits on the town scene, as fractions of the map
  *  box, plus which dedicated marker picture it uses. Placement is
  *  frontend presentation (option B town scene), keyed by the
- *  location's display name until places carry their own artwork id;
- *  an unknown place still renders with the generic marker at a
- *  fallback slot instead of disappearing. */
+ *  location UUID in the placement registry (T03), so a backend
+ *  rename does not drop the dedicated marker; an unknown place
+ *  still renders with the generic marker at a fallback slot
+ *  instead of disappearing. */
 export interface LocationPlacement {
   x: number;
   y: number;
