@@ -15,6 +15,14 @@ export const episodeIds = {
   lookThenAsk: "08530b3e-197f-5066-95f1-5516b3541aa0",
 } as const;
 
+/** Location ids. Display names: home = 家, park = 公園. The town
+ *  map placement registry keys on these UUIDs, so renaming a place
+ *  in the backend seed does not drop its dedicated marker. */
+export const locationIds = {
+  home: "12fbc506-ccf9-5dd0-9259-2151ccc3f03b",
+  park: "06da6c51-5a7e-5ff8-aa8d-dee21f68df8a",
+} as const;
+
 /** Character vocabulary ids (display names in bubbleSpeaker). */
 export const characterIds = {
   rabbit: "695fc148-450a-5b82-8196-79acaf99b8b9",
