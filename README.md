@@ -108,7 +108,10 @@ ship in the browser.
 | `GET /api/v1/services` | API key | pairable services |
 
 Ids are UUIDs (not guessable slugs); human-readable text is in the
-`name`/`title` fields. Material responses include the material `version`. There are no
+`name`/`title` fields. Response keys are camelCase (for example a location's
+`worldId`, `learningGoal`, and `sortOrder`, and an episode summary's
+`locationId` and `formatVersion`), matching the frontend interfaces.
+Material responses include the material `version`. There are no
 private-data endpoints.
 
 ```bash

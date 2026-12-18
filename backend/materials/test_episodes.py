@@ -330,7 +330,7 @@ class EpisodeApiTests(TestCase):
         self.assertEqual(data["count"], 2)
         for item in data["results"]:
             uuid.UUID(item["id"])  # id is a UUID, not a slug
-            self.assertEqual(item["format_version"], "1")
+            self.assertEqual(item["formatVersion"], "1")
         self.assertEqual({item["title"] for item in data["results"]},
                          {"小兔子做點心給媽媽", "先看一看，再問一問"})
 
