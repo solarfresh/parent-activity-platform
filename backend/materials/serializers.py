@@ -1,7 +1,10 @@
 # API output keys are camelCase (T04a, optimization review 2026-12-18
 # candidate 4): the whole API surface uses one naming set, matching the
-# frontend interfaces. Database columns and seed file fields stay
-# snake_case; only the keys written here change. Each serializer writes
+# frontend interfaces. Database columns and the non-script seed files
+# stay snake_case internally; the script document surface (seed
+# envelope formatVersion, vocabulary kind stageMode, status inReview)
+# was renamed to camelCase in T04c, so values passed through here
+# already use the same set. Each serializer writes
 # its camelCase keys explicitly (option A) rather than running a generic
 # conversion, so the API shape is readable at the serializer.
 

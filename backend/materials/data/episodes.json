@@ -117,21 +117,21 @@
       "data": {}
     },
     {
-      "kind": "stage_mode",
+      "kind": "stageMode",
       "id": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
       "name": "溫暖",
       "status": "published",
       "data": {}
     },
     {
-      "kind": "stage_mode",
+      "kind": "stageMode",
       "id": "728d5670-c5d2-5598-bcd8-f17ce85a8543",
       "name": "魔法",
       "status": "published",
       "data": {}
     },
     {
-      "kind": "stage_mode",
+      "kind": "stageMode",
       "id": "791e3adf-d557-55be-92bf-77ec40481ee1",
       "name": "花園",
       "status": "published",
@@ -271,7 +271,7 @@
       "data": {}
     },
     {
-      "kind": "stage_mode",
+      "kind": "stageMode",
       "id": "87101a7f-c9fd-5378-92a2-512c5fa2debd",
       "name": "涼爽",
       "status": "published",
@@ -536,7 +536,7 @@
       "title": "小兔子做點心給媽媽",
       "location": "12fbc506-ccf9-5dd0-9259-2151ccc3f03b",
       "status": "published",
-      "format_version": "1",
+      "formatVersion": "1",
       "script": {
         "id": "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
         "title": "小兔子做點心給媽媽",
@@ -1487,7 +1487,7 @@
       "title": "先看一看，再問一問",
       "location": "06da6c51-5a7e-5ff8-aa8d-dee21f68df8a",
       "status": "published",
-      "format_version": "1",
+      "formatVersion": "1",
       "script": {
         "id": "08530b3e-197f-5066-95f1-5516b3541aa0",
         "title": "先看一看，再問一問",

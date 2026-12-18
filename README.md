@@ -98,7 +98,7 @@ ship in the browser.
 | `GET /api/v1/episodes/{id}` | public | published episode script document (player `ScriptData` shape) |
 | `GET /api/v1/locations` | public | town map places (id, name, learning goal, sort order) |
 | `GET /api/v1/locations/{id}/episodes` | public | published episodes at a place (id, title); unknown place 404 |
-| `GET /api/v1/vocabulary?kind=prop` | API key | published vocabulary, filter by kind (`word`/`prop`/`background`/`character`/`effect`/`action`/`stage_mode`) |
+| `GET /api/v1/vocabulary?kind=prop` | API key | published vocabulary, filter by kind (`word`/`prop`/`background`/`character`/`effect`/`action`/`stageMode`) |
 | `GET /api/v1/stages?direction=R` | API key | stage list, filter by direction |
 | `GET /api/v1/stages/{id}` | API key | stage definition + observation indicators |
 | `GET /api/v1/activities?stage={stage-id}&category=...&difficulty=2` | API key | filter by stage/category/difficulty |
@@ -110,7 +110,10 @@ ship in the browser.
 Ids are UUIDs (not guessable slugs); human-readable text is in the
 `name`/`title` fields. Response keys are camelCase (for example a location's
 `worldId`, `learningGoal`, and `sortOrder`, and an episode summary's
-`locationId` and `formatVersion`), matching the frontend interfaces.
+`locationId` and `formatVersion`), matching the frontend interfaces. The
+script document itself uses the same camelCase set, including the seed
+envelope's `formatVersion` and the vocabulary kind value `stageMode`
+(status `inReview`); the old snake_case names are not accepted.
 Material responses include the material `version`. There are no
 private-data endpoints.
 
