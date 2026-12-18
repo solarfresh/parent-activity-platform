@@ -35,7 +35,7 @@ export function placementFor(
  *  the place name first for the child, then the learning goal so a
  *  co-watching parent hears what this place practices. */
 export function describeLocation(location: LocationSummary): string {
-  return location.learning_goal
-    ? `${location.name}，${location.learning_goal}`
+  return location.learningGoal
+    ? `${location.name}，${location.learningGoal}`
     : location.name;
 }

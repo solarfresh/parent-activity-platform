@@ -13,9 +13,9 @@
 export interface LocationSummary {
   id: string;
   name: string;
-  world_id: string;
-  learning_goal: string;
-  sort_order: number;
+  worldId: string;
+  learningGoal: string;
+  sortOrder: number;
 }
 
 /** Where a place sits on the town scene, as fractions of the map
@@ -48,9 +48,9 @@ export interface EpisodeSummary {
   id: string;
   title: string;
   status: string;
-  location_id: string;
+  locationId: string;
   revision: number;
-  format_version: string;
+  formatVersion: string;
 }
 
 /** One place's picker state (T02b): the episodes last loaded for

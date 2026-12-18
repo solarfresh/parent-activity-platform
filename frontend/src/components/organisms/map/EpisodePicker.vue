@@ -60,8 +60,8 @@ function onClick(event: MouseEvent, episode: EpisodeSummary) {
         ← 回地圖
       </button>
       <h1 class="picker-title">{{ props.location.name }}</h1>
-      <span v-if="props.location.learning_goal" class="picker-goal">
-        {{ props.location.learning_goal }}
+      <span v-if="props.location.learningGoal" class="picker-goal">
+        {{ props.location.learningGoal }}
       </span>
     </header>
 

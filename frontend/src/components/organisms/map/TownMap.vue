@@ -126,7 +126,7 @@ function onClick(event: MouseEvent, location: LocationSummary) {
         </g>
       </svg>
       <span class="place-name">{{ location.name }}</span>
-      <span v-if="location.learning_goal" class="place-goal">{{ location.learning_goal }}</span>
+      <span v-if="location.learningGoal" class="place-goal">{{ location.learningGoal }}</span>
     </button>
   </section>
 </template>

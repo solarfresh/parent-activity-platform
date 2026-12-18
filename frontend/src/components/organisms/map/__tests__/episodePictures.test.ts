@@ -12,9 +12,9 @@ function episode(id: string, title = "某一集"): EpisodeSummary {
     id,
     title,
     status: "published",
-    location_id: "00000000-0000-5000-8000-000000000001",
+    locationId: "00000000-0000-5000-8000-000000000001",
     revision: 1,
-    format_version: "1",
+    formatVersion: "1",
   };
 }
 
