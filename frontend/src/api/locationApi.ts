@@ -12,8 +12,59 @@ import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
  * `{version, count, results}`; the results array is unwrapped here
  * so callers only see summaries. A payload without a results array
  * is a contract break and rejects instead of rendering as empty.
+ *
+ * Since T04a the backend serializers emit camelCase keys for every
+ * API (two naming conventions side by side were confusing), and
+ * T04b syncs the frontend interfaces to that shape. Each summary
+ * is checked for its required fields and their types here (option
+ * A): a missing or mistyped field is a contract break and rejects
+ * naming the field, instead of passing silently into components
+ * that would render blanks. Extra fields are ignored so the
+ * backend can add fields without breaking older frontends.
  */
-async function getList<T>(path: string, serviceName: string): Promise<T[]> {
+
+type FieldKind = "string" | "number";
+
+function checkSummary(
+  value: unknown,
+  fields: Record<string, FieldKind>,
+  serviceName: string,
+): void {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error(`${serviceName}服務回應格式不正確：項目不是物件`);
+  }
+  const record = value as Record<string, unknown>;
+  for (const [field, kind] of Object.entries(fields)) {
+    if (typeof record[field] !== kind) {
+      throw new Error(
+        `${serviceName}服務回應格式不正確：缺少必填欄位 ${field}`,
+      );
+    }
+  }
+}
+
+const LOCATION_FIELDS: Record<keyof LocationSummary, FieldKind> = {
+  id: "string",
+  name: "string",
+  worldId: "string",
+  learningGoal: "string",
+  sortOrder: "number",
+};
+
+const EPISODE_FIELDS: Record<keyof EpisodeSummary, FieldKind> = {
+  id: "string",
+  title: "string",
+  status: "string",
+  locationId: "string",
+  revision: "number",
+  formatVersion: "string",
+};
+
+async function getList<T>(
+  path: string,
+  serviceName: string,
+  fields: Record<string, FieldKind>,
+): Promise<T[]> {
   let response: Response;
   try {
     response = await fetch(path);
@@ -27,11 +78,14 @@ async function getList<T>(path: string, serviceName: string): Promise<T[]> {
   if (!Array.isArray(payload.results)) {
     throw new Error(`${serviceName}服務回應格式不正確`);
   }
+  for (const item of payload.results) {
+    checkSummary(item, fields, serviceName);
+  }
   return payload.results as T[];
 }
 
 export function getLocations(): Promise<LocationSummary[]> {
-  return getList<LocationSummary>("/api/v1/locations", "地圖");
+  return getList<LocationSummary>("/api/v1/locations", "地圖", LOCATION_FIELDS);
 }
 
 /** Published episodes at one place (F2 episode picking). Fetched
@@ -43,5 +97,6 @@ export function getLocationEpisodes(
   return getList<EpisodeSummary>(
     `/api/v1/locations/${encodeURIComponent(locationId)}/episodes`,
     "選集",
+    EPISODE_FIELDS,
   );
 }

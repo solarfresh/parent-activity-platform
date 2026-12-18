@@ -11,9 +11,9 @@ function location(id: string, name: string, learningGoal = ""): LocationSummary 
   return {
     id,
     name,
-    world_id: "00000000-0000-5000-8000-000000000002",
-    learning_goal: learningGoal,
-    sort_order: 1,
+    worldId: "00000000-0000-5000-8000-000000000002",
+    learningGoal: learningGoal,
+    sortOrder: 1,
   };
 }
 

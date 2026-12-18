@@ -10,6 +10,23 @@ function jsonResponse(payload: unknown, ok = true, status = 200): Response {
   } as Response;
 }
 
+const location = {
+  id: "loc-1",
+  name: "家",
+  worldId: "world-1",
+  learningGoal: "注音二拼",
+  sortOrder: 1,
+};
+
+const episode = {
+  id: "ep-1",
+  title: "蛋塔奶酪",
+  status: "published",
+  locationId: "loc-1",
+  revision: 1,
+  formatVersion: "1",
+};
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -19,17 +36,15 @@ describe("location API list envelope", () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
-        jsonResponse({ version: null, count: 1, results: [{ id: "loc-1" }] }),
+        jsonResponse({ version: null, count: 1, results: [location] }),
       )
       .mockResolvedValueOnce(
-        jsonResponse({ version: null, count: 1, results: [{ id: "ep-1" }] }),
+        jsonResponse({ version: null, count: 1, results: [episode] }),
       );
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(getLocations()).resolves.toEqual([{ id: "loc-1" }]);
-    await expect(getLocationEpisodes("loc-1")).resolves.toEqual([
-      { id: "ep-1" },
-    ]);
+    await expect(getLocations()).resolves.toEqual([location]);
+    await expect(getLocationEpisodes("loc-1")).resolves.toEqual([episode]);
     expect(fetchMock).toHaveBeenNthCalledWith(1, "/api/v1/locations");
     expect(fetchMock).toHaveBeenNthCalledWith(
       2,
@@ -40,7 +55,7 @@ describe("location API list envelope", () => {
   it("rejects a payload without a results array instead of empty", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(jsonResponse([{ id: "loc-1" }])),
+      vi.fn().mockResolvedValue(jsonResponse([location])),
     );
     await expect(getLocations()).rejects.toThrow("格式不正確");
   });
@@ -51,5 +66,66 @@ describe("location API list envelope", () => {
       vi.fn().mockResolvedValue(jsonResponse({}, false, 404)),
     );
     await expect(getLocationEpisodes("missing")).rejects.toThrow("404");
+  });
+});
+
+describe("location API required-field shape checks (T04b)", () => {
+  it("rejects a location missing a required camelCase field, naming it", async () => {
+    const { learningGoal: _dropped, ...missing } = location;
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse({ version: null, count: 1, results: [missing] }),
+        ),
+    );
+    await expect(getLocations()).rejects.toThrow("learningGoal");
+  });
+
+  it("rejects a location whose required field has the wrong type", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonResponse({
+          version: null,
+          count: 1,
+          results: [{ ...location, sortOrder: "1" }],
+        }),
+      ),
+    );
+    await expect(getLocations()).rejects.toThrow("sortOrder");
+  });
+
+  it("rejects an episode summary still using snake_case keys", async () => {
+    const snake = {
+      id: "ep-1",
+      title: "蛋塔奶酪",
+      status: "published",
+      location_id: "loc-1",
+      revision: 1,
+      format_version: "1",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse({ version: null, count: 1, results: [snake] }),
+        ),
+    );
+    await expect(getLocationEpisodes("loc-1")).rejects.toThrow("locationId");
+  });
+
+  it("rejects a non-object summary item", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse({ version: null, count: 1, results: ["loc-1"] }),
+        ),
+    );
+    await expect(getLocations()).rejects.toThrow("格式不正確");
   });
 });

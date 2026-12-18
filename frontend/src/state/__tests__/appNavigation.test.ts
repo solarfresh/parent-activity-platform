@@ -20,24 +20,24 @@ import {
 const home: LocationSummary = {
   id: "11111111-1111-5111-8111-111111111111",
   name: "家",
-  world_id: "99999999-9999-5999-8999-999999999999",
-  learning_goal: "注音二拼",
-  sort_order: 1,
+  worldId: "99999999-9999-5999-8999-999999999999",
+  learningGoal: "注音二拼",
+  sortOrder: 1,
 };
 const park: LocationSummary = {
   ...home,
   id: "33333333-3333-5333-8333-333333333333",
   name: "公園",
-  learning_goal: "社會參照",
-  sort_order: 2,
+  learningGoal: "社會參照",
+  sortOrder: 2,
 };
 const snack: EpisodeSummary = {
   id: "22222222-2222-5222-8222-222222222222",
   title: "小兔子做點心",
   status: "published",
-  location_id: home.id,
+  locationId: home.id,
   revision: 1,
-  format_version: "1",
+  formatVersion: "1",
 };
 
 function playing() {
@@ -136,7 +136,7 @@ describe("picker episode id map (T02b)", () => {
     ...snack,
     id: "44444444-4444-5444-8444-444444444444",
     title: "先看一看，再問一問",
-    location_id: park.id,
+    locationId: park.id,
   };
 
   it("loading: begin marks the slot loading with no list yet", () => {

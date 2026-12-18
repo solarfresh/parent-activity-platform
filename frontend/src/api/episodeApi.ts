@@ -13,6 +13,13 @@ import type { ScriptData } from "@/interfaces/flow";
  * (script-generation conversion is Backlog US-019). A failed or
  * unknown episode rejects explicitly so App.vue can show its
  * load-error and retry state.
+ *
+ * The required top-level shape (id/title/start strings, words
+ * object, scenes array) is checked here so a contract break
+ * rejects naming the field instead of reaching the player as a
+ * cast; deep script validation stays with the pre-mount
+ * validateScript in App.vue (T01). Script document field naming
+ * itself is T04c.
  */
 export async function getEpisodeScript(id: string): Promise<ScriptData> {
   let response: Response;
@@ -24,5 +31,25 @@ export async function getEpisodeScript(id: string): Promise<ScriptData> {
   if (!response.ok) {
     throw new Error(`劇本服務回應 ${response.status}`);
   }
-  return (await response.json()) as ScriptData;
+  const payload: unknown = await response.json();
+  if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
+    throw new Error("劇本服務回應格式不正確：不是物件");
+  }
+  const record = payload as Record<string, unknown>;
+  for (const field of ["id", "title", "start"]) {
+    if (typeof record[field] !== "string") {
+      throw new Error(`劇本服務回應格式不正確：缺少必填欄位 ${field}`);
+    }
+  }
+  if (
+    typeof record.words !== "object" ||
+    record.words === null ||
+    Array.isArray(record.words)
+  ) {
+    throw new Error("劇本服務回應格式不正確：缺少必填欄位 words");
+  }
+  if (!Array.isArray(record.scenes)) {
+    throw new Error("劇本服務回應格式不正確：缺少必填欄位 scenes");
+  }
+  return payload as ScriptData;
 }
