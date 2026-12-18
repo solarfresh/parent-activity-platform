@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import { ref } from "vue";
-
 import {
   describeEpisode,
   episodePictureFor,
 } from "@/components/organisms/map/episodePictures";
-import { useSpeech } from "@/composables/useSpeech";
+import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type {
   EpisodePickerEmits,
   EpisodePickerProps,
-  EpisodeSummary,
 } from "@/interfaces/map";
 
 /**
@@ -30,27 +27,11 @@ import type {
 const props = defineProps<EpisodePickerProps>();
 const emit = defineEmits<EpisodePickerEmits>();
 
-const { speak } = useSpeech();
-const previewedId = ref<string | null>(null);
-
-function describe(episode: EpisodeSummary) {
-  previewedId.value = episode.id;
-  void speak({ kind: "tts", text: describeEpisode(episode) });
-}
-
-function onPointerEnter(event: PointerEvent, episode: EpisodeSummary) {
-  if (event.pointerType === "touch") return;
-  describe(episode);
-}
-
-function onClick(event: MouseEvent, episode: EpisodeSummary) {
-  const isTouch = (event as PointerEvent).pointerType === "touch";
-  if (isTouch && previewedId.value !== episode.id) {
-    describe(episode);
-    return;
-  }
-  emit("select-episode", episode);
-}
+const { previewedId, describe, onPointerEnter, onClick } =
+  usePreviewDescribe({
+    describeText: describeEpisode,
+    onSelect: (episode) => emit("select-episode", episode),
+  });
 </script>
 
 <template>

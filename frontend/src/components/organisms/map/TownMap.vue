@@ -1,9 +1,7 @@
 <script setup lang="ts">
-import { ref } from "vue";
-
 import { describeLocation, placementFor } from "@/components/organisms/map/locationPlacements";
-import { useSpeech } from "@/composables/useSpeech";
-import type { LocationSummary, TownMapEmits, TownMapProps } from "@/interfaces/map";
+import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
+import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 
 /**
  * Strawberry Town map (F1, option B town scene): a dedicated
@@ -17,29 +15,11 @@ import type { LocationSummary, TownMapEmits, TownMapProps } from "@/interfaces/m
 const props = defineProps<TownMapProps>();
 const emit = defineEmits<TownMapEmits>();
 
-const { speak } = useSpeech();
-const previewedId = ref<string | null>(null);
-
-function describe(location: LocationSummary) {
-  previewedId.value = location.id;
-  void speak({ kind: "tts", text: describeLocation(location) });
-}
-
-function onPointerEnter(event: PointerEvent, location: LocationSummary) {
-  // Mouse/pen hover describes; touch goes through onClick preview so
-  // a tap is never both description and selection at once.
-  if (event.pointerType === "touch") return;
-  describe(location);
-}
-
-function onClick(event: MouseEvent, location: LocationSummary) {
-  const isTouch = (event as PointerEvent).pointerType === "touch";
-  if (isTouch && previewedId.value !== location.id) {
-    describe(location);
-    return;
-  }
-  emit("select-location", location);
-}
+const { previewedId, describe, onPointerEnter, onClick } =
+  usePreviewDescribe({
+    describeText: describeLocation,
+    onSelect: (location) => emit("select-location", location),
+  });
 </script>
 
 <template>
