@@ -24,6 +24,7 @@ import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
 import { effectIds as effectVocabularyIds, propIds } from "@/vocabularyIds";
+import { useFullscreen } from "@/composables/useFullscreen";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
 import type { ChoiceRecord, ScriptData } from "@/interfaces/flow";
@@ -95,6 +96,10 @@ const emit = defineEmits<{
 }>();
 
 const speech = useSpeech();
+/** F5: fullscreen applies to the player container only (brief
+ *  option B), toggled from the parent bar. */
+const playerRoot = ref<HTMLElement | null>(null);
+const fullscreen = useFullscreen(() => playerRoot.value);
 const started = ref(false);
 const ended = ref(false);
 const seenReaction = ref(false);
@@ -298,7 +303,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="interactive-cartoon" :data-effects="effectIds">
+  <div ref="playerRoot" class="interactive-cartoon" :data-effects="effectIds">
     <CartoonStage
       :focus="focus"
       :scene-key="flow.scene.value?.id ?? 'kitchen'"
@@ -404,8 +409,11 @@ onBeforeUnmount(() => {
           :scene-index="sceneIndex"
           :scene-count="script.scenes.length"
           :sound-on="!speech.muted.value"
+          :fullscreen="fullscreen.isFullscreen.value"
+          :fullscreen-supported="fullscreen.supported.value"
           @toggle-sound="speech.toggleMuted()"
           @restart="restart"
+          @toggle-fullscreen="fullscreen.toggle()"
         />
 
         <div v-if="started && !ended && bubble" class="pos-bubble">
@@ -479,6 +487,10 @@ onBeforeUnmount(() => {
 .interactive-cartoon {
   width: 100%;
   height: 100dvh;
+}
+.interactive-cartoon:fullscreen {
+  height: 100%;
+  background: #fff8ec;
 }
 .pos-rabbit {
   left: 4%;
