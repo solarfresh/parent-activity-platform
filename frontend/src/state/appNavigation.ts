@@ -1,4 +1,9 @@
-import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
+import type {
+  EpisodeSummary,
+  LocationSummary,
+  PickerEpisodeMap,
+  PickerEpisodeSlot,
+} from "@/interfaces/map";
 
 /**
  * App navigation (F3, US-013 D08-D10): the platform opens on the
@@ -66,6 +71,78 @@ export function isCurrentPickerLoad(
   pickerLoadCount: number,
 ): boolean {
   return nav.screen === "picker" && nav.pickerLoadCount === pickerLoadCount;
+}
+
+/**
+ * Picker episode id map (T02b, option A): one slot per location
+ * id holding that place's episodes, loading flag, and error.
+ * Entering a place always reloads so newly published episodes
+ * appear; the previous list stays in the slot while reloading.
+ * The T02a picker counter becomes the slot's load generation: a
+ * late response writes back into its own place's slot (leaving
+ * other places untouched) only while its counter still matches,
+ * so an older attempt for the same place is dropped.
+ */
+
+const emptyPickerSlot: PickerEpisodeSlot = {
+  episodes: null,
+  loading: false,
+  error: null,
+  loadCount: 0,
+};
+
+/** The slot for a place, or an empty slot before its first load. */
+export function pickerSlotFor(
+  slots: PickerEpisodeMap,
+  locationId: string,
+): PickerEpisodeSlot {
+  return slots[locationId] ?? emptyPickerSlot;
+}
+
+/** Start (re)loading a place: mark its slot loading under the new
+ *  counter, clear the error, keep the previous list showing. */
+export function beginPickerLoad(
+  slots: PickerEpisodeMap,
+  locationId: string,
+  loadCount: number,
+): PickerEpisodeMap {
+  const slot = pickerSlotFor(slots, locationId);
+  return {
+    ...slots,
+    [locationId]: { ...slot, loading: true, error: null, loadCount },
+  };
+}
+
+/** A load finished: store its episodes in its own place's slot.
+ *  Dropped when a newer load for the same place has taken over. */
+export function applyPickerLoadSuccess(
+  slots: PickerEpisodeMap,
+  locationId: string,
+  loadCount: number,
+  episodes: EpisodeSummary[],
+): PickerEpisodeMap {
+  const slot = slots[locationId];
+  if (!slot || slot.loadCount !== loadCount) return slots;
+  return {
+    ...slots,
+    [locationId]: { episodes, loading: false, error: null, loadCount },
+  };
+}
+
+/** A load failed: record the error in its own place's slot,
+ *  keeping the previous list. Dropped when superseded, as above. */
+export function applyPickerLoadError(
+  slots: PickerEpisodeMap,
+  locationId: string,
+  loadCount: number,
+  error: string,
+): PickerEpisodeMap {
+  const slot = slots[locationId];
+  if (!slot || slot.loadCount !== loadCount) return slots;
+  return {
+    ...slots,
+    [locationId]: { ...slot, loading: false, error },
+  };
 }
 
 /** Picker -> loading the tapped episode's script. */

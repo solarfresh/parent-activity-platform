@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 import { getEpisodeScript } from "@/api/episodeApi";
 import { getLocationEpisodes, getLocations } from "@/api/locationApi";
@@ -9,12 +9,19 @@ import TownMap from "@/components/organisms/map/TownMap.vue";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
 import type { ScriptData } from "@/interfaces/flow";
-import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
+import type {
+  EpisodeSummary,
+  LocationSummary,
+  PickerEpisodeMap,
+} from "@/interfaces/map";
 import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 import {
+  applyPickerLoadError,
+  applyPickerLoadSuccess,
   backToMap as navBackToMap,
+  beginPickerLoad,
   initialNavigation,
-  isCurrentPickerLoad,
+  pickerSlotFor,
   playerKey,
   replayEpisode,
   retryPickerLoad,
@@ -44,8 +51,15 @@ const nav = ref<AppNavigation>(initialNavigation);
 const locations = ref<LocationSummary[] | null>(null);
 const loadError = ref<string | null>(null);
 
-const pickerEpisodes = ref<EpisodeSummary[] | null>(null);
-const pickerError = ref<string | null>(null);
+// Picker episodes by location id (T02b): each place keeps its
+// own slot, so returning shows its previous list while it reloads
+// and a late response never overwrites another place's list.
+const pickerSlots = ref<PickerEpisodeMap>({});
+const pickerSlot = computed(() =>
+  nav.value.location
+    ? pickerSlotFor(pickerSlots.value, nav.value.location.id)
+    : null,
+);
 
 const script = ref<ScriptData | null>(null);
 const scriptError = ref<string | null>(null);
@@ -60,23 +74,34 @@ async function load() {
   }
 }
 
-/** Load the current place's episodes. The picker load counter
- *  captured here must still be current when the response arrives;
- *  a stale response or stale error (quick place switching, or a
- *  retry of the same place) is dropped instead of overwriting the
- *  current place's list (T02a, mirroring the script loadCount). */
+/** (Re)load a place's episodes into its own slot (T02b, option
+ *  A: reload on every entry, previous list keeps showing with a
+ *  loading indicator). The T02a counter captured here is the
+ *  slot's load generation: a late response writes back into this
+ *  place's slot only, and an older attempt for the same place is
+ *  dropped instead of overwriting the retry. */
 async function loadPickerEpisodes(location: LocationSummary) {
   const pickerLoadCount = nav.value.pickerLoadCount;
-  pickerEpisodes.value = null;
-  pickerError.value = null;
+  pickerSlots.value = beginPickerLoad(
+    pickerSlots.value,
+    location.id,
+    pickerLoadCount,
+  );
   try {
     const episodes = await getLocationEpisodes(location.id);
-    if (!isCurrentPickerLoad(nav.value, pickerLoadCount)) return;
-    pickerEpisodes.value = episodes;
+    pickerSlots.value = applyPickerLoadSuccess(
+      pickerSlots.value,
+      location.id,
+      pickerLoadCount,
+      episodes,
+    );
   } catch (error) {
-    if (!isCurrentPickerLoad(nav.value, pickerLoadCount)) return;
-    pickerError.value =
-      error instanceof Error ? error.message : "選集載入失敗";
+    pickerSlots.value = applyPickerLoadError(
+      pickerSlots.value,
+      location.id,
+      pickerLoadCount,
+      error instanceof Error ? error.message : "選集載入失敗",
+    );
   }
 }
 
@@ -94,8 +119,8 @@ function retryPicker() {
 
 function backToMap() {
   nav.value = navBackToMap(nav.value);
-  pickerEpisodes.value = null;
-  pickerError.value = null;
+  // Picker slots stay: returning to a place shows its previous
+  // list while it reloads (T02b).
   script.value = null;
   scriptError.value = null;
 }
@@ -155,22 +180,16 @@ onMounted(load);
       <p>載入中…</p>
     </div>
   </template>
-  <template v-else-if="nav.screen === 'picker' && nav.location">
+  <template v-else-if="nav.screen === 'picker' && nav.location && pickerSlot">
     <EpisodePicker
-      v-if="pickerEpisodes"
       :location="nav.location"
-      :episodes="pickerEpisodes"
+      :episodes="pickerSlot.episodes"
+      :loading="pickerSlot.loading"
+      :error="pickerSlot.error"
       @select-episode="onSelectEpisode"
       @back-to-map="backToMap"
+      @retry="retryPicker"
     />
-    <div v-else-if="pickerError" class="app-load-state">
-      <p class="app-load-error">選集載入失敗：{{ pickerError }}</p>
-      <button type="button" @click="retryPicker">再試一次</button>
-      <button type="button" @click="backToMap">回地圖</button>
-    </div>
-    <div v-else class="app-load-state">
-      <p>載入中…</p>
-    </div>
   </template>
   <template v-else-if="locations">
     <TownMap :locations="locations" @select-location="onSelectLocation" />
