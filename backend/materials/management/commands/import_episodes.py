@@ -39,9 +39,17 @@ class Command(BaseCommand):
                 for item in data.get("episodes", []):
                     if item.get("status", "published") not in Episode.Status.values:
                         raise CommandError(f"unknown episode status: {item.get('status')!r}")
+                    # The script document surface is camelCase (T04c);
+                    # the old snake_case key is not read as a fallback,
+                    # so a stale document fails loudly instead of
+                    # importing under a second naming set.
+                    if "formatVersion" not in item:
+                        raise CommandError(
+                            f"episode {item.get('id')!r} is missing required "
+                            "field: formatVersion")
                     upsert_episode(
                         item["id"], item["title"], item.get("status", "published"),
-                        item["format_version"], item["script"],
+                        item["formatVersion"], item["script"],
                         item.get("location"))
         except ScriptValidationError as error:
             raise CommandError(str(error)) from error

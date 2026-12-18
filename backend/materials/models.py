@@ -92,7 +92,7 @@ class Episode(models.Model):
 
     class Status(models.TextChoices):
         DRAFT = "draft", "草稿"
-        IN_REVIEW = "in_review", "待審核"
+        IN_REVIEW = "inReview", "待審核"
         PUBLISHED = "published", "已發布"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -116,7 +116,7 @@ class VocabularyItem(models.Model):
     """One vocabulary entry referenced by script documents by stable id.
 
     A single table with a ``kind`` column (word / prop / background /
-    character / effect / action / stage_mode): a new vocabulary kind is a
+    character / effect / action / stageMode): a new vocabulary kind is a
     new kind value, not a new table. ``data`` holds kind-specific
     structured content (for props, the drawing-description object of
     backlog US-023 later). Identity is the UUID primary key alone; two
@@ -131,11 +131,11 @@ class VocabularyItem(models.Model):
         CHARACTER = "character", "角色"
         EFFECT = "effect", "特效"
         ACTION = "action", "動作"
-        STAGE_MODE = "stage_mode", "舞台模式"
+        STAGE_MODE = "stageMode", "舞台模式"
 
     class Status(models.TextChoices):
         DRAFT = "draft", "草稿"
-        IN_REVIEW = "in_review", "待審核"
+        IN_REVIEW = "inReview", "待審核"
         PUBLISHED = "published", "已發布"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

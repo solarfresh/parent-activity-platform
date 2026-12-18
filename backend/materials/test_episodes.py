@@ -1,9 +1,12 @@
 import copy
 import json
+import re
+import tempfile
 import uuid
 from pathlib import Path
 
 from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.test import TestCase
 
 from .auth import create_api_key
@@ -41,8 +44,8 @@ class EpisodeImportTests(TestCase):
         indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
                          for ref in episode.vocabulary_references.select_related("vocabulary")}
         for key in [("prop", "烤箱"), ("prop", "蛋塔"), ("character", "兔媽媽"),
-                    ("background", "花園"), ("stage_mode", "魔法"),
-                    ("stage_mode", "涼爽"), ("effect", "口號"),
+                    ("background", "花園"), ("stageMode", "魔法"),
+                    ("stageMode", "涼爽"), ("effect", "口號"),
                     ("action", "攪拌"), ("word", "塔"), ("word", "奶"),
                     ("word", "擺"), ("word", "紅")]:
             self.assertIn(key, indexed_names)
@@ -287,6 +290,49 @@ class EpisodeImportTests(TestCase):
         self.assertIn("99", str(caught.exception))
         self.assertEqual(Episode.objects.count(), 2)
 
+    def test_seed_script_document_uses_camelcase_keys_only(self):
+        # T04c: one naming set across the API and the script
+        # document. Every key in the seed envelope, vocabulary and
+        # script documents is camelCase (record keys and option ids
+        # are values, not keys, and may stay readable kebab-case).
+        data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        snake_keys = []
+
+        def walk(node):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    if re.fullmatch(r"[a-z]+(_[a-z]+)+", key):
+                        snake_keys.append(key)
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(data)
+        self.assertEqual(snake_keys, [])
+        for item in data["episodes"]:
+            self.assertEqual(item["formatVersion"], "1")
+        kinds = {item["kind"] for item in data["vocabulary"]}
+        self.assertIn("stageMode", kinds)
+        self.assertNotIn("stage_mode", kinds)
+
+    def test_old_snake_case_format_version_key_rejected_not_written(self):
+        # Direct rename, no compatibility (T04c option A): a document
+        # still carrying format_version fails naming formatVersion.
+        call_command("import_locations")
+        call_command("import_events")
+        data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        for item in data["episodes"]:
+            item["format_version"] = item.pop("formatVersion")
+        with tempfile.NamedTemporaryFile(
+                "w", suffix=".json", encoding="utf-8", delete=False) as handle:
+            json.dump(data, handle, ensure_ascii=False)
+            path = handle.name
+        with self.assertRaises(CommandError) as caught:
+            call_command("import_episodes", path=path)
+        self.assertIn("formatVersion", str(caught.exception))
+        self.assertEqual(Episode.objects.count(), 0)
+
     def test_unknown_location_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
@@ -345,7 +391,7 @@ class EpisodeApiTests(TestCase):
     def test_unpublished_episode_not_exposed(self):
         draft_id, review_id = str(uuid.uuid4()), str(uuid.uuid4())
         upsert_episode(draft_id, "草稿集", "draft", "1", seed_document(), home_id())
-        upsert_episode(review_id, "待審集", "in_review", "1", seed_document(), home_id())
+        upsert_episode(review_id, "待審集", "inReview", "1", seed_document(), home_id())
         ids = {item["id"] for item in self.get("/api/v1/episodes").json()["results"]}
         self.assertNotIn(draft_id, ids)
         self.assertNotIn(review_id, ids)

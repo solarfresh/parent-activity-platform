@@ -13,7 +13,7 @@ The document shape is the player's ScriptData (frontend
 ``interfaces/flow.ts``, R2a): ``start``, ``words``, ``derivations`` and
 ``scenes`` of segments. Vocabulary references are (kind, id) pairs:
 
-- scene ``backgroundId`` -> background, ``stageMode`` -> stage_mode,
+- scene ``backgroundId`` -> background, ``stageMode`` -> stageMode,
   ``characters`` -> character
 - segment ``speaker`` -> character, ``action`` -> action,
   ``prop.id`` -> prop, ``effects[].id`` -> effect
@@ -65,7 +65,7 @@ def extract_references(document):
         if not isinstance(scene, dict):
             continue
         add("background", scene.get("backgroundId"))
-        add("stage_mode", scene.get("stageMode"))
+        add("stageMode", scene.get("stageMode"))
         for character in scene.get("characters") or []:
             add("character", character)
         for segment in scene.get("segments") or []:
@@ -105,7 +105,7 @@ def validate_script_document(document, format_version, vocabulary_keys, event_id
     problems = []
     if format_version not in SUPPORTED_FORMAT_VERSIONS:
         problems.append(
-            f"unsupported format_version: {format_version!r} "
+            f"unsupported formatVersion: {format_version!r} "
             f"(supported: {sorted(SUPPORTED_FORMAT_VERSIONS)})")
     if not isinstance(document, dict):
         raise ScriptValidationError("script document must be an object")
