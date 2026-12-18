@@ -14,8 +14,10 @@ import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 import {
   backToMap as navBackToMap,
   initialNavigation,
+  isCurrentPickerLoad,
   playerKey,
   replayEpisode,
+  retryPickerLoad,
   scriptLoaded,
   selectEpisode,
   selectLocation,
@@ -58,20 +60,36 @@ async function load() {
   }
 }
 
-async function onSelectLocation(location: LocationSummary) {
-  nav.value = selectLocation(nav.value, location);
+/** Load the current place's episodes. The picker load counter
+ *  captured here must still be current when the response arrives;
+ *  a stale response or stale error (quick place switching, or a
+ *  retry of the same place) is dropped instead of overwriting the
+ *  current place's list (T02a, mirroring the script loadCount). */
+async function loadPickerEpisodes(location: LocationSummary) {
+  const pickerLoadCount = nav.value.pickerLoadCount;
   pickerEpisodes.value = null;
   pickerError.value = null;
   try {
-    pickerEpisodes.value = await getLocationEpisodes(location.id);
+    const episodes = await getLocationEpisodes(location.id);
+    if (!isCurrentPickerLoad(nav.value, pickerLoadCount)) return;
+    pickerEpisodes.value = episodes;
   } catch (error) {
+    if (!isCurrentPickerLoad(nav.value, pickerLoadCount)) return;
     pickerError.value =
       error instanceof Error ? error.message : "選集載入失敗";
   }
 }
 
+function onSelectLocation(location: LocationSummary) {
+  nav.value = selectLocation(nav.value, location);
+  void loadPickerEpisodes(location);
+}
+
 function retryPicker() {
-  if (nav.value.location) void onSelectLocation(nav.value.location);
+  const location = nav.value.location;
+  if (!location) return;
+  nav.value = retryPickerLoad(nav.value);
+  void loadPickerEpisodes(location);
 }
 
 function backToMap() {

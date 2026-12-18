@@ -4,8 +4,10 @@ import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
 import {
   backToMap,
   initialNavigation,
+  isCurrentPickerLoad,
   playerKey,
   replayEpisode,
+  retryPickerLoad,
   scriptLoaded,
   selectEpisode,
   selectLocation,
@@ -17,6 +19,13 @@ const home: LocationSummary = {
   world_id: "99999999-9999-5999-8999-999999999999",
   learning_goal: "注音二拼",
   sort_order: 1,
+};
+const park: LocationSummary = {
+  ...home,
+  id: "33333333-3333-5333-8333-333333333333",
+  name: "公園",
+  learning_goal: "社會參照",
+  sort_order: 2,
 };
 const snack: EpisodeSummary = {
   id: "22222222-2222-5222-8222-222222222222",
@@ -78,5 +87,42 @@ describe("app navigation (F3)", () => {
 
   it("replay without an episode is a no-op", () => {
     expect(replayEpisode(initialNavigation)).toBe(initialNavigation);
+  });
+});
+
+describe("picker load counter (T02a)", () => {
+  it("normal load: the captured counter is current", () => {
+    const picker = selectLocation(initialNavigation, home);
+    expect(isCurrentPickerLoad(picker, picker.pickerLoadCount)).toBe(true);
+  });
+
+  it("A late, B first: only B's load stays current", () => {
+    const a = selectLocation(initialNavigation, home);
+    const b = selectLocation(backToMap(a), park);
+    expect(isCurrentPickerLoad(b, a.pickerLoadCount)).toBe(false);
+    expect(isCurrentPickerLoad(b, b.pickerLoadCount)).toBe(true);
+  });
+
+  it("a stale error uses the same guard and is dropped", () => {
+    const a = selectLocation(initialNavigation, home);
+    const b = selectLocation(backToMap(a), park);
+    // App checks isCurrentPickerLoad in both the success and the
+    // error path before assigning pickerEpisodes / pickerError.
+    expect(isCurrentPickerLoad(b, a.pickerLoadCount)).toBe(false);
+  });
+
+  it("same-place retry: only the latest attempt stays current", () => {
+    const first = selectLocation(initialNavigation, home);
+    const retry = retryPickerLoad(first);
+    expect(retry.pickerLoadCount).toBe(first.pickerLoadCount + 1);
+    expect(isCurrentPickerLoad(retry, first.pickerLoadCount)).toBe(false);
+    expect(isCurrentPickerLoad(retry, retry.pickerLoadCount)).toBe(true);
+  });
+
+  it("leaving the picker makes an in-flight load stale", () => {
+    const picker = selectLocation(initialNavigation, home);
+    expect(
+      isCurrentPickerLoad(backToMap(picker), picker.pickerLoadCount),
+    ).toBe(false);
   });
 });
