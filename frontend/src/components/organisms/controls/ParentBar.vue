@@ -2,9 +2,12 @@
 /**
  * Parent bar (R5): the co-viewing parent's controls, kept apart
  * from the child's picture options — progress dots with the
- * scene's step label, a sound toggle, and restart. State comes
- * in as props and presses go out as events; what restart or
- * muting does to playback is the assembly page's decision.
+ * scene's step label, a sound toggle, restart, and (F5) the
+ * fullscreen toggle for the player container. State comes in
+ * as props and presses go out as events; what restart, muting,
+ * or fullscreen does is the assembly page's decision. When the
+ * browser has no Fullscreen API the button is disabled with an
+ * explanatory label instead of silently doing nothing.
  */
 defineProps<{
   /** Step label declared by the current scene, when present. */
@@ -14,11 +17,16 @@ defineProps<{
   /** Total scenes in the episode (progress dot count). */
   sceneCount: number;
   soundOn: boolean;
+  /** True while the player container is fullscreen (F5). */
+  fullscreen: boolean;
+  /** False where the Fullscreen API is unavailable (F5). */
+  fullscreenSupported: boolean;
 }>();
 
 const emit = defineEmits<{
   toggleSound: [];
   restart: [];
+  toggleFullscreen: [];
 }>();
 </script>
 
@@ -44,6 +52,22 @@ const emit = defineEmits<{
     </button>
     <button type="button" class="parent-bar__button" @click="emit('restart')">
       🔁 重新開始
+    </button>
+    <button
+      type="button"
+      class="parent-bar__button"
+      :aria-pressed="fullscreen"
+      :disabled="!fullscreenSupported"
+      :title="fullscreenSupported ? undefined : '這個瀏覽器不支援全螢幕'"
+      @click="emit('toggleFullscreen')"
+    >
+      {{
+        fullscreenSupported
+          ? fullscreen
+            ? "🗗 離開全螢幕"
+            : "⛶ 全螢幕"
+          : "⛶ 全螢幕不支援"
+      }}
     </button>
   </div>
 </template>
@@ -104,8 +128,12 @@ const emit = defineEmits<{
   color: #3d2c29;
   cursor: pointer;
 }
-.parent-bar__button:active {
+.parent-bar__button:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 1px 0 #3d2c29;
+}
+.parent-bar__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 </style>
