@@ -21,6 +21,11 @@ import type {
  * same behaviour as the map. Selecting emits select-episode for F3
  * playback wiring; this component never plays an episode itself.
  * Pictures come from the episode-UUID registry (option A).
+ *
+ * The episodes come from the place's picker slot (T02b): while a
+ * reload is in flight the previous list keeps showing with a
+ * loading indicator, and a reload error keeps the list with a
+ * retry banner instead of replacing it with an error screen.
  */
 const props = defineProps<EpisodePickerProps>();
 const emit = defineEmits<EpisodePickerEmits>();
@@ -60,11 +65,25 @@ function onClick(event: MouseEvent, episode: EpisodeSummary) {
       </span>
     </header>
 
-    <p v-if="props.episodes.length === 0" class="picker-empty">
+    <p v-if="props.loading" class="picker-loading" aria-live="polite">
+      載入中…
+    </p>
+
+    <div v-if="props.error" class="picker-error" role="alert">
+      <p>選集載入失敗：{{ props.error }}</p>
+      <button type="button" class="back-button" @click="emit('retry')">
+        再試一次
+      </button>
+    </div>
+
+    <p
+      v-if="props.episodes !== null && props.episodes.length === 0 && !props.loading"
+      class="picker-empty"
+    >
       這裡還沒有可以看的卡通，先回地圖看看別的地方吧。
     </p>
 
-    <div v-else class="episode-list">
+    <div v-else-if="props.episodes" class="episode-list">
       <button
         v-for="episode in props.episodes"
         :key="episode.id"
@@ -159,6 +178,24 @@ function onClick(event: MouseEvent, episode: EpisodeSummary) {
   background: rgb(255 253 247 / 0.85);
   border-radius: 999px;
   padding: 3px 12px;
+}
+.picker-loading {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #6b4a3a;
+}
+.picker-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #3d2c29;
 }
 .picker-empty {
   margin-top: 64px;
