@@ -77,6 +77,32 @@ class ApiTests(TestCase):
         data = self.get("/api/v1/services", self.raw_key).json()
         self.assertEqual(data["count"], 5)
 
+    def test_api_keys_are_camel_case(self):
+        # T04a: serializer output is camelCase everywhere, including
+        # nested JSON content (observation, variants, combo steps).
+        def snake_keys(value):
+            if isinstance(value, dict):
+                return [key for key in value if "_" in key] + [
+                    found for item in value.values() for found in snake_keys(item)]
+            if isinstance(value, list):
+                return [found for item in value for found in snake_keys(item)]
+            return []
+
+        for url in ("/api/v1/stages", "/api/v1/activities",
+                    "/api/v1/combos", "/api/v1/services"):
+            data = self.get(url, self.raw_key).json()
+            self.assertEqual(snake_keys(data["results"]), [], url)
+        stage = self.get("/api/v1/stages", self.raw_key).json()["results"][0]
+        self.assertIn("directionName", stage)
+        self.assertIn("passCriteria", stage["observation"])
+        activity = self.get("/api/v1/activities", self.raw_key).json()["results"][0]
+        self.assertIn("stageIds", activity)
+        self.assertIn("stageCode", activity["variants"][0])
+        combo = self.get("/api/v1/combos", self.raw_key).json()["results"][0]
+        self.assertIn("activityId", combo["steps"][0])
+        service = self.get("/api/v1/services", self.raw_key).json()["results"][0]
+        self.assertIn("activityIds", service)
+
 
 class SeedValidationTests(TestCase):
     def load(self):

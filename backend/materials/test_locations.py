@@ -63,13 +63,13 @@ class LocationApiTests(TestCase):
         self.assertEqual(data["count"], 2)
         self.assertEqual([item["name"] for item in data["results"]],
                          ["家", "公園"])
-        self.assertEqual([item["learning_goal"] for item in data["results"]],
+        self.assertEqual([item["learningGoal"] for item in data["results"]],
                          ["注音二拼", "社會參照"])
-        self.assertEqual([item["sort_order"] for item in data["results"]],
-                         sorted(item["sort_order"] for item in data["results"]))
+        self.assertEqual([item["sortOrder"] for item in data["results"]],
+                         sorted(item["sortOrder"] for item in data["results"]))
         for item in data["results"]:
             uuid.UUID(item["id"])
-            uuid.UUID(item["world_id"])
+            uuid.UUID(item["worldId"])
 
     def test_location_episodes_only_published(self):
         home = Location.objects.get(name="家")
@@ -81,7 +81,7 @@ class LocationApiTests(TestCase):
         self.assertEqual(titles, {"小兔子做點心給媽媽"})
         for item in data["results"]:
             uuid.UUID(item["id"])
-            self.assertEqual(item["location_id"], str(home.id))
+            self.assertEqual(item["locationId"], str(home.id))
 
         park = Location.objects.get(name="公園")
         park_data = self.client.get(
