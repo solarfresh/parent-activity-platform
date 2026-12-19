@@ -53,28 +53,6 @@ export interface EpisodeSummary {
   formatVersion: string;
 }
 
-/** One place's picker state (T02b): the episodes last loaded for
- *  the place (null until the first load finishes), whether a
- *  reload is in flight, and the last load error. Entering a place
- *  always reloads (option A) so newly published episodes appear;
- *  the previous list stays in the slot and keeps showing, with a
- *  loading indicator, until the reload lands. `loadCount` is the
- *  T02a picker counter of the load that owns this slot: a late
- *  response writes back only while its counter still matches, so
- *  an older attempt for the same place is dropped. */
-export interface PickerEpisodeSlot {
-  episodes: EpisodeSummary[] | null;
-  loading: boolean;
-  error: string | null;
-  loadCount: number;
-}
-
-/** Picker state keyed by location id: each place keeps its own
- *  slot, so a late response for one place never overwrites
- *  another place's list, and returning to a place shows its
- *  previous list while it reloads. */
-export type PickerEpisodeMap = Record<string, PickerEpisodeSlot>;
-
 export interface EpisodePickerProps {
   location: LocationSummary;
   /** Null until the first load for this place finishes. */
