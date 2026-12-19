@@ -1,8 +1,12 @@
 from django.urls import path
 
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+
 from materials import views
 
 urlpatterns = [
+    path("api/schema", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
     path("api/v1/stages", views.StageListView.as_view()),
     path("api/v1/stages/<uuid:id>", views.StageDetailView.as_view()),
     path("api/v1/activities", views.ActivityListView.as_view()),

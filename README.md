@@ -92,20 +92,9 @@ other endpoint requires a family API key (`Authorization: Bearer <key>`),
 which stays for Muse access and future co-editing writes — it must not
 ship in the browser.
 
-| Endpoint | Auth | Notes |
-| --- | --- | --- |
-| `GET /api/v1/episodes` | public | published episode list (id, title, revision) |
-| `GET /api/v1/episodes/{id}` | public | published episode script document (player `ScriptData` shape) |
-| `GET /api/v1/locations` | public | town map places (id, name, learning goal, sort order) |
-| `GET /api/v1/locations/{id}/episodes` | public | published episodes at a place (id, title); unknown place 404 |
-| `GET /api/v1/vocabulary?kind=prop` | API key | published vocabulary, filter by kind (`word`/`prop`/`background`/`character`/`effect`/`action`/`stageMode`) |
-| `GET /api/v1/stages?direction=R` | API key | stage list, filter by direction |
-| `GET /api/v1/stages/{id}` | API key | stage definition + observation indicators |
-| `GET /api/v1/activities?stage={stage-id}&category=...&difficulty=2` | API key | filter by stage/category/difficulty |
-| `GET /api/v1/activities/{id}` | API key | activity detail with variants |
-| `GET /api/v1/combos?stage={stage-id}` | API key | combination list |
-| `GET /api/v1/combos/{id}` | API key | combination steps, pairing tips, observation |
-| `GET /api/v1/services` | API key | pairable services |
+Endpoint documentation is generated from the serializers with
+drf-spectacular: open http://localhost:8000/api/docs for the Swagger
+UI, or http://localhost:8000/api/schema for the OpenAPI schema.
 
 Ids are UUIDs (not guessable slugs); human-readable text is in the
 `name`/`title` fields. Response keys are camelCase (for example a location's
