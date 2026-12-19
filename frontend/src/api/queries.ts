@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/vue-query";
+import { QueryCache, QueryClient, useQuery } from "@tanstack/vue-query";
+import type { Pinia } from "pinia";
 import { computed, type Ref } from "vue";
 
 import { CodedError } from "@/api/errors";
@@ -7,6 +8,7 @@ import { getLocationEpisodes, getLocations } from "@/api/locationApi";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
+import { useToastStore } from "@/stores/toast";
 
 /**
  * Server-state queries (T09): TanStack Query owns loading,
@@ -22,6 +24,29 @@ import { validateScript } from "@/composables/useScriptFlow";
  * old list is acceptable. Retry is off so a load failure shows
  * the error screen immediately, as before.
  */
+/**
+ * App QueryClient (toast T03): a failed query — first load or
+ * background refetch of cached data alike — pushes its coded
+ * error to the toast store, which looks the parent message up
+ * in the registry and dedups repeats of the same code while
+ * open. Page error states and retry stay as they are; the
+ * toast is the notice a parent sees even when cached content
+ * is still on screen. Non-coded errors are programming errors,
+ * not parent-facing failures, so they are not toasted.
+ */
+export function createAppQueryClient(pinia: Pinia): QueryClient {
+  return new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error) => {
+        if (error instanceof CodedError) {
+          useToastStore(pinia).pushError(error.code);
+        }
+      },
+    }),
+    defaultOptions: { queries: { staleTime: 5 * 60 * 1000, retry: false } },
+  });
+}
+
 export function useLocationsQuery() {
   return useQuery({ queryKey: ["locations"], queryFn: getLocations });
 }
