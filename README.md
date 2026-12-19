@@ -106,8 +106,8 @@ Both are development-only (`DEBUG` on) and return 404 in production.
 
 Ids are UUIDs (not guessable slugs); human-readable text is in the
 `name`/`title` fields. Response keys are camelCase (for example a location's
-`worldId`, `learningGoal`, and `sortOrder`, and a situation summary's
-`locationId` and `formatVersion`), matching the frontend interfaces. The
+`worldId` and `sortOrder`, and a situation summary's
+`learningGoal`, `locationId`, and `formatVersion`), matching the frontend interfaces. The
 script document itself uses the same camelCase set, including the seed
 envelope's `formatVersion` and the vocabulary kind value `stageMode`
 (status `inReview`); the old snake_case names are not accepted.

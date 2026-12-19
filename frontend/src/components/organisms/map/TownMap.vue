@@ -106,7 +106,6 @@ const { previewedId, describe, onPointerEnter, onClick } =
         </g>
       </svg>
       <span class="place-name">{{ location.name }}</span>
-      <span v-if="location.learningGoal" class="place-goal">{{ location.learningGoal }}</span>
     </button>
   </section>
 </template>
@@ -156,13 +155,5 @@ const { previewedId, describe, onPointerEnter, onClick } =
   font-weight: 900;
   color: #3d2c29;
   text-shadow: 0 2px 0 #fffdf7;
-}
-.place-goal {
-  font-size: 14px;
-  font-weight: 700;
-  color: #6b4a3a;
-  background: rgb(255 253 247 / 0.85);
-  border-radius: 999px;
-  padding: 2px 10px;
 }
 </style>

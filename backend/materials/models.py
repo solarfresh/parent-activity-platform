@@ -184,7 +184,7 @@ class Location(models.Model):
     school/forest/shops. ``world_id`` is the town's UUID.
 
     Zones on the map are living places, not learning-goal categories;
-    ``learning_goal`` is the small label shown to parents. Learning situations
+    the learning goal belongs to the situation. Learning situations
     reference a location by its UUID id (B2); artwork stays a frontend
     registry concern, so no picture/coordinate fields here yet.
     """
@@ -192,7 +192,6 @@ class Location(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=128)
     world_id = models.UUIDField()
-    learning_goal = models.CharField(max_length=128)
     sort_order = models.IntegerField(default=0)
 
     class Meta:

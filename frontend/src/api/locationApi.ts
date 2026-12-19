@@ -53,7 +53,6 @@ const LOCATION_FIELDS: Record<keyof LocationSummary, FieldKind> = {
   id: "string",
   name: "string",
   worldId: "string",
-  learningGoal: "string",
   sortOrder: "number",
 };
 

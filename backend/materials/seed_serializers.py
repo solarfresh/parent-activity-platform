@@ -168,7 +168,6 @@ class LocationSeedSerializer(SeedItemSerializer):
     # No default world: a missing world_id must fail loudly instead
     # of being silently filled in.
     world_id = serializers.UUIDField()
-    learning_goal = serializers.CharField(max_length=128, trim_whitespace=False)
     sort_order = serializers.IntegerField(required=False, default=0)
 
 

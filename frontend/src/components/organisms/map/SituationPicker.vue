@@ -41,9 +41,6 @@ const { previewedId, describe, onPointerEnter, onClick } =
         ← 回地圖
       </button>
       <h1 class="picker-title">{{ props.location.name }}</h1>
-      <span v-if="props.location.learningGoal" class="picker-goal">
-        {{ props.location.learningGoal }}
-      </span>
     </header>
 
     <p v-if="props.loading" class="picker-loading" aria-live="polite">
