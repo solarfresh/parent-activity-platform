@@ -14,6 +14,9 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = ["materials.middleware.CorsMiddleware", "django.middleware.common.CommonMiddleware"]
 ROOT_URLCONF = "config.urls"
+# Swagger UI (DEBUG only) renders drf-spectacular's template.
+TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
+              "DIRS": [], "APP_DIRS": True, "OPTIONS": {"context_processors": []}}]
 ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "NAME": os.environ.get("SQLITE_PATH", str(BASE_DIR / "db.sqlite3"))}}

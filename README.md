@@ -95,6 +95,7 @@ ship in the browser.
 Endpoint documentation is generated from the serializers with
 drf-spectacular: open http://localhost:8000/api/docs for the Swagger
 UI, or http://localhost:8000/api/schema for the OpenAPI schema.
+Both are development-only (`DEBUG` on) and return 404 in production.
 
 Ids are UUIDs (not guessable slugs); human-readable text is in the
 `name`/`title` fields. Response keys are camelCase (for example a location's

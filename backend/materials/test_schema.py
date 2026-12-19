@@ -1,6 +1,6 @@
 import warnings
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 from drf_spectacular.generators import SchemaGenerator
 
 
@@ -36,3 +36,15 @@ class SchemaTests(SimpleTestCase):
         envelope = stage_list["responses"]["200"]["content"][
             "application/json"]["schema"]
         self.assertIn("$ref", envelope)
+
+
+class SchemaExposureTests(SimpleTestCase):
+    @override_settings(DEBUG=True)
+    def test_schema_and_docs_reachable_in_debug(self):
+        self.assertEqual(self.client.get("/api/schema").status_code, 200)
+        self.assertEqual(self.client.get("/api/docs").status_code, 200)
+
+    @override_settings(DEBUG=False)
+    def test_schema_and_docs_hidden_in_production(self):
+        self.assertEqual(self.client.get("/api/schema").status_code, 404)
+        self.assertEqual(self.client.get("/api/docs").status_code, 404)
