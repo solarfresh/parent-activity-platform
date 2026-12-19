@@ -1,3 +1,5 @@
+import { CodedError } from "@/api/errors";
+import { fetchJson } from "@/api/fetchJson";
 import type { ScriptData } from "@/interfaces/flow";
 
 /**
@@ -22,23 +24,19 @@ import type { ScriptData } from "@/interfaces/flow";
  * itself is T04c.
  */
 export async function getEpisodeScript(id: string): Promise<ScriptData> {
-  let response: Response;
-  try {
-    response = await fetch(`/api/v1/episodes/${encodeURIComponent(id)}`);
-  } catch {
-    throw new Error("無法連上劇本服務");
-  }
-  if (!response.ok) {
-    throw new Error(`劇本服務回應 ${response.status}`);
-  }
-  const payload: unknown = await response.json();
+  const payload = await fetchJson(
+    `/api/v1/episodes/${encodeURIComponent(id)}`,
+  );
   if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
-    throw new Error("劇本服務回應格式不正確：不是物件");
+    throw new CodedError("api.invalid-shape", "episode payload is not an object");
   }
   const record = payload as Record<string, unknown>;
   for (const field of ["id", "title", "start"]) {
     if (typeof record[field] !== "string") {
-      throw new Error(`劇本服務回應格式不正確：缺少必填欄位 ${field}`);
+      throw new CodedError(
+        "api.invalid-shape",
+        `episode payload missing required field ${field}`,
+      );
     }
   }
   if (
@@ -46,10 +44,16 @@ export async function getEpisodeScript(id: string): Promise<ScriptData> {
     record.words === null ||
     Array.isArray(record.words)
   ) {
-    throw new Error("劇本服務回應格式不正確：缺少必填欄位 words");
+    throw new CodedError(
+      "api.invalid-shape",
+      "episode payload missing required field words",
+    );
   }
   if (!Array.isArray(record.scenes)) {
-    throw new Error("劇本服務回應格式不正確：缺少必填欄位 scenes");
+    throw new CodedError(
+      "api.invalid-shape",
+      "episode payload missing required field scenes",
+    );
   }
   return payload as ScriptData;
 }

@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CodedError } from "@/api/errors";
 import { getLocationEpisodes, getLocations } from "@/api/locationApi";
 
 function jsonResponse(payload: unknown, ok = true, status = 200): Response {
@@ -29,6 +30,11 @@ const episode = {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+beforeEach(() => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 describe("location API list envelope", () => {
@@ -65,7 +71,11 @@ describe("location API list envelope", () => {
       "fetch",
       vi.fn().mockResolvedValue(jsonResponse({}, false, 404)),
     );
-    await expect(getLocationEpisodes("missing")).rejects.toThrow("404");
+    const error = (await getLocationEpisodes("missing").catch((e) => e)) as CodedError;
+    expect(error).toBeInstanceOf(CodedError);
+    expect(error.code).toBe("api.http");
+    expect(error.detail).toContain("404");
+    expect(error.message).not.toContain("404");
   });
 });
 
@@ -80,7 +90,9 @@ describe("location API required-field shape checks (T04b)", () => {
           jsonResponse({ version: null, count: 1, results: [missing] }),
         ),
     );
-    await expect(getLocations()).rejects.toThrow("learningGoal");
+    const error = (await getLocations().catch((e) => e)) as CodedError;
+    expect(error.code).toBe("api.invalid-shape");
+    expect(error.detail).toContain("learningGoal");
   });
 
   it("rejects a location whose required field has the wrong type", async () => {
@@ -94,7 +106,9 @@ describe("location API required-field shape checks (T04b)", () => {
         }),
       ),
     );
-    await expect(getLocations()).rejects.toThrow("sortOrder");
+    const error = (await getLocations().catch((e) => e)) as CodedError;
+    expect(error.code).toBe("api.invalid-shape");
+    expect(error.detail).toContain("sortOrder");
   });
 
   it("rejects an episode summary still using snake_case keys", async () => {
@@ -114,7 +128,9 @@ describe("location API required-field shape checks (T04b)", () => {
           jsonResponse({ version: null, count: 1, results: [snake] }),
         ),
     );
-    await expect(getLocationEpisodes("loc-1")).rejects.toThrow("locationId");
+    const error = (await getLocationEpisodes("loc-1").catch((e) => e)) as CodedError;
+    expect(error.code).toBe("api.invalid-shape");
+    expect(error.detail).toContain("locationId");
   });
 
   it("rejects a non-object summary item", async () => {
