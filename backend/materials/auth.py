@@ -18,11 +18,14 @@ def create_api_key(name):
 
 
 def require_api_key(view):
+    # Views are async (ASGI, tracker T01), so the key check uses the
+    # async ORM and awaits the wrapped view.
     @wraps(view)
-    def wrapper(request, *args, **kwargs):
+    async def wrapper(request, *args, **kwargs):
         header = request.headers.get("Authorization", "")
         raw_key = header[7:] if header.startswith("Bearer ") else ""
-        if not raw_key or not ApiKey.objects.filter(key_hash=hash_key(raw_key), is_active=True).exists():
+        if not raw_key or not await ApiKey.objects.filter(
+                key_hash=hash_key(raw_key), is_active=True).aexists():
             return JsonResponse({"error": "unauthorized"}, status=401)
-        return view(request, *args, **kwargs)
+        return await view(request, *args, **kwargs)
     return wrapper

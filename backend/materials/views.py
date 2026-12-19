@@ -1,7 +1,7 @@
 import uuid
 
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404
+from django.shortcuts import aget_object_or_404
 from django.views.decorators.http import require_GET
 
 from .auth import require_api_key
@@ -12,6 +12,12 @@ from .serializers import (
     activity_dict, combo_dict, episode_summary_dict, location_dict, service_dict,
     stage_dict, vocabulary_dict,
 )
+
+
+# Views are async (ASGI, tracker T01): queryset iteration uses async
+# iteration and detail lookups use aget_object_or_404, so no sync ORM
+# call runs in the event loop. Serializers stay sync: they only read
+# fields (and prefetched relations) already loaded by the view.
 
 
 def _filter_by_stage(queryset, stage):
@@ -30,24 +36,24 @@ def _list_response(items, version):
 
 @require_GET
 @require_api_key
-def stage_list(request):
+async def stage_list(request):
     stages = Stage.objects.all()
     direction = request.GET.get("direction")
     if direction:
         stages = stages.filter(direction=direction)
-    items = [stage_dict(s) for s in stages]
+    items = [stage_dict(s) async for s in stages]
     return _list_response(items, items[0]["version"] if items else None)
 
 
 @require_GET
 @require_api_key
-def stage_detail(request, id):
-    return JsonResponse(stage_dict(get_object_or_404(Stage, id=id)))
+async def stage_detail(request, id):
+    return JsonResponse(stage_dict(await aget_object_or_404(Stage, id=id)))
 
 
 @require_GET
 @require_api_key
-def activity_list(request):
+async def activity_list(request):
     activities = Activity.objects.prefetch_related("stages").all()
     stage = request.GET.get("stage")
     if stage:
@@ -62,39 +68,39 @@ def activity_list(request):
         except ValueError:
             return JsonResponse({"error": "difficulty must be an integer"}, status=400)
         activities = activities.filter(difficulty_min__lte=level, difficulty_max__gte=level)
-    items = [activity_dict(a) for a in activities.distinct()]
+    items = [activity_dict(a) async for a in activities.distinct()]
     return _list_response(items, items[0]["version"] if items else None)
 
 
 @require_GET
 @require_api_key
-def activity_detail(request, id):
-    activity = get_object_or_404(Activity.objects.prefetch_related("stages"), id=id)
+async def activity_detail(request, id):
+    activity = await aget_object_or_404(Activity.objects.prefetch_related("stages"), id=id)
     return JsonResponse(activity_dict(activity))
 
 
 @require_GET
 @require_api_key
-def combo_list(request):
+async def combo_list(request):
     combos = Combo.objects.prefetch_related("stages").all()
     stage = request.GET.get("stage")
     if stage:
         combos = _filter_by_stage(combos, stage)
-    items = [combo_dict(c) for c in combos.distinct()]
+    items = [combo_dict(c) async for c in combos.distinct()]
     return _list_response(items, items[0]["version"] if items else None)
 
 
 @require_GET
 @require_api_key
-def combo_detail(request, id):
-    combo = get_object_or_404(Combo.objects.prefetch_related("stages"), id=id)
+async def combo_detail(request, id):
+    combo = await aget_object_or_404(Combo.objects.prefetch_related("stages"), id=id)
     return JsonResponse(combo_dict(combo))
 
 
 @require_GET
 @require_api_key
-def service_list(request):
-    items = [service_dict(s) for s in Service.objects.all()]
+async def service_list(request):
+    items = [service_dict(s) async for s in Service.objects.all()]
     return _list_response(items, items[0]["version"] if items else None)
 
 
@@ -103,17 +109,17 @@ def service_list(request):
 # family API key, which stays for Muse access and future writes.
 # Draft and in-review episodes are never exposed here.
 @require_GET
-def episode_list(request):
+async def episode_list(request):
     episodes = Episode.objects.filter(status=Episode.Status.PUBLISHED)
-    items = [episode_summary_dict(e) for e in episodes]
+    items = [episode_summary_dict(e) async for e in episodes]
     return _list_response(items, None)
 
 
 @require_GET
-def episode_script(request, id):
+async def episode_script(request, id):
     # The response body is the script document itself, in the player's
     # ScriptData shape. Unpublished episodes are not visible.
-    episode = get_object_or_404(
+    episode = await aget_object_or_404(
         Episode, id=id, status=Episode.Status.PUBLISHED)
     return JsonResponse(episode.script)
 
@@ -123,28 +129,28 @@ def episode_script(request, id):
 # place are fetched separately (option B) so the location list does not
 # grow with every episode; only published episodes are exposed.
 @require_GET
-def location_list(request):
-    items = [location_dict(location) for location in Location.objects.all()]
+async def location_list(request):
+    items = [location_dict(location) async for location in Location.objects.all()]
     return _list_response(items, None)
 
 
 @require_GET
-def location_episodes(request, id):
-    location = get_object_or_404(Location, id=id)
+async def location_episodes(request, id):
+    location = await aget_object_or_404(Location, id=id)
     episodes = Episode.objects.filter(
         location=location, status=Episode.Status.PUBLISHED)
-    items = [episode_summary_dict(e) for e in episodes]
+    items = [episode_summary_dict(e) async for e in episodes]
     return _list_response(items, None)
 
 
 @require_GET
 @require_api_key
-def vocabulary_list(request):
+async def vocabulary_list(request):
     items = VocabularyItem.objects.filter(status=VocabularyItem.Status.PUBLISHED)
     kind = request.GET.get("kind")
     if kind:
         if kind not in VocabularyItem.Kind.values:
             return JsonResponse({"error": f"unknown vocabulary kind: {kind}"}, status=400)
         items = items.filter(kind=kind)
-    results = [vocabulary_dict(item) for item in items]
+    results = [vocabulary_dict(item) async for item in items]
     return _list_response(results, None)
