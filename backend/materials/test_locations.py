@@ -16,29 +16,26 @@ class LocationImportTests(TestCase):
         home = Location.objects.get(name="家")
         self.assertIsInstance(home.id, uuid.UUID)
         self.assertIsInstance(home.world_id, uuid.UUID)
-        self.assertEqual(home.learning_goal, "注音二拼")
         park = Location.objects.get(name="公園")
         # Both places belong to the same town (same world UUID).
         self.assertEqual(park.world_id, home.world_id)
-        self.assertEqual(park.learning_goal, "社會參照")
 
     def test_id_unique(self):
         home = Location.objects.create(
-            name="家", world_id=uuid.uuid4(), learning_goal="注音二拼")
+            name="家", world_id=uuid.uuid4())
         with self.assertRaises(IntegrityError):
             with transaction.atomic():
                 Location.objects.create(
-                    id=home.id, name="家二", world_id=home.world_id,
-                    learning_goal="注音二拼")
+                    id=home.id, name="家二", world_id=home.world_id)
 
     def test_ordering_by_sort_order_then_name(self):
         world = uuid.uuid4()
         Location.objects.create(
-            name="公園", world_id=world, learning_goal="社會參照", sort_order=2)
+            name="公園", world_id=world, sort_order=2)
         Location.objects.create(
-            name="家", world_id=world, learning_goal="注音二拼", sort_order=1)
+            name="家", world_id=world, sort_order=1)
         Location.objects.create(
-            name="森林", world_id=world, learning_goal="觀察", sort_order=2)
+            name="森林", world_id=world, sort_order=2)
         self.assertEqual(
             [location.name for location in Location.objects.all()],
             ["家", "公園", "森林"])
@@ -56,15 +53,15 @@ class LocationApiTests(TestCase):
         call_command("import_events")
         call_command("import_situations")
 
-    def test_location_list_public_sorted_with_labels(self):
+    def test_location_list_public_sorted_without_learning_goal(self):
         response = self.client.get("/api/v1/locations")
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["count"], 2)
         self.assertEqual([item["name"] for item in data["results"]],
                          ["家", "公園"])
-        self.assertEqual([item["learningGoal"] for item in data["results"]],
-                         ["注音二拼", "社會參照"])
+        for item in data["results"]:
+            self.assertNotIn("learningGoal", item)
         self.assertEqual([item["sortOrder"] for item in data["results"]],
                          sorted(item["sortOrder"] for item in data["results"]))
         for item in data["results"]:

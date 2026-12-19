@@ -9,12 +9,12 @@
  */
 
 /** One place on the town map, as the locations API returns it.
- *  Ids are UUIDs; the name and learning goal are the display text. */
+ *  Ids are UUIDs; the name is the display text. The learning goal
+ *  belongs to the situation, not the place. */
 export interface LocationSummary {
   id: string;
   name: string;
   worldId: string;
-  learningGoal: string;
   sortOrder: number;
 }
 

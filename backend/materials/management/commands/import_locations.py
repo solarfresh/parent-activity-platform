@@ -34,7 +34,6 @@ class Command(BaseCommand):
                     defaults={
                         "name": item["name"],
                         "world_id": item["world_id"],
-                        "learning_goal": item["learning_goal"],
                         "sort_order": item["sort_order"],
                     },
                 )

@@ -16,7 +16,7 @@ class AsyncApiTests(TransactionTestCase):
     async def test_public_location_list_and_cors_header(self):
         world = uuid.uuid4()
         await Location.objects.acreate(
-            name="家", world_id=world, learning_goal="注音二拼", sort_order=1)
+            name="家", world_id=world, sort_order=1)
         response = await AsyncClient().get(
             "/api/v1/locations", headers={"Origin": "https://example.com"})
         self.assertEqual(response.status_code, 200)

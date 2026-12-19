@@ -48,10 +48,10 @@ class LocationSeedValidationTests(SeedImportTestCase):
 
     def test_missing_field_fails_without_writing_batch(self):
         data = load_seed("locations.json")
-        del data["locations"][1]["learning_goal"]
+        del data["locations"][1]["world_id"]
         with self.assertRaises(CommandError) as caught:
             self.import_data("import_locations", data)
-        self.assertIn("learning_goal", str(caught.exception))
+        self.assertIn("world_id", str(caught.exception))
         # The valid first item is not written either.
         self.assertEqual(Location.objects.count(), 0)
 

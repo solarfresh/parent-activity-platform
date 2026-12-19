@@ -32,10 +32,8 @@ export function placementFor(
 }
 
 /** Spoken description when a place is hovered or touch-previewed:
- *  the place name first for the child, then the learning goal so a
- *  co-watching parent hears what this place practices. */
+ *  just the place name; the learning goal is spoken on the situation
+ *  list, where it belongs. */
 export function describeLocation(location: LocationSummary): string {
-  return location.learningGoal
-    ? `${location.name}，${location.learningGoal}`
-    : location.name;
+  return location.name;
 }

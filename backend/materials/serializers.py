@@ -124,7 +124,6 @@ class LocationSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     name = serializers.CharField()
     worldId = serializers.UUIDField(source="world_id")
-    learningGoal = serializers.CharField(source="learning_goal")
     sortOrder = serializers.IntegerField(source="sort_order")
 
 

@@ -39,7 +39,6 @@ const location = {
   id: "loc-1",
   name: "家",
   worldId: "world-1",
-  learningGoal: "注音二拼",
   sortOrder: 1,
 };
 
@@ -97,11 +96,11 @@ describe("location API list envelope", () => {
 
 describe("location API required-field shape checks (T04b)", () => {
   it("rejects a location missing a required camelCase field, naming it", async () => {
-    const { learningGoal: _dropped, ...missing } = location;
+    const { worldId: _dropped, ...missing } = location;
     stubAdapter(jsonResponse({ version: null, count: 1, results: [missing] }));
     const error = (await getLocations().catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.invalid-shape");
-    expect(error.detail).toContain("learningGoal");
+    expect(error.detail).toContain("worldId");
   });
 
   it("rejects a location whose required field has the wrong type", async () => {

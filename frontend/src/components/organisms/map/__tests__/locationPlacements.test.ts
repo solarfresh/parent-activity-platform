@@ -7,12 +7,11 @@ import {
 import type { LocationSummary } from "@/interfaces/map";
 import { locationIds } from "@/vocabularyIds";
 
-function location(id: string, name: string, learningGoal = ""): LocationSummary {
+function location(id: string, name: string): LocationSummary {
   return {
     id,
     name,
     worldId: "00000000-0000-5000-8000-000000000002",
-    learningGoal: learningGoal,
     sortOrder: 1,
   };
 }
@@ -59,10 +58,7 @@ describe("town map placements", () => {
     expect(placement.marker).toBe("generic");
   });
 
-  it("describes a place by name and learning goal for voice preview", () => {
-    expect(
-      describeLocation(location(locationIds.park, "公園", "社會參照")),
-    ).toBe("公園，社會參照");
+  it("describes a place by name only for voice preview", () => {
     expect(describeLocation(location(locationIds.park, "公園"))).toBe("公園");
   });
 });
