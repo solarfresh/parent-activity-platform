@@ -1,10 +1,25 @@
-import os
 from pathlib import Path
 
+import environ
+
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-me")
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+# Environment variables are read through one typed schema (tracker
+# T06, django-environ) instead of scattered os.environ.get calls.
+# Development defaults keep local startup zero-config; production
+# (DEBUG off) has no secret-key default below, so a missing
+# DJANGO_SECRET_KEY fails loudly instead of silently running with
+# the development secret.
+env = environ.Env(
+    DJANGO_DEBUG=(bool, True),
+    DJANGO_ALLOWED_HOSTS=(list, ["*"]),
+    SQLITE_PATH=(str, str(BASE_DIR / "db.sqlite3")),
+    CORS_ALLOW_ORIGIN=(str, "*"),
+)
+DEBUG = env.bool("DJANGO_DEBUG")
+SECRET_KEY = (env.str("DJANGO_SECRET_KEY", default="dev-only-change-me")
+              if DEBUG else env.str("DJANGO_SECRET_KEY"))
+ALLOWED_HOSTS = [host.strip() for host in env.list("DJANGO_ALLOWED_HOSTS")
+                 if host.strip()]
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
@@ -30,14 +45,14 @@ TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
               "DIRS": [], "APP_DIRS": True, "OPTIONS": {"context_processors": []}}]
 ASGI_APPLICATION = "config.asgi.application"
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
-                         "NAME": os.environ.get("SQLITE_PATH", str(BASE_DIR / "db.sqlite3"))}}
+                         "NAME": env.str("SQLITE_PATH")}}
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # CORS (tracker T04, django-cors-headers replacing the hand-written
 # middleware): CORS_ALLOW_ORIGIN stays the configuration surface --
 # "*" allows every origin, otherwise a comma-separated origin list.
 # Allowed headers/methods keep the previous hand-written values.
-_cors_allow_origin = os.environ.get("CORS_ALLOW_ORIGIN", "*")
+_cors_allow_origin = env.str("CORS_ALLOW_ORIGIN")
 CORS_ALLOW_ALL_ORIGINS = _cors_allow_origin == "*"
 CORS_ALLOWED_ORIGINS = ([] if CORS_ALLOW_ALL_ORIGINS else
                         [o.strip() for o in _cors_allow_origin.split(",") if o.strip()])
