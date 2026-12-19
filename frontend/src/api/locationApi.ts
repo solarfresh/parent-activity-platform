@@ -1,3 +1,5 @@
+import { CodedError } from "@/api/errors";
+import { fetchJson } from "@/api/fetchJson";
 import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
 
 /**
@@ -31,13 +33,17 @@ function checkSummary(
   serviceName: string,
 ): void {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    throw new Error(`${serviceName}服務回應格式不正確：項目不是物件`);
+    throw new CodedError(
+      "api.invalid-shape",
+      `${serviceName} summary item is not an object`,
+    );
   }
   const record = value as Record<string, unknown>;
   for (const [field, kind] of Object.entries(fields)) {
     if (typeof record[field] !== kind) {
-      throw new Error(
-        `${serviceName}服務回應格式不正確：缺少必填欄位 ${field}`,
+      throw new CodedError(
+        "api.invalid-shape",
+        `${serviceName} summary missing required field ${field}`,
       );
     }
   }
@@ -65,18 +71,12 @@ async function getList<T>(
   serviceName: string,
   fields: Record<string, FieldKind>,
 ): Promise<T[]> {
-  let response: Response;
-  try {
-    response = await fetch(path);
-  } catch {
-    throw new Error(`無法連上${serviceName}服務`);
-  }
-  if (!response.ok) {
-    throw new Error(`${serviceName}服務回應 ${response.status}`);
-  }
-  const payload = (await response.json()) as { results?: unknown };
-  if (!Array.isArray(payload.results)) {
-    throw new Error(`${serviceName}服務回應格式不正確`);
+  const payload = (await fetchJson(path)) as { results?: unknown };
+  if (!Array.isArray(payload?.results)) {
+    throw new CodedError(
+      "api.invalid-shape",
+      `${serviceName} list payload has no results array`,
+    );
   }
   for (const item of payload.results) {
     checkSummary(item, fields, serviceName);

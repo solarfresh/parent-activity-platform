@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/vue-query";
 import { computed, type Ref } from "vue";
 
+import { CodedError } from "@/api/errors";
 import { getEpisodeScript } from "@/api/episodeApi";
 import { getLocationEpisodes, getLocations } from "@/api/locationApi";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
@@ -40,7 +41,16 @@ export function useEpisodeScriptQuery(episodeId: Ref<string>) {
     queryKey: computed(() => ["episode-script", episodeId.value]),
     queryFn: async () => {
       const loaded = await getEpisodeScript(episodeId.value);
-      validateScript(loaded, propPictureIds, sceneBackgroundIds);
+      try {
+        validateScript(loaded, propPictureIds, sceneBackgroundIds);
+      } catch (error) {
+        // Registry message for parents; the problem list stays in
+        // detail/console for whoever fixes the script.
+        throw new CodedError(
+          "script.invalid",
+          error instanceof Error ? error.message : String(error),
+        );
+      }
       return loaded;
     },
   });
