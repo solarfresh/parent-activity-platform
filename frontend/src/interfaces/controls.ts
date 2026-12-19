@@ -104,3 +104,22 @@ export interface ChoiceGroupProps {
 export interface ChoiceGroupEmits {
   select: [id: string];
 }
+
+/** Toast severity given by the flow/store; placement follows it. */
+export type ToastSeverity = "error" | "warning" | "info";
+
+export interface ToastItemData {
+  id: number;
+  message: string;
+  severity: ToastSeverity;
+}
+
+export interface ToastStackProps {
+  /** Visible toasts, already queued and timed by the store. */
+  toasts: ToastItemData[];
+}
+
+export interface ToastStackEmits {
+  /** Close button tapped: the container dismisses via the store. */
+  dismiss: [id: number];
+}

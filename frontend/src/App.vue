@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterView } from "vue-router";
 
-import ToastStack from "@/components/ToastStack.vue";
+import ToastContainer from "@/components/organisms/controls/ToastContainer.vue";
 
 // Screen navigation is the router's job (T07): map, picker, and
 // player are routes in src/router.ts; this shell renders the
@@ -11,5 +11,5 @@ import ToastStack from "@/components/ToastStack.vue";
 
 <template>
   <RouterView />
-  <ToastStack />
+  <ToastContainer />
 </template>
