@@ -4,3 +4,4 @@ djangorestframework==3.18.3
 adrf==0.1.14
 drf-spectacular==0.30.0
 django-cors-headers==4.9.0
+whitenoise==6.12.0

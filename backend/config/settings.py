@@ -8,6 +8,7 @@ ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
+    "django.contrib.staticfiles",
     "rest_framework",
     "drf_spectacular",
     "corsheaders",
@@ -15,8 +16,14 @@ INSTALLED_APPS = [
 ]
 # CorsMiddleware first so preflight answers and CORS headers also
 # cover responses from later middleware (tracker T04).
+# WhiteNoise (tracker T05) serves collected static files from the app process, so production deployment needs
+# no separate static file server. It sits after CorsMiddleware so
+# CORS headers still cover static responses.
 MIDDLEWARE = ["corsheaders.middleware.CorsMiddleware",
+              "whitenoise.middleware.WhiteNoiseMiddleware",
               "django.middleware.common.CommonMiddleware"]
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 ROOT_URLCONF = "config.urls"
 # Swagger UI (DEBUG only) renders drf-spectacular's template.
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
