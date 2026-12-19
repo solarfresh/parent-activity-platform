@@ -1,2 +1,4 @@
 Django==5.2.20
 uvicorn==0.58.0
+djangorestframework==3.18.3
+adrf==0.1.14
