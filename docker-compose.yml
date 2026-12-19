@@ -3,6 +3,10 @@ services:
     build: ./backend
     environment:
       DJANGO_DEBUG: "0"
+      # Required in production: settings fail at startup without it
+      # (no development-secret fallback). Set it in the shell or a
+      # local .env file; see .env.example.
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY for production}
       SQLITE_PATH: /data/db.sqlite3
     volumes:
       - backend-data:/data

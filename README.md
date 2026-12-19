@@ -17,8 +17,15 @@ Material content is in Traditional Chinese (zh-TW) and de-privatized.
 Run with Docker Compose. The frontend image is built and served by nginx;
 code changes require rebuilding the images (`--build`).
 
+Production requires a secret key: settings fail at startup when
+`DJANGO_DEBUG` is off and `DJANGO_SECRET_KEY` is unset (there is no
+development-secret fallback in production). Set it in the shell or a
+local `.env` file (see `.env.example`); the other backend variables
+(`DJANGO_ALLOWED_HOSTS`, `SQLITE_PATH`, `CORS_ALLOW_ORIGIN`) keep
+their defaults unless overridden.
+
 ```bash
-docker compose up --build
+DJANGO_SECRET_KEY=<long-random-value> docker compose up --build
 # frontend: http://localhost:5173   backend: http://localhost:8000
 docker compose exec backend python manage.py create_api_key my-family
 ```
