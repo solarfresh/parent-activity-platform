@@ -69,3 +69,8 @@ export interface EpisodePickerEmits {
   /** Reload this place's episodes after a load error. */
   retry: [];
 }
+
+export interface TownEmptyStateEmits {
+  /** Parent tapped retry on the empty town; the page refetches. */
+  retry: [];
+}
