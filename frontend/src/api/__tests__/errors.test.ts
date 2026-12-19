@@ -1,19 +1,49 @@
+import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from "axios";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { apiClient } from "@/api/client";
 import { CodedError, ERROR_REGISTRY } from "@/api/errors";
 import { fetchJson } from "@/api/fetchJson";
 
-// Toast T01: the three fetch failures resolve to registry
-// messages; technical detail stays off the parent message.
-describe("fetchJson coded errors (toast T01)", () => {
+// Toast T01/T04: the three transport failures resolve to registry
+// messages through the axios interceptor; technical detail stays
+// off the parent message. The adapter is stubbed so no network
+// runs.
+const originalAdapter = apiClient.defaults.adapter;
+
+function respond(
+  data: unknown,
+  status = 200,
+): (config: InternalAxiosRequestConfig) => Promise<AxiosResponse> {
+  return (config) =>
+    Promise.resolve({ data, status, statusText: "", headers: {}, config });
+}
+
+function failHttp(
+  status: number,
+): (config: InternalAxiosRequestConfig) => Promise<AxiosResponse> {
+  return (config) =>
+    Promise.reject(
+      new AxiosError(`Request failed with status code ${status}`, "ERR_BAD_RESPONSE", config, null, {
+        data: {},
+        status,
+        statusText: "",
+        headers: {},
+        config,
+      }),
+    );
+}
+
+describe("fetchJson coded errors (toast T01/T04)", () => {
   afterEach(() => {
-    vi.unstubAllGlobals();
+    apiClient.defaults.adapter = originalAdapter;
     vi.restoreAllMocks();
   });
 
   it("network failure rejects as api.network with registry message", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    apiClient.defaults.adapter = (config) =>
+      Promise.reject(new AxiosError("Network Error", "ERR_NETWORK", config, {}));
     const error = (await fetchJson("/api/v1/locations").catch((e) => e)) as CodedError;
     expect(error).toBeInstanceOf(CodedError);
     expect(error.code).toBe("api.network");
@@ -21,12 +51,9 @@ describe("fetchJson coded errors (toast T01)", () => {
     expect(error.retryable).toBe(true);
   });
 
-  it("non-ok rejects as api.http, status in detail not message", async () => {
+  it("non-2xx rejects as api.http, status in detail not message", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 503, json: () => Promise.resolve({}) }),
-    );
+    apiClient.defaults.adapter = failHttp(503);
     const error = (await fetchJson("/api/v1/locations").catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.http");
     expect(error.message).toBe(ERROR_REGISTRY["api.http"].message);
@@ -34,16 +61,9 @@ describe("fetchJson coded errors (toast T01)", () => {
     expect(error.detail).toContain("503");
   });
 
-  it("non-JSON body rejects as api.invalid-json, no English SyntaxError", async () => {
+  it("non-JSON body rejects as api.invalid-json, no English parse error", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        status: 200,
-        json: () => Promise.reject(new SyntaxError("Unexpected token <")),
-      }),
-    );
+    apiClient.defaults.adapter = respond("<html>proxy error</html>");
     const error = (await fetchJson("/api/v1/locations").catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.invalid-json");
     expect(error.message).toBe(ERROR_REGISTRY["api.invalid-json"].message);

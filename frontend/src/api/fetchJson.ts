@@ -1,28 +1,19 @@
+import { apiClient } from "@/api/client";
 import { CodedError } from "@/api/errors";
 
 /**
- * Shared JSON fetch (toast T01): the one place network, non-ok,
- * and non-JSON failures become coded errors, replacing the copies
- * in episodeApi and locationApi. A non-JSON body (proxy error
- * page, truncated response) rejects as api.invalid-json instead
- * of leaking the English SyntaxError to parents.
+ * Shared JSON GET (toast T01, axios since T04): network and
+ * non-2xx failures become coded errors in the client interceptor;
+ * a non-JSON body (proxy error page, truncated response) arrives
+ * from axios as a raw string and rejects here as
+ * api.invalid-json instead of leaking an English parse error to
+ * parents. Every endpoint returns a JSON object or list envelope,
+ * so a string body is never a valid payload.
  */
 export async function fetchJson(path: string): Promise<unknown> {
-  let response: Response;
-  try {
-    response = await fetch(path);
-  } catch {
-    throw new CodedError("api.network", `fetch failed: ${path}`);
-  }
-  if (!response.ok) {
-    throw new CodedError(
-      "api.http",
-      `${path} responded ${response.status}`,
-    );
-  }
-  try {
-    return await response.json();
-  } catch {
+  const response = await apiClient.get(path);
+  if (typeof response.data === "string") {
     throw new CodedError("api.invalid-json", `${path} returned non-JSON`);
   }
+  return response.data;
 }
