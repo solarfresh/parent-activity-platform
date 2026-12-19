@@ -5,8 +5,11 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from materials.episodes import upsert_episode, upsert_vocabulary
-from materials.models import Episode, VocabularyItem
 from materials.script_validation import ScriptValidationError
+from materials.seed_serializers import (
+    EpisodeSeedSerializer,
+    VocabularySeedSerializer,
+)
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "episodes.json"
 
@@ -26,33 +29,31 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         data = json.loads(Path(options["path"]).read_text(encoding="utf-8"))
+        # Section shape is checked up front (a missing section is an
+        # error, not an empty import), but item validation stays
+        # interleaved with writing inside one transaction: episode
+        # reference validation needs this batch's vocabulary already
+        # written, so the batch cannot be fully validated first.
+        # Any failure rolls the whole batch back.
+        vocabulary_items = VocabularySeedSerializer.section_items(data)
+        episode_items = EpisodeSeedSerializer.section_items(data)
         try:
             with transaction.atomic():
-                for item in data.get("vocabulary", []):
-                    if item.get("kind") not in VocabularyItem.Kind.values:
-                        raise CommandError(f"unknown vocabulary kind: {item.get('kind')!r}")
-                    if item.get("status", "published") not in VocabularyItem.Status.values:
-                        raise CommandError(f"unknown vocabulary status: {item.get('status')!r}")
+                seen_ids = set()
+                for raw in vocabulary_items:
+                    item = VocabularySeedSerializer.validate_item(raw, seen_ids)
                     upsert_vocabulary(
                         item["kind"], item["id"], item["name"],
-                        item.get("status", "published"), item.get("data"))
-                for item in data.get("episodes", []):
-                    if item.get("status", "published") not in Episode.Status.values:
-                        raise CommandError(f"unknown episode status: {item.get('status')!r}")
-                    # The script document surface is camelCase (T04c);
-                    # the old snake_case key is not read as a fallback,
-                    # so a stale document fails loudly instead of
-                    # importing under a second naming set.
-                    if "formatVersion" not in item:
-                        raise CommandError(
-                            f"episode {item.get('id')!r} is missing required "
-                            "field: formatVersion")
+                        item["status"], item["data"])
+                seen_ids = set()
+                for raw in episode_items:
+                    item = EpisodeSeedSerializer.validate_item(raw, seen_ids)
                     upsert_episode(
-                        item["id"], item["title"], item.get("status", "published"),
+                        item["id"], item["title"], item["status"],
                         item["formatVersion"], item["script"],
-                        item.get("location"))
+                        item["location"])
         except ScriptValidationError as error:
             raise CommandError(str(error)) from error
         self.stdout.write(self.style.SUCCESS(
-            f"Imported {len(data.get('vocabulary', []))} vocabulary items, "
-            f"{len(data.get('episodes', []))} episodes."))
+            f"Imported {len(vocabulary_items)} vocabulary items, "
+            f"{len(episode_items)} episodes."))
