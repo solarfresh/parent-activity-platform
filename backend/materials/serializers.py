@@ -12,6 +12,7 @@
 # sync: they only read fields (and prefetched relations) already
 # loaded by the async views, so no ORM query runs inside them.
 
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 
@@ -37,6 +38,7 @@ class StageSerializer(serializers.Serializer):
     stuckTip = serializers.CharField(source="stuck_tip")
     version = serializers.CharField()
 
+    @extend_schema_field(serializers.JSONField)
     def get_observation(self, stage):
         return _renamed(stage.observation, {"pass_criteria": "passCriteria"})
 
@@ -54,12 +56,15 @@ class ActivitySerializer(serializers.Serializer):
     observation = serializers.CharField()
     version = serializers.CharField()
 
+    @extend_schema_field(serializers.ListField(child=serializers.UUIDField()))
     def get_stageIds(self, activity):
         return sorted(str(s.id) for s in activity.stages.all())
 
+    @extend_schema_field(serializers.DictField(child=serializers.IntegerField()))
     def get_difficulty(self, activity):
         return {"min": activity.difficulty_min, "max": activity.difficulty_max}
 
+    @extend_schema_field(serializers.JSONField)
     def get_variants(self, activity):
         return [
             _renamed(variant, {"stage_code": "stageCode", "stage_name": "stageName"})
@@ -79,12 +84,15 @@ class ComboSerializer(serializers.Serializer):
     observation = serializers.CharField()
     version = serializers.CharField()
 
+    @extend_schema_field(serializers.ListField(child=serializers.UUIDField()))
     def get_stageIds(self, combo):
         return sorted(str(s.id) for s in combo.stages.all())
 
+    @extend_schema_field(serializers.DictField(child=serializers.IntegerField()))
     def get_difficulty(self, combo):
         return {"min": combo.difficulty_min, "max": combo.difficulty_max}
 
+    @extend_schema_field(serializers.JSONField)
     def get_steps(self, combo):
         return [
             _renamed(step, {"activity_name": "activityName", "activity_id": "activityId"})
