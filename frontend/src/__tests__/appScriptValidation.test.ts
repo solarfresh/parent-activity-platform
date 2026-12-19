@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 /**
- * Regression guard for optimization T01: The player page must validate a
+ * Regression guard for optimization T01: The script query must validate a
  * fetched script against the frontend picture/background
  * registries before handing it to the player. PR #61 added this
  * boundary and the F3 App rewrite (#88) silently dropped it, so
@@ -16,27 +16,19 @@ import { describe, expect, it } from "vitest";
  * failure on the load-error screen (retry / back-to-map).
  */
 const appSource = readFileSync(
-  fileURLToPath(new URL("../pages/EpisodePlayerPage.vue", import.meta.url)),
+  fileURLToPath(new URL("../api/queries.ts", import.meta.url)),
   "utf8",
 );
 
 describe("Player page pre-mount script validation (T01)", () => {
-  it("validates with both registries before assigning the script", () => {
+  it("validates with both registries inside the script queryFn", () => {
+    const fetchAt = appSource.indexOf("getEpisodeScript(episodeId.value)");
     const validateAt = appSource.indexOf(
       "validateScript(loaded, propPictureIds, sceneBackgroundIds)",
     );
-    const assignAt = appSource.indexOf("script.value = loaded");
-    expect(validateAt).toBeGreaterThan(-1);
-    expect(assignAt).toBeGreaterThan(validateAt);
-  });
-
-  it("keeps the stale-response guard ahead of validation", () => {
-    const staleGuardAt = appSource.indexOf(
-      "if (loadCount.value !== currentLoad) return;",
-    );
-    const validateAt = appSource.indexOf("validateScript(loaded,");
-
-    expect(staleGuardAt).toBeGreaterThan(-1);
-    expect(validateAt).toBeGreaterThan(staleGuardAt);
+    const returnAt = appSource.indexOf("return loaded;");
+    expect(fetchAt).toBeGreaterThan(-1);
+    expect(validateAt).toBeGreaterThan(fetchAt);
+    expect(returnAt).toBeGreaterThan(validateAt);
   });
 });

@@ -1,62 +1,44 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, toRef } from "vue";
 import { useRouter } from "vue-router";
 
-import { getLocationEpisodes, getLocations } from "@/api/locationApi";
+import { useLocationEpisodesQuery, useLocationsQuery } from "@/api/queries";
 import EpisodePicker from "@/components/organisms/map/EpisodePicker.vue";
-import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
-import { usePickerStore } from "@/stores/picker";
+import type { EpisodeSummary } from "@/interfaces/map";
 
 // Picker route (D09): a place's episodes. The location summary
-// is resolved from the locations API so a deep link to this
-// route works without visiting the map first. Episode lists
-// live in the Pinia picker store id map (T02b/T08): returning to a place
-// shows its previous list while it reloads, and a late response
-// writes only its own place's slot.
+// resolves from the locations query so a deep link works
+// without visiting the map first. Episode lists live in the
+// query cache keyed by location id (T09, replacing the T02b/T08
+// picker id map): returning to a place shows its cached list
+// immediately, and a late response only fills its own key.
 const props = defineProps<{ id: string }>();
 const router = useRouter();
 
-const location = ref<LocationSummary | null>(null);
-const locationError = ref<string | null>(null);
-const pickerStore = usePickerStore();
-const pickerSlot = computed(() => pickerStore.slotFor(props.id));
+const locationsQuery = useLocationsQuery();
+const episodesQuery = useLocationEpisodesQuery(toRef(props, "id"));
 
-async function loadLocation() {
-  location.value = null;
-  locationError.value = null;
-  try {
-    const locations = await getLocations();
-    location.value = locations.find((place) => place.id === props.id) ?? null;
-    if (!location.value) locationError.value = "找不到這個地點";
-  } catch (error) {
-    locationError.value =
-      error instanceof Error ? error.message : "選集載入失敗";
+const location = computed(
+  () => locationsQuery.data.value?.find((place) => place.id === props.id) ?? null,
+);
+const locationError = computed(() => {
+  if (locationsQuery.error.value) {
+    return locationsQuery.error.value instanceof Error
+      ? locationsQuery.error.value.message
+      : "選集載入失敗";
   }
-}
-
-/** (Re)load this place's episodes into its own slot (T02b,
- *  option A: reload on every entry, previous list keeps showing
- *  with a loading indicator). The counter captured here is the
- *  slot's load generation: an older attempt for the same place
- *  is dropped instead of overwriting the retry. */
-async function loadPickerEpisodes() {
-  const locationId = props.id;
-  const pickerLoadCount = pickerStore.beginLoad(locationId);
-  try {
-    const episodes = await getLocationEpisodes(locationId);
-    pickerStore.loadSucceeded(locationId, pickerLoadCount, episodes);
-  } catch (error) {
-    pickerStore.loadFailed(
-      locationId,
-      pickerLoadCount,
-      error instanceof Error ? error.message : "選集載入失敗",
-    );
-  }
-}
-
-function retryPicker() {
-  void loadPickerEpisodes();
-}
+  if (locationsQuery.data.value && !location.value) return "找不到這個地點";
+  return null;
+});
+const episodes = computed(() => episodesQuery.data.value ?? null);
+const pickerLoading = computed(() => episodesQuery.isFetching.value);
+const pickerError = computed(() =>
+  episodesQuery.error.value
+    ? episodesQuery.error.value instanceof Error
+      ? episodesQuery.error.value.message
+      : "選集載入失敗"
+    : null,
+);
 
 function onSelectEpisode(episode: EpisodeSummary) {
   void router.push({ name: "player", params: { id: episode.id } });
@@ -65,34 +47,22 @@ function onSelectEpisode(episode: EpisodeSummary) {
 function backToMap() {
   void router.push({ name: "map" });
 }
-
-onMounted(() => {
-  void loadLocation();
-  void loadPickerEpisodes();
-});
-watch(
-  () => props.id,
-  () => {
-    void loadLocation();
-    void loadPickerEpisodes();
-  },
-);
 </script>
 
 <template>
   <EpisodePicker
     v-if="location"
     :location="location"
-    :episodes="pickerSlot.episodes"
-    :loading="pickerSlot.loading"
-    :error="pickerSlot.error"
+    :episodes="episodes"
+    :loading="pickerLoading"
+    :error="pickerError"
     @select-episode="onSelectEpisode"
     @back-to-map="backToMap"
-    @retry="retryPicker"
+    @retry="() => episodesQuery.refetch()"
   />
   <div v-else-if="locationError" class="app-load-state">
     <p class="app-load-error">選集載入失敗：{{ locationError }}</p>
-    <button type="button" @click="loadLocation">再試一次</button>
+    <button type="button" @click="() => locationsQuery.refetch()">再試一次</button>
     <button type="button" @click="backToMap">回地圖</button>
   </div>
   <div v-else class="app-load-state">

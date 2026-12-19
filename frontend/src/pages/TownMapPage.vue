@@ -1,32 +1,27 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed } from "vue";
 import { useRouter } from "vue-router";
 
-import { getLocations } from "@/api/locationApi";
+import { useLocationsQuery } from "@/api/queries";
 import TownMap from "@/components/organisms/map/TownMap.vue";
 import type { LocationSummary } from "@/interfaces/map";
 
 // Map route (D08): opening the platform shows the Strawberry
 // Town map directly; tapping a place routes to its picker.
+// Locations come from the query cache (T09).
 const router = useRouter();
-const locations = ref<LocationSummary[] | null>(null);
-const loadError = ref<string | null>(null);
-
-async function load() {
-  loadError.value = null;
-  try {
-    locations.value = await getLocations();
-  } catch (error) {
-    loadError.value =
-      error instanceof Error ? error.message : "地圖載入失敗";
-  }
-}
+const { data: locations, error, refetch } = useLocationsQuery();
+const loadError = computed(() =>
+  error.value
+    ? error.value instanceof Error
+      ? error.value.message
+      : "地圖載入失敗"
+    : null,
+);
 
 function onSelectLocation(location: LocationSummary) {
   void router.push({ name: "picker", params: { id: location.id } });
 }
-
-onMounted(load);
 </script>
 
 <template>
@@ -37,7 +32,7 @@ onMounted(load);
   />
   <div v-else-if="loadError" class="app-load-state">
     <p class="app-load-error">地圖載入失敗：{{ loadError }}</p>
-    <button type="button" @click="load">再試一次</button>
+    <button type="button" @click="() => refetch()">再試一次</button>
   </div>
   <div v-else class="app-load-state">
     <p>載入中…</p>
