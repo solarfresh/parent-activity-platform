@@ -15,3 +15,17 @@ main { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 16px
 table { border-collapse: collapse; width: 100%; margin: 10px 0; }
 th, td { border: 1px solid #e3ded2; padding: 6px 8px; text-align: left; font-size: 14px; }
 .error { color: #b3261e; padding: 0 20px; }
+
+/* Route-page load/error states (map, picker, player). */
+.app-load-state {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 100dvh;
+  font-size: 20px;
+}
+/* The validation problem list is one problem per line; keep the
+   line breaks so a parent can screenshot and report it. */
+.app-load-error {
+  white-space: pre-line;
+}
