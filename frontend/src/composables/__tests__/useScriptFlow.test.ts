@@ -14,16 +14,16 @@ import {
 import {
   makeFlow,
   play,
-  snackEpisode as episode,
+  snackLearningSituation as situation,
 } from "./scriptFlowTestUtils";
 
 /**
  * Flow resolution rules and load-time id validation (issue #54).
- * Per-episode playthroughs live in snackEpisodePlaythrough.test.ts
- * and parkEpisodePlaythrough.test.ts.
+ * Per-situation playthroughs live in snackLearningSituationPlaythrough.test.ts
+ * and parkLearningSituationPlaythrough.test.ts.
  */
 
-/** Minimal synthetic script for resolution rules the seed episode
+/** Minimal synthetic script for resolution rules the seed situation
  *  does not exercise on its own. */
 function syntheticScript(): ScriptData {
   return {
@@ -169,9 +169,9 @@ describe("load-time validation", () => {
 
   // App validates before mounting (candidate 3), so the exported
   // validateScript is called directly, not only through the flow.
-  it("accepts the seed episode when called directly", () => {
+  it("accepts the seed situation when called directly", () => {
     expect(() =>
-      validateScript(episode, propPictureIds, sceneBackgroundIds),
+      validateScript(situation, propPictureIds, sceneBackgroundIds),
     ).not.toThrow();
   });
 

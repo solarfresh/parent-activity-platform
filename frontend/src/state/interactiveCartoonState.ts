@@ -31,7 +31,7 @@ import {
  * verified without a browser; the page only wires events back into
  * the flow. Story state lives in useScriptFlow, never here.
  *
- * This package plus the episode API (src/api/) is the player's
+ * This package plus the situation API (src/api/) is the player's
  * data boundary: script data arrives through the API (backend DB
  * since US-024), and this mapping is the only place that turns
  * segment state into component props. Script interpretation

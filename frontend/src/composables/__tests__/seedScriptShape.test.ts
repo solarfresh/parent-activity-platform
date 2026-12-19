@@ -12,14 +12,14 @@ import { describe, expect, it } from "vitest";
 const seed = JSON.parse(
   readFileSync(
     new URL(
-      "../../../../backend/materials/data/episodes.json",
+      "../../../../backend/materials/data/situations.json",
       import.meta.url,
     ),
     "utf-8",
   ),
 ) as {
   vocabulary: { kind: string }[];
-  episodes: { formatVersion: string; script: unknown }[];
+  situations: { formatVersion: string; script: unknown }[];
 };
 
 function snakeCaseKeys(node: unknown, found: string[] = []): string[] {
@@ -39,8 +39,8 @@ describe("seed script document shape (T04c)", () => {
     expect(snakeCaseKeys(seed)).toEqual([]);
   });
 
-  it("carries formatVersion on every episode envelope", () => {
-    expect(seed.episodes.map((episode) => episode.formatVersion)).toEqual([
+  it("carries formatVersion on every situation envelope", () => {
+    expect(seed.situations.map((situation) => situation.formatVersion)).toEqual([
       "1",
       "1",
     ]);

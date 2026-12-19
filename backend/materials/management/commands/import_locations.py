@@ -13,8 +13,8 @@ DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "locations.json"
 class Command(BaseCommand):
     help = (
         "Import town-map locations from locations.json (idempotent "
-        "upsert by UUID id). Separate from import_episodes and "
-        "import_slice: locations are map structure, not episode "
+        "upsert by UUID id). Separate from import_situations and "
+        "import_slice: locations are map structure, not situation "
         "scripts or slice materials."
     )
 

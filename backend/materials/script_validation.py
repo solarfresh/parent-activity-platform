@@ -1,4 +1,4 @@
-"""Shared validation for episode script documents.
+"""Shared validation for situation script documents.
 
 One validation path for every way a script enters the database: the seed
 import command today, the co-editing write API later (backlog US-004).

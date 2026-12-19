@@ -22,20 +22,20 @@ describe("query cache (T09)", () => {
     expect(queryFn).toHaveBeenCalledTimes(1);
   });
 
-  it("keys episode lists per location", async () => {
+  it("keys situation lists per location", async () => {
     const client = new QueryClient({
       defaultOptions: { queries: { staleTime: 5 * 60 * 1000, retry: false } },
     });
     await client.fetchQuery({
-      queryKey: ["location-episodes", "home"],
+      queryKey: ["location-situations", "home"],
       queryFn: async () => ["snack"],
     });
     const park = await client.fetchQuery({
-      queryKey: ["location-episodes", "park"],
+      queryKey: ["location-situations", "park"],
       queryFn: async () => ["friends"],
     });
     expect(park).toEqual(["friends"]);
-    expect(client.getQueryData(["location-episodes", "home"])).toEqual(["snack"]);
+    expect(client.getQueryData(["location-situations", "home"])).toEqual(["snack"]);
   });
 
   it("does not retry a failed query", async () => {
@@ -43,11 +43,11 @@ describe("query cache (T09)", () => {
       defaultOptions: { queries: { staleTime: 5 * 60 * 1000, retry: false } },
     });
     const queryFn = vi.fn(async () => {
-      throw new Error("無法連上選集服務");
+      throw new Error("無法連上情境列表服務");
     });
     await expect(
-      client.fetchQuery({ queryKey: ["location-episodes", "home"], queryFn }),
-    ).rejects.toThrow("無法連上選集服務");
+      client.fetchQuery({ queryKey: ["location-situations", "home"], queryFn }),
+    ).rejects.toThrow("無法連上情境列表服務");
     expect(queryFn).toHaveBeenCalledTimes(1);
   });
 
@@ -61,7 +61,7 @@ describe("query cache (T09)", () => {
       client.fetchQuery({ queryKey: ["locations"], queryFn: failing }),
     ).rejects.toThrow();
     await expect(
-      client.fetchQuery({ queryKey: ["location-episodes", "home"], queryFn: failing }),
+      client.fetchQuery({ queryKey: ["location-situations", "home"], queryFn: failing }),
     ).rejects.toThrow();
     const store = useToastStore(pinia);
     expect(store.toasts).toHaveLength(1);

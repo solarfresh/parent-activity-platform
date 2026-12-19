@@ -34,9 +34,9 @@ urlpatterns = [
     path("api/v1/combos", views.ComboListView.as_view()),
     path("api/v1/combos/<uuid:id>", views.ComboDetailView.as_view()),
     path("api/v1/services", views.ServiceListView.as_view()),
-    path("api/v1/episodes", views.EpisodeListView.as_view()),
-    path("api/v1/episodes/<uuid:id>", views.EpisodeScriptView.as_view()),
+    path("api/v1/situations", views.LearningSituationListView.as_view()),
+    path("api/v1/situations/<uuid:id>", views.LearningSituationScriptView.as_view()),
     path("api/v1/locations", views.LocationListView.as_view()),
-    path("api/v1/locations/<uuid:id>/episodes", views.LocationEpisodesView.as_view()),
+    path("api/v1/locations/<uuid:id>/situations", views.LocationSituationsView.as_view()),
     path("api/v1/vocabulary", views.VocabularyListView.as_view()),
 ]

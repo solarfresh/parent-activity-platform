@@ -4,9 +4,9 @@ from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
-from .episodes import upsert_episode
+from .situations import upsert_situation
 from .models import Location
-from .test_episodes import seed_document
+from .test_situations import seed_document
 
 
 class LocationImportTests(TestCase):
@@ -54,7 +54,7 @@ class LocationApiTests(TestCase):
     def setUpTestData(cls):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
 
     def test_location_list_public_sorted_with_labels(self):
         response = self.client.get("/api/v1/locations")
@@ -71,12 +71,12 @@ class LocationApiTests(TestCase):
             uuid.UUID(item["id"])
             uuid.UUID(item["worldId"])
 
-    def test_location_episodes_only_published(self):
+    def test_location_situations_only_published(self):
         home = Location.objects.get(name="家")
         draft_id = str(uuid.uuid4())
-        upsert_episode(draft_id, "草稿集", "draft", "1", seed_document(),
+        upsert_situation(draft_id, "草稿情境", "", "草稿情境", "draft", "1", seed_document(),
                        str(home.id))
-        data = self.client.get(f"/api/v1/locations/{home.id}/episodes").json()
+        data = self.client.get(f"/api/v1/locations/{home.id}/situations").json()
         titles = {item["title"] for item in data["results"]}
         self.assertEqual(titles, {"小兔子做點心給媽媽"})
         for item in data["results"]:
@@ -85,14 +85,14 @@ class LocationApiTests(TestCase):
 
         park = Location.objects.get(name="公園")
         park_data = self.client.get(
-            f"/api/v1/locations/{park.id}/episodes").json()
+            f"/api/v1/locations/{park.id}/situations").json()
         self.assertEqual({item["title"] for item in park_data["results"]},
                          {"先看一看，再問一問"})
 
     def test_unknown_location_404(self):
         self.assertEqual(
-            self.client.get(f"/api/v1/locations/{uuid.uuid4()}/episodes")
+            self.client.get(f"/api/v1/locations/{uuid.uuid4()}/situations")
             .status_code, 404)
         self.assertEqual(
-            self.client.get("/api/v1/locations/nope/episodes").status_code,
+            self.client.get("/api/v1/locations/nope/situations").status_code,
             404)

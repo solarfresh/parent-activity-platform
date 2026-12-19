@@ -36,7 +36,7 @@ import {
  * record-mapped practice words, prop and effect parameters,
  * placeholder labels, declared derivations, scene state, and
  * centre-prop inheritance — so components and the assembly page
- * only receive resolved state and later episodes reuse the same
+ * only receive resolved state and later situations reuse the same
  * interpretation. Load-time validation rejects unknown word,
  * picture, and background ids explicitly instead of playing blank
  * or silently substituting another background.

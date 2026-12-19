@@ -76,18 +76,21 @@ class ApiKey(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
-class Episode(models.Model):
-    """One interactive-cartoon episode: metadata columns plus the whole
-    script document (the player's ScriptData shape) as JSON.
+class LearningSituation(models.Model):
+    """One learning situation: the teaching-content unit carrying its
+    interactive-cartoon script document directly (no episode layer,
+    US-043 D11). ``name`` is the situation shown in the picker and
+    ``learning_goal`` the small label shown to parents; the goal may
+    stay empty while drafting but publishing requires it (D12).
 
     Hybrid split decided 2026-12-16 (see the architecture design page,
     script and vocabulary data format): scenes, segments and derivations
-    belong to this episode only, so they stay in the document; vocabulary
-    shared across episodes lives in VocabularyItem and is referenced by
+    belong to this situation only, so they stay in the document; vocabulary
+    shared across situations lives in VocabularyItem and is referenced by
     its UUID id (ids are UUIDs so they cannot be guessed; human-readable
     text lives in name/title fields). ``revision`` guards future whole-document writes against
     silently overwriting a concurrent edit; ``format_version`` lets old
-    episodes keep being interpreted after the document shape evolves.
+    situations keep being interpreted after the document shape evolves.
     """
 
     class Status(models.TextChoices):
@@ -96,20 +99,25 @@ class Episode(models.Model):
         PUBLISHED = "published", "已發布"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=128)
+    # Draft may be empty; publishing requires a goal (D12), enforced
+    # on the seed/write path so parents never see a blank label.
+    learning_goal = models.CharField(max_length=128, blank=True, default="")
     title = models.CharField(max_length=128)
     # Required with no default: a default would silently hide a missing
-    # location on a future episode instead of failing loudly (B2b).
+    # location on a future situation instead of failing loudly (B2b).
     location = models.ForeignKey(
-        "Location", on_delete=models.PROTECT, related_name="episodes")
+        "Location", on_delete=models.PROTECT, related_name="situations")
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     revision = models.PositiveIntegerField(default=1)
     format_version = models.CharField(max_length=16)
     script = models.JSONField(default=dict)
+    sort_order = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["title"]
+        ordering = ["sort_order", "name"]
 
 
 class VocabularyItem(models.Model):
@@ -150,24 +158,24 @@ class VocabularyItem(models.Model):
         ordering = ["kind", "name"]
 
 
-class EpisodeVocabularyReference(models.Model):
-    """Reference index: which vocabulary items an episode's script uses.
+class LearningSituationVocabularyReference(models.Model):
+    """Reference index: which vocabulary items a situation's script uses.
 
     Derived data extracted from the script document at import/write time;
     the document stays the single source of truth. It answers "which
-    episodes use the oven" and "who references this item" before deletion
+    situations use the oven" and "who references this item" before deletion
     without scanning every document.
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    episode = models.ForeignKey(Episode, on_delete=models.CASCADE, related_name="vocabulary_references")
+    situation = models.ForeignKey(LearningSituation, on_delete=models.CASCADE, related_name="vocabulary_references")
     vocabulary = models.ForeignKey(
-        VocabularyItem, on_delete=models.CASCADE, related_name="episode_references")
+        VocabularyItem, on_delete=models.CASCADE, related_name="situation_references")
 
     class Meta:
-        ordering = ["episode", "vocabulary"]
+        ordering = ["situation", "vocabulary"]
         constraints = [
-            models.UniqueConstraint(fields=["episode", "vocabulary"], name="unique_episode_vocabulary_ref"),
+            models.UniqueConstraint(fields=["situation", "vocabulary"], name="unique_situation_vocabulary_ref"),
         ]
 
 
@@ -176,7 +184,7 @@ class Location(models.Model):
     school/forest/shops. ``world_id`` is the town's UUID.
 
     Zones on the map are living places, not learning-goal categories;
-    ``learning_goal`` is the small label shown to parents. Episodes
+    ``learning_goal`` is the small label shown to parents. Learning situations
     reference a location by its UUID id (B2); artwork stays a frontend
     registry concern, so no picture/coordinate fields here yet.
     """

@@ -57,14 +57,14 @@ import {
 
 /**
  * InteractiveCartoon assembly page (T25): the six domains composed
- * into one playable episode. The page stores no story state — that
+ * into one playable situation. The page stores no story state — that
  * lives in useScriptFlow. It only maps segment state onto component
  * props (state/interactiveCartoonState.ts, one place) and feeds component
  * events back into the flow. Layout positions all live here as CSS
  * proportions; anchors register actual elements for flights.
  *
  * Decisions: page lives in pages/ and eats script data; since F3
- * App.vue loads the episode the child picked on the Strawberry
+ * App.vue loads the situation the child picked on the Strawberry
  * Town map and hands it here, and the ending panel reports
  * back-to-map / replay to App (D10).
  * Visual problems are listed after the user's local run and fixed
