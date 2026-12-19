@@ -3,8 +3,8 @@ import type { Pinia } from "pinia";
 import { computed, type Ref } from "vue";
 
 import { CodedError } from "@/api/errors";
-import { getEpisodeScript } from "@/api/episodeApi";
-import { getLocationEpisodes, getLocations } from "@/api/locationApi";
+import { getSituationScript } from "@/api/situationApi";
+import { getLocationSituations, getLocations } from "@/api/locationApi";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
@@ -13,7 +13,7 @@ import { useToastStore } from "@/stores/toast";
 /**
  * Server-state queries (T09): TanStack Query owns loading,
  * caching, and stale-response protection for the three reads —
- * locations, a place's episodes, and an episode script —
+ * locations, a place's situations, and a situation script —
  * replacing the hand-written load counters and the Pinia picker
  * id map (T02a/T02b/T08), whose per-location slots are exactly
  * the query cache keyed by location id.
@@ -51,21 +51,21 @@ export function useLocationsQuery() {
   return useQuery({ queryKey: ["locations"], queryFn: getLocations });
 }
 
-export function useLocationEpisodesQuery(locationId: Ref<string>) {
+export function useLocationSituationsQuery(locationId: Ref<string>) {
   return useQuery({
-    queryKey: computed(() => ["location-episodes", locationId.value]),
-    queryFn: () => getLocationEpisodes(locationId.value),
+    queryKey: computed(() => ["location-situations", locationId.value]),
+    queryFn: () => getLocationSituations(locationId.value),
   });
 }
 
 /** Script query: validation runs inside queryFn so an invalid
  *  script is a query error on the load-error screen and the
  *  player never mounts it (optimization T01 boundary). */
-export function useEpisodeScriptQuery(episodeId: Ref<string>) {
+export function useSituationScriptQuery(situationId: Ref<string>) {
   return useQuery({
-    queryKey: computed(() => ["episode-script", episodeId.value]),
+    queryKey: computed(() => ["situation-script", situationId.value]),
     queryFn: async () => {
-      const loaded = await getEpisodeScript(episodeId.value);
+      const loaded = await getSituationScript(situationId.value);
       try {
         validateScript(loaded, propPictureIds, sceneBackgroundIds);
       } catch (error) {

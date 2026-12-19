@@ -3,9 +3,9 @@ import { fetchJson } from "@/api/fetchJson";
 import type { ScriptData } from "@/interfaces/flow";
 
 /**
- * Episode API (US-024 B2): fetches an episode script from the
+ * LearningSituation API (US-024 B2): fetches a situation script from the
  * backend DB through the same-origin `/api` proxy (Vite dev proxy
- * and production nginx both forward it). Published episodes are
+ * and production nginx both forward it). Published situations are
  * public reading material, so no API key rides in the browser;
  * the family key stays for Muse access and future writes.
  *
@@ -13,7 +13,7 @@ import type { ScriptData } from "@/interfaces/flow";
  * ScriptData shape. If the API payload ever differs from
  * ScriptData, conversion belongs in this layer, not in the player
  * (script-generation conversion is Backlog US-019). A failed or
- * unknown episode rejects explicitly so App.vue can show its
+ * unknown situation rejects explicitly so App.vue can show its
  * load-error and retry state.
  *
  * The required top-level shape (id/title/start strings, words
@@ -23,19 +23,19 @@ import type { ScriptData } from "@/interfaces/flow";
  * validateScript in App.vue (T01). Script document field naming
  * itself is T04c.
  */
-export async function getEpisodeScript(id: string): Promise<ScriptData> {
+export async function getSituationScript(id: string): Promise<ScriptData> {
   const payload = await fetchJson(
-    `/api/v1/episodes/${encodeURIComponent(id)}`,
+    `/api/v1/situations/${encodeURIComponent(id)}`,
   );
   if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
-    throw new CodedError("api.invalid-shape", "episode payload is not an object");
+    throw new CodedError("api.invalid-shape", "situation payload is not an object");
   }
   const record = payload as Record<string, unknown>;
   for (const field of ["id", "title", "start"]) {
     if (typeof record[field] !== "string") {
       throw new CodedError(
         "api.invalid-shape",
-        `episode payload missing required field ${field}`,
+        `situation payload missing required field ${field}`,
       );
     }
   }
@@ -46,13 +46,13 @@ export async function getEpisodeScript(id: string): Promise<ScriptData> {
   ) {
     throw new CodedError(
       "api.invalid-shape",
-      "episode payload missing required field words",
+      "situation payload missing required field words",
     );
   }
   if (!Array.isArray(record.scenes)) {
     throw new CodedError(
       "api.invalid-shape",
-      "episode payload missing required field scenes",
+      "situation payload missing required field scenes",
     );
   }
   return payload as ScriptData;

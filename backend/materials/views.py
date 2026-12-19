@@ -9,10 +9,10 @@ from rest_framework.response import Response
 
 from .auth import api_key_valid
 from .models import (
-    Activity, Combo, Episode, Location, Service, Stage, VocabularyItem,
+    Activity, Combo, LearningSituation, Location, Service, Stage, VocabularyItem,
 )
 from .serializers import (
-    ActivitySerializer, ComboSerializer, EpisodeSummarySerializer,
+    ActivitySerializer, ComboSerializer, LearningSituationSummarySerializer,
     LocationSerializer, ServiceSerializer, StageSerializer,
     VocabularySerializer,
 )
@@ -151,33 +151,33 @@ class ServiceListView(ApiKeyAPIView):
         return _list_response(items, items[0]["version"] if items else None)
 
 
-# Published episodes are public reading material (US-024 B2, decided
+# Published situations are public reading material (US-024 B2, decided
 # 2026-12-16): the browser player has no login and must not carry the
 # family API key, which stays for Muse access and future writes.
-# Draft and in-review episodes are never exposed here.
-class EpisodeListView(APIView):
-    @extend_schema(operation_id="episodes_list", responses={200: _envelope("EpisodeList", EpisodeSummarySerializer)})
+# Draft and in-review situations are never exposed here.
+class LearningSituationListView(APIView):
+    @extend_schema(operation_id="situations_list", responses={200: _envelope("LearningSituationList", LearningSituationSummarySerializer)})
     async def get(self, request):
-        episodes = Episode.objects.filter(status=Episode.Status.PUBLISHED)
-        items = await _serialize(EpisodeSummarySerializer, episodes)
+        situations = LearningSituation.objects.filter(status=LearningSituation.Status.PUBLISHED)
+        items = await _serialize(LearningSituationSummarySerializer, situations)
         return _list_response(items, None)
 
 
-class EpisodeScriptView(APIView):
-    @extend_schema(operation_id="episodes_retrieve", responses={200: inline_serializer("EpisodeScript", {"id": serializers.UUIDField(), "title": serializers.CharField(), "start": serializers.CharField(), "words": serializers.JSONField(), "scenes": serializers.JSONField()}), 404: ErrorSerializer})
+class LearningSituationScriptView(APIView):
+    @extend_schema(operation_id="situations_retrieve", responses={200: inline_serializer("LearningSituationScript", {"id": serializers.UUIDField(), "title": serializers.CharField(), "start": serializers.CharField(), "words": serializers.JSONField(), "scenes": serializers.JSONField()}), 404: ErrorSerializer})
     async def get(self, request, id):
         # The response body is the script document itself, in the
-        # player's ScriptData shape. Unpublished episodes are not
+        # player's ScriptData shape. Unpublished situations are not
         # visible.
-        episode = await aget_object_or_404(
-            Episode, id=id, status=Episode.Status.PUBLISHED)
-        return Response(episode.script)
+        situation = await aget_object_or_404(
+            LearningSituation, id=id, status=LearningSituation.Status.PUBLISHED)
+        return Response(situation.script)
 
 
-# Map places are public like published episodes: the town map is the
-# first screen and the browser carries no family API key. Episodes at a
+# Map places are public like published situations: the town map is the
+# first screen and the browser carries no family API key. Situations at a
 # place are fetched separately (option B) so the location list does not
-# grow with every episode; only published episodes are exposed.
+# grow with every situation; only published situations are exposed.
 class LocationListView(APIView):
     @extend_schema(operation_id="locations_list", responses={200: _envelope("LocationList", LocationSerializer)})
     async def get(self, request):
@@ -185,13 +185,13 @@ class LocationListView(APIView):
         return _list_response(items, None)
 
 
-class LocationEpisodesView(APIView):
-    @extend_schema(operation_id="location_episodes_list", responses={200: _envelope("LocationEpisodeList", EpisodeSummarySerializer), 404: ErrorSerializer})
+class LocationSituationsView(APIView):
+    @extend_schema(operation_id="location_situations_list", responses={200: _envelope("LocationLearningSituationList", LearningSituationSummarySerializer), 404: ErrorSerializer})
     async def get(self, request, id):
         location = await aget_object_or_404(Location, id=id)
-        episodes = Episode.objects.filter(
-            location=location, status=Episode.Status.PUBLISHED)
-        items = await _serialize(EpisodeSummarySerializer, episodes)
+        situations = LearningSituation.objects.filter(
+            location=location, status=LearningSituation.Status.PUBLISHED)
+        items = await _serialize(LearningSituationSummarySerializer, situations)
         return _list_response(items, None)
 
 

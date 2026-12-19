@@ -78,7 +78,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     "TITLE": "Parent Activity Platform API",
     "DESCRIPTION": (
-        "Shared parent-child activity materials. Published episodes and "
+        "Shared parent-child activity materials. Published situations and "
         "town map places are public; every other endpoint requires a "
         "family API key (Authorization: Bearer <key>)."
     ),

@@ -2,10 +2,10 @@
 import { computed, ref, toRef } from "vue";
 import { useRouter } from "vue-router";
 
-import { useEpisodeScriptQuery } from "@/api/queries";
+import { useSituationScriptQuery } from "@/api/queries";
 import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 
-// Player route (D10): loads the episode's script into the
+// Player route (D10): loads the situation's script into the
 // player; playback stops at the ending and the parent goes back
 // to the map or replays — replay refetches the script so the
 // player remounts with fresh flow state. Playback state stays
@@ -18,7 +18,7 @@ import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
 const props = defineProps<{ id: string }>();
 const router = useRouter();
 
-const scriptQuery = useEpisodeScriptQuery(toRef(props, "id"));
+const scriptQuery = useSituationScriptQuery(toRef(props, "id"));
 const script = computed(() => scriptQuery.data.value ?? null);
 const scriptError = computed(() =>
   scriptQuery.error.value

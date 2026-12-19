@@ -60,6 +60,6 @@ export interface MotherAppearance {
   outfitColor?: string;
 }
 
-/** Bear/cat actions (park episode): shared social actions. */
+/** Bear/cat actions (park situation): shared social actions. */
 export type BearAction = CharacterAction | "clapping" | "sitting" | "covering-ears" | "tired";
 export type CatAction = CharacterAction | "clapping" | "sitting" | "covering-ears" | "tired";

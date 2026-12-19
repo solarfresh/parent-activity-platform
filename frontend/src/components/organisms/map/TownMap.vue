@@ -9,8 +9,8 @@ import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
  * place describes it by voice (D06); touch devices have no hover,
  * so the first touch previews the description and a tap on the
  * already-previewed place selects it. Selecting emits
- * select-location for F2 episode picking; the map never plays an
- * episode itself.
+ * select-location for F2 situation picking; the map never plays an
+ * situation itself.
  */
 const props = defineProps<TownMapProps>();
 const emit = defineEmits<TownMapEmits>();

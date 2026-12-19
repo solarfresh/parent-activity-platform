@@ -1,41 +1,41 @@
 <script setup lang="ts">
 import {
-  describeEpisode,
-  episodePictureFor,
-} from "@/components/organisms/map/episodePictures";
+  describeSituation,
+  situationPictureFor,
+} from "@/components/organisms/map/situationPictures";
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type {
-  EpisodePickerEmits,
-  EpisodePickerProps,
+  SituationPickerEmits,
+  SituationPickerProps,
 } from "@/interfaces/map";
 
 /**
- * Episode picking inside a place (F2, D09): after tapping a place
- * on the town map, the child chooses an episode picture here before
- * anything plays. Hovering or focusing a picture speaks the episode
- * title (D06); touch has no hover, so the first touch previews the
- * title and tapping the already-previewed picture selects it, the
- * same behaviour as the map. Selecting emits select-episode for F3
- * playback wiring; this component never plays an episode itself.
- * Pictures come from the episode-UUID registry (option A).
+ * Situation picking inside a place (F2, D09): after tapping a place
+ * on the town map, the child chooses a situation picture here before
+ * anything plays. Hovering or focusing a picture speaks the situation
+ * name (D06); touch has no hover, so the first touch previews the
+ * name and tapping the already-previewed picture selects it, the
+ * same behaviour as the map. Selecting emits select-situation for F3
+ * playback wiring; this component never plays a situation itself.
+ * Pictures come from the situation-UUID registry (option A).
  *
- * The episodes come from the place's picker slot (T02b): while a
+ * The situations come from the place's picker slot (T02b): while a
  * reload is in flight the previous list keeps showing with a
  * loading indicator, and a reload error keeps the list with a
  * retry banner instead of replacing it with an error screen.
  */
-const props = defineProps<EpisodePickerProps>();
-const emit = defineEmits<EpisodePickerEmits>();
+const props = defineProps<SituationPickerProps>();
+const emit = defineEmits<SituationPickerEmits>();
 
 const { previewedId, describe, onPointerEnter, onClick } =
   usePreviewDescribe({
-    describeText: describeEpisode,
-    onSelect: (episode) => emit("select-episode", episode),
+    describeText: describeSituation,
+    onSelect: (situation) => emit("select-situation", situation),
   });
 </script>
 
 <template>
-  <section class="episode-picker" :aria-label="`${props.location.name}選集`">
+  <section class="situation-picker" :aria-label="`${props.location.name}情境列表`">
     <header class="picker-header">
       <button type="button" class="back-button" @click="emit('back-to-map')">
         ← 回地圖
@@ -51,34 +51,34 @@ const { previewedId, describe, onPointerEnter, onClick } =
     </p>
 
     <div v-if="props.error" class="picker-error" role="alert">
-      <p>選集載入失敗：{{ props.error }}</p>
+      <p>情境列表載入失敗：{{ props.error }}</p>
       <button type="button" class="back-button" @click="emit('retry')">
         再試一次
       </button>
     </div>
 
     <p
-      v-if="props.episodes !== null && props.episodes.length === 0 && !props.loading"
+      v-if="props.situations !== null && props.situations.length === 0 && !props.loading"
       class="picker-empty"
     >
       這裡還沒有可以看的卡通，先回地圖看看別的地方吧。
     </p>
 
-    <div v-else-if="props.episodes" class="episode-list">
+    <div v-else-if="props.situations" class="situation-list">
       <button
-        v-for="episode in props.episodes"
-        :key="episode.id"
+        v-for="situation in props.situations"
+        :key="situation.id"
         type="button"
-        class="episode"
-        :class="{ previewed: previewedId === episode.id }"
-        :aria-label="describeEpisode(episode)"
-        @pointerenter="onPointerEnter($event, episode)"
-        @focus="describe(episode)"
-        @click="onClick($event, episode)"
+        class="situation"
+        :class="{ previewed: previewedId === situation.id }"
+        :aria-label="describeSituation(situation)"
+        @pointerenter="onPointerEnter($event, situation)"
+        @focus="describe(situation)"
+        @click="onClick($event, situation)"
       >
-        <svg class="episode-picture" viewBox="0 0 200 160" aria-hidden="true">
+        <svg class="situation-picture" viewBox="0 0 200 160" aria-hidden="true">
           <g stroke="#3d2c29" stroke-width="5" stroke-linejoin="round">
-            <template v-if="episodePictureFor(episode) === 'snack'">
+            <template v-if="situationPictureFor(situation) === 'snack'">
               <!-- Egg tart with a heart: making a snack for mother. -->
               <path
                 d="M100 34 C88 18 66 24 66 42 C66 56 84 66 100 78 C116 66 134 56 134 42 C134 24 112 18 100 34Z"
@@ -91,7 +91,7 @@ const { previewedId, describe, onPointerEnter, onClick } =
               <ellipse cx="100" cy="90" rx="62" ry="19" fill="#f7b733" />
               <ellipse cx="100" cy="88" rx="44" ry="12" fill="#fcd34d" />
             </template>
-            <template v-else-if="episodePictureFor(episode) === 'park'">
+            <template v-else-if="situationPictureFor(situation) === 'park'">
               <!-- Ball between trees: joining play at the park. -->
               <rect x="22" y="82" width="13" height="52" rx="6" fill="#8a5a36" />
               <circle cx="28" cy="58" r="34" fill="#4da65a" />
@@ -107,7 +107,7 @@ const { previewedId, describe, onPointerEnter, onClick } =
               <path d="M100 38 V130" fill="none" stroke="#f2b705" stroke-width="11" />
             </template>
             <template v-else>
-              <!-- Generic episode: a play star until artwork is registered. -->
+              <!-- Generic situation: a play star until artwork is registered. -->
               <path
                 d="M100 18 l17 36 39 5 -28 27 7 39 -35 -19 -35 19 7 -39 -28 -27 39 -5Z"
                 fill="#ffd93b"
@@ -116,14 +116,15 @@ const { previewedId, describe, onPointerEnter, onClick } =
             </template>
           </g>
         </svg>
-        <span class="episode-title">{{ episode.title }}</span>
+        <span class="situation-title">{{ situation.name }}</span>
+        <span v-if="situation.learningGoal" class="picker-goal">{{ situation.learningGoal }}</span>
       </button>
     </div>
   </section>
 </template>
 
 <style scoped>
-.episode-picker {
+.situation-picker {
   min-height: 100dvh;
   padding: 24px;
   background: linear-gradient(#aee7ff, #fff3d6);
@@ -185,14 +186,14 @@ const { previewedId, describe, onPointerEnter, onClick } =
   font-weight: 800;
   color: #3d2c29;
 }
-.episode-list {
+.situation-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 28px;
   margin-top: 48px;
 }
-.episode {
+.situation {
   display: grid;
   justify-items: center;
   gap: 10px;
@@ -203,19 +204,19 @@ const { previewedId, describe, onPointerEnter, onClick } =
   cursor: pointer;
   font: inherit;
 }
-.episode.previewed,
-.episode:focus-visible {
+.situation.previewed,
+.situation:focus-visible {
   border-color: #3d2c29;
   background: rgb(255 253 247 / 0.85);
   outline: none;
 }
-.episode-picture {
+.situation-picture {
   width: clamp(160px, 34vw, 260px);
   height: auto;
   display: block;
   filter: drop-shadow(0 4px 0 rgb(61 44 41 / 0.25));
 }
-.episode-title {
+.situation-title {
   font-size: clamp(22px, 4vw, 32px);
   font-weight: 900;
   color: #3d2c29;

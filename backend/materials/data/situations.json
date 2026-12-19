@@ -530,12 +530,15 @@
       "data": {}
     }
   ],
-  "episodes": [
+  "situations": [
     {
       "id": "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
+      "name": "想做點心給媽媽",
+      "learningGoal": "注音二拼",
       "title": "小兔子做點心給媽媽",
       "location": "12fbc506-ccf9-5dd0-9259-2151ccc3f03b",
       "status": "published",
+      "sortOrder": 1,
       "formatVersion": "1",
       "script": {
         "id": "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
@@ -1484,9 +1487,12 @@
     },
     {
       "id": "08530b3e-197f-5066-95f1-5516b3541aa0",
+      "name": "想加入朋友一起玩",
+      "learningGoal": "社會參照",
       "title": "先看一看，再問一問",
       "location": "06da6c51-5a7e-5ff8-aa8d-dee21f68df8a",
       "status": "published",
+      "sortOrder": 2,
       "formatVersion": "1",
       "script": {
         "id": "08530b3e-197f-5066-95f1-5516b3541aa0",

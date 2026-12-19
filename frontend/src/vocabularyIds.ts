@@ -1,16 +1,16 @@
 /**
- * UUID identifiers for the vocabulary and episodes this frontend
+ * UUID identifiers for the vocabulary and situations this frontend
  * knows by name. Ids are UUIDs so they cannot be guessed from a
  * readable slug; human-readable text lives in name/title/label
- * fields (registry labels, bubbleSpeaker, episode title). Script
+ * fields (registry labels, bubbleSpeaker, situation title). Script
  * documents and the API carry these UUIDs; this file is the one
  * place that binds them to names the code can read. Adding a
  * picture/background/effect means adding its id here and its
  * registry entry; the script data shape does not change.
  */
 
-/** Episode ids. Display title: eggTartTransformation = 小兔子做點心給媽媽. */
-export const episodeIds = {
+/** LearningSituation ids. Display title: eggTartTransformation = 小兔子做點心給媽媽. */
+export const situationIds = {
   eggTartTransformation: "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",
   lookThenAsk: "08530b3e-197f-5066-95f1-5516b3541aa0",
 } as const;

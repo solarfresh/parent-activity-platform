@@ -19,8 +19,8 @@ describe("app routes (T07)", () => {
     expect(route.params.id).toBe("abc-123");
   });
 
-  it("player route carries the episode id", () => {
-    const route = router.resolve("/episodes/def-456");
+  it("player route carries the situation id", () => {
+    const route = router.resolve("/situations/def-456");
     expect(route.name).toBe("player");
     expect(route.params.id).toBe("def-456");
   });

@@ -17,8 +17,8 @@ import {
 } from "@/state/interactiveCartoonState";
 
 /**
- * Shared helpers for the per-episode playthrough tests and the
- * flow resolution/validation tests. The seed episode documents are
+ * Shared helpers for the per-situation playthrough tests and the
+ * flow resolution/validation tests. The seed situation documents are
  * the same ones the backend imports and the player fetches through
  * the API, so playthroughs guard the real script data.
  */
@@ -26,14 +26,14 @@ import {
 const seed = JSON.parse(
   readFileSync(
     new URL(
-      "../../../../backend/materials/data/episodes.json",
+      "../../../../backend/materials/data/situations.json",
       import.meta.url,
     ),
     "utf-8",
   ),
-) as { episodes: { script: ScriptData }[] };
-export const snackEpisode = seed.episodes[0].script;
-export const parkEpisode = seed.episodes[1].script;
+) as { situations: { script: ScriptData }[] };
+export const snackLearningSituation = seed.situations[0].script;
+export const parkLearningSituation = seed.situations[1].script;
 
 export interface Playthrough {
   flow: UseScriptFlowReturn;

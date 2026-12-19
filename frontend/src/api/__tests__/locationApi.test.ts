@@ -4,7 +4,7 @@ import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 
 
 import { apiClient } from "@/api/client";
 import { CodedError } from "@/api/errors";
-import { getLocationEpisodes, getLocations } from "@/api/locationApi";
+import { getLocationSituations, getLocations } from "@/api/locationApi";
 
 // Toast T04: transport is axios; stub its adapter instead of
 // global fetch. Recorded urls assert the request paths.
@@ -43,8 +43,10 @@ const location = {
   sortOrder: 1,
 };
 
-const episode = {
+const situation = {
   id: "ep-1",
+  name: "想做點心給媽媽",
+  learningGoal: "注音二拼",
   title: "蛋塔奶酪",
   status: "published",
   locationId: "loc-1",
@@ -63,18 +65,18 @@ beforeEach(() => {
 });
 
 describe("location API list envelope", () => {
-  it("unwraps results for locations and location episodes", async () => {
+  it("unwraps results for locations and location situations", async () => {
     const queue = [
       jsonResponse({ version: null, count: 1, results: [location] }),
-      jsonResponse({ version: null, count: 1, results: [episode] }),
+      jsonResponse({ version: null, count: 1, results: [situation] }),
     ];
     stubAdapter((config) => queue.shift()!(config));
 
     await expect(getLocations()).resolves.toEqual([location]);
-    await expect(getLocationEpisodes("loc-1")).resolves.toEqual([episode]);
+    await expect(getLocationSituations("loc-1")).resolves.toEqual([situation]);
     expect(requestedUrls).toEqual([
       "/api/v1/locations",
-      "/api/v1/locations/loc-1/episodes",
+      "/api/v1/locations/loc-1/situations",
     ]);
   });
 
@@ -85,7 +87,7 @@ describe("location API list envelope", () => {
 
   it("rejects on a non-ok response", async () => {
     stubAdapter(jsonResponse({}, 404));
-    const error = (await getLocationEpisodes("missing").catch((e) => e)) as CodedError;
+    const error = (await getLocationSituations("missing").catch((e) => e)) as CodedError;
     expect(error).toBeInstanceOf(CodedError);
     expect(error.code).toBe("api.http");
     expect(error.detail).toContain("404");
@@ -115,9 +117,11 @@ describe("location API required-field shape checks (T04b)", () => {
     expect(error.detail).toContain("sortOrder");
   });
 
-  it("rejects an episode summary still using snake_case keys", async () => {
+  it("rejects a situation summary still using snake_case keys", async () => {
     const snake = {
       id: "ep-1",
+      name: "想做點心給媽媽",
+      learningGoal: "注音二拼",
       title: "蛋塔奶酪",
       status: "published",
       location_id: "loc-1",
@@ -125,7 +129,7 @@ describe("location API required-field shape checks (T04b)", () => {
       format_version: "1",
     };
     stubAdapter(jsonResponse({ version: null, count: 1, results: [snake] }));
-    const error = (await getLocationEpisodes("loc-1").catch((e) => e)) as CodedError;
+    const error = (await getLocationSituations("loc-1").catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.invalid-shape");
     expect(error.detail).toContain("locationId");
   });

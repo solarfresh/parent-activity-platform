@@ -79,9 +79,9 @@ class AsyncApiTests(TransactionTestCase):
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]["stageIds"], [str(stage.id)])
 
-    async def test_unknown_location_episodes_404(self):
+    async def test_unknown_location_situations_404(self):
         response = await AsyncClient().get(
-            f"/api/v1/locations/{uuid.uuid4()}/episodes")
+            f"/api/v1/locations/{uuid.uuid4()}/situations")
         self.assertEqual(response.status_code, 404)
 
     async def test_post_is_method_not_allowed(self):

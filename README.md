@@ -32,7 +32,7 @@ docker compose exec backend python manage.py create_api_key my-family
 
 On startup the backend container runs `migrate`, `import_slice`,
 `import_locations` (town-map locations), `import_events`
-(story events), then `import_episodes` (episode scripts and
+(story events), then `import_situations` (situation scripts and
 vocabulary) automatically, so the seed data is current after
 every start. All imports are idempotent, so
 re-running them after an update is safe.
@@ -51,7 +51,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 ```
 
 As in production, the backend container runs `migrate`, `import_slice`,
-`import_locations`, `import_events`, then `import_episodes` on startup, so the episode
+`import_locations`, `import_events`, then `import_situations` on startup, so the situation
 scripts are in the database for
 the player to load without a manual import step.
 
@@ -77,7 +77,7 @@ python manage.py migrate
 python manage.py import_slice
 python manage.py import_locations
 python manage.py import_events
-python manage.py import_episodes
+python manage.py import_situations
 python manage.py create_api_key my-family
 uvicorn config.asgi:application --port 8000 --reload
 ```
@@ -92,9 +92,9 @@ npm run dev   # http://localhost:5173, proxies /api to localhost:8000
 
 ## API (read-only)
 
-Published episodes and town map places are public reading material: the
-episode and location endpoints need
-no key, and draft or in-review episodes are never exposed (404). Every
+Published situations and town map places are public reading material: the
+situation and location endpoints need
+no key, and draft or in-review situations are never exposed (404). Every
 other endpoint requires a family API key (`Authorization: Bearer <key>`),
 which stays for Muse access and future co-editing writes — it must not
 ship in the browser.
@@ -106,7 +106,7 @@ Both are development-only (`DEBUG` on) and return 404 in production.
 
 Ids are UUIDs (not guessable slugs); human-readable text is in the
 `name`/`title` fields. Response keys are camelCase (for example a location's
-`worldId`, `learningGoal`, and `sortOrder`, and an episode summary's
+`worldId`, `learningGoal`, and `sortOrder`, and a situation summary's
 `locationId` and `formatVersion`), matching the frontend interfaces. The
 script document itself uses the same camelCase set, including the seed
 envelope's `formatVersion` and the vocabulary kind value `stageMode`
@@ -115,7 +115,7 @@ Material responses include the material `version`. There are no
 private-data endpoints.
 
 ```bash
-curl localhost:8000/api/v1/episodes/b89cabbd-36a9-5039-b0a0-46a0c274b9c3  # 小兔子做點心給媽媽
+curl localhost:8000/api/v1/situations/b89cabbd-36a9-5039-b0a0-46a0c274b9c3  # 小兔子做點心給媽媽
 curl -H "Authorization: Bearer <key>" localhost:8000/api/v1/combos/52f2dc50-e699-54d9-882d-9c44de730416  # 英文兒歌＋共讀繪本
 ```
 
@@ -132,6 +132,6 @@ cd frontend && npm run build     # typecheck + bundle
 Prototype only: no co-editing proposals/review, no accounts UI, no payments,
 no ranking, no fixed timetable, no private records. Seed materials live in
 `backend/materials/data/slice.json`; re-import with `python manage.py import_slice`.
-Seed episode scripts and their vocabulary live in
-`backend/materials/data/episodes.json`; re-import with
-`python manage.py import_episodes`.
+Seed situation scripts and their vocabulary live in
+`backend/materials/data/situations.json`; re-import with
+`python manage.py import_situations`.

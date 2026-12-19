@@ -109,8 +109,10 @@ class ServiceSerializer(serializers.Serializer):
     version = serializers.CharField()
 
 
-class EpisodeSummarySerializer(serializers.Serializer):
+class LearningSituationSummarySerializer(serializers.Serializer):
     id = serializers.UUIDField()
+    name = serializers.CharField()
+    learningGoal = serializers.CharField(source="learning_goal")
     title = serializers.CharField()
     status = serializers.CharField()
     locationId = serializers.UUIDField(source="location_id")

@@ -30,7 +30,7 @@
  *   lives in useScriptFlow, so any script that marks a segment as
  *   practice gets the same rhythm. Practice fields stay generic
  *   (word reference, demonstration mode, confirmation), never one
- *   episode's content, so the conversion layer (Backlog US-019) can
+ *   situation's content, so the conversion layer (Backlog US-019) can
  *   target segment types as its vocabulary.
  * - Speech starts as computer voice; the interface reserves a
  *   recorded-audio source so swapping implementation later does not
@@ -253,7 +253,7 @@ export interface ScriptScene {
 /** A declared derivation: the script states how a recorded choice
  *  maps to an outcome record (for example the chosen method
  *  determines the finished product), and the player computes it
- *  from this table instead of hardcoding episode logic. `labels`
+ *  from this table instead of hardcoding situation logic. `labels`
  *  names each outcome for `{key}` placeholder filling. The flow
  *  computes derivations whenever a record changes (R2b). */
 export interface Derivation {
@@ -267,7 +267,7 @@ export interface Derivation {
   labels?: Record<string, string>;
 }
 
-/** One episode as the player eats it: scenes of segments, a word
+/** One situation as the player eats it: scenes of segments, a word
  *  table, and declared derivations. All vocabulary is referenced
  *  by id so the shape can move to backend DB tables unchanged. */
 export interface ScriptData {

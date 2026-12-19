@@ -10,11 +10,11 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from .auth import create_api_key
-from .episodes import upsert_episode
-from .models import Episode, EpisodeVocabularyReference, Event, Location, VocabularyItem
+from .situations import upsert_situation
+from .models import LearningSituation, LearningSituationVocabularyReference, Event, Location, VocabularyItem
 from .script_validation import ScriptValidationError, extract_references
 
-SEED_PATH = Path(__file__).parent / "data" / "episodes.json"
+SEED_PATH = Path(__file__).parent / "data" / "situations.json"
 
 
 def home_id():
@@ -23,26 +23,26 @@ def home_id():
 
 def seed_document():
     data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-    return data["episodes"][0]["script"]
+    return data["situations"][0]["script"]
 
 
-class EpisodeImportTests(TestCase):
+class LearningSituationImportTests(TestCase):
     def test_import_success_and_reference_index(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
-        episode = Episode.objects.get(title="小兔子做點心給媽媽")
-        self.assertEqual(episode.status, Episode.Status.PUBLISHED)
-        self.assertEqual(episode.revision, 1)
-        self.assertEqual(episode.format_version, "1")
-        self.assertEqual(episode.location.name, "家")
+        call_command("import_situations")
+        situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
+        self.assertEqual(situation.status, LearningSituation.Status.PUBLISHED)
+        self.assertEqual(situation.revision, 1)
+        self.assertEqual(situation.format_version, "1")
+        self.assertEqual(situation.location.name, "家")
         indexed = {(ref.vocabulary.kind, str(ref.vocabulary.id))
-                   for ref in episode.vocabulary_references.select_related("vocabulary")}
-        self.assertEqual(indexed, extract_references(episode.script))
+                   for ref in situation.vocabulary_references.select_related("vocabulary")}
+        self.assertEqual(indexed, extract_references(situation.script))
         # Spot-check each reference kind the seed script actually uses,
         # by display name (ids are UUIDs).
         indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
-                         for ref in episode.vocabulary_references.select_related("vocabulary")}
+                         for ref in situation.vocabulary_references.select_related("vocabulary")}
         for key in [("prop", "烤箱"), ("prop", "蛋塔"), ("character", "兔媽媽"),
                     ("background", "花園"), ("stageMode", "魔法"),
                     ("stageMode", "涼爽"), ("effect", "口號"),
@@ -50,14 +50,14 @@ class EpisodeImportTests(TestCase):
                     ("word", "擺"), ("word", "紅")]:
             self.assertIn(key, indexed_names)
 
-    def test_park_episode_imported_at_park_with_six_scenes(self):
+    def test_park_situation_imported_at_park_with_six_scenes(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
-        episode = Episode.objects.get(title="先看一看，再問一問")
-        self.assertEqual(episode.location.name, "公園")
-        self.assertEqual(episode.status, Episode.Status.PUBLISHED)
-        scenes = episode.script["scenes"]
+        call_command("import_situations")
+        situation = LearningSituation.objects.get(title="先看一看，再問一問")
+        self.assertEqual(situation.location.name, "公園")
+        self.assertEqual(situation.status, LearningSituation.Status.PUBLISHED)
+        scenes = situation.script["scenes"]
         self.assertEqual(len(scenes), 6)
         segments = [s for scene in scenes for s in scene["segments"]]
         choices = [s for s in segments if s["type"] == "choice"
@@ -68,7 +68,7 @@ class EpisodeImportTests(TestCase):
         self.assertGreaterEqual(text.count("先看一看，再問一問"), 6)
         self.assertIn("朋友累了，陪他休息", text)
         indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
-                         for ref in episode.vocabulary_references.select_related("vocabulary")}
+                         for ref in situation.vocabulary_references.select_related("vocabulary")}
         for key in [("character", "小熊"), ("character", "小貓"),
                     ("background", "公園"), ("prop", "球"),
                     ("action", "拍手"), ("action", "坐下")]:
@@ -77,14 +77,14 @@ class EpisodeImportTests(TestCase):
     def test_reimport_unchanged_keeps_revision(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
-        episode = Episode.objects.get(title="小兔子做點心給媽媽")
-        self.assertEqual(episode.revision, 1)
-        self.assertEqual(EpisodeVocabularyReference.objects.filter(episode=episode).count(),
-                         len(extract_references(episode.script)))
+        call_command("import_situations")
+        situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
+        self.assertEqual(situation.revision, 1)
+        self.assertEqual(LearningSituationVocabularyReference.objects.filter(situation=situation).count(),
+                         len(extract_references(situation.script)))
 
     def test_seed_script_restores_prototype_completeness(self):
         document = seed_document()
@@ -148,13 +148,13 @@ class EpisodeImportTests(TestCase):
     def test_seed_scenes_reference_known_events(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         names = {str(event.id): event.name for event in Event.objects.all()}
         tagged = {}
-        for episode in Episode.objects.all():
-            for scene in episode.script["scenes"]:
+        for situation in LearningSituation.objects.all():
+            for scene in situation.script["scenes"]:
                 for event_id in scene.get("eventIds", []):
-                    tagged.setdefault(episode.title, {})[scene["id"]] = names[event_id]
+                    tagged.setdefault(situation.title, {})[scene["id"]] = names[event_id]
         self.assertEqual(tagged["小兔子做點心給媽媽"], {
             "choosing-snack": "選點心", "stirring": "攪拌",
             "choosing-method": "烤/冰變身", "baking": "烤/冰變身",
@@ -169,39 +169,39 @@ class EpisodeImportTests(TestCase):
     def test_unknown_event_id_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         unknown = str(uuid.uuid4())
         document["scenes"][1]["eventIds"] = [unknown]
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn(unknown, str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_missing_event_ids_treated_as_no_events(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         for scene in document["scenes"]:
             scene.pop("eventIds", None)
-        episode = upsert_episode(str(uuid.uuid4()), "無事件集", "published", "1",
+        situation = upsert_situation(str(uuid.uuid4()), "無事件情境", "測試目標", "無事件情境", "published", "1",
                                  document, home_id())
         self.assertTrue(all("eventIds" not in scene
-                            for scene in episode.script["scenes"]))
+                            for scene in situation.script["scenes"]))
 
     def test_seed_options_unlock_only_enacting_choices(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         names = {str(event.id): event.name for event in Event.objects.all()}
         unlocks = {}
-        for episode in Episode.objects.all():
-            for scene in episode.script["scenes"]:
+        for situation in LearningSituation.objects.all():
+            for scene in situation.script["scenes"]:
                 for segment in scene["segments"]:
                     for option in segment.get("options") or []:
                         for event_id in option.get("unlockEventIds", []):
-                            unlocks.setdefault(episode.title, {})[
+                            unlocks.setdefault(situation.title, {})[
                                 (segment["id"], option["id"])] = names[event_id]
         self.assertEqual(unlocks["小兔子做點心給媽媽"], {
             ("s06-want", "egg-tart"): "選點心",
@@ -219,7 +219,7 @@ class EpisodeImportTests(TestCase):
     def test_unknown_unlock_event_id_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         unknown = str(uuid.uuid4())
         for scene in document["scenes"]:
@@ -228,67 +228,67 @@ class EpisodeImportTests(TestCase):
                     if "unlockEventIds" in option:
                         option["unlockEventIds"] = [unknown]
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn(unknown, str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_missing_unlock_event_ids_treated_as_unlocks_nothing(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         for scene in document["scenes"]:
             for segment in scene["segments"]:
                 for option in segment.get("options") or []:
                     option.pop("unlockEventIds", None)
-        episode = upsert_episode(str(uuid.uuid4()), "無解鎖集", "published", "1",
+        situation = upsert_situation(str(uuid.uuid4()), "無解鎖情境", "測試目標", "無解鎖情境", "published", "1",
                                  document, home_id())
         self.assertTrue(all(
             "unlockEventIds" not in option
-            for scene in episode.script["scenes"]
+            for scene in situation.script["scenes"]
             for segment in scene["segments"]
             for option in segment.get("options") or []))
 
     def test_unknown_vocabulary_id_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][0]["options"][0]["pictureId"] = "no-such-prop"
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("no-such-prop", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_invalid_jump_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][1]["next"] = "s99"
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("s99", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_unknown_start_rejected(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         document = copy.deepcopy(seed_document())
         document["start"] = "nowhere"
         with self.assertRaises(ScriptValidationError):
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1", document, home_id())
-        self.assertEqual(Episode.objects.count(), 2)
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_unsupported_format_version_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "99", seed_document(), home_id())
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "99", seed_document(), home_id())
         self.assertIn("99", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_seed_script_document_uses_camelcase_keys_only(self):
         # T04c: one naming set across the API and the script
@@ -310,7 +310,7 @@ class EpisodeImportTests(TestCase):
 
         walk(data)
         self.assertEqual(snake_keys, [])
-        for item in data["episodes"]:
+        for item in data["situations"]:
             self.assertEqual(item["formatVersion"], "1")
         kinds = {item["kind"] for item in data["vocabulary"]}
         self.assertIn("stageMode", kinds)
@@ -322,81 +322,87 @@ class EpisodeImportTests(TestCase):
         call_command("import_locations")
         call_command("import_events")
         data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-        for item in data["episodes"]:
+        for item in data["situations"]:
             item["format_version"] = item.pop("formatVersion")
         with tempfile.NamedTemporaryFile(
                 "w", suffix=".json", encoding="utf-8", delete=False) as handle:
             json.dump(data, handle, ensure_ascii=False)
             path = handle.name
         with self.assertRaises(CommandError) as caught:
-            call_command("import_episodes", path=path)
+            call_command("import_situations", path=path)
         self.assertIn("formatVersion", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 0)
+        self.assertEqual(LearningSituation.objects.count(), 0)
 
     def test_unknown_location_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
                            seed_document(), str(uuid.uuid4()))
         self.assertIn("unknown location", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_missing_location_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_episode(str(uuid.uuid4()), "壞集", "published", "1",
+            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
                            seed_document(), None)
         self.assertIn("missing", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_location_field_required_without_default(self):
-        field = Episode._meta.get_field("location")
+        field = LearningSituation._meta.get_field("location")
         self.assertFalse(field.null)
         self.assertFalse(field.has_default())
 
 
-class EpisodeApiTests(TestCase):
+class LearningSituationApiTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("import_locations")
         call_command("import_events")
-        call_command("import_episodes")
+        call_command("import_situations")
         cls.raw_key = create_api_key("test-family")
 
     def get(self, url, key=None):
         headers = {"HTTP_AUTHORIZATION": f"Bearer {key}"} if key is not None else {}
         return self.client.get(url, **headers)
 
-    def test_episode_list_public_without_key(self):
-        data = self.get("/api/v1/episodes").json()
+    def test_situation_list_public_without_key(self):
+        data = self.get("/api/v1/situations").json()
         self.assertEqual(data["count"], 2)
         for item in data["results"]:
             uuid.UUID(item["id"])  # id is a UUID, not a slug
             self.assertEqual(item["formatVersion"], "1")
         self.assertEqual({item["title"] for item in data["results"]},
                          {"小兔子做點心給媽媽", "先看一看，再問一問"})
+        self.assertEqual(
+            {(item["name"], item["learningGoal"]) for item in data["results"]},
+            {("想做點心給媽媽", "注音二拼"), ("想加入朋友一起玩", "社會參照")})
 
-    def test_episode_script_public_shape_matches_seed_document(self):
-        episode_id = next(item["id"] for item in
-                          self.get("/api/v1/episodes").json()["results"]
+    def test_old_episodes_path_gone(self):
+        self.assertEqual(self.get("/api/v1/episodes").status_code, 404)
+
+    def test_situation_script_public_shape_matches_seed_document(self):
+        situation_id = next(item["id"] for item in
+                          self.get("/api/v1/situations").json()["results"]
                           if item["title"] == "小兔子做點心給媽媽")
-        response = self.get(f"/api/v1/episodes/{episode_id}")
+        response = self.get(f"/api/v1/situations/{situation_id}")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), seed_document())
 
-    def test_unpublished_episode_not_exposed(self):
+    def test_unpublished_situation_not_exposed(self):
         draft_id, review_id = str(uuid.uuid4()), str(uuid.uuid4())
-        upsert_episode(draft_id, "草稿集", "draft", "1", seed_document(), home_id())
-        upsert_episode(review_id, "待審集", "inReview", "1", seed_document(), home_id())
-        ids = {item["id"] for item in self.get("/api/v1/episodes").json()["results"]}
+        upsert_situation(draft_id, "草稿情境", "", "草稿情境", "draft", "1", seed_document(), home_id())
+        upsert_situation(review_id, "待審情境", "", "待審情境", "inReview", "1", seed_document(), home_id())
+        ids = {item["id"] for item in self.get("/api/v1/situations").json()["results"]}
         self.assertNotIn(draft_id, ids)
         self.assertNotIn(review_id, ids)
-        self.assertEqual(self.get(f"/api/v1/episodes/{draft_id}").status_code, 404)
-        self.assertEqual(self.get(f"/api/v1/episodes/{review_id}").status_code, 404)
+        self.assertEqual(self.get(f"/api/v1/situations/{draft_id}").status_code, 404)
+        self.assertEqual(self.get(f"/api/v1/situations/{review_id}").status_code, 404)
 
     def test_vocabulary_kind_filter(self):
         data = self.get("/api/v1/vocabulary?kind=prop", self.raw_key).json()
@@ -419,7 +425,7 @@ class EpisodeApiTests(TestCase):
         self.assertEqual(self.get("/api/v1/vocabulary").status_code, 401)
         self.assertEqual(self.get("/api/v1/vocabulary", "pap_wrong").status_code, 401)
 
-    def test_unknown_episode_404(self):
-        self.assertEqual(self.get("/api/v1/episodes/nope").status_code, 404)
+    def test_unknown_situation_404(self):
+        self.assertEqual(self.get("/api/v1/situations/nope").status_code, 404)
         self.assertEqual(
-            self.get(f"/api/v1/episodes/{uuid.uuid4()}").status_code, 404)
+            self.get(f"/api/v1/situations/{uuid.uuid4()}").status_code, 404)

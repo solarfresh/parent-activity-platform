@@ -12,9 +12,9 @@
 defineProps<{
   /** Step label declared by the current scene, when present. */
   stepLabel?: string;
-  /** Index of the current scene within the episode. */
+  /** Index of the current scene within the situation. */
   sceneIndex: number;
-  /** Total scenes in the episode (progress dot count). */
+  /** Total scenes in the situation (progress dot count). */
   sceneCount: number;
   soundOn: boolean;
   /** True while the player container is fullscreen (F5). */
