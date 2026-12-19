@@ -1,5 +1,3 @@
-import { ref } from "vue";
-
 import type {
   EpisodeSummary,
   PickerEpisodeMap,
@@ -16,22 +14,11 @@ import type {
  * places untouched) only while its counter still matches, so an
  * older attempt for the same place is dropped (T02a).
  *
- * The slots live in a module-level ref so they survive route
- * changes: returning to a place shows its previous list while it
- * reloads. Screen navigation itself is the router's job (T07);
- * this module only holds picker data. Pinia (T08) is where this
- * state moves next.
+ * These are pure transitions over the slot map; the map itself
+ * lives in the Pinia picker store (T08, stores/picker.ts), which
+ * owns the load-generation counter. Fetching stays in the picker
+ * page until TanStack Query (T09).
  */
-export const pickerSlots = ref<PickerEpisodeMap>({});
-
-let pickerLoadCounter = 0;
-
-/** Next picker load generation, shared across places so a stale
- *  attempt never matches a newer slot. */
-export function nextPickerLoadCount(): number {
-  pickerLoadCounter += 1;
-  return pickerLoadCounter;
-}
 
 const emptyPickerSlot: PickerEpisodeSlot = {
   episodes: null,

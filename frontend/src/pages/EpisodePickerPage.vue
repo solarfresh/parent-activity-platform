@@ -5,19 +5,12 @@ import { useRouter } from "vue-router";
 import { getLocationEpisodes, getLocations } from "@/api/locationApi";
 import EpisodePicker from "@/components/organisms/map/EpisodePicker.vue";
 import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
-import {
-  applyPickerLoadError,
-  applyPickerLoadSuccess,
-  beginPickerLoad,
-  nextPickerLoadCount,
-  pickerSlotFor,
-  pickerSlots,
-} from "@/state/pickerSlots";
+import { usePickerStore } from "@/stores/picker";
 
 // Picker route (D09): a place's episodes. The location summary
 // is resolved from the locations API so a deep link to this
 // route works without visiting the map first. Episode lists
-// live in the shared picker id map (T02b): returning to a place
+// live in the Pinia picker store id map (T02b/T08): returning to a place
 // shows its previous list while it reloads, and a late response
 // writes only its own place's slot.
 const props = defineProps<{ id: string }>();
@@ -25,7 +18,8 @@ const router = useRouter();
 
 const location = ref<LocationSummary | null>(null);
 const locationError = ref<string | null>(null);
-const pickerSlot = computed(() => pickerSlotFor(pickerSlots.value, props.id));
+const pickerStore = usePickerStore();
+const pickerSlot = computed(() => pickerStore.slotFor(props.id));
 
 async function loadLocation() {
   location.value = null;
@@ -47,23 +41,12 @@ async function loadLocation() {
  *  is dropped instead of overwriting the retry. */
 async function loadPickerEpisodes() {
   const locationId = props.id;
-  const pickerLoadCount = nextPickerLoadCount();
-  pickerSlots.value = beginPickerLoad(
-    pickerSlots.value,
-    locationId,
-    pickerLoadCount,
-  );
+  const pickerLoadCount = pickerStore.beginLoad(locationId);
   try {
     const episodes = await getLocationEpisodes(locationId);
-    pickerSlots.value = applyPickerLoadSuccess(
-      pickerSlots.value,
-      locationId,
-      pickerLoadCount,
-      episodes,
-    );
+    pickerStore.loadSucceeded(locationId, pickerLoadCount, episodes);
   } catch (error) {
-    pickerSlots.value = applyPickerLoadError(
-      pickerSlots.value,
+    pickerStore.loadFailed(
       locationId,
       pickerLoadCount,
       error instanceof Error ? error.message : "選集載入失敗",

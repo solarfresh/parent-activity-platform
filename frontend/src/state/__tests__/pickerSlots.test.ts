@@ -5,13 +5,13 @@ import {
   applyPickerLoadError,
   applyPickerLoadSuccess,
   beginPickerLoad,
-  nextPickerLoadCount,
   pickerSlotFor,
 } from "@/state/pickerSlots";
 
 // Screen navigation moved to Vue Router (T07); what remains here
-// is the picker data layer: the T02a load-generation counter and
-// the T02b episode id map. The old screen-machine cases map to
+// is the picker data layer: the T02b episode id map transitions.
+// The load-generation counter moved into the Pinia store (T08),
+// covered by stores/__tests__/picker.test.ts. The old screen-machine cases map to
 // router.test.ts (routes resolve) and the player page wiring
 // guard in appScriptValidation.test.ts.
 const home: LocationSummary = {
@@ -36,14 +36,6 @@ const snack: EpisodeSummary = {
   revision: 1,
   formatVersion: "1",
 };
-
-describe("picker load counter (T02a)", () => {
-  it("every load gets a fresh, increasing generation", () => {
-    const first = nextPickerLoadCount();
-    const second = nextPickerLoadCount();
-    expect(second).toBe(first + 1);
-  });
-});
 
 describe("picker episode id map (T02b)", () => {
   const parkEpisode: EpisodeSummary = {
