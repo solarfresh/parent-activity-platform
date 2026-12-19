@@ -7,6 +7,12 @@
 # already use the same set. Each serializer writes
 # its camelCase keys explicitly (option A) rather than running a generic
 # conversion, so the API shape is readable at the serializer.
+#
+# Serializers are DRF Serializer classes (tracker T02). They stay
+# sync: they only read fields (and prefetched relations) already
+# loaded by the async views, so no ORM query runs inside them.
+
+from rest_framework import serializers
 
 
 def _renamed(mapping, renames):
@@ -18,76 +24,103 @@ def _renamed(mapping, renames):
     return {renames.get(key, key): value for key, value in mapping.items()}
 
 
-def stage_dict(stage):
-    return {
-        "id": str(stage.id), "direction": stage.direction,
-        "directionName": stage.direction_name, "name": stage.name,
-        "description": stage.description, "steps": stage.steps,
-        "passEvidence": stage.pass_evidence, "approach": stage.approach,
-        "observation": _renamed(stage.observation, {"pass_criteria": "passCriteria"}),
-        "stuckTip": stage.stuck_tip,
-        "version": stage.version,
-    }
+class StageSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    direction = serializers.CharField()
+    directionName = serializers.CharField(source="direction_name")
+    name = serializers.CharField()
+    description = serializers.CharField()
+    steps = serializers.JSONField()
+    passEvidence = serializers.CharField(source="pass_evidence")
+    approach = serializers.JSONField()
+    observation = serializers.SerializerMethodField()
+    stuckTip = serializers.CharField(source="stuck_tip")
+    version = serializers.CharField()
+
+    def get_observation(self, stage):
+        return _renamed(stage.observation, {"pass_criteria": "passCriteria"})
 
 
-def activity_dict(activity):
-    return {
-        "id": str(activity.id), "name": activity.name, "category": activity.category,
-        "summary": activity.summary, "skills": activity.skills,
-        "stageIds": sorted(str(s.id) for s in activity.stages.all()),
-        "difficulty": {"min": activity.difficulty_min, "max": activity.difficulty_max},
-        "variants": [
+class ActivitySerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    category = serializers.CharField()
+    summary = serializers.CharField()
+    skills = serializers.JSONField()
+    stageIds = serializers.SerializerMethodField()
+    difficulty = serializers.SerializerMethodField()
+    variants = serializers.SerializerMethodField()
+    commonPractice = serializers.CharField(source="common_practice")
+    observation = serializers.CharField()
+    version = serializers.CharField()
+
+    def get_stageIds(self, activity):
+        return sorted(str(s.id) for s in activity.stages.all())
+
+    def get_difficulty(self, activity):
+        return {"min": activity.difficulty_min, "max": activity.difficulty_max}
+
+    def get_variants(self, activity):
+        return [
             _renamed(variant, {"stage_code": "stageCode", "stage_name": "stageName"})
             for variant in activity.variants
-        ],
-        "commonPractice": activity.common_practice,
-        "observation": activity.observation, "version": activity.version,
-    }
+        ]
 
 
-def combo_dict(combo):
-    return {
-        "id": str(combo.id), "name": combo.name, "scenario": combo.scenario,
-        "scenarioReason": combo.scenario_reason,
-        "stageIds": sorted(str(s.id) for s in combo.stages.all()),
-        "difficulty": {"min": combo.difficulty_min, "max": combo.difficulty_max},
-        "steps": [
+class ComboSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    scenario = serializers.CharField()
+    scenarioReason = serializers.CharField(source="scenario_reason")
+    stageIds = serializers.SerializerMethodField()
+    difficulty = serializers.SerializerMethodField()
+    steps = serializers.SerializerMethodField()
+    pairingTip = serializers.CharField(source="pairing_tip")
+    observation = serializers.CharField()
+    version = serializers.CharField()
+
+    def get_stageIds(self, combo):
+        return sorted(str(s.id) for s in combo.stages.all())
+
+    def get_difficulty(self, combo):
+        return {"min": combo.difficulty_min, "max": combo.difficulty_max}
+
+    def get_steps(self, combo):
+        return [
             _renamed(step, {"activity_name": "activityName", "activity_id": "activityId"})
             for step in combo.steps
-        ],
-        "pairingTip": combo.pairing_tip,
-        "observation": combo.observation, "version": combo.version,
-    }
+        ]
 
 
-def service_dict(service):
-    return {
-        "id": str(service.id), "name": service.name,
-        "activityIds": service.activity_ids,
-        "description": service.description, "pairing": service.pairing,
-        "version": service.version,
-    }
+class ServiceSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    activityIds = serializers.JSONField(source="activity_ids")
+    description = serializers.CharField()
+    pairing = serializers.CharField()
+    version = serializers.CharField()
 
 
-def episode_summary_dict(episode):
-    return {
-        "id": str(episode.id), "title": episode.title, "status": episode.status,
-        "locationId": str(episode.location_id),
-        "revision": episode.revision, "formatVersion": episode.format_version,
-    }
+class EpisodeSummarySerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    title = serializers.CharField()
+    status = serializers.CharField()
+    locationId = serializers.UUIDField(source="location_id")
+    revision = serializers.IntegerField()
+    formatVersion = serializers.CharField(source="format_version")
 
 
-def location_dict(location):
-    return {
-        "id": str(location.id), "name": location.name,
-        "worldId": str(location.world_id),
-        "learningGoal": location.learning_goal,
-        "sortOrder": location.sort_order,
-    }
+class LocationSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    worldId = serializers.UUIDField(source="world_id")
+    learningGoal = serializers.CharField(source="learning_goal")
+    sortOrder = serializers.IntegerField(source="sort_order")
 
 
-def vocabulary_dict(item):
-    return {
-        "kind": item.kind, "id": str(item.id), "name": item.name,
-        "status": item.status, "data": item.data,
-    }
+class VocabularySerializer(serializers.Serializer):
+    kind = serializers.CharField()
+    id = serializers.UUIDField()
+    name = serializers.CharField()
+    status = serializers.CharField()
+    data = serializers.JSONField()
