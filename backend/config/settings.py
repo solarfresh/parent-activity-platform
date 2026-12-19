@@ -10,9 +10,13 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "rest_framework",
     "drf_spectacular",
+    "corsheaders",
     "materials",
 ]
-MIDDLEWARE = ["materials.middleware.CorsMiddleware", "django.middleware.common.CommonMiddleware"]
+# CorsMiddleware first so preflight answers and CORS headers also
+# cover responses from later middleware (tracker T04).
+MIDDLEWARE = ["corsheaders.middleware.CorsMiddleware",
+              "django.middleware.common.CommonMiddleware"]
 ROOT_URLCONF = "config.urls"
 # Swagger UI (DEBUG only) renders drf-spectacular's template.
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -22,7 +26,16 @@ DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3",
                          "NAME": os.environ.get("SQLITE_PATH", str(BASE_DIR / "db.sqlite3"))}}
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-CORS_ALLOW_ORIGIN = os.environ.get("CORS_ALLOW_ORIGIN", "*")
+# CORS (tracker T04, django-cors-headers replacing the hand-written
+# middleware): CORS_ALLOW_ORIGIN stays the configuration surface --
+# "*" allows every origin, otherwise a comma-separated origin list.
+# Allowed headers/methods keep the previous hand-written values.
+_cors_allow_origin = os.environ.get("CORS_ALLOW_ORIGIN", "*")
+CORS_ALLOW_ALL_ORIGINS = _cors_allow_origin == "*"
+CORS_ALLOWED_ORIGINS = ([] if CORS_ALLOW_ALL_ORIGINS else
+                        [o.strip() for o in _cors_allow_origin.split(",") if o.strip()])
+CORS_ALLOW_HEADERS = ["authorization", "content-type"]
+CORS_ALLOW_METHODS = ["GET", "OPTIONS"]
 
 # DRF is introduced (tracker T02) for serializers now and for
 # authentication/permissions/validation at the member-management

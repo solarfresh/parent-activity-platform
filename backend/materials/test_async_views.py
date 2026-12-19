@@ -17,19 +17,38 @@ class AsyncApiTests(TransactionTestCase):
         world = uuid.uuid4()
         await Location.objects.acreate(
             name="家", world_id=world, learning_goal="注音二拼", sort_order=1)
-        response = await AsyncClient().get("/api/v1/locations")
+        response = await AsyncClient().get(
+            "/api/v1/locations", headers={"Origin": "https://example.com"})
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["count"], 1)
         self.assertEqual(data["results"][0]["name"], "家")
         self.assertEqual(data["results"][0]["worldId"], str(world))
-        self.assertIn("Access-Control-Allow-Origin", response.headers)
+        # django-cors-headers (tracker T04): CORS headers answer an
+        # Origin-carrying cross-origin request; default config allows
+        # every origin.
+        self.assertEqual(
+            response.headers["Access-Control-Allow-Origin"], "*")
 
-    async def test_options_short_circuits_with_cors_headers(self):
-        response = await AsyncClient().options("/api/v1/locations")
-        self.assertEqual(response.status_code, 204)
+    async def test_preflight_options_answered_with_cors_headers(self):
+        # A real browser preflight: Origin plus the requested method
+        # and headers. django-cors-headers answers it before the view
+        # (200; the hand-written middleware used 204).
+        response = await AsyncClient().options(
+            "/api/v1/locations",
+            headers={
+                "Origin": "https://example.com",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Headers": "authorization",
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.headers["Access-Control-Allow-Origin"], "*")
         self.assertEqual(
             response.headers["Access-Control-Allow-Methods"], "GET, OPTIONS")
+        self.assertIn(
+            "authorization",
+            response.headers["Access-Control-Allow-Headers"].lower())
 
     async def test_api_key_required_and_accepted(self):
         await ApiKey.objects.acreate(
