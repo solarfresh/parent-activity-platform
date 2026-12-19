@@ -4,7 +4,7 @@ import { useSpeech } from "@/composables/useSpeech";
 
 /**
  * Shared preview-and-describe behaviour for picture choices
- * (T05): the town map places and the episode picker pictures
+ * (T05): the town map places and the situation picker pictures
  * both describe themselves by voice on hover or focus (D06),
  * and touch devices have no hover, so the first touch previews
  * the description and a tap on the already-previewed item

@@ -3,7 +3,7 @@
  *
  * The map is the app entry: the child sees Strawberry Town, places
  * sit on the town scene, hovering (or touch-previewing) a place
- * describes it by voice, and tapping it selects it. Episode picking
+ * describes it by voice, and tapping it selects it. Situation picking
  * (F2) and playback wiring (F3) hang off the select-location event;
  * the map itself only presents places and reports the selection.
  */
@@ -36,16 +36,18 @@ export interface TownMapProps {
 }
 
 export interface TownMapEmits {
-  /** The child tapped a place; F2 episode picking takes it from here. */
+  /** The child tapped a place; F2 situation picking takes it from here. */
   "select-location": [location: LocationSummary];
 }
 
-/** One published episode at a place, as the location-episodes API
- *  returns it (B3 episode summary shape). The title is the display
- *  and spoken text; the UUID keys the picture registry and F3
+/** One published situation at a place, as the location-situations API
+ *  returns it (B3 situation summary shape). The name is the display
+ *  and spoken text, learningGoal the small label for parents; the UUID keys the picture registry and F3
  *  playback. */
-export interface EpisodeSummary {
+export interface LearningSituationSummary {
   id: string;
+  name: string;
+  learningGoal: string;
   title: string;
   status: string;
   locationId: string;
@@ -53,20 +55,20 @@ export interface EpisodeSummary {
   formatVersion: string;
 }
 
-export interface EpisodePickerProps {
+export interface SituationPickerProps {
   location: LocationSummary;
   /** Null until the first load for this place finishes. */
-  episodes: EpisodeSummary[] | null;
+  situations: LearningSituationSummary[] | null;
   loading: boolean;
   error: string | null;
 }
 
-export interface EpisodePickerEmits {
-  /** The child tapped an episode picture; F3 playback takes it. */
-  "select-episode": [episode: EpisodeSummary];
+export interface SituationPickerEmits {
+  /** The child tapped a situation picture; F3 playback takes it. */
+  "select-situation": [situation: LearningSituationSummary];
   /** Back to the town map without choosing. */
   "back-to-map": [];
-  /** Reload this place's episodes after a load error. */
+  /** Reload this place's situations after a load error. */
   retry: [];
 }
 

@@ -14,18 +14,18 @@ The base owns only the mechanism: top-level shape (the seed data is
 an object, the section exists and is a list, items are objects),
 duplicate-id rejection, and turning the first validation problem
 into a CommandError naming section, item, and field. Domain rules
-stay with the commands: slice in-file references, episode
+stay with the commands: slice in-file references, situation
 references against the DB, upsert field mapping, and defaults.
 
 Script-document validation deliberately does not live here: it
-collects every problem in one episode (see script_validation),
+collects every problem in one situation (see script_validation),
 while seed validation stops at the first problem.
 """
 
 from django.core.management.base import CommandError
 from rest_framework import serializers
 
-from .models import Episode, VocabularyItem
+from .models import LearningSituation, VocabularyItem
 
 
 class SeedItemSerializer(serializers.Serializer):
@@ -189,15 +189,22 @@ class VocabularySeedSerializer(SeedItemSerializer):
     data = serializers.DictField(required=False, default=dict)
 
 
-class EpisodeSeedSerializer(SeedItemSerializer):
-    section = "episodes"
+class LearningSituationSeedSerializer(SeedItemSerializer):
+    section = "situations"
+    name = serializers.CharField(max_length=128, trim_whitespace=False)
+    # Draft may be empty; publishing requires a goal (D12).
+    # Seed envelope keys are camelCase (T04c), like formatVersion.
+    learningGoal = serializers.CharField(
+        max_length=128, trim_whitespace=False,
+        required=False, allow_blank=True, default="")
     title = serializers.CharField(max_length=128, trim_whitespace=False)
+    sortOrder = serializers.IntegerField(required=False, default=0)
     # Required with no default, like the model FK: a missing
     # location is a seed error, never silently filled in.
     location = serializers.UUIDField()
     status = serializers.ChoiceField(
-        choices=Episode.Status.values,
-        required=False, default=Episode.Status.PUBLISHED)
+        choices=LearningSituation.Status.values,
+        required=False, default=LearningSituation.Status.PUBLISHED)
     # The script document surface is camelCase (T04c); the old
     # snake_case key is not read as a fallback, so a stale document
     # fails naming formatVersion instead of importing under a
@@ -206,3 +213,10 @@ class EpisodeSeedSerializer(SeedItemSerializer):
     # Only the document's shape (an object) is checked here; its
     # contents go through script_validation at write time.
     script = serializers.DictField()
+
+    def validate(self, attrs):
+        if (attrs.get("status") == LearningSituation.Status.PUBLISHED
+                and not attrs.get("learningGoal")):
+            raise serializers.ValidationError(
+                {"learningGoal": "published situation requires a learning goal"})
+        return attrs

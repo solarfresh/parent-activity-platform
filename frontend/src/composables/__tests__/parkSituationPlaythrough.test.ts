@@ -8,11 +8,11 @@ import {
   propIds,
 } from "@/vocabularyIds";
 
-import { parkEpisode, play } from "./scriptFlowTestUtils";
+import { parkLearningSituation, play } from "./scriptFlowTestUtils";
 
-/** Park (social-referencing) episode playthroughs. */
+/** Park (social-referencing) situation playthroughs. */
 
-describe("park episode playthroughs", () => {
+describe("park situation playthroughs", () => {
   const base = { appearance: "heart", clap1: "clap", clap2: "clap", clap3: "clap", clap4: "clap", clap5: "clap", goodbye: "wave" };
   const paths = [
     { watchReaction: "grab", joinReaction: "take", catReaction: "ignore", restReaction: "keep", trace: "慢慢來喔" },
@@ -21,7 +21,7 @@ describe("park episode playthroughs", () => {
   ] as const;
   for (const path of paths) {
     it(`plays watch=${path.watchReaction} join=${path.joinReaction} cat=${path.catReaction} rest=${path.restReaction} to ending`, () => {
-      const run = play(parkEpisode, { ...base, ...path });
+      const run = play(parkLearningSituation, { ...base, ...path });
       expect(run.flow.waitingFor.value).toBe("ended");
       expect(run.visited.at(-1)).toBe("p71-ending");
       expect(run.backgroundIds).toEqual(new Set([backgroundVocabularyIds.park]));
@@ -33,8 +33,8 @@ describe("park episode playthroughs", () => {
       expect(run.visited.filter((id) => id.includes("-count-"))).toHaveLength(5);
     });
   }
-  it("validates park episode pictures and background", () => {
-    expect(() => validateScript(parkEpisode, propPictureIds, sceneBackgroundIds)).not.toThrow();
+  it("validates park situation pictures and background", () => {
+    expect(() => validateScript(parkLearningSituation, propPictureIds, sceneBackgroundIds)).not.toThrow();
   });
 });
 

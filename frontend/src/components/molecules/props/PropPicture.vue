@@ -9,7 +9,7 @@ import { getPropPicture } from "./propPictures";
  * registered for that id in propPictures.ts. Style follows the
  * transformation prototype: thick dark-brown outlines, saturated
  * storybook colours, drop shadow. The component is generic —
- * episodes add registry entries, script data never carries drawing
+ * situations add registry entries, script data never carries drawing
  * code or emoji.
  *
  * An unknown id renders an explicit placeholder naming the id, so

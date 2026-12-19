@@ -22,7 +22,7 @@ const appSource = readFileSync(
 
 describe("Player page pre-mount script validation (T01)", () => {
   it("validates with both registries inside the script queryFn", () => {
-    const fetchAt = appSource.indexOf("getEpisodeScript(episodeId.value)");
+    const fetchAt = appSource.indexOf("getSituationScript(situationId.value)");
     const validateAt = appSource.indexOf(
       "validateScript(loaded, propPictureIds, sceneBackgroundIds)",
     );

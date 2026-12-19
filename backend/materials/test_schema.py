@@ -25,10 +25,10 @@ class SchemaTests(SimpleTestCase):
             "/api/v1/combos",
             "/api/v1/combos/{id}",
             "/api/v1/services",
-            "/api/v1/episodes",
-            "/api/v1/episodes/{id}",
+            "/api/v1/situations",
+            "/api/v1/situations/{id}",
             "/api/v1/locations",
-            "/api/v1/locations/{id}/episodes",
+            "/api/v1/locations/{id}/situations",
             "/api/v1/vocabulary",
         })
         # The list envelope is described, not just the item serializer.

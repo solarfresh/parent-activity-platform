@@ -13,9 +13,9 @@ DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "events.json"
 class Command(BaseCommand):
     help = (
         "Import story events from events.json (idempotent upsert by "
-        "UUID id). Separate from import_episodes and import_locations: "
+        "UUID id). Separate from import_situations and import_locations: "
         "events are world structure that script continuity unlocks, "
-        "not episode scripts or map places."
+        "not situation scripts or map places."
     )
 
     def add_arguments(self, parser):

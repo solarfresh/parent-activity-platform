@@ -6,9 +6,9 @@ import {
 } from "@/vocabularyIds";
 import { rabbitAppearance } from "@/state/interactiveCartoonState";
 
-import { play, snackEpisode as episode } from "./scriptFlowTestUtils";
+import { play, snackLearningSituation as situation } from "./scriptFlowTestUtils";
 
-/** Snack (zhuyin) episode playthroughs: four want/method paths. */
+/** Snack (zhuyin) situation playthroughs: four want/method paths. */
 
 const wantWord = { "egg-tart": "塔", "milk-custard": "奶" } as const;
 const methodWord = { bake: "烤", chill: "冰" } as const;
@@ -16,7 +16,7 @@ const productOf = { bake: propIds.eggTart, chill: propIds.milkCustard } as const
 const guessOf = { bake: "egg-tart", chill: "milk-custard" } as const;
 const productWord = { [propIds.eggTart]: "塔", [propIds.milkCustard]: "奶" } as const;
 
-describe("seed episode playthroughs", () => {
+describe("seed situation playthroughs", () => {
   // Sauce, drink, and outfit vary across the four paths so both
   // variants of each record-mapped practice word are covered.
   const paths = [
@@ -61,7 +61,7 @@ describe("seed episode playthroughs", () => {
   for (const path of paths) {
     it(`plays want=${path.want} method=${path.method} to the ending`, () => {
       const product = productOf[path.method];
-      const run = play(episode, {
+      const run = play(situation, {
         appearance: path.appearance,
         want: path.want,
         method: path.method,

@@ -1,11 +1,11 @@
 import { CodedError } from "@/api/errors";
 import { fetchJson } from "@/api/fetchJson";
-import type { EpisodeSummary, LocationSummary } from "@/interfaces/map";
+import type { LearningSituationSummary, LocationSummary } from "@/interfaces/map";
 
 /**
  * Location API (B3): the town map reads places and each place's
- * published episodes from the backend DB through the same-origin
- * `/api` proxy. Places and published episodes are public reading
+ * published situations from the backend DB through the same-origin
+ * `/api` proxy. Places and published situations are public reading
  * material, so no API key rides in the browser. A failed request
  * rejects explicitly so the page can show its load-error and retry
  * state instead of an empty town.
@@ -57,8 +57,10 @@ const LOCATION_FIELDS: Record<keyof LocationSummary, FieldKind> = {
   sortOrder: "number",
 };
 
-const EPISODE_FIELDS: Record<keyof EpisodeSummary, FieldKind> = {
+const SITUATION_FIELDS: Record<keyof LearningSituationSummary, FieldKind> = {
   id: "string",
+  name: "string",
+  learningGoal: "string",
   title: "string",
   status: "string",
   locationId: "string",
@@ -88,15 +90,15 @@ export function getLocations(): Promise<LocationSummary[]> {
   return getList<LocationSummary>("/api/v1/locations", "地圖", LOCATION_FIELDS);
 }
 
-/** Published episodes at one place (F2 episode picking). Fetched
+/** Published situations at one place (F2 situation picking). Fetched
  *  separately from the location list (B3 option B) so the map load
- *  does not grow with every episode. */
-export function getLocationEpisodes(
+ *  does not grow with every situation. */
+export function getLocationSituations(
   locationId: string,
-): Promise<EpisodeSummary[]> {
-  return getList<EpisodeSummary>(
-    `/api/v1/locations/${encodeURIComponent(locationId)}/episodes`,
-    "選集",
-    EPISODE_FIELDS,
+): Promise<LearningSituationSummary[]> {
+  return getList<LearningSituationSummary>(
+    `/api/v1/locations/${encodeURIComponent(locationId)}/situations`,
+    "情境列表",
+    SITUATION_FIELDS,
   );
 }

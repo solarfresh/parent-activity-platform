@@ -4,7 +4,7 @@ import type { LocationSummary } from "@/interfaces/map";
  * Which face the town map page shows (US-042).
  *
  * Empty means the locations list came back with no places at all
- * (tracker D04): a place without episodes is an
+ * (tracker D04): a place without situations is an
  * under-construction marker concern, so a list holding only
  * under-construction places is non-empty and still shows the map.
  * Existing locations win over a background refetch error — the map

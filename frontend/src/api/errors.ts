@@ -38,7 +38,7 @@ export const ERROR_REGISTRY = {
     retryable: false,
   },
   "script.invalid": {
-    message: "這集教材內容有問題，暫時無法播放",
+    message: "這個情境教材內容有問題，暫時無法播放",
     severity: "error",
     retryable: false,
   },

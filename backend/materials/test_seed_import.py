@@ -16,7 +16,7 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from .management.commands.import_slice import validate as validate_slice
-from .models import Episode, Event, Location, Stage, VocabularyItem
+from .models import LearningSituation, Event, Location, Stage, VocabularyItem
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -133,63 +133,85 @@ class SliceSeedValidationTests(SeedImportTestCase):
         self.assertEqual(Stage.objects.count(), 0)
 
 
-class EpisodeSeedValidationTests(SeedImportTestCase):
+class LearningSituationSeedValidationTests(SeedImportTestCase):
     def setUp(self):
         call_command("import_locations")
         call_command("import_events")
 
     def test_missing_vocabulary_section_fails_without_writing(self):
-        data = load_seed("episodes.json")
+        data = load_seed("situations.json")
         del data["vocabulary"]
         with self.assertRaises(CommandError) as caught:
-            self.import_data("import_episodes", data)
+            self.import_data("import_situations", data)
         self.assertIn("vocabulary", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 0)
+        self.assertEqual(LearningSituation.objects.count(), 0)
 
     def test_unknown_vocabulary_kind_fails_without_writing(self):
-        data = load_seed("episodes.json")
+        data = load_seed("situations.json")
         data["vocabulary"][0]["kind"] = "planet"
         with self.assertRaises(CommandError) as caught:
-            self.import_data("import_episodes", data)
+            self.import_data("import_situations", data)
         self.assertIn("kind", str(caught.exception))
         self.assertEqual(VocabularyItem.objects.count(), 0)
 
     def test_duplicate_vocabulary_id_rolls_back_batch(self):
-        data = load_seed("episodes.json")
+        data = load_seed("situations.json")
         data["vocabulary"].append(dict(data["vocabulary"][0]))
         with self.assertRaises(CommandError):
-            self.import_data("import_episodes", data)
+            self.import_data("import_situations", data)
         # Items written before the duplicate roll back with it.
         self.assertEqual(VocabularyItem.objects.count(), 0)
-        self.assertEqual(Episode.objects.count(), 0)
+        self.assertEqual(LearningSituation.objects.count(), 0)
 
-    def test_duplicate_episode_id_rolls_back_batch(self):
-        data = load_seed("episodes.json")
-        data["episodes"].append(copy.deepcopy(data["episodes"][0]))
+    def test_duplicate_situation_id_rolls_back_batch(self):
+        data = load_seed("situations.json")
+        data["situations"].append(copy.deepcopy(data["situations"][0]))
         with self.assertRaises(CommandError):
-            self.import_data("import_episodes", data)
-        self.assertEqual(Episode.objects.count(), 0)
+            self.import_data("import_situations", data)
+        self.assertEqual(LearningSituation.objects.count(), 0)
         self.assertEqual(VocabularyItem.objects.count(), 0)
 
-    def test_malformed_episode_id_fails_as_command_error(self):
-        data = load_seed("episodes.json")
-        data["episodes"][0]["id"] = "episode-one"
+    def test_malformed_situation_id_fails_as_command_error(self):
+        data = load_seed("situations.json")
+        data["situations"][0]["id"] = "situation-one"
         with self.assertRaises(CommandError) as caught:
-            self.import_data("import_episodes", data)
+            self.import_data("import_situations", data)
         self.assertIn("id", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 0)
+        self.assertEqual(LearningSituation.objects.count(), 0)
 
     def test_missing_location_fails_as_command_error(self):
-        data = load_seed("episodes.json")
-        del data["episodes"][0]["location"]
+        data = load_seed("situations.json")
+        del data["situations"][0]["location"]
         with self.assertRaises(CommandError) as caught:
-            self.import_data("import_episodes", data)
+            self.import_data("import_situations", data)
         self.assertIn("location", str(caught.exception))
-        self.assertEqual(Episode.objects.count(), 0)
+        self.assertEqual(LearningSituation.objects.count(), 0)
 
     def test_unknown_status_fails(self):
-        data = load_seed("episodes.json")
-        data["episodes"][0]["status"] = "archived"
+        data = load_seed("situations.json")
+        data["situations"][0]["status"] = "archived"
         with self.assertRaises(CommandError):
-            self.import_data("import_episodes", data)
-        self.assertEqual(Episode.objects.count(), 0)
+            self.import_data("import_situations", data)
+        self.assertEqual(LearningSituation.objects.count(), 0)
+
+
+class PublishedLearningGoalTests(SeedImportTestCase):
+    def setUp(self):
+        call_command("import_locations")
+        call_command("import_events")
+
+    def test_published_without_learning_goal_fails_without_writing(self):
+        data = load_seed("situations.json")
+        data["situations"][0]["learningGoal"] = ""
+        with self.assertRaises(CommandError) as caught:
+            self.import_data("import_situations", data)
+        self.assertIn("learningGoal", str(caught.exception))
+        self.assertEqual(LearningSituation.objects.count(), 0)
+
+    def test_draft_without_learning_goal_imports(self):
+        data = load_seed("situations.json")
+        data["situations"][0]["status"] = "draft"
+        data["situations"][0]["learningGoal"] = ""
+        self.import_data("import_situations", data)
+        situation = LearningSituation.objects.get(name="想做點心給媽媽")
+        self.assertEqual(situation.learning_goal, "")

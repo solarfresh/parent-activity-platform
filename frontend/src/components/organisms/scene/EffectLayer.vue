@@ -9,7 +9,7 @@ import { effectIds } from "@/vocabularyIds";
  * centrally, as decided in D09 — the script declares effect ids
  * (with parameters) on the segment, the flow resolves them, and
  * this layer draws whatever the script asked for. Components do
- * not invent their own effects, so a later episode reuses the
+ * not invent their own effects, so a later situation reuses the
  * same vocabulary by writing the same ids.
  *
  * Known ids (UUIDs bound to names in vocabularyIds): slogan
