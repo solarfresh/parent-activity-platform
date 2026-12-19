@@ -1,11 +1,11 @@
 import json
-import uuid
 from pathlib import Path
 
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
 from django.db import transaction
 
 from materials.models import Event
+from materials.seed_serializers import EventSeedSerializer
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "events.json"
 
@@ -23,23 +23,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         data = json.loads(Path(options["path"]).read_text(encoding="utf-8"))
-        events = data.get("events", [])
-        # Validate before writing anything: a missing or malformed
-        # world_id must fail loudly (no default world), and the whole
-        # batch stays unwritten on error.
-        for item in events:
-            for field in ("id", "name", "world_id"):
-                if not item.get(field):
-                    raise CommandError(
-                        f"Event {item.get('name') or item.get('id')!r} "
-                        f"is missing required field {field!r}.")
-            for field in ("id", "world_id"):
-                try:
-                    uuid.UUID(str(item[field]))
-                except ValueError:
-                    raise CommandError(
-                        f"Event {item['name']!r} has invalid UUID "
-                        f"{field}: {item[field]!r}.")
+        # Validate the whole batch before writing anything: a
+        # missing or malformed world_id must fail loudly (no default
+        # world), and the whole batch stays unwritten on error.
+        events = EventSeedSerializer.validate_section(data)
         with transaction.atomic():
             for item in events:
                 Event.objects.update_or_create(
@@ -47,7 +34,7 @@ class Command(BaseCommand):
                     defaults={
                         "name": item["name"],
                         "world_id": item["world_id"],
-                        "sort_order": item.get("sort_order", 0),
+                        "sort_order": item["sort_order"],
                     },
                 )
         self.stdout.write(self.style.SUCCESS(
