@@ -62,7 +62,7 @@ class MeLogoutTests(TestCase):
             username="a@example.com", first_name="小明")
 
     def login_cookie(self):
-        from iam.views import issue_login_cookie
+        from iam.utils import issue_login_cookie
         from rest_framework.response import Response
         response = issue_login_cookie(Response(), self.user)
         return response.cookies["login"].value

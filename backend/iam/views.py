@@ -1,41 +1,16 @@
 """Provider login endpoints (US-052 T02)."""
 
 import logging
-from datetime import datetime, timedelta, timezone
 
-import jwt
-from django.conf import settings
-from django.contrib.auth.models import User
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .exceptions import (
     AccountDeactivated, AccountMergeConflict, ProviderExchangeError)
 from .services import resolve_identity
-from .utils import exchange_google_code
+from .utils import exchange_google_code, login_response, user_from_cookie
 
 logger = logging.getLogger(__name__)
-
-
-def issue_login_cookie(response, user):
-    expires = datetime.now(timezone.utc) + timedelta(
-        days=settings.LOGIN_COOKIE_DAYS)
-    token = jwt.encode(
-        {"sub": str(user.pk), "exp": expires},
-        settings.SECRET_KEY, algorithm="HS256")
-    response.set_cookie(
-        "login", token, httponly=True, samesite="Lax",
-        secure=not settings.DEBUG, expires=expires)
-    return response
-
-
-def login_response(user):
-    response = Response({
-        "id": user.pk,
-        "name": user.first_name,
-        "roles": sorted(user.groups.values_list("name", flat=True)),
-    })
-    return issue_login_cookie(response, user)
 
 
 class GoogleLoginView(APIView):
@@ -59,19 +34,6 @@ class GoogleLoginView(APIView):
         except AccountMergeConflict:
             return Response({"detail": "account merge conflict"}, status=409)
         return login_response(user)
-
-
-def user_from_cookie(request):
-    token = request.COOKIES.get("login")
-    if not token:
-        return None
-    try:
-        payload = jwt.decode(
-            token, settings.SECRET_KEY, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        logger.warning("invalid login cookie")
-        return None
-    return User.objects.filter(pk=payload.get("sub")).first()
 
 
 class MeView(APIView):
