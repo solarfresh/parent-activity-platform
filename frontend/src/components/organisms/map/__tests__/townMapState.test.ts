@@ -9,6 +9,7 @@ function location(id: string, name: string): LocationSummary {
     name,
     worldId: "00000000-0000-5000-8000-000000000002",
     sortOrder: 1,
+    publishedSituationCount: 1,
   };
 }
 

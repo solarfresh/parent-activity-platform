@@ -54,6 +54,7 @@ const LOCATION_FIELDS: Record<keyof LocationSummary, FieldKind> = {
   name: "string",
   worldId: "string",
   sortOrder: "number",
+  publishedSituationCount: "number",
 };
 
 const SITUATION_FIELDS: Record<keyof LearningSituationSummary, FieldKind> = {

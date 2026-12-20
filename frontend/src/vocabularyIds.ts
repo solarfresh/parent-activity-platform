@@ -21,6 +21,7 @@ export const situationIds = {
 export const locationIds = {
   home: "12fbc506-ccf9-5dd0-9259-2151ccc3f03b",
   park: "06da6c51-5a7e-5ff8-aa8d-dee21f68df8a",
+  school: "8bc719ee-116e-4b65-83f7-61f3f1f4bb40",
 } as const;
 
 /** Character vocabulary ids (display names in bubbleSpeaker). */

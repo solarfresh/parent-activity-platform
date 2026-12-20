@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   describeLocation,
+  isUnderConstruction,
   placementFor,
 } from "@/components/organisms/map/locationPlacements";
 import type { LocationSummary } from "@/interfaces/map";
@@ -13,6 +14,7 @@ function location(id: string, name: string): LocationSummary {
     name,
     worldId: "00000000-0000-5000-8000-000000000002",
     sortOrder: 1,
+    publishedSituationCount: 1,
   };
 }
 
@@ -60,5 +62,21 @@ describe("town map placements", () => {
 
   it("describes a place by name only for voice preview", () => {
     expect(describeLocation(location(locationIds.park, "公園"))).toBe("公園");
+  });
+
+  it("places the school with its dedicated marker by UUID", () => {
+    expect(placementFor(location(locationIds.school, "學校"), 2).marker).toBe(
+      "school",
+    );
+  });
+
+  it("treats any place with no published situation as under construction", () => {
+    const school = { ...location(locationIds.school, "學校"), publishedSituationCount: 0 };
+    const forest = { ...location("00000000-0000-5000-8000-000000000097", "森林"), publishedSituationCount: 0 };
+    expect(isUnderConstruction(school)).toBe(true);
+    expect(isUnderConstruction(forest)).toBe(true);
+    expect(describeLocation(school)).toBe("學校，建設中");
+    expect(describeLocation(forest)).toBe("森林，建設中");
+    expect(isUnderConstruction(location(locationIds.home, "家"))).toBe(false);
   });
 });
