@@ -1,60 +1,64 @@
-"""Provider login endpoints (US-052 T02)."""
+"""Provider login endpoints (US-052 T02/T03), adrf async views."""
 
 import logging
-from datetime import datetime, timedelta, timezone
 
-import jwt
-from django.conf import settings
+from adrf.views import APIView
+from asgiref.sync import sync_to_async
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from .exceptions import (
     AccountDeactivated, AccountMergeConflict, ProviderExchangeError)
 from .services import resolve_identity
-from .utils import exchange_google_code
+from .utils import exchange_google_code, login_response, user_from_cookie
 
 logger = logging.getLogger(__name__)
-
-
-def issue_login_cookie(response, user):
-    expires = datetime.now(timezone.utc) + timedelta(
-        days=settings.LOGIN_COOKIE_DAYS)
-    token = jwt.encode(
-        {"sub": str(user.pk), "exp": expires},
-        settings.SECRET_KEY, algorithm="HS256")
-    response.set_cookie(
-        "login", token, httponly=True, samesite="Lax",
-        secure=not settings.DEBUG, expires=expires)
-    return response
-
-
-def login_response(user):
-    response = Response({
-        "id": user.pk,
-        "name": user.first_name,
-        "roles": sorted(user.groups.values_list("name", flat=True)),
-    })
-    return issue_login_cookie(response, user)
 
 
 class GoogleLoginView(APIView):
     authentication_classes = []
     permission_classes = []
 
-    def post(self, request):
+    async def post(self, request):
         code = request.data.get("code")
         redirect_uri = request.data.get("redirectUri")
         if not code or not redirect_uri:
             return Response({"detail": "code and redirectUri required"},
                             status=400)
         try:
-            identity = exchange_google_code(code, redirect_uri)
+            identity = await sync_to_async(exchange_google_code)(
+                code, redirect_uri)
         except ProviderExchangeError:
             return Response({"detail": "google exchange failed"}, status=401)
         try:
-            user = resolve_identity(**identity)
+            user = await sync_to_async(resolve_identity)(**identity)
         except AccountDeactivated:
             return Response({"detail": "account deactivated"}, status=403)
         except AccountMergeConflict:
             return Response({"detail": "account merge conflict"}, status=409)
-        return login_response(user)
+        return await sync_to_async(login_response)(user)
+
+
+class MeView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    async def get(self, request):
+        user = await sync_to_async(user_from_cookie)(request)
+        if user is None:
+            return Response({"detail": "not logged in"}, status=401)
+        if not user.is_active:
+            return Response({"detail": "account deactivated"}, status=403)
+        roles = await sync_to_async(
+            lambda: sorted(user.groups.values_list("name", flat=True)))()
+        return Response({
+            "id": user.pk, "name": user.first_name, "roles": roles})
+
+
+class LogoutView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    async def post(self, request):
+        response = Response(status=204)
+        response.delete_cookie("login")
+        return response
