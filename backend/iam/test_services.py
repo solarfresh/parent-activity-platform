@@ -55,3 +55,11 @@ class ResolveIdentityTests(TestCase):
             resolve_identity(
                 "meta", "m-1", phone="0912345678", phone_verified=True,
                 phone_permission_granted=True, **verified_email("a@example.com"))
+
+
+class UsernameTests(TestCase):
+    def test_username_from_first_name_not_changed_later(self):
+        first = resolve_identity("google", "g-9", name="小明", **verified_email("b@example.com"))
+        self.assertEqual(first.username, "小明")
+        again = resolve_identity("line", "l-9", name="阿明", **verified_email("b@example.com"))
+        self.assertEqual(again.username, "小明")

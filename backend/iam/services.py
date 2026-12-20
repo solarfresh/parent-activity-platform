@@ -18,7 +18,7 @@ class AccountDeactivated(Exception):
 
 
 @transaction.atomic
-def resolve_identity(provider, provider_user_id, email="", email_verified=False,
+def resolve_identity(provider, provider_user_id, name="", email="", email_verified=False,
                      email_permission_granted=False, phone="",
                      phone_verified=False, phone_permission_granted=False):
     """Resolve a verified third-party identity to a platform User.
@@ -58,7 +58,13 @@ def resolve_identity(provider, provider_user_id, email="", email_verified=False,
         if candidates:
             user = User.objects.get(pk=candidates.pop())
         else:
-            user = User(username=f"{provider}-{provider_user_id}"[:150])
+            base = name.strip() or "parent"
+            username = base[:150]
+            suffix = 2
+            while User.objects.filter(username=username).exists():
+                username = f"{base[:140]}-{suffix}"
+                suffix += 1
+            user = User(username=username, first_name=name.strip()[:150])
             user.set_unusable_password()
             user.save()
         identity = Identity.objects.create(
