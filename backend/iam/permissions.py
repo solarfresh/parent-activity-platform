@@ -33,8 +33,8 @@ def can(user, action, target=None):
     return bool(roles & {ROLE_ADMIN, ROLE_PARENT})
 
 
-class CanPermission(BasePermission):
-    """DRF permission wrapping can(); views declare required_action."""
+class PlatformRolePermission(BasePermission):
+    """DRF permission for platform role actions; views declare required_action."""
 
     required_action = None
 
