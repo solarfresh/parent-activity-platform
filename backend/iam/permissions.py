@@ -5,6 +5,8 @@ relations arrives with US-058 and only replaces can() internals.
 Unknown actions raise instead of returning a default.
 """
 
+from rest_framework.permissions import BasePermission
+
 ROLE_ADMIN = "admin"
 ROLE_PARENT = "parent"
 
@@ -29,12 +31,6 @@ def can(user, action, target=None):
     if action in _ADMIN_ACTIONS:
         return ROLE_ADMIN in roles
     return bool(roles & {ROLE_ADMIN, ROLE_PARENT})
-
-
-try:
-    from rest_framework.permissions import BasePermission
-except ImportError:  # pragma: no cover
-    BasePermission = object
 
 
 class CanPermission(BasePermission):
