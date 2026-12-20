@@ -84,3 +84,4 @@ class MergeGapTests(TestCase):
         first = resolve_identity("google", "g-8", **phone)
         second = resolve_identity("meta", "m-8", **phone)
         self.assertEqual(first.pk, second.pk)
+

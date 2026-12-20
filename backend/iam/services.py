@@ -70,3 +70,4 @@ def resolve_identity(provider, provider_user_id, name="", email="", email_verifi
         user.email = email
         user.save(update_fields=["email"])
     return user
+

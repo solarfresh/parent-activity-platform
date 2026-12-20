@@ -4,3 +4,7 @@ class AccountMergeConflict(Exception):
 
 class AccountDeactivated(Exception):
     """The resolved User is deactivated; login must be refused."""
+
+
+class ProviderExchangeError(Exception):
+    """Third-party authorization code exchange failed."""
