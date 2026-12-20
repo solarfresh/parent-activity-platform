@@ -5,6 +5,7 @@ relations arrives with US-058 as its own permission class.
 Unknown actions raise instead of returning a default.
 """
 
+from asgiref.sync import sync_to_async
 from rest_framework.permissions import BasePermission
 
 ROLE_ADMIN = "admin"
@@ -26,7 +27,7 @@ class PlatformRolePermission(BasePermission):
     are always denied, so deactivation takes effect immediately.
     """
 
-    def has_permission(self, request, view):
+    async def has_permission(self, request, view):
         action = getattr(view, "required_action", None)
         if action is None:
             raise ValueError("view must declare required_action")
@@ -35,7 +36,8 @@ class PlatformRolePermission(BasePermission):
         user = request.user
         if user is None or not user.is_authenticated or not user.is_active:
             return False
-        roles = set(user.groups.values_list("name", flat=True))
+        roles = set(await sync_to_async(
+            lambda: list(user.groups.values_list("name", flat=True)))())
         if action in _ADMIN_ACTIONS:
             return ROLE_ADMIN in roles
         return bool(roles & {ROLE_ADMIN, ROLE_PARENT})

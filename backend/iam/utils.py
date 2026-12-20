@@ -1,15 +1,13 @@
-"""Provider authorization-code exchange helpers (US-052 T01)."""
+"""Provider exchange and login cookie helpers (US-052)."""
 
 import json
 import logging
 import urllib.parse
 import urllib.request
-
 from datetime import datetime, timedelta, timezone
 
 import jwt
 from django.conf import settings
-from django.contrib.auth.models import User
 from rest_framework.response import Response
 
 from .exceptions import ProviderExchangeError
@@ -76,14 +74,3 @@ def login_response(user):
         "roles": sorted(user.groups.values_list("name", flat=True)),
     })
     return issue_login_cookie(response, user)
-def user_from_cookie(request):
-    token = request.COOKIES.get("login")
-    if not token:
-        return None
-    try:
-        payload = jwt.decode(
-            token, settings.SECRET_KEY, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        logger.warning("invalid login cookie")
-        return None
-    return User.objects.filter(pk=payload.get("sub")).first()

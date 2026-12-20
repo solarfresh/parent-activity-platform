@@ -1,4 +1,5 @@
 from django.contrib.auth.models import Group, User
+from asgiref.sync import async_to_sync
 from django.test import TestCase
 
 from .permissions import (
@@ -25,7 +26,7 @@ class PlatformRolePermissionTests(TestCase):
         self.parent.groups.add(Group.objects.get(name="parent"))
 
     def allowed(self, user, action):
-        return self.permission.has_permission(_Request(user), _View(action))
+        return async_to_sync(self.permission.has_permission)(_Request(user), _View(action))
 
     def test_admin_manage_actions(self):
         self.assertTrue(self.allowed(self.admin, ACTION_MANAGE_ACCOUNTS))
