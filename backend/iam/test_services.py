@@ -2,7 +2,8 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 
 from .models import Identity
-from .services import AccountDeactivated, AccountMergeConflict, resolve_identity
+from .exceptions import AccountDeactivated, AccountMergeConflict
+from .services import resolve_identity
 
 
 def verified_email(email):

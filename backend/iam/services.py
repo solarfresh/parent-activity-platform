@@ -4,17 +4,10 @@ import uuid
 from django.contrib.auth.models import User
 from django.db import transaction
 
+from .exceptions import AccountDeactivated, AccountMergeConflict
 from .models import Identity
 
 logger = logging.getLogger(__name__)
-
-
-class AccountMergeConflict(Exception):
-    """Verified email and phone point at different Users."""
-
-
-class AccountDeactivated(Exception):
-    """The resolved User is deactivated; login must be refused."""
 
 
 @transaction.atomic
