@@ -1,7 +1,7 @@
-"""Platform role checks (US-051 T04).
+"""Platform role permission for APIViews (US-051 T04).
 
 RBAC for platform roles via Django Groups; ABAC for material
-relations arrives with US-058 and only replaces can() internals.
+relations arrives with US-058 as its own permission class.
 Unknown actions raise instead of returning a default.
 """
 
@@ -19,27 +19,23 @@ _PARENT_ACTIONS = {ACTION_PARENT}
 _KNOWN_ACTIONS = _ADMIN_ACTIONS | _PARENT_ACTIONS
 
 
-def can(user, action, target=None):
-    if action not in _KNOWN_ACTIONS:
-        raise ValueError(f"unknown action: {action}")
-    if target is not None:
-        raise NotImplementedError(
-            "material relation checks arrive with US-058")
-    if user is None or not user.is_authenticated or not user.is_active:
-        return False
-    roles = set(user.groups.values_list("name", flat=True))
-    if action in _ADMIN_ACTIONS:
-        return ROLE_ADMIN in roles
-    return bool(roles & {ROLE_ADMIN, ROLE_PARENT})
-
-
 class PlatformRolePermission(BasePermission):
-    """DRF permission for platform role actions; views declare required_action."""
+    """Allow only users whose platform role may do the view's action.
 
-    required_action = None
+    Views declare required_action; deactivated or anonymous users
+    are always denied, so deactivation takes effect immediately.
+    """
 
     def has_permission(self, request, view):
-        action = getattr(view, "required_action", self.required_action)
+        action = getattr(view, "required_action", None)
         if action is None:
             raise ValueError("view must declare required_action")
-        return can(request.user, action)
+        if action not in _KNOWN_ACTIONS:
+            raise ValueError(f"unknown action: {action}")
+        user = request.user
+        if user is None or not user.is_authenticated or not user.is_active:
+            return False
+        roles = set(user.groups.values_list("name", flat=True))
+        if action in _ADMIN_ACTIONS:
+            return ROLE_ADMIN in roles
+        return bool(roles & {ROLE_ADMIN, ROLE_PARENT})
