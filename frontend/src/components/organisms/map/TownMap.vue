@@ -5,6 +5,7 @@ import {
   placementFor,
 } from "@/components/organisms/map/locationPlacements";
 import { buildingFor } from "@/components/organisms/map/buildings/buildingPictures";
+import UnderConstructionOverlay from "@/components/organisms/map/buildings/UnderConstructionOverlay.vue";
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 
@@ -92,7 +93,13 @@ const { previewedId, describe, onPointerEnter, onClick } =
       @focus="describe(location)"
       @click="onClick($event, location)"
     >
-      <component :is="buildingFor(location.id)" class="place-picture" />
+      <span class="place-picture-wrap">
+        <component :is="buildingFor(location.id)" class="place-picture" />
+        <UnderConstructionOverlay
+          v-if="isUnderConstruction(location)"
+          class="place-overlay"
+        />
+      </span>
     </button>
   </section>
 </template>
@@ -130,6 +137,17 @@ const { previewedId, describe, onPointerEnter, onClick } =
   border-color: #3d2c29;
   background: rgb(255 253 247 / 0.82);
   outline: none;
+}
+.place-picture-wrap {
+  position: relative;
+  display: block;
+}
+.place-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 .place-picture {
   width: clamp(120px, 26vw, 220px);
