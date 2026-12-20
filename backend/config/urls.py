@@ -4,6 +4,7 @@ from django.urls import path
 
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from iam.views import GoogleLoginView
 from materials import views
 
 
@@ -27,6 +28,7 @@ class DebugOnlyDocsView(SpectacularSwaggerView):
 urlpatterns = [
     path("api/schema", DebugOnlySchemaView.as_view(), name="schema"),
     path("api/docs", DebugOnlyDocsView.as_view(url_name="schema"), name="docs"),
+    path("api/v1/auth/google", GoogleLoginView.as_view()),
     path("api/v1/stages", views.StageListView.as_view()),
     path("api/v1/stages/<uuid:id>", views.StageDetailView.as_view()),
     path("api/v1/activities", views.ActivityListView.as_view()),
