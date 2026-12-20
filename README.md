@@ -24,6 +24,14 @@ local `.env` file (see `.env.example`); the other backend variables
 (`DJANGO_ALLOWED_HOSTS`, `SQLITE_PATH`, `CORS_ALLOW_ORIGIN`) keep
 their defaults unless overridden.
 
+Google login additionally requires `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET` from the platform maintainer's Google Cloud
+project (parents never set these up); the secret stays in the
+backend environment, never in the repo. Register each deployment's
+redirect URI (localhost for development, the production domain
+later) in that project. Without these variables the Google login
+endpoint fails loudly; the rest of the platform still runs.
+
 ```bash
 DJANGO_SECRET_KEY=<long-random-value> docker compose up --build
 # frontend: http://localhost:5173   backend: http://localhost:8000
