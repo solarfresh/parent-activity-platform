@@ -14,9 +14,9 @@ import { locationIds } from "@/vocabularyIds";
  * places sharing a name must not share a slot.
  */
 const knownPlacements: Record<string, LocationPlacement> = {
-  [locationIds.home]: { x: 0.24, y: 0.52 },
-  [locationIds.park]: { x: 0.74, y: 0.52 },
-  [locationIds.school]: { x: 0.5, y: 0.34 },
+  [locationIds.home]: { x: 0.22, y: 0.58 },
+  [locationIds.park]: { x: 0.78, y: 0.58 },
+  [locationIds.school]: { x: 0.5, y: 0.42 },
 };
 
 export function placementFor(
