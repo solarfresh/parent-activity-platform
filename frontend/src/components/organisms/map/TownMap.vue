@@ -7,18 +7,17 @@ import {
 } from "@/components/organisms/map/locationPlacements";
 import { buildingFor } from "@/components/organisms/map/buildings/buildingPictures";
 import UnderConstructionOverlay from "@/components/organisms/map/buildings/UnderConstructionOverlay.vue";
+import NoticeBoard from "@/components/organisms/map/buildings/NoticeBoard.vue";
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 
 /**
- * Strawberry Town map (F1, option B town scene): a dedicated
- * thick-outline SVG town with places positioned on it. Hovering a
- * place describes it by voice (D06); touch devices have no hover,
- * so the first touch previews the description and a tap on the
- * already-previewed place selects it. Selecting emits
- * select-location for F2 situation picking; the map never plays an
- * situation itself. The map is imagery only: buildings are the
- * clickable areas, no text labels.
+ * Strawberry Town map: thick-outline SVG town scene, imagery
+ * only, buildings are the clickable areas, no text labels.
+ * Roads connect the buildings; the road start at the bottom is
+ * the town entrance and the notice board stands beside it.
+ * Hover or long press previews by voice, tap selects; selecting
+ * emits select-location, the map never plays a situation itself.
  */
 const props = defineProps<TownMapProps>();
 const emit = defineEmits<TownMapEmits>();
@@ -47,6 +46,15 @@ const {
       }
     },
   });
+
+const noticeBoard = { id: "notice-board" };
+const board = usePreviewDescribe({
+  speakText: speak,
+  describeText: () => "公告欄",
+  // Board content (recent/favorites, recommendation) is backlog;
+  // tapping speaks the name and stays on the map for now.
+  onSelect: () => speak("公告欄"),
+});
 </script>
 
 <template>
@@ -67,6 +75,17 @@ const {
       <path d="M0 300 Q200 238 420 292 T800 278 V500 H0 Z" fill="#a8dd8a" stroke="#3d2c29" stroke-width="5" />
       <path d="M0 392 Q260 350 520 382 T800 374 V500 H0 Z" fill="#79c25f" stroke="#3d2c29" stroke-width="5" />
       <path d="M120 500 Q300 400 400 392 Q520 384 680 500 Z" fill="#f2d492" stroke="#3d2c29" stroke-width="5" />
+      <!-- Roads from the entrance (bottom center) to each building. -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M400 500 C400 430 400 380 400 320" stroke="#3d2c29" stroke-width="40" />
+        <path d="M400 500 C400 430 400 380 400 320" stroke="#f2d492" stroke-width="30" />
+        <path d="M400 340 C320 330 240 320 186 306" stroke="#3d2c29" stroke-width="36" />
+        <path d="M400 340 C320 330 240 320 186 306" stroke="#f2d492" stroke-width="26" />
+        <path d="M400 340 C480 330 560 320 614 306" stroke="#3d2c29" stroke-width="36" />
+        <path d="M400 340 C480 330 560 320 614 306" stroke="#f2d492" stroke-width="26" />
+        <path d="M400 320 C400 280 400 250 400 228" stroke="#3d2c29" stroke-width="32" />
+        <path d="M400 320 C400 280 400 250 400 228" stroke="#f2d492" stroke-width="22" />
+      </g>
       <g stroke="#3d2c29" stroke-width="5" stroke-linejoin="round">
         <g>
           <rect x="392" y="196" width="18" height="84" rx="8" fill="#8a5a36" />
@@ -121,6 +140,23 @@ const {
         />
       </span>
     </button>
+
+    <button
+      type="button"
+      class="place notice-board"
+      :class="{ previewed: board.previewedId.value === noticeBoard.id }"
+      aria-label="公告欄"
+      @pointerenter="board.onPointerEnter($event, noticeBoard)"
+      @focus="board.describe(noticeBoard)"
+      @click="board.onClick($event, noticeBoard)"
+      @pointerdown="board.onPointerDown($event, noticeBoard)"
+      @pointerup="board.onPointerUp"
+      @pointerleave="board.onPointerLeave"
+      @pointercancel="board.onPointerCancel"
+      @contextmenu.prevent
+    >
+      <NoticeBoard class="place-picture" />
+    </button>
   </section>
 </template>
 
@@ -157,6 +193,11 @@ const {
   border-color: #3d2c29;
   background: rgb(255 253 247 / 0.82);
   outline: none;
+}
+.notice-board {
+  left: 36%;
+  top: 84%;
+  width: clamp(84px, 16vw, 140px);
 }
 .place-picture-wrap {
   position: relative;
