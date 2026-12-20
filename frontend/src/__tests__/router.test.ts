@@ -25,6 +25,10 @@ describe("app routes (T07)", () => {
     expect(route.params.id).toBe("def-456");
   });
 
+  it("login route is reachable", () => {
+    expect(router.resolve("/login").name).toBe("login");
+  });
+
   it("unknown paths redirect to the map", async () => {
     await router.push("/no-such-screen");
     expect(router.currentRoute.value.path).toBe("/");

@@ -5,6 +5,7 @@ import {
   type RouterHistory,
 } from "vue-router";
 
+import LoginPage from "@/pages/LoginPage.vue";
 import SituationPickerPage from "@/pages/SituationPickerPage.vue";
 import SituationPlayerPage from "@/pages/SituationPlayerPage.vue";
 import TownMapPage from "@/pages/TownMapPage.vue";
@@ -25,6 +26,7 @@ export function createAppRouter(
     history,
     routes: [
       { path: "/", name: "map", component: TownMapPage },
+      { path: "/login", name: "login", component: LoginPage },
       {
         path: "/locations/:id",
         name: "picker",
