@@ -8,7 +8,7 @@ from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serial
 from rest_framework import serializers
 from rest_framework.response import Response
 
-from .auth import api_key_valid
+from iam.auth import api_key_valid
 from .models import (
     Activity, Combo, LearningSituation, Location, Service, Stage, VocabularyItem,
 )

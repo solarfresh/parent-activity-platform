@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from materials.auth import create_api_key
+from iam.auth import create_api_key
 
 
 class Command(BaseCommand):

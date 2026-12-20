@@ -7,9 +7,9 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 
-from .auth import create_api_key, hash_key
+from iam.auth import create_api_key, hash_key
 from .management.commands.import_slice import validate
-from .models import ApiKey
+from iam.models import ApiKey
 
 SLICE_PATH = Path(__file__).parent / "data" / "slice.json"
 

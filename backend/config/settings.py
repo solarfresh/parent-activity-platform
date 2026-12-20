@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "corsheaders",
     "materials",
+    "iam",
 ]
 # CorsMiddleware first so preflight answers and CORS headers also
 # cover responses from later middleware (tracker T04).
@@ -64,7 +65,7 @@ CORS_ALLOW_METHODS = ["GET", "OPTIONS"]
 # milestone. Authentication and permissions are configured here but
 # not enabled yet: no authenticators run and every endpoint allows
 # any caller at the DRF layer, while the existing family API key
-# check (materials.auth) and the public-read endpoints keep their
+# check (iam.auth) and the public-read endpoints keep their
 # current behavior. JSON only: the API has no browsable HTML surface.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],

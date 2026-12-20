@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 
-from materials.models import ApiKey
+from iam.models import ApiKey
 
 
 class Command(BaseCommand):

@@ -9,7 +9,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 
-from .auth import create_api_key
+from iam.auth import create_api_key
 from .situations import upsert_situation
 from .models import LearningSituation, LearningSituationVocabularyReference, Event, Location, VocabularyItem
 from .script_validation import ScriptValidationError, extract_references
