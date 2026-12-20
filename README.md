@@ -104,15 +104,20 @@ drf-spectacular: open http://localhost:8000/api/docs for the Swagger
 UI, or http://localhost:8000/api/schema for the OpenAPI schema.
 Both are development-only (`DEBUG` on) and return 404 in production.
 
-Ids are UUIDs (not guessable slugs); human-readable text is in the
-`name`/`title` fields. Response keys are camelCase (for example a location's
-`worldId`, `sortOrder`, and `publishedSituationCount`, and a situation summary's
-`learningGoal`, `locationId`, and `formatVersion`), matching the frontend interfaces. The
-script document itself uses the same camelCase set, including the seed
-envelope's `formatVersion` and the vocabulary kind value `stageMode`
-(status `inReview`); the old snake_case names are not accepted.
-Material responses include the material `version`. There are no
-private-data endpoints.
+### API naming conventions
+
+- Ids are UUIDs (not guessable slugs); human-readable text is in the
+  `name`/`title` fields.
+- Response keys are camelCase (for example a location's `worldId`,
+  `sortOrder`, and `publishedSituationCount`, and a situation summary's
+  `learningGoal`, `locationId`, and `formatVersion`), matching the
+  frontend interfaces.
+- The script document itself uses the same camelCase set, including the
+  seed envelope's `formatVersion` and the vocabulary kind value
+  `stageMode` (status `inReview`); the old snake_case names are not
+  accepted.
+- Material responses include the material `version`.
+- There are no private-data endpoints.
 
 ```bash
 curl localhost:8000/api/v1/situations/b89cabbd-36a9-5039-b0a0-46a0c274b9c3  # 小兔子做點心給媽媽
