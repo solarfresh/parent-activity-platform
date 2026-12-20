@@ -1,0 +1,57 @@
+from django.contrib.auth.models import User
+from django.test import TestCase
+
+from .models import Identity
+from .services import AccountDeactivated, AccountMergeConflict, resolve_identity
+
+
+def verified_email(email):
+    return dict(email=email, email_verified=True, email_permission_granted=True)
+
+
+class ResolveIdentityTests(TestCase):
+    def test_new_identity_creates_user(self):
+        user = resolve_identity("google", "g-1", **verified_email("a@example.com"))
+        self.assertEqual(user.email, "a@example.com")
+        self.assertFalse(user.has_usable_password())
+
+    def test_same_email_merges(self):
+        first = resolve_identity("google", "g-1", **verified_email("a@example.com"))
+        second = resolve_identity("line", "l-1", **verified_email("a@example.com"))
+        self.assertEqual(first.pk, second.pk)
+        self.assertEqual(first.identities.count(), 2)
+
+    def test_existing_identity_returns_same_user(self):
+        first = resolve_identity("google", "g-1")
+        again = resolve_identity("google", "g-1")
+        self.assertEqual(first.pk, again.pk)
+
+    def test_unverified_email_does_not_merge(self):
+        first = resolve_identity("google", "g-1", **verified_email("a@example.com"))
+        second = resolve_identity(
+            "meta", "m-1", email="a@example.com", email_verified=False,
+            email_permission_granted=True)
+        self.assertNotEqual(first.pk, second.pk)
+
+    def test_ungranted_email_not_written_to_user(self):
+        user = resolve_identity(
+            "google", "g-1", email="a@example.com", email_verified=True,
+            email_permission_granted=False)
+        self.assertEqual(user.email, "")
+
+    def test_deactivated_user_rejected(self):
+        user = resolve_identity("google", "g-1", **verified_email("a@example.com"))
+        user.is_active = False
+        user.save()
+        with self.assertRaises(AccountDeactivated):
+            resolve_identity("google", "g-1", **verified_email("a@example.com"))
+
+    def test_email_phone_conflict_rejected(self):
+        resolve_identity("google", "g-1", **verified_email("a@example.com"))
+        resolve_identity(
+            "line", "l-1", phone="0912345678", phone_verified=True,
+            phone_permission_granted=True)
+        with self.assertRaises(AccountMergeConflict):
+            resolve_identity(
+                "meta", "m-1", phone="0912345678", phone_verified=True,
+                phone_permission_granted=True, **verified_email("a@example.com"))
