@@ -1,4 +1,5 @@
 import { apiClient } from "@/api/client";
+import { endpoints } from "@/api/endpoints";
 
 /** Login state API (US-056 T01): JWT lives in an HttpOnly cookie
  *  the browser sends automatically; the frontend never reads it. */
@@ -11,7 +12,7 @@ export interface AuthUser {
 
 export async function fetchMe(): Promise<AuthUser | null> {
   try {
-    const response = await apiClient.get("/api/v1/auth/me");
+    const response = await apiClient.get(endpoints.authMe);
     return response.data as AuthUser;
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
@@ -21,5 +22,5 @@ export async function fetchMe(): Promise<AuthUser | null> {
 }
 
 export async function logout(): Promise<void> {
-  await apiClient.post("/api/v1/auth/logout");
+  await apiClient.post(endpoints.authLogout);
 }

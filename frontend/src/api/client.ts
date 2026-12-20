@@ -10,16 +10,24 @@ import { CodedError } from "@/api/errors";
  * CodedError with the same codes as the fetch implementation it
  * replaces; the registry table itself is unchanged.
  *
- * Member login will attach its token here (request interceptor)
- * when EPIC-07 lands; today the three reads are public and no
- * credential rides in the browser.
+ * Login state rides in an HttpOnly cookie the browser sends
+ * automatically (US-052); a non-JSON body rejects here as
+ * api.invalid-json instead of leaking a parse error to parents.
  */
 export const apiClient = axios.create({
   timeout: 15000,
 });
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (typeof response.data === "string" && response.data !== "") {
+      throw new CodedError(
+        "api.invalid-json",
+        `${response.config.url ?? "request"} returned non-JSON`,
+      );
+    }
+    return response;
+  },
   (error: unknown) => {
     if (error instanceof AxiosError) {
       const path = error.config?.url ?? "request";

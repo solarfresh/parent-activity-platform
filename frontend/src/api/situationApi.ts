@@ -1,5 +1,6 @@
+import { endpoints } from "@/api/endpoints";
 import { CodedError } from "@/api/errors";
-import { fetchJson } from "@/api/fetchJson";
+import { apiClient } from "@/api/client";
 import type { ScriptData } from "@/interfaces/flow";
 
 /**
@@ -24,9 +25,7 @@ import type { ScriptData } from "@/interfaces/flow";
  * itself is T04c.
  */
 export async function getSituationScript(id: string): Promise<ScriptData> {
-  const payload = await fetchJson(
-    `/api/v1/situations/${encodeURIComponent(id)}`,
-  );
+  const payload = (await apiClient.get(endpoints.situation(id))).data;
   if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
     throw new CodedError("api.invalid-shape", "situation payload is not an object");
   }
