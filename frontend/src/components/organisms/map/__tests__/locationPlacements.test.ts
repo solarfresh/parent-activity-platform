@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import { buildingFor } from "@/components/organisms/map/buildings/buildingPictures";
+import GenericBuilding from "@/components/organisms/map/buildings/GenericBuilding.vue";
+import HomeBuilding from "@/components/organisms/map/buildings/HomeBuilding.vue";
+import ParkBuilding from "@/components/organisms/map/buildings/ParkBuilding.vue";
+import SchoolBuilding from "@/components/organisms/map/buildings/SchoolBuilding.vue";
 import {
   describeLocation,
   isUnderConstruction,
@@ -19,56 +24,41 @@ function location(id: string, name: string): LocationSummary {
 }
 
 describe("town map placements", () => {
-  it("places home and park on the town scene with dedicated markers by UUID", () => {
-    expect(placementFor(location(locationIds.home, "家"), 0).marker).toBe(
-      "home",
-    );
-    expect(placementFor(location(locationIds.park, "公園"), 1).marker).toBe(
-      "park",
-    );
+  it("places home left of park and school between them", () => {
     expect(placementFor(location(locationIds.home, "家"), 0).x).toBeLessThan(
+      placementFor(location(locationIds.school, "學校"), 2).x,
+    );
+    expect(placementFor(location(locationIds.school, "學校"), 2).x).toBeLessThan(
       placementFor(location(locationIds.park, "公園"), 1).x,
     );
   });
 
-  it("keeps the dedicated placement when a place is renamed", () => {
-    expect(
-      placementFor(location(locationIds.home, "小兔子的家"), 0).marker,
-    ).toBe("home");
-    expect(
-      placementFor(location(locationIds.park, "草莓公園"), 1).marker,
-    ).toBe("park");
+  it("resolves dedicated buildings by UUID, generic for unknown", () => {
+    expect(buildingFor(locationIds.home)).toBe(HomeBuilding);
+    expect(buildingFor(locationIds.park)).toBe(ParkBuilding);
+    expect(buildingFor(locationIds.school)).toBe(SchoolBuilding);
+    expect(buildingFor("00000000-0000-5000-8000-000000000099")).toBe(
+      GenericBuilding,
+    );
   });
 
-  it("keeps an unknown place visible with the generic marker", () => {
+
+  it("keeps an unknown place visible in a fallback slot", () => {
     const placement = placementFor(
       location("00000000-0000-5000-8000-000000000099", "學校"),
       2,
     );
-    expect(placement.marker).toBe("generic");
     expect(placement.x).toBeGreaterThan(0);
     expect(placement.x).toBeLessThan(1);
     expect(placement.y).toBeGreaterThan(0);
     expect(placement.y).toBeLessThan(1);
   });
 
-  it("does not share a placement with a same-named unknown place", () => {
-    const placement = placementFor(
-      location("00000000-0000-5000-8000-000000000098", "家"),
-      2,
-    );
-    expect(placement.marker).toBe("generic");
-  });
 
   it("describes a place by name only for voice preview", () => {
     expect(describeLocation(location(locationIds.park, "公園"))).toBe("公園");
   });
 
-  it("places the school with its dedicated marker by UUID", () => {
-    expect(placementFor(location(locationIds.school, "學校"), 2).marker).toBe(
-      "school",
-    );
-  });
 
   it("treats any place with no published situation as under construction", () => {
     const school = { ...location(locationIds.school, "學校"), publishedSituationCount: 0 };

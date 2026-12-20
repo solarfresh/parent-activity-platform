@@ -4,6 +4,7 @@ import {
   isUnderConstruction,
   placementFor,
 } from "@/components/organisms/map/locationPlacements";
+import { buildingFor } from "@/components/organisms/map/buildings/buildingPictures";
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 
@@ -91,37 +92,7 @@ const { previewedId, describe, onPointerEnter, onClick } =
       @focus="describe(location)"
       @click="onClick($event, location)"
     >
-      <svg class="place-picture" viewBox="0 0 120 100" aria-hidden="true">
-        <g stroke="#3d2c29" stroke-width="5" stroke-linejoin="round">
-          <template v-if="placementFor(location, index).marker === 'home'">
-            <path d="M14 52 L60 14 L106 52 L94 52 L94 90 L26 90 L26 52 Z" fill="#fff3d6" />
-            <path d="M8 54 L60 10 L112 54 L100 54 L60 22 L20 54 Z" fill="#e4572e" />
-            <rect x="50" y="62" width="20" height="28" rx="8" fill="#a9714b" />
-            <circle cx="60" cy="44" r="9" fill="#ffd93b" />
-          </template>
-          <template v-else-if="placementFor(location, index).marker === 'park'">
-            <rect x="18" y="34" width="12" height="58" rx="5" fill="#a9714b" />
-            <rect x="90" y="34" width="12" height="58" rx="5" fill="#a9714b" />
-            <path d="M8 40 Q60 2 112 40 L112 24 Q60 -12 8 24 Z" fill="#1b998b" />
-            <circle cx="60" cy="24" r="13" fill="#ffd93b" />
-            <path d="M60 16 l2.6 5.2 5.7.8 -4.1 4 1 5.7 -5.2-2.7 -5.2 2.7 1-5.7 -4.1-4 5.7-.8 Z" fill="#e4572e" stroke-width="3" />
-            <circle cx="60" cy="72" r="15" fill="#ef6f9c" />
-            <path d="M46 64 Q60 74 74 64 M46 80 Q60 70 74 80" fill="none" stroke-width="3.5" />
-          </template>
-          <template v-else-if="placementFor(location, index).marker === 'school'">
-            <rect x="22" y="40" width="76" height="50" rx="6" fill="#fff3d6" />
-            <path d="M14 44 L60 16 L106 44 L96 44 L60 24 L24 44 Z" fill="#4a7fb5" />
-            <rect x="52" y="62" width="16" height="28" rx="6" fill="#a9714b" />
-            <rect x="30" y="52" width="14" height="14" rx="3" fill="#aee7ff" />
-            <rect x="76" y="52" width="14" height="14" rx="3" fill="#aee7ff" />
-            <path d="M60 16 V4 M60 4 h16 l-4 5 4 5 H60" fill="#ef6f9c" stroke-width="3.5" />
-          </template>
-          <template v-else>
-            <path d="M60 92 C34 64 24 48 24 34 a36 32 0 1 1 72 0 c0 14 -10 30 -36 58Z" fill="#ffd93b" />
-            <circle cx="60" cy="36" r="13" fill="#fffdf7" />
-          </template>
-        </g>
-      </svg>
+      <component :is="buildingFor(location.id)" class="place-picture" />
       <span class="place-name">{{ location.name }}</span>
       <span v-if="isUnderConstruction(location)" class="place-status">建設中</span>
     </button>
