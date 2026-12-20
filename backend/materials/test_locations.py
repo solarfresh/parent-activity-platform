@@ -12,7 +12,7 @@ from .test_situations import seed_document
 class LocationImportTests(TestCase):
     def test_import_seed_locations(self):
         call_command("import_locations")
-        self.assertEqual(Location.objects.count(), 2)
+        self.assertEqual(Location.objects.count(), 3)
         home = Location.objects.get(name="家")
         self.assertIsInstance(home.id, uuid.UUID)
         self.assertIsInstance(home.world_id, uuid.UUID)
@@ -43,7 +43,7 @@ class LocationImportTests(TestCase):
     def test_reimport_does_not_duplicate(self):
         call_command("import_locations")
         call_command("import_locations")
-        self.assertEqual(Location.objects.count(), 2)
+        self.assertEqual(Location.objects.count(), 3)
 
 
 class LocationApiTests(TestCase):
@@ -57,11 +57,14 @@ class LocationApiTests(TestCase):
         response = self.client.get("/api/v1/locations")
         self.assertEqual(response.status_code, 200)
         data = response.json()
-        self.assertEqual(data["count"], 2)
+        self.assertEqual(data["count"], 3)
         self.assertEqual([item["name"] for item in data["results"]],
-                         ["家", "公園"])
+                         ["家", "公園", "學校"])
         for item in data["results"]:
             self.assertNotIn("learningGoal", item)
+        self.assertEqual(
+            [item["publishedSituationCount"] for item in data["results"]],
+            [1, 1, 0])
         self.assertEqual([item["sortOrder"] for item in data["results"]],
                          sorted(item["sortOrder"] for item in data["results"]))
         for item in data["results"]:
@@ -79,6 +82,11 @@ class LocationApiTests(TestCase):
         for item in data["results"]:
             uuid.UUID(item["id"])
             self.assertEqual(item["locationId"], str(home.id))
+
+        home_count = [item for item in self.client.get(
+            "/api/v1/locations").json()["results"]
+            if item["name"] == "家"][0]["publishedSituationCount"]
+        self.assertEqual(home_count, 1)
 
         park = Location.objects.get(name="公園")
         park_data = self.client.get(

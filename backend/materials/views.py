@@ -2,6 +2,7 @@ import uuid
 
 from adrf.views import APIView
 from django.http import JsonResponse
+from django.db.models import Count, Q
 from django.shortcuts import aget_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
 from rest_framework import serializers
@@ -181,7 +182,12 @@ class LearningSituationScriptView(APIView):
 class LocationListView(APIView):
     @extend_schema(operation_id="locations_list", responses={200: _envelope("LocationList", LocationSerializer)})
     async def get(self, request):
-        items = await _serialize(LocationSerializer, Location.objects.all())
+        locations = Location.objects.annotate(
+            published_situation_count=Count(
+                "situations",
+                filter=Q(situations__status=LearningSituation.Status.PUBLISHED))).order_by(
+            "sort_order", "name")
+        items = await _serialize(LocationSerializer, locations)
         return _list_response(items, None)
 
 
