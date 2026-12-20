@@ -18,6 +18,7 @@ class SchemaTests(SimpleTestCase):
         self.assertEqual([str(w.message) for w in caught], [])
         paths = set(schema["paths"])
         self.assertEqual(paths, {
+            "/api/v1/auth/google",
             "/api/v1/stages",
             "/api/v1/stages/{id}",
             "/api/v1/activities",

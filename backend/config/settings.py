@@ -43,6 +43,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 ROOT_URLCONF = "config.urls"
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", default="")
 GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET", default="")
+LOGIN_COOKIE_DAYS = 30
 # Swagger UI (DEBUG only) renders drf-spectacular's template.
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates",
               "DIRS": [], "APP_DIRS": True, "OPTIONS": {"context_processors": []}}]
