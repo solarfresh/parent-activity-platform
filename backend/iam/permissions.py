@@ -29,3 +29,21 @@ def can(user, action, target=None):
     if action in _ADMIN_ACTIONS:
         return ROLE_ADMIN in roles
     return bool(roles & {ROLE_ADMIN, ROLE_PARENT})
+
+
+try:
+    from rest_framework.permissions import BasePermission
+except ImportError:  # pragma: no cover
+    BasePermission = object
+
+
+class CanPermission(BasePermission):
+    """DRF permission wrapping can(); views declare required_action."""
+
+    required_action = None
+
+    def has_permission(self, request, view):
+        action = getattr(view, "required_action", self.required_action)
+        if action is None:
+            raise ValueError("view must declare required_action")
+        return can(request.user, action)

@@ -2,7 +2,8 @@ from django.contrib.auth.models import Group, User
 from django.test import TestCase
 
 from .permissions import (
-    ACTION_CHANGE_ROLES, ACTION_MANAGE_ACCOUNTS, ACTION_PARENT, can)
+    ACTION_CHANGE_ROLES, ACTION_MANAGE_ACCOUNTS, ACTION_PARENT,
+    CanPermission, can)
 
 
 class CanTests(TestCase):
@@ -39,3 +40,23 @@ class CanTests(TestCase):
     def test_target_not_implemented(self):
         with self.assertRaises(NotImplementedError):
             can(self.admin, ACTION_PARENT, target=object())
+
+
+class _Request:
+    def __init__(self, user):
+        self.user = user
+
+
+class _View:
+    required_action = ACTION_MANAGE_ACCOUNTS
+
+
+class CanPermissionTests(TestCase):
+    def test_admin_allowed_parent_denied(self):
+        admin = User.objects.create_user(username="admin-2")
+        admin.groups.add(Group.objects.get(name="admin"))
+        parent = User.objects.create_user(username="parent-2")
+        parent.groups.add(Group.objects.get(name="parent"))
+        permission = CanPermission()
+        self.assertTrue(permission.has_permission(_Request(admin), _View()))
+        self.assertFalse(permission.has_permission(_Request(parent), _View()))
