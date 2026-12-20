@@ -125,6 +125,8 @@ class LocationSerializer(serializers.Serializer):
     name = serializers.CharField()
     worldId = serializers.UUIDField(source="world_id")
     sortOrder = serializers.IntegerField(source="sort_order")
+    publishedSituationCount = serializers.IntegerField(
+        source="published_situation_count")
 
 
 class VocabularySerializer(serializers.Serializer):
