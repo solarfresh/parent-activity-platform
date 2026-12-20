@@ -3,6 +3,7 @@ import {
   describeLocation,
   isUnderConstruction,
   placementFor,
+  underConstructionLine,
 } from "@/components/organisms/map/locationPlacements";
 import { buildingFor } from "@/components/organisms/map/buildings/buildingPictures";
 import UnderConstructionOverlay from "@/components/organisms/map/buildings/UnderConstructionOverlay.vue";
@@ -22,14 +23,28 @@ import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 const props = defineProps<TownMapProps>();
 const emit = defineEmits<TownMapEmits>();
 
-const { previewedId, describe, onPointerEnter, onClick } =
+const {
+  previewedId,
+  describe,
+  onPointerEnter,
+  onClick,
+  onPointerDown,
+  onPointerUp,
+  onPointerLeave,
+  onPointerCancel,
+  speak,
+} =
   usePreviewDescribe({
     describeText: describeLocation,
-    // An under-construction place (no published situation, D06)
-    // does not enter the situation list; its spoken line is
-    // defined in D15 and voice wiring is Backlog US-046.
+    // An under-construction place (no published situation) does
+    // not enter the situation list; tapping speaks the defined
+    // line through the shared voice, cancelling any preview.
     onSelect: (location) => {
-      if (!isUnderConstruction(location)) emit("select-location", location);
+      if (isUnderConstruction(location)) {
+        speak(underConstructionLine(location));
+      } else {
+        emit("select-location", location);
+      }
     },
   });
 </script>
@@ -92,6 +107,11 @@ const { previewedId, describe, onPointerEnter, onClick } =
       @pointerenter="onPointerEnter($event, location)"
       @focus="describe(location)"
       @click="onClick($event, location)"
+      @pointerdown="onPointerDown($event, location)"
+      @pointerup="onPointerUp"
+      @pointerleave="onPointerLeave"
+      @pointercancel="onPointerCancel"
+      @contextmenu.prevent
     >
       <span class="place-picture-wrap">
         <component :is="buildingFor(location.id)" class="place-picture" />

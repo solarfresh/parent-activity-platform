@@ -27,7 +27,17 @@ import type {
 const props = defineProps<SituationPickerProps>();
 const emit = defineEmits<SituationPickerEmits>();
 
-const { previewedId, describe, onPointerEnter, onClick } =
+const {
+  previewedId,
+  describe,
+  onPointerEnter,
+  onClick,
+  onPointerDown,
+  onPointerUp,
+  onPointerLeave,
+  onPointerCancel,
+  speak,
+} =
   usePreviewDescribe({
     describeText: describeSituation,
     onSelect: (situation) => emit("select-situation", situation),
@@ -72,6 +82,11 @@ const { previewedId, describe, onPointerEnter, onClick } =
         @pointerenter="onPointerEnter($event, situation)"
         @focus="describe(situation)"
         @click="onClick($event, situation)"
+      @pointerdown="onPointerDown($event, situation)"
+      @pointerup="onPointerUp"
+      @pointerleave="onPointerLeave"
+      @pointercancel="onPointerCancel"
+      @contextmenu.prevent
       >
         <svg class="situation-picture" viewBox="0 0 200 160" aria-hidden="true">
           <g stroke="#3d2c29" stroke-width="5" stroke-linejoin="round">

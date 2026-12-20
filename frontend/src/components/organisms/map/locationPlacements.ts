@@ -48,3 +48,9 @@ export function describeLocation(location: LocationSummary): string {
     ? `${location.name}，建設中`
     : location.name;
 }
+
+/** Spoken line when an under-construction place is tapped: name
+ *  substituted, generic for every empty place. */
+export function underConstructionLine(location: LocationSummary): string {
+  return `${location.name}還在建設中，還不能進去喔`;
+}
