@@ -68,13 +68,6 @@ class Service(models.Model):
         ordering = ["name"]
 
 
-class ApiKey(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.CharField(max_length=128)
-    key_hash = models.CharField(max_length=64, unique=True)
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
 
 class LearningSituation(models.Model):
     """One learning situation: the teaching-content unit carrying its

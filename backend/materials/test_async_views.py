@@ -2,8 +2,9 @@ import uuid
 
 from django.test import AsyncClient, TransactionTestCase
 
-from .auth import hash_key
-from .models import Activity, ApiKey, Location, Stage
+from iam.auth import hash_key
+from iam.models import ApiKey
+from .models import Activity, Location, Stage
 
 
 # The API views are async (ASGI, tracker T01). The existing sync-client
