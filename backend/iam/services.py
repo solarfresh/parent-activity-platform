@@ -57,18 +57,16 @@ def resolve_identity(provider, provider_user_id, name="", email="", email_verifi
             logger.error("account merge conflict provider=%s", provider)
             raise AccountMergeConflict(
                 "verified email and phone belong to different accounts")
+        identity_id = uuid.uuid4()
         if candidates:
             user = User.objects.get(pk=candidates.pop())
         else:
-            user = User(username=(email if email and email_verified and email_permission_granted else f"{provider}-{uuid.uuid4().hex}")[:150],
+            user = User(username=(email if email and email_verified and email_permission_granted else f"{provider}-{identity_id}")[:150],
                         first_name=name.strip()[:150])
             user.set_unusable_password()
             user.save()
-            if not (email and email_verified and email_permission_granted):
-                user.username = f"{provider}-{user.pk}"
-                user.save(update_fields=["username"])
         identity = Identity.objects.create(
-            user=user, provider=provider, provider_user_id=provider_user_id,
+            id=identity_id, user=user, provider=provider, provider_user_id=provider_user_id,
             email=email, email_verified=email_verified,
             email_permission_granted=email_permission_granted,
             phone=phone, phone_verified=phone_verified,
