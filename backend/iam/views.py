@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import jwt
 from django.conf import settings
+from django.contrib.auth.models import User
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -58,3 +59,43 @@ class GoogleLoginView(APIView):
         except AccountMergeConflict:
             return Response({"detail": "account merge conflict"}, status=409)
         return login_response(user)
+
+
+def user_from_cookie(request):
+    token = request.COOKIES.get("login")
+    if not token:
+        return None
+    try:
+        payload = jwt.decode(
+            token, settings.SECRET_KEY, algorithms=["HS256"])
+    except jwt.PyJWTError:
+        logger.warning("invalid login cookie")
+        return None
+    return User.objects.filter(pk=payload.get("sub")).first()
+
+
+class MeView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, request):
+        user = user_from_cookie(request)
+        if user is None:
+            return Response({"detail": "not logged in"}, status=401)
+        if not user.is_active:
+            return Response({"detail": "account deactivated"}, status=403)
+        return Response({
+            "id": user.pk,
+            "name": user.first_name,
+            "roles": sorted(user.groups.values_list("name", flat=True)),
+        })
+
+
+class LogoutView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        response = Response(status=204)
+        response.delete_cookie("login")
+        return response
