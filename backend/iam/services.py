@@ -58,13 +58,8 @@ def resolve_identity(provider, provider_user_id, name="", email="", email_verifi
         if candidates:
             user = User.objects.get(pk=candidates.pop())
         else:
-            base = name.strip() or "parent"
-            username = base[:150]
-            suffix = 2
-            while User.objects.filter(username=username).exists():
-                username = f"{base[:140]}-{suffix}"
-                suffix += 1
-            user = User(username=username, first_name=name.strip()[:150])
+            user = User(username=(email if email and email_verified and email_permission_granted else f"{provider}-{provider_user_id}")[:150],
+                        first_name=name.strip()[:150])
             user.set_unusable_password()
             user.save()
         identity = Identity.objects.create(

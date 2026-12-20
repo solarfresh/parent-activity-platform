@@ -60,6 +60,8 @@ class ResolveIdentityTests(TestCase):
 class UsernameTests(TestCase):
     def test_username_from_first_name_not_changed_later(self):
         first = resolve_identity("google", "g-9", name="小明", **verified_email("b@example.com"))
-        self.assertEqual(first.username, "小明")
+        self.assertEqual(first.username, "b@example.com")
+        self.assertEqual(first.first_name, "小明")
         again = resolve_identity("line", "l-9", name="阿明", **verified_email("b@example.com"))
-        self.assertEqual(again.username, "小明")
+        self.assertEqual(again.username, "b@example.com")
+        self.assertEqual(again.first_name, "小明")
