@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { describeLocation, placementFor } from "@/components/organisms/map/locationPlacements";
+import {
+  describeLocation,
+  isUnderConstruction,
+  placementFor,
+} from "@/components/organisms/map/locationPlacements";
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 
@@ -18,7 +22,12 @@ const emit = defineEmits<TownMapEmits>();
 const { previewedId, describe, onPointerEnter, onClick } =
   usePreviewDescribe({
     describeText: describeLocation,
-    onSelect: (location) => emit("select-location", location),
+    // An under-construction place (no published situation, D06)
+    // does not enter the situation list; its spoken line is
+    // defined in D15 and voice wiring is Backlog US-046.
+    onSelect: (location) => {
+      if (!isUnderConstruction(location)) emit("select-location", location);
+    },
   });
 </script>
 
@@ -99,6 +108,14 @@ const { previewedId, describe, onPointerEnter, onClick } =
             <circle cx="60" cy="72" r="15" fill="#ef6f9c" />
             <path d="M46 64 Q60 74 74 64 M46 80 Q60 70 74 80" fill="none" stroke-width="3.5" />
           </template>
+          <template v-else-if="placementFor(location, index).marker === 'school'">
+            <rect x="22" y="40" width="76" height="50" rx="6" fill="#fff3d6" />
+            <path d="M14 44 L60 16 L106 44 L96 44 L60 24 L24 44 Z" fill="#4a7fb5" />
+            <rect x="52" y="62" width="16" height="28" rx="6" fill="#a9714b" />
+            <rect x="30" y="52" width="14" height="14" rx="3" fill="#aee7ff" />
+            <rect x="76" y="52" width="14" height="14" rx="3" fill="#aee7ff" />
+            <path d="M60 16 V4 M60 4 h16 l-4 5 4 5 H60" fill="#ef6f9c" stroke-width="3.5" />
+          </template>
           <template v-else>
             <path d="M60 92 C34 64 24 48 24 34 a36 32 0 1 1 72 0 c0 14 -10 30 -36 58Z" fill="#ffd93b" />
             <circle cx="60" cy="36" r="13" fill="#fffdf7" />
@@ -106,6 +123,7 @@ const { previewedId, describe, onPointerEnter, onClick } =
         </g>
       </svg>
       <span class="place-name">{{ location.name }}</span>
+      <span v-if="isUnderConstruction(location)" class="place-status">建設中</span>
     </button>
   </section>
 </template>
@@ -149,6 +167,15 @@ const { previewedId, describe, onPointerEnter, onClick } =
   height: auto;
   display: block;
   filter: drop-shadow(0 4px 0 rgb(61 44 41 / 0.25));
+}
+.place-status {
+  font-size: clamp(15px, 2.6vw, 20px);
+  font-weight: 900;
+  color: #fffdf7;
+  background: #e4572e;
+  border: 3px solid #3d2c29;
+  border-radius: 999px;
+  padding: 1px 12px;
 }
 .place-name {
   font-size: clamp(22px, 4vw, 32px);

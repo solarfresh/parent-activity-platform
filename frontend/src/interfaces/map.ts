@@ -16,6 +16,9 @@ export interface LocationSummary {
   name: string;
   worldId: string;
   sortOrder: number;
+  /** Published situations at this place; 0 means empty and the
+   *  map presents it as under construction (D06, generic). */
+  publishedSituationCount: number;
 }
 
 /** Where a place sits on the town scene, as fractions of the map
@@ -28,7 +31,7 @@ export interface LocationSummary {
 export interface LocationPlacement {
   x: number;
   y: number;
-  marker: "home" | "park" | "generic";
+  marker: "home" | "park" | "school" | "generic";
 }
 
 export interface TownMapProps {

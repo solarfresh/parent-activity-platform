@@ -40,6 +40,7 @@ const location = {
   name: "家",
   worldId: "world-1",
   sortOrder: 1,
+  publishedSituationCount: 1,
 };
 
 const situation = {

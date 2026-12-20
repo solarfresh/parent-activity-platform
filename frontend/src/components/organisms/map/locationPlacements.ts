@@ -16,6 +16,7 @@ import { locationIds } from "@/vocabularyIds";
 const knownPlacements: Record<string, LocationPlacement> = {
   [locationIds.home]: { x: 0.24, y: 0.52, marker: "home" },
   [locationIds.park]: { x: 0.74, y: 0.52, marker: "park" },
+  [locationIds.school]: { x: 0.5, y: 0.34, marker: "school" },
 };
 
 export function placementFor(
@@ -31,9 +32,20 @@ export function placementFor(
   );
 }
 
-/** Spoken description when a place is hovered or touch-previewed:
- *  just the place name; the learning goal is spoken on the situation
- *  list, where it belongs. */
+/** A place with no published situation is empty and presented as
+ *  under construction (D06). Generic for every place, not only the
+ *  school: future forest/shops get the same treatment until their
+ *  first situation is published. */
+export function isUnderConstruction(location: LocationSummary): boolean {
+  return location.publishedSituationCount === 0;
+}
+
+/** Spoken description when a place is hovered or touch-previewed
+ *  (D15 lines): just the place name, or name plus under
+ *  construction for an empty place. The learning goal is spoken on
+ *  the situation list, where it belongs. */
 export function describeLocation(location: LocationSummary): string {
-  return location.name;
+  return isUnderConstruction(location)
+    ? `${location.name}，建設中`
+    : location.name;
 }
