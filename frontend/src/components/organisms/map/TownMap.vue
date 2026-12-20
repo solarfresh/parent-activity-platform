@@ -15,7 +15,8 @@ import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
  * so the first touch previews the description and a tap on the
  * already-previewed place selects it. Selecting emits
  * select-location for F2 situation picking; the map never plays an
- * situation itself.
+ * situation itself. The map is imagery only: buildings are the
+ * clickable areas, no text labels.
  */
 const props = defineProps<TownMapProps>();
 const emit = defineEmits<TownMapEmits>();
@@ -74,7 +75,6 @@ const { previewedId, describe, onPointerEnter, onClick } =
         <circle cx="470" cy="430" r="9" fill="#ffd93b" />
         <circle cx="300" cy="462" r="9" fill="#fffdf7" />
       </g>
-      <text x="400" y="52" text-anchor="middle" font-size="34" font-weight="900" fill="#3d2c29">草莓小鎮</text>
     </svg>
 
     <button
@@ -93,8 +93,6 @@ const { previewedId, describe, onPointerEnter, onClick } =
       @click="onClick($event, location)"
     >
       <component :is="buildingFor(location.id)" class="place-picture" />
-      <span class="place-name">{{ location.name }}</span>
-      <span v-if="isUnderConstruction(location)" class="place-status">建設中</span>
     </button>
   </section>
 </template>
@@ -120,7 +118,7 @@ const { previewedId, describe, onPointerEnter, onClick } =
   display: grid;
   justify-items: center;
   gap: 2px;
-  padding: 10px 14px;
+  padding: 6px;
   border: 4px solid transparent;
   border-radius: 24px;
   background: transparent;
@@ -134,24 +132,9 @@ const { previewedId, describe, onPointerEnter, onClick } =
   outline: none;
 }
 .place-picture {
-  width: clamp(96px, 22vw, 168px);
+  width: clamp(120px, 26vw, 220px);
   height: auto;
   display: block;
   filter: drop-shadow(0 4px 0 rgb(61 44 41 / 0.25));
-}
-.place-status {
-  font-size: clamp(15px, 2.6vw, 20px);
-  font-weight: 900;
-  color: #fffdf7;
-  background: #e4572e;
-  border: 3px solid #3d2c29;
-  border-radius: 999px;
-  padding: 1px 12px;
-}
-.place-name {
-  font-size: clamp(22px, 4vw, 32px);
-  font-weight: 900;
-  color: #3d2c29;
-  text-shadow: 0 2px 0 #fffdf7;
 }
 </style>
