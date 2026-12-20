@@ -9,7 +9,8 @@ from rest_framework.response import Response
 from .exceptions import (
     AccountDeactivated, AccountMergeConflict, ProviderExchangeError)
 from .services import resolve_identity
-from .utils import exchange_google_code, login_response, user_from_cookie
+from .authentication import CookieJWTAuthentication
+from .utils import exchange_google_code, login_response
 
 logger = logging.getLogger(__name__)
 
@@ -39,12 +40,12 @@ class GoogleLoginView(APIView):
 
 
 class MeView(APIView):
-    authentication_classes = []
+    authentication_classes = [CookieJWTAuthentication]
     permission_classes = []
 
     async def get(self, request):
-        user = await sync_to_async(user_from_cookie)(request)
-        if user is None:
+        user = request.user
+        if user is None or not user.is_authenticated:
             return Response({"detail": "not logged in"}, status=401)
         if not user.is_active:
             return Response({"detail": "account deactivated"}, status=403)
