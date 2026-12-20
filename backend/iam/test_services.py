@@ -66,3 +66,21 @@ class UsernameTests(TestCase):
         again = resolve_identity("line", "l-9", name="阿明", **verified_email("b@example.com"))
         self.assertEqual(again.username, "b@example.com")
         self.assertEqual(again.first_name, "小明")
+
+
+class MergeGapTests(TestCase):
+    def test_relogin_without_email_keeps_flags(self):
+        resolve_identity("google", "g-7", **verified_email("c@example.com"))
+        resolve_identity("google", "g-7")
+        identity = Identity.objects.get(provider="google", provider_user_id="g-7")
+        self.assertTrue(identity.email_verified)
+        self.assertTrue(identity.email_permission_granted)
+        merged = resolve_identity("line", "l-7", **verified_email("c@example.com"))
+        self.assertEqual(merged.identities.count(), 2)
+
+    def test_same_phone_merges(self):
+        phone = dict(phone="0912345678", phone_verified=True,
+                     phone_permission_granted=True)
+        first = resolve_identity("google", "g-8", **phone)
+        second = resolve_identity("meta", "m-8", **phone)
+        self.assertEqual(first.pk, second.pk)

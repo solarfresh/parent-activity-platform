@@ -50,3 +50,11 @@ class PlatformRolePermissionTests(TestCase):
     def test_unknown_action_raises(self):
         with self.assertRaises(ValueError):
             self.allowed(self.admin, "publish_material")
+
+
+class RoleGroupMigrationTests(TestCase):
+    def test_groups_exist_once(self):
+        self.assertEqual(Group.objects.filter(name="admin").count(), 1)
+        self.assertEqual(Group.objects.filter(name="parent").count(), 1)
+        Group.objects.get_or_create(name="admin")
+        self.assertEqual(Group.objects.filter(name="admin").count(), 1)
