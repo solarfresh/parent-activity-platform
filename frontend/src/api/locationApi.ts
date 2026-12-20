@@ -1,3 +1,4 @@
+import { endpoints } from "@/api/endpoints";
 import { CodedError } from "@/api/errors";
 import { fetchJson } from "@/api/fetchJson";
 import type { LearningSituationSummary, LocationSummary } from "@/interfaces/map";
@@ -87,7 +88,7 @@ async function getList<T>(
 }
 
 export function getLocations(): Promise<LocationSummary[]> {
-  return getList<LocationSummary>("/api/v1/locations", "地圖", LOCATION_FIELDS);
+  return getList<LocationSummary>(endpoints.locations, "地圖", LOCATION_FIELDS);
 }
 
 /** Published situations at one place (F2 situation picking). Fetched
@@ -97,7 +98,7 @@ export function getLocationSituations(
   locationId: string,
 ): Promise<LearningSituationSummary[]> {
   return getList<LearningSituationSummary>(
-    `/api/v1/locations/${encodeURIComponent(locationId)}/situations`,
+    endpoints.locationSituations(locationId),
     "情境列表",
     SITUATION_FIELDS,
   );

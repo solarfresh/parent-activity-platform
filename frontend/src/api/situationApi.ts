@@ -1,3 +1,4 @@
+import { endpoints } from "@/api/endpoints";
 import { CodedError } from "@/api/errors";
 import { fetchJson } from "@/api/fetchJson";
 import type { ScriptData } from "@/interfaces/flow";
@@ -25,7 +26,7 @@ import type { ScriptData } from "@/interfaces/flow";
  */
 export async function getSituationScript(id: string): Promise<ScriptData> {
   const payload = await fetchJson(
-    `/api/v1/situations/${encodeURIComponent(id)}`,
+    endpoints.situation(id),
   );
   if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
     throw new CodedError("api.invalid-shape", "situation payload is not an object");
