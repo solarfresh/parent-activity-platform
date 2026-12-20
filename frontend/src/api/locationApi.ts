@@ -1,6 +1,6 @@
 import { endpoints } from "@/api/endpoints";
 import { CodedError } from "@/api/errors";
-import { fetchJson } from "@/api/fetchJson";
+import { apiClient } from "@/api/client";
 import type { LearningSituationSummary, LocationSummary } from "@/interfaces/map";
 
 /**
@@ -74,7 +74,7 @@ async function getList<T>(
   serviceName: string,
   fields: Record<string, FieldKind>,
 ): Promise<T[]> {
-  const payload = (await fetchJson(path)) as { results?: unknown };
+  const payload = (await apiClient.get(path)).data as { results?: unknown };
   if (!Array.isArray(payload?.results)) {
     throw new CodedError(
       "api.invalid-shape",

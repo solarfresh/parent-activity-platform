@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { apiClient } from "@/api/client";
 import { CodedError, ERROR_REGISTRY } from "@/api/errors";
 import { endpoints } from "@/api/endpoints";
-import { fetchJson } from "@/api/fetchJson";
 
 // Toast T01/T04: the three transport failures resolve to registry
 // messages through the axios interceptor; technical detail stays
@@ -35,7 +34,7 @@ function failHttp(
     );
 }
 
-describe("fetchJson coded errors (toast T01/T04)", () => {
+describe("apiClient coded errors (toast T01/T04)", () => {
   afterEach(() => {
     apiClient.defaults.adapter = originalAdapter;
     vi.restoreAllMocks();
@@ -45,7 +44,7 @@ describe("fetchJson coded errors (toast T01/T04)", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     apiClient.defaults.adapter = (config) =>
       Promise.reject(new AxiosError("Network Error", "ERR_NETWORK", config, {}));
-    const error = (await fetchJson(endpoints.locations).catch((e) => e)) as CodedError;
+    const error = (await apiClient.get(endpoints.locations).catch((e) => e)) as CodedError;
     expect(error).toBeInstanceOf(CodedError);
     expect(error.code).toBe("api.network");
     expect(error.message).toBe(ERROR_REGISTRY["api.network"].message);
@@ -55,7 +54,7 @@ describe("fetchJson coded errors (toast T01/T04)", () => {
   it("non-2xx rejects as api.http, status in detail not message", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     apiClient.defaults.adapter = failHttp(503);
-    const error = (await fetchJson(endpoints.locations).catch((e) => e)) as CodedError;
+    const error = (await apiClient.get(endpoints.locations).catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.http");
     expect(error.message).toBe(ERROR_REGISTRY["api.http"].message);
     expect(error.message).not.toContain("503");
@@ -65,7 +64,7 @@ describe("fetchJson coded errors (toast T01/T04)", () => {
   it("non-JSON body rejects as api.invalid-json, no English parse error", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     apiClient.defaults.adapter = respond("<html>proxy error</html>");
-    const error = (await fetchJson(endpoints.locations).catch((e) => e)) as CodedError;
+    const error = (await apiClient.get(endpoints.locations).catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.invalid-json");
     expect(error.message).toBe(ERROR_REGISTRY["api.invalid-json"].message);
   });
