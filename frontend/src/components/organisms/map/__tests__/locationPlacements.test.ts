@@ -9,6 +9,7 @@ import {
   describeLocation,
   isUnderConstruction,
   placementFor,
+  underConstructionLine,
 } from "@/components/organisms/map/locationPlacements";
 import type { LocationSummary } from "@/interfaces/map";
 import { locationIds } from "@/vocabularyIds";
@@ -68,5 +69,7 @@ describe("town map placements", () => {
     expect(describeLocation(school)).toBe("學校，建設中");
     expect(describeLocation(forest)).toBe("森林，建設中");
     expect(isUnderConstruction(location(locationIds.home, "家"))).toBe(false);
+    expect(underConstructionLine(school)).toBe("學校還在建設中，還不能進去喔");
+    expect(underConstructionLine(forest)).toBe("森林還在建設中，還不能進去喔");
   });
 });

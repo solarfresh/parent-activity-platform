@@ -3,10 +3,9 @@ import { describe, expect, it, vi } from "vitest";
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 
 /**
- * The map places and picker pictures share this behaviour
- * (T05): hover/focus describes by voice, first touch previews,
- * second touch selects. These cases pin that behaviour so the
- * deduplication cannot drift from what both components did.
+ * The map places and picker pictures share this behaviour:
+ * hover/focus describes by voice, touch tap selects directly,
+ * long press previews without selecting.
  */
 function setup() {
   const speakText = vi.fn();
@@ -55,27 +54,45 @@ describe("usePreviewDescribe", () => {
     expect(speakText).not.toHaveBeenCalled();
   });
 
-  it("first touch previews, second touch on same item selects", () => {
+  it("touch tap selects directly without previewing", () => {
     const { preview, speakText, onSelect } = setup();
 
     preview.onClick(pointer("touch"), home);
+
+    expect(onSelect).toHaveBeenCalledWith(home);
+    expect(speakText).not.toHaveBeenCalled();
+  });
+
+  it("long press previews and suppresses the following click", () => {
+    vi.useFakeTimers();
+    const { preview, speakText, onSelect } = setup();
+
+    preview.onPointerDown(pointer("touch"), home);
+    vi.advanceTimersByTime(500);
     expect(preview.previewedId.value).toBe("home");
     expect(speakText).toHaveBeenCalledWith("家，注音二拼");
+
+    preview.onPointerUp();
+    preview.onClick(pointer("touch"), home);
     expect(onSelect).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it("releasing before long press cancels the preview", () => {
+    vi.useFakeTimers();
+    const { preview, speakText, onSelect } = setup();
+
+    preview.onPointerDown(pointer("touch"), home);
+    vi.advanceTimersByTime(200);
+    preview.onPointerUp();
+    vi.advanceTimersByTime(500);
+    expect(speakText).not.toHaveBeenCalled();
 
     preview.onClick(pointer("touch"), home);
     expect(onSelect).toHaveBeenCalledWith(home);
+    vi.useRealTimers();
   });
 
-  it("touching a different item previews it instead of selecting", () => {
-    const { preview, onSelect } = setup();
-
-    preview.onClick(pointer("touch"), home);
-    preview.onClick(pointer("touch"), park);
-
-    expect(preview.previewedId.value).toBe("park");
-    expect(onSelect).not.toHaveBeenCalled();
-  });
 
   it("mouse click selects immediately without previewing first", () => {
     const { preview, onSelect } = setup();
