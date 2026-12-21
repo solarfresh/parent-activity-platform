@@ -1,14 +1,14 @@
 services:
   backend:
     build: ./backend
+    # Secrets come from docker-vars.env (gitignored, see
+    # docker-vars.env.example); the service itself enforces
+    # DJANGO_SECRET_KEY when DEBUG is off.
+    env_file:
+      - path: docker-vars.env
+        required: false
     environment:
       DJANGO_DEBUG: "0"
-      # Required in production by the service itself: settings
-      # fail at startup without it when DEBUG is off. Compose only
-      # passes it through so dev overrides are not blocked.
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       SQLITE_PATH: /data/db.sqlite3
     volumes:
       - backend-data:/data
