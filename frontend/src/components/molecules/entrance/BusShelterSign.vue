@@ -2,6 +2,9 @@
 import { ref } from "vue";
 
 import type { LoginProvider } from "@/services/login";
+import googleIcon from "@/assets/icons/google.svg";
+import lineIcon from "@/assets/icons/line.svg";
+import metaIcon from "@/assets/icons/meta.svg";
 
 // Shelter sign (US-061): login only. Shared by landing and
 // town entrance; the full shelter does not fit the town map.
@@ -25,10 +28,10 @@ const expanded = ref(false);
       </button>
       <div v-if="expanded" class="providers">
         <button type="button" @click="emit('login', 'google')">
-          Google 登入
+          G
         </button>
-        <button type="button" disabled>LINE 登入（即將開放）</button>
-        <button type="button" disabled>Meta 登入（即將開放）</button>
+        <button type="button" disabled><img :src="lineIcon" alt="LINE" /></button>
+        <button type="button" disabled><img :src="metaIcon" alt="Meta" /></button>
       </div>
     </template>
   </div>
@@ -36,15 +39,21 @@ const expanded = ref(false);
 
 <style scoped>
 .sign {
+  position: relative;
   display: grid;
   gap: 0.75rem;
   justify-items: center;
 }
-.providers {
+.providers{grid-template-columns:repeat(3,1fr);
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
   display: grid;
   gap: 0.5rem;
-  width: min(20rem, 100%);
+  width: 12rem;
 }
+button img{width:1.5rem;height:1.5rem}
 button {
   padding: 0.75rem 1rem;
 }

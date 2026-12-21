@@ -110,6 +110,9 @@ const corner = computed(() =>
   flex: 1;
 }
 .toast__close {
+  display: grid;
+  place-items: center;
+  padding: 0;
   flex: none;
   width: 32px;
   height: 32px;

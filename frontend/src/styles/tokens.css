@@ -66,3 +66,5 @@
   --controls-option-gap: clamp(12px, 3vw, 28px);
   --controls-state-duration: 350ms;
 }
+
+:root{--font-display:'Noto Serif TC',serif;--font-body:'Noto Sans TC',sans-serif}
