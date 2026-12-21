@@ -2,10 +2,7 @@
 import { onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
-import {
-  finishGoogleLogin,
-  startGoogleLogin,
-} from "@/services/googleLogin";
+import { finishLogin, startLogin } from "@/services/login";
 import { useAuthStore } from "@/stores/auth";
 import { useToastStore } from "@/stores/toast";
 
@@ -15,7 +12,7 @@ const auth = useAuthStore();
 const toast = useToastStore();
 
 function onGoogleLogin() {
-  if (!startGoogleLogin()) {
+  if (!startLogin("google")) {
     toast.push({
       message: "Google 登入尚未設定，請聯絡平台維護者。",
       severity: "error",
@@ -28,7 +25,7 @@ onMounted(async () => {
   const code = route.query.code;
   if (typeof code !== "string") return;
   try {
-    auth.user = await finishGoogleLogin(code, route.query.state);
+    auth.user = await finishLogin("google", code, route.query.state);
     auth.loaded = true;
     await router.push({ name: "map" });
   } catch {

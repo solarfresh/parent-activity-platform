@@ -1,5 +1,5 @@
 import { googleLogin, type AuthUser } from "@/api/authApi";
-import { sessionStorageKeys } from "@/storageKeys";
+import { sessionStorageKeys } from "@/constants/storageKeys";
 
 /** Google login service (US-052 T06): authorization-code
  *  redirect flow. State guards forged callbacks; backend
