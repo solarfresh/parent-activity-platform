@@ -30,9 +30,9 @@ onMounted(async () => {
     await router.push({ name: "map" });
   } catch {
     toast.push({
-      message: "Google 登入失敗，請再試一次。",
+      message: "登入失敗，請再試一次。",
       severity: "error",
-      code: "auth.google-failed",
+      code: "auth.login-failed",
     });
   }
 });
