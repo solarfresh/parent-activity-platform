@@ -71,7 +71,7 @@ const emit = defineEmits<{
   position: absolute;
   left: 12%;
   top: 28%;
-  width: 52%;
+  width: 42%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
