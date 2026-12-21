@@ -47,6 +47,8 @@ const emit = defineEmits<{
   object-fit: cover;
 }
 .hotspot {
+  border-radius: 1rem;
+  animation: breathe 2.4s ease-in-out infinite;
   position: absolute;
   background: transparent;
   border: 0;
@@ -69,3 +71,7 @@ const emit = defineEmits<{
   opacity: 1;
 }
 </style>
+
+.hotspot:hover,.hotspot:focus-visible{box-shadow:0 0 0 4px rgba(255,201,138,.9),0 0 28px rgba(255,201,138,.8);outline:none}
+.hotspot:active{box-shadow:0 0 0 6px rgba(255,201,138,1)}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,201,138,0)}50%{box-shadow:0 0 24px rgba(255,201,138,.55)}}
