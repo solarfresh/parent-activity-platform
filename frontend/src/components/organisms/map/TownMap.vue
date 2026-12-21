@@ -9,6 +9,8 @@ import { buildingFor } from "@/components/organisms/map/buildings/buildingPictur
 import UnderConstructionOverlay from "@/components/organisms/map/buildings/UnderConstructionOverlay.vue";
 import NoticeBoard from "@/components/organisms/map/buildings/NoticeBoard.vue";
 import townArt from "@/assets/map/town.webp";
+import { useAuthStore } from "@/stores/auth";
+const auth = useAuthStore();
 import { usePreviewDescribe } from "@/composables/usePreviewDescribe";
 import type { TownMapEmits, TownMapProps } from "@/interfaces/map";
 
@@ -108,6 +110,9 @@ const board = usePreviewDescribe({
     >
       <span class="place-label">公告欄</span>
     </button>
+  <button v-if="auth.user" type="button" class="place shelter" @click="auth.logout()">
+      <span class="place-label">離開小鎮</span>
+    </button>
   </section>
 </template>
 
@@ -142,9 +147,10 @@ const board = usePreviewDescribe({
   background: rgb(255 253 247 / 0.82);
   outline: none;
 }
+.shelter{left:76%;top:78%}
 .notice-board {
   left: 43%;
-  top: 98%;
+  top: 68%;
   width: clamp(84px, 16vw, 140px);
 }
 .place-picture-wrap {
