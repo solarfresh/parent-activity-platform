@@ -210,3 +210,30 @@ class AdminActionTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             list(target.groups.values_list("name", flat=True)), ["parent"])
+
+
+class AdminGroupsTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        admin_group, _ = Group.objects.get_or_create(name="admin")
+        self.admin = User.objects.create(username="g@example.com")
+        self.admin.groups.add(admin_group)
+        from .utils import issue_login_cookie
+        from rest_framework.response import Response
+        response = Response()
+        issue_login_cookie(response, self.admin)
+        self.client.cookies["login"] = response.cookies["login"].value
+
+    def test_create_group(self):
+        response = self.client.post(
+            "/api/v1/admin/groups",
+            {"name": "editor", "actions": ["parent"]}, format="json")
+        self.assertEqual(response.status_code, 201)
+        from .models import GroupAction
+        self.assertTrue(GroupAction.objects.filter(
+            group__name="editor", action="parent").exists())
+
+    def test_duplicate_group(self):
+        response = self.client.post(
+            "/api/v1/admin/groups", {"name": "admin"}, format="json")
+        self.assertEqual(response.status_code, 409)

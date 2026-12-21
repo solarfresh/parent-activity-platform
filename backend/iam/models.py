@@ -85,3 +85,18 @@ class User(AbstractUser):
     """Platform user with UUID id (Auraflux-Auth shape)."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+
+
+class GroupAction(models.Model):
+    """Action granted to a role group, stored in DB (US-063 D02)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    group = models.ForeignKey(
+        "auth.Group", on_delete=models.CASCADE, related_name="actions")
+    action = models.CharField(max_length=64)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["group", "action"], name="unique_group_action"),
+        ]
