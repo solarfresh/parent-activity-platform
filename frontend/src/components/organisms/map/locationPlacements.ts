@@ -16,7 +16,7 @@ import { locationIds } from "@/vocabularyIds";
 const knownPlacements: Record<string, LocationPlacement> = {
   [locationIds.home]: { x: 0.16, y: 0.20 },
   [locationIds.park]: { x: 0.82, y: 0.20 },
-  [locationIds.school]: { x: 0.5, y: 0.06 },
+  [locationIds.school]: { x: 0.5, y: 0.10 },
 };
 
 export function placementFor(

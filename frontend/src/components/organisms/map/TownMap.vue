@@ -134,24 +134,19 @@ const board = usePreviewDescribe({
   display: grid;
   justify-items: center;
   gap: 2px;
-  padding: 6px;
-  border: 4px solid transparent;
+  padding:0;border:0;
   border-radius: 24px;
   background: transparent;
   cursor: pointer;
   font: inherit;
 }
-.place.previewed,
-.place:focus-visible {
-  border-color: #3d2c29;
-  background: rgb(255 253 247 / 0.82);
-  outline: none;
-}
+.place.previewed .place-label,.place:focus-visible .place-label{background:#c65d3a;color:#fff}
+.place:focus-visible{outline:none}
 .shelter{left:76%;top:78%}
 .notice-board {
   left: 43%;
   top: 68%;
-  width: clamp(84px, 16vw, 140px);
+  width:auto;
 }
 .place-picture-wrap {
   position: relative;
