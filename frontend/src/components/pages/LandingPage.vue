@@ -49,7 +49,7 @@ async function onLogout() {
   place-content: center;
   gap: 1rem;
   background: linear-gradient(#cfeaf7, #e8f6dc);
-  padding: 1rem;
+  padding: 0;
   box-sizing: border-box;
 }
 .enter {

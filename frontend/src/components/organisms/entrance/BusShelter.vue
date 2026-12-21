@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import shelterArt from "@/assets/entrance/bus-shelter.webp";
 import BusShelterSign from "@/components/molecules/entrance/BusShelterSign.vue";
 import type { LoginProvider } from "@/services/login";
 
-// Waiting shelter (US-061 D07-D09): roof theme, backboard
-// example and features, sign for login only. Landing and town
-// entrance share this shape; login logic stays in services.
+// Waiting shelter (US-061 D07-D09, T04): illustration art with
+// HTML text overlay. Roof theme, backboard example/features,
+// sign for login only. Fixed 16:9 scene, one screen.
 defineProps<{ userName: string | null }>();
 const emit = defineEmits<{
   login: [provider: LoginProvider];
@@ -14,10 +15,7 @@ const emit = defineEmits<{
 
 <template>
   <section class="bus-shelter">
-    <svg class="roof-picture" viewBox="0 0 600 70" aria-hidden="true">
-      <polygon points="20,58 300,8 580,58 540,58 300,26 60,58" fill="#8a5a3b" />
-      <rect x="70" y="52" width="460" height="14" rx="7" fill="#a9744f" />
-    </svg>
+    <img class="art" :src="shelterArt" alt="" aria-hidden="true" />
     <header class="roof">
       巴茲兔 Buzto——陪孩子看一個會跟著選擇走的故事
     </header>
@@ -31,57 +29,63 @@ const emit = defineEmits<{
         <li><strong>下一站，自由選</strong>：回到小鎮地圖，挑個新地方出發！</li>
       </ul>
     </div>
-    <svg class="bench-picture" viewBox="0 0 600 60" aria-hidden="true">
-      <rect x="90" y="18" width="420" height="12" rx="6" fill="#c98f5f" />
-      <rect x="120" y="30" width="14" height="24" fill="#8a5a3b" />
-      <rect x="466" y="30" width="14" height="24" fill="#8a5a3b" />
-    </svg>
-    <svg class="ground-picture" viewBox="0 0 600 50" aria-hidden="true">
-      <rect x="0" y="18" width="600" height="32" fill="#d9c7a7" />
-      <rect x="0" y="34" width="600" height="8" fill="#fff8ec" opacity="0.7" />
-    </svg>
-    <BusShelterSign :user-name="userName" @login="emit('login', $event)" @logout="emit('logout')" />
+    <div class="sign">
+      <BusShelterSign
+        :user-name="userName"
+        @login="emit('login', $event)"
+        @logout="emit('logout')"
+      />
+    </div>
   </section>
 </template>
 
 <style scoped>
 .bus-shelter {
-  display: grid;
-  gap: 0.75rem;
-  max-width: 36rem;
-  margin: 0 auto;
-  padding: 1.5rem;
-  background: linear-gradient(#bfe3f2, #eaf7e2);
-  border-radius: 1rem;
-}
-.roof-picture,
-.bench-picture {
-  width: 100%;
-  height: auto;
-}
-.bus-shelter {
   position: relative;
-  border-left: 14px solid #8a5a3b;
-  border-right: 14px solid #8a5a3b;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
 }
-.ground-picture {
+.art {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-}
-.backboard {
-  background: #fff8ec;
-  border: 6px solid #a9744f;
-  border-radius: 0.75rem;
-  padding: 1rem 1.25rem;
+  height: 100%;
+  object-fit: cover;
 }
 .roof {
-  font-size: 1.25rem;
-  font-weight: 700;
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
   text-align: center;
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  color: #5b3a22;
+  background: rgba(255, 248, 236, 0.88);
+  border-radius: 999px;
+  padding: 0.45em 1em;
+}
+.backboard {
+  position: absolute;
+  left: 7%;
+  top: 24%;
+  width: 40%;
+  background: rgba(255, 248, 236, 0.92);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  color: #5b3a22;
 }
 .features {
   display: grid;
   gap: 0.5rem;
   padding-left: 1.25rem;
+}
+.sign {
+  position: absolute;
+  right: 6%;
+  top: 30%;
+  width: 24%;
 }
 </style>
