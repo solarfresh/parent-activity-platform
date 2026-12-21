@@ -99,7 +99,7 @@ class AdminDeactivateView(APIView):
         actor = request.user
 
         def deactivate():
-            target = get_user_model().objects.get(profile__id=id)
+            target = get_user_model().objects.get(pk=id)
             if target.pk == actor.pk:
                 admins = get_user_model().objects.filter(
                     groups__name=ROLE_ADMIN, is_active=True).distinct().count()
@@ -134,7 +134,7 @@ class AdminRolesView(APIView):
 
         def change():
             from django.contrib.auth.models import Group
-            target = get_user_model().objects.get(profile__id=id)
+            target = get_user_model().objects.get(pk=id)
             before = {"roles": sorted(
                 target.groups.values_list("name", flat=True))}
             groups = [Group.objects.get_or_create(name=name)[0]

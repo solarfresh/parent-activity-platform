@@ -1,5 +1,7 @@
 import uuid
 
+from django.conf import settings
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
@@ -31,7 +33,7 @@ class Identity(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(
-        "auth.User", on_delete=models.CASCADE, related_name="identities")
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="identities")
     provider = models.CharField(max_length=16, choices=Provider.choices)
     provider_user_id = models.CharField(max_length=255)
     email = models.EmailField(blank=True, default="", db_index=True)
@@ -69,18 +71,17 @@ class AdminActionLog(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     actor = models.ForeignKey(
-        "auth.User", on_delete=models.PROTECT, related_name="admin_actions")
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="admin_actions")
     target = models.ForeignKey(
-        "auth.User", on_delete=models.PROTECT, related_name="admin_action_targets")
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="admin_action_targets")
     action = models.CharField(max_length=32)
     before = models.JSONField(default=dict)
     after = models.JSONField(default=dict)
     created_at = models.DateTimeField(auto_now_add=True)
 
 
-class UserProfile(models.Model):
-    """Public UUID for a platform User (US-055)."""
+
+class User(AbstractUser):
+    """Platform user with UUID id (Auraflux-Auth shape)."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.OneToOneField(
-        "auth.User", on_delete=models.CASCADE, related_name="profile")
