@@ -10,4 +10,5 @@ export const endpoints = {
   authGoogle: "/api/v1/auth/google",
   authMe: "/api/v1/auth/me",
   authLogout: "/api/v1/auth/logout",
+  adminGroups: "/api/v1/admin/groups",
 };

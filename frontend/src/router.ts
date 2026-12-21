@@ -5,6 +5,7 @@ import {
   type RouterHistory,
 } from "vue-router";
 
+import AdminGroupsPage from "@/components/pages/AdminGroupsPage.vue";
 import LandingPage from "@/components/pages/LandingPage.vue";
 import LoginPage from "@/components/pages/LoginPage.vue";
 import SituationPickerPage from "@/components/pages/SituationPickerPage.vue";
@@ -29,6 +30,11 @@ export function createAppRouter(
       { path: "/", name: "landing", component: LandingPage },
       { path: "/map", name: "map", component: TownMapPage },
       { path: "/login", name: "login", component: LoginPage },
+      {
+        path: "/admin/groups",
+        name: "admin-groups",
+        component: AdminGroupsPage,
+      },
       {
         path: "/locations/:id",
         name: "picker",
