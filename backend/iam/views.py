@@ -13,6 +13,7 @@ from .authentication import CookieJWTAuthentication
 from django.contrib.auth import get_user_model
 
 from .permissions import ACTION_MANAGE_ACCOUNTS, PlatformRolePermission
+from .serializers import AdminAccountSerializer
 from .utils import exchange_google_code, login_response
 
 logger = logging.getLogger(__name__)
@@ -75,14 +76,12 @@ class AdminAccountsView(APIView):
     permission_classes = [PlatformRolePermission]
     required_action = ACTION_MANAGE_ACCOUNTS
 
+    serializer_class = AdminAccountSerializer
+
     async def get(self, request):
         def accounts():
-            return [{
-                "id": user.pk,
-                "name": user.first_name,
-                "email": user.email,
-                "roles": sorted(user.groups.values_list("name", flat=True)),
-                "isActive": user.is_active,
-            } for user in get_user_model().objects.order_by("pk")]
+            users = get_user_model().objects.prefetch_related(
+                "groups").order_by("pk")
+            return AdminAccountSerializer(users, many=True).data
 
         return Response(await sync_to_async(accounts)())
