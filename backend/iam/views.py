@@ -99,7 +99,7 @@ class AdminDeactivateView(APIView):
         actor = request.user
 
         def deactivate():
-            target = get_user_model().objects.get(pk=id)
+            target = get_user_model().objects.get(profile__id=id)
             if target.pk == actor.pk:
                 admins = get_user_model().objects.filter(
                     groups__name=ROLE_ADMIN, is_active=True).distinct().count()
@@ -120,7 +120,7 @@ class AdminDeactivateView(APIView):
         if target is None:
             return Response(
                 {"detail": "last admin cannot deactivate self"}, status=409)
-        return Response({"id": target.pk, "isActive": False})
+        return Response({"id": str(id), "isActive": False})
 
 
 class AdminRolesView(APIView):
@@ -134,7 +134,7 @@ class AdminRolesView(APIView):
 
         def change():
             from django.contrib.auth.models import Group
-            target = get_user_model().objects.get(pk=id)
+            target = get_user_model().objects.get(profile__id=id)
             before = {"roles": sorted(
                 target.groups.values_list("name", flat=True))}
             groups = [Group.objects.get_or_create(name=name)[0]
@@ -149,4 +149,4 @@ class AdminRolesView(APIView):
             target = await sync_to_async(change)()
         except get_user_model().DoesNotExist:
             return Response({"detail": "account not found"}, status=404)
-        return Response({"id": target.pk, "roles": sorted(roles)})
+        return Response({"id": str(id), "roles": sorted(roles)})

@@ -76,3 +76,11 @@ class AdminActionLog(models.Model):
     before = models.JSONField(default=dict)
     after = models.JSONField(default=dict)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class UserProfile(models.Model):
+    """Public UUID for a platform User (US-055)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.OneToOneField(
+        "auth.User", on_delete=models.CASCADE, related_name="profile")

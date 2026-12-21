@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 
 from .exceptions import AccountDeactivated, AccountMergeConflict
-from .models import Identity
+from .models import Identity, UserProfile
 
 logger = logging.getLogger(__name__)
 
@@ -69,5 +69,6 @@ def resolve_identity(provider, provider_user_id, name="", email="", email_verifi
     if email and email_permission_granted and not user.email:
         user.email = email
         user.save(update_fields=["email"])
+    UserProfile.objects.get_or_create(user=user)
     return user
 
