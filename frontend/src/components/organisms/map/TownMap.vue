@@ -143,8 +143,8 @@ const board = usePreviewDescribe({
   outline: none;
 }
 .notice-board {
-  left: 36%;
-  top: 84%;
+  left: 43%;
+  top: 98%;
   width: clamp(84px, 16vw, 140px);
 }
 .place-picture-wrap {
