@@ -16,8 +16,14 @@ env = environ.Env(
     CORS_ALLOW_ORIGIN=(str, "*"),
 )
 DEBUG = env.bool("DJANGO_DEBUG")
-SECRET_KEY = (env.str("DJANGO_SECRET_KEY", default="dev-only-change-me")
-              if DEBUG else env.str("DJANGO_SECRET_KEY"))
+SECRET_KEY = env.str("DJANGO_SECRET_KEY", default="")
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = "dev-only-change-me"
+    else:
+        raise RuntimeError(
+            "DJANGO_SECRET_KEY is required when DEBUG is off"
+        )
 ALLOWED_HOSTS = [host.strip() for host in env.list("DJANGO_ALLOWED_HOSTS")
                  if host.strip()]
 INSTALLED_APPS = [
