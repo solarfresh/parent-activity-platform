@@ -33,12 +33,8 @@ async function onLogout() {
       :user-name="auth.user?.name ?? null"
       @login="onLogin"
       @logout="onLogout"
+      @enter="router.push({ name: 'map' })"
     />
-    <p class="enter">
-      <button type="button" @click="router.push({ name: 'map' })">
-        進入小鎮
-      </button>
-    </p>
   </main>
 </template>
 
