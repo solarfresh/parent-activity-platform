@@ -70,8 +70,9 @@ const emit = defineEmits<{
 .sign:focus-within {
   opacity: 1;
 }
-</style>
+
 
 .hotspot:hover,.hotspot:focus-visible{box-shadow:0 0 0 4px rgba(255,201,138,.9),0 0 28px rgba(255,201,138,.8);outline:none}
 .hotspot:active{box-shadow:0 0 0 6px rgba(255,201,138,1)}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,201,138,0)}50%{box-shadow:0 0 24px rgba(255,201,138,.55)}}
+</style>
