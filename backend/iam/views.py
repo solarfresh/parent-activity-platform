@@ -10,6 +10,9 @@ from .exceptions import (
     AccountDeactivated, AccountMergeConflict, ProviderExchangeError)
 from .services import resolve_identity
 from .authentication import CookieJWTAuthentication
+from django.contrib.auth import get_user_model
+
+from .permissions import ACTION_MANAGE_ACCOUNTS, PlatformRolePermission
 from .utils import exchange_google_code, login_response
 
 logger = logging.getLogger(__name__)
@@ -63,3 +66,23 @@ class LogoutView(APIView):
         response = Response(status=204)
         response.delete_cookie("login")
         return response
+
+
+class AdminAccountsView(APIView):
+    """Account list for admins (US-055 T02)."""
+
+    authentication_classes = [CookieJWTAuthentication]
+    permission_classes = [PlatformRolePermission]
+    required_action = ACTION_MANAGE_ACCOUNTS
+
+    async def get(self, request):
+        def accounts():
+            return [{
+                "id": user.pk,
+                "name": user.first_name,
+                "email": user.email,
+                "roles": sorted(user.groups.values_list("name", flat=True)),
+                "isActive": user.is_active,
+            } for user in get_user_model().objects.order_by("pk")]
+
+        return Response(await sync_to_async(accounts)())

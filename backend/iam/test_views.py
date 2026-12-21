@@ -137,3 +137,36 @@ class GoogleBackendGapTests(TestCase):
     def test_public_api_without_cookie(self):
         self.assertEqual(
             self.client.get("/api/v1/locations").status_code, 200)
+
+
+class AdminAccountsTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.admin_group, _ = Group.objects.get_or_create(name="admin")
+        self.parent_group, _ = Group.objects.get_or_create(name="parent")
+
+    def _login(self, user):
+        from .utils import issue_login_cookie
+        from rest_framework.response import Response
+        response = Response()
+        issue_login_cookie(response, user)
+        self.client.cookies["login"] = response.cookies["login"].value
+
+    def test_admin_lists_accounts(self):
+        admin = User.objects.create(username="admin@example.com", first_name="管理員")
+        admin.groups.add(self.admin_group)
+        self._login(admin)
+        response = self.client.get("/api/v1/admin/accounts")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data[0]["name"], "管理員")
+
+    def test_parent_denied(self):
+        parent = User.objects.create(username="p@example.com")
+        parent.groups.add(self.parent_group)
+        self._login(parent)
+        response = self.client.get("/api/v1/admin/accounts")
+        self.assertEqual(response.status_code, 403)
+
+    def test_anonymous_denied(self):
+        response = self.client.get("/api/v1/admin/accounts")
+        self.assertIn(response.status_code, (401, 403))
