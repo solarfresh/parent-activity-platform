@@ -80,8 +80,8 @@ const emit = defineEmits<{
   transform: perspective(900px) rotateY(14deg);
   transform-origin: left center;
   background: rgba(255, 248, 236, 0.92);
-  border-radius: 1rem;
-  padding: 1rem 1.25rem;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.65rem;
   color: #5b3a22;
 }
 .backboard-left{left:16%;}
