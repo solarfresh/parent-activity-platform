@@ -108,7 +108,7 @@ export function usePreviewDescribe<T extends PreviewDescribable>({
     onClick,
     onPointerDown,
     onPointerUp: clearLongPress,
-    onPointerLeave: clearLongPress,
+    onPointerLeave: () => { clearLongPress(); previewedId.value = null; },
     onPointerCancel: clearLongPress,
     speak,
   };
