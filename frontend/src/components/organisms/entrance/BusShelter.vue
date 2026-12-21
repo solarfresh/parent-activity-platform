@@ -14,6 +14,10 @@ const emit = defineEmits<{
 
 <template>
   <section class="bus-shelter">
+    <svg class="roof-picture" viewBox="0 0 600 70" aria-hidden="true">
+      <polygon points="20,58 300,8 580,58 540,58 300,26 60,58" fill="#8a5a3b" />
+      <rect x="70" y="52" width="460" height="14" rx="7" fill="#a9744f" />
+    </svg>
     <header class="roof">
       巴茲兔 Buzto——陪孩子看一個會跟著選擇走的故事
     </header>
@@ -27,6 +31,15 @@ const emit = defineEmits<{
         <li><strong>下一站，自由選</strong>：回到小鎮地圖，挑個新地方出發！</li>
       </ul>
     </div>
+    <svg class="bench-picture" viewBox="0 0 600 60" aria-hidden="true">
+      <rect x="90" y="18" width="420" height="12" rx="6" fill="#c98f5f" />
+      <rect x="120" y="30" width="14" height="24" fill="#8a5a3b" />
+      <rect x="466" y="30" width="14" height="24" fill="#8a5a3b" />
+    </svg>
+    <svg class="ground-picture" viewBox="0 0 600 50" aria-hidden="true">
+      <rect x="0" y="18" width="600" height="32" fill="#d9c7a7" />
+      <rect x="0" y="34" width="600" height="8" fill="#fff8ec" opacity="0.7" />
+    </svg>
     <BusShelterSign :user-name="userName" @login="emit('login', $event)" @logout="emit('logout')" />
   </section>
 </template>
@@ -34,10 +47,32 @@ const emit = defineEmits<{
 <style scoped>
 .bus-shelter {
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
   max-width: 36rem;
   margin: 0 auto;
   padding: 1.5rem;
+  background: linear-gradient(#bfe3f2, #eaf7e2);
+  border-radius: 1rem;
+}
+.roof-picture,
+.bench-picture {
+  width: 100%;
+  height: auto;
+}
+.bus-shelter {
+  position: relative;
+  border-left: 14px solid #8a5a3b;
+  border-right: 14px solid #8a5a3b;
+}
+.ground-picture {
+  width: 100%;
+  height: auto;
+}
+.backboard {
+  background: #fff8ec;
+  border: 6px solid #a9744f;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
 }
 .roof {
   font-size: 1.25rem;

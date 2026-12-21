@@ -1,4 +1,5 @@
 import { apiClient } from "@/api/client";
+import { CodedError } from "@/api/errors";
 import { endpoints } from "@/api/endpoints";
 
 /** Login state API (US-056 T01): JWT lives in an HttpOnly cookie
@@ -15,8 +16,12 @@ export async function fetchMe(): Promise<AuthUser | null> {
     const response = await apiClient.get(endpoints.authMe);
     return response.data as AuthUser;
   } catch (error) {
-    const message = error instanceof Error ? error.message : "";
-    if (message.includes("401")) return null;
+    if (
+      error instanceof CodedError &&
+      error.detail?.includes("responded 401")
+    ) {
+      return null;
+    }
     throw error;
   }
 }
