@@ -19,15 +19,18 @@ const emit = defineEmits<{
     <header class="roof">
       巴茲兔 Buzto——陪孩子看一個會跟著選擇走的故事
     </header>
-    <div class="backboard"><div class="column">
+    <div class="backboard-left">
       <p class="example">
         「先看一看，再問一問」：小兔子到公園想加入球賽，孩子選先看還是先問，劇情跟著走。
       </p>
+    </div>
+    <div class="backboard-right">
       <ul class="features">
         <li><strong>故事聽孩子的</strong>：每次選擇，都會走出不一樣的劇情。</li>
         <li><strong>停一下，一起想</strong>：留白給爸媽跟孩子，邊看邊聊。</li>
         <li><strong>下一站，自由選</strong>：回到小鎮地圖，挑個新地方出發！</li>
-      </ul></div></div>
+      </ul>
+    </div>
     <div class="sign">
       <BusShelterSign
         :user-name="userName"
@@ -66,11 +69,10 @@ const emit = defineEmits<{
   border-radius: 999px;
   padding: 0.45em 1em;
 }
-.backboard {
+.backboard-left,.backboard-right {
   position: absolute;
-  left: 16%;
   top: 28%;
-  width: 42%;
+  width: 20%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -81,7 +83,8 @@ const emit = defineEmits<{
   padding: 1rem 1.25rem;
   color: #5b3a22;
 }
-.column { min-width: 0; }
+.backboard-left{left:16%;}
+.backboard-right{left:38%;}
 .features {
   display: grid;
   gap: 0.5rem;
