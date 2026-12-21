@@ -25,10 +25,10 @@ const expanded = ref(false);
       </button>
       <div v-if="expanded" class="providers">
         <button type="button" @click="emit('login', 'google')">
-          Google 登入
+          G
         </button>
-        <button type="button" disabled>LINE 登入（即將開放）</button>
-        <button type="button" disabled>Meta 登入（即將開放）</button>
+        <button type="button" disabled>LINE</button>
+        <button type="button" disabled>M</button>
       </div>
     </template>
   </div>
@@ -41,14 +41,14 @@ const expanded = ref(false);
   gap: 0.75rem;
   justify-items: center;
 }
-.providers {
+.providers{grid-template-columns:repeat(3,1fr);
   position: absolute;
   bottom: calc(100% + 0.5rem);
   left: 50%;
   transform: translateX(-50%);
   display: grid;
   gap: 0.5rem;
-  width: min(20rem, 100%);
+  width: 12rem;
 }
 button {
   padding: 0.75rem 1rem;
