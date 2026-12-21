@@ -12,7 +12,7 @@ from .services import resolve_identity
 from .authentication import CookieJWTAuthentication
 from django.contrib.auth import get_user_model
 
-from .models import AdminActionLog
+from .models import AdminActionLog, GroupAction
 from .permissions import (
     ACTION_CHANGE_ROLES, ACTION_MANAGE_ACCOUNTS, ROLE_ADMIN,
     PlatformRolePermission)
@@ -150,3 +150,30 @@ class AdminRolesView(APIView):
         except get_user_model().DoesNotExist:
             return Response({"detail": "account not found"}, status=404)
         return Response({"id": str(id), "roles": sorted(roles)})
+
+
+class AdminGroupsView(APIView):
+    authentication_classes = [CookieJWTAuthentication]
+    permission_classes = [PlatformRolePermission]
+    required_action = ACTION_CHANGE_ROLES
+
+    async def post(self, request):
+        name = (request.data.get("name") or "").strip()
+        actions = request.data.get("actions") or []
+        if not name:
+            return Response({"detail": "name required"}, status=400)
+
+        def create():
+            from django.contrib.auth.models import Group
+            if Group.objects.filter(name=name).exists():
+                return None
+            group = Group.objects.create(name=name)
+            for action in actions:
+                GroupAction.objects.create(group=group, action=action)
+            return group
+
+        group = await sync_to_async(create)()
+        if group is None:
+            return Response({"detail": "group exists"}, status=409)
+        return Response(
+            {"name": group.name, "actions": sorted(actions)}, status=201)

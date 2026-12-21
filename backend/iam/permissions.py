@@ -36,8 +36,10 @@ class PlatformRolePermission(BasePermission):
         user = request.user
         if user is None or not user.is_authenticated or not user.is_active:
             return False
-        roles = set(await sync_to_async(
-            lambda: list(user.groups.values_list("name", flat=True)))())
-        if action in _ADMIN_ACTIONS:
-            return ROLE_ADMIN in roles
-        return bool(roles & {ROLE_ADMIN, ROLE_PARENT})
+        from .models import GroupAction
+
+        def allowed():
+            return GroupAction.objects.filter(
+                group__in=user.groups.all(), action=action).exists()
+
+        return await sync_to_async(allowed)()
