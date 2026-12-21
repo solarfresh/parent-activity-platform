@@ -40,9 +40,11 @@ async function onLogout() {
 
 <style scoped>
 .landing {
+  width: 100vw;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: 1rem;
   background: #fdf6e9;
   padding: 0;
