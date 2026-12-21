@@ -74,7 +74,8 @@ const emit = defineEmits<{
   top: 28%;
   width: 20%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  font-size: clamp(0.75rem,1.4vw,1rem);
+  line-height: 1.5;
   gap: 1rem;
   transform: perspective(900px) rotateY(14deg);
   transform-origin: left center;
