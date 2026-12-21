@@ -62,3 +62,17 @@ class Identity(models.Model):
         self.email = self.email.strip().lower()
         self.phone = self.phone.strip()
         super().save(*args, **kwargs)
+
+
+class AdminActionLog(models.Model):
+    """Read-only operation record for admin actions (US-055 D04)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    actor = models.ForeignKey(
+        "auth.User", on_delete=models.PROTECT, related_name="admin_actions")
+    target = models.ForeignKey(
+        "auth.User", on_delete=models.PROTECT, related_name="admin_action_targets")
+    action = models.CharField(max_length=32)
+    before = models.JSONField(default=dict)
+    after = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)

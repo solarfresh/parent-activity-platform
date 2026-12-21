@@ -4,7 +4,9 @@ from django.urls import path
 
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-from iam.views import AdminAccountsView, GoogleLoginView, LogoutView, MeView
+from iam.views import (
+    AdminAccountsView, AdminDeactivateView, AdminRolesView,
+    GoogleLoginView, LogoutView, MeView)
 from materials import views
 
 
@@ -32,6 +34,9 @@ urlpatterns = [
     path("api/v1/auth/me", MeView.as_view()),
     path("api/v1/auth/logout", LogoutView.as_view()),
     path("api/v1/admin/accounts", AdminAccountsView.as_view()),
+    path("api/v1/admin/accounts/<int:id>/deactivate",
+         AdminDeactivateView.as_view()),
+    path("api/v1/admin/accounts/<int:id>/roles", AdminRolesView.as_view()),
     path("api/v1/stages", views.StageListView.as_view()),
     path("api/v1/stages/<uuid:id>", views.StageDetailView.as_view()),
     path("api/v1/activities", views.ActivityListView.as_view()),

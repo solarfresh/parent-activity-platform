@@ -22,6 +22,8 @@ class SchemaTests(SimpleTestCase):
             "/api/v1/auth/me",
             "/api/v1/auth/logout",
             "/api/v1/admin/accounts",
+            "/api/v1/admin/accounts/{id}/deactivate",
+            "/api/v1/admin/accounts/{id}/roles",
             "/api/v1/stages",
             "/api/v1/stages/{id}",
             "/api/v1/activities",

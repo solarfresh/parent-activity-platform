@@ -12,7 +12,10 @@ from .services import resolve_identity
 from .authentication import CookieJWTAuthentication
 from django.contrib.auth import get_user_model
 
-from .permissions import ACTION_MANAGE_ACCOUNTS, PlatformRolePermission
+from .models import AdminActionLog
+from .permissions import (
+    ACTION_CHANGE_ROLES, ACTION_MANAGE_ACCOUNTS, ROLE_ADMIN,
+    PlatformRolePermission)
 from .serializers import AdminAccountSerializer
 from .utils import exchange_google_code, login_response
 
@@ -85,3 +88,65 @@ class AdminAccountsView(APIView):
             return AdminAccountSerializer(users, many=True).data
 
         return Response(await sync_to_async(accounts)())
+
+
+class AdminDeactivateView(APIView):
+    authentication_classes = [CookieJWTAuthentication]
+    permission_classes = [PlatformRolePermission]
+    required_action = ACTION_MANAGE_ACCOUNTS
+
+    async def post(self, request, id):
+        actor = request.user
+
+        def deactivate():
+            target = get_user_model().objects.get(pk=id)
+            if target.pk == actor.pk:
+                admins = get_user_model().objects.filter(
+                    groups__name=ROLE_ADMIN, is_active=True).distinct().count()
+                if admins <= 1:
+                    return None
+            before = {"isActive": target.is_active}
+            target.is_active = False
+            target.save(update_fields=["is_active"])
+            AdminActionLog.objects.create(
+                actor=actor, target=target, action="deactivate",
+                before=before, after={"isActive": False})
+            return target
+
+        try:
+            target = await sync_to_async(deactivate)()
+        except get_user_model().DoesNotExist:
+            return Response({"detail": "account not found"}, status=404)
+        if target is None:
+            return Response(
+                {"detail": "last admin cannot deactivate self"}, status=409)
+        return Response({"id": target.pk, "isActive": False})
+
+
+class AdminRolesView(APIView):
+    authentication_classes = [CookieJWTAuthentication]
+    permission_classes = [PlatformRolePermission]
+    required_action = ACTION_CHANGE_ROLES
+
+    async def post(self, request, id):
+        actor = request.user
+        roles = request.data.get("roles") or []
+
+        def change():
+            from django.contrib.auth.models import Group
+            target = get_user_model().objects.get(pk=id)
+            before = {"roles": sorted(
+                target.groups.values_list("name", flat=True))}
+            groups = [Group.objects.get_or_create(name=name)[0]
+                      for name in roles]
+            target.groups.set(groups)
+            AdminActionLog.objects.create(
+                actor=actor, target=target, action="change_roles",
+                before=before, after={"roles": sorted(roles)})
+            return target
+
+        try:
+            target = await sync_to_async(change)()
+        except get_user_model().DoesNotExist:
+            return Response({"detail": "account not found"}, status=404)
+        return Response({"id": target.pk, "roles": sorted(roles)})
