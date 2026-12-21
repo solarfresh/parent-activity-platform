@@ -3,7 +3,7 @@ import { computed, ref, toRef } from "vue";
 import { useRouter } from "vue-router";
 
 import { useSituationScriptQuery } from "@/api/queries";
-import InteractiveCartoon from "@/pages/InteractiveCartoon.vue";
+import InteractiveCartoon from "@/components/pages/InteractiveCartoon.vue";
 
 // Player route (D10): loads the situation's script into the
 // player; playback stops at the ending and the parent goes back
