@@ -36,6 +36,10 @@ const emit = defineEmits<{
       <rect x="120" y="30" width="14" height="24" fill="#8a5a3b" />
       <rect x="466" y="30" width="14" height="24" fill="#8a5a3b" />
     </svg>
+    <svg class="ground-picture" viewBox="0 0 600 50" aria-hidden="true">
+      <rect x="0" y="18" width="600" height="32" fill="#d9c7a7" />
+      <rect x="0" y="34" width="600" height="8" fill="#fff8ec" opacity="0.7" />
+    </svg>
     <BusShelterSign :user-name="userName" @login="emit('login', $event)" @logout="emit('logout')" />
   </section>
 </template>
@@ -52,6 +56,15 @@ const emit = defineEmits<{
 }
 .roof-picture,
 .bench-picture {
+  width: 100%;
+  height: auto;
+}
+.bus-shelter {
+  position: relative;
+  border-left: 14px solid #8a5a3b;
+  border-right: 14px solid #8a5a3b;
+}
+.ground-picture {
   width: 100%;
   height: auto;
 }

@@ -28,7 +28,7 @@ async function onLogout() {
 </script>
 
 <template>
-  <main>
+  <main class="landing">
     <BusShelter
       :user-name="auth.user?.name ?? null"
       @login="onLogin"
@@ -43,10 +43,27 @@ async function onLogout() {
 </template>
 
 <style scoped>
+.landing {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  background: linear-gradient(#cfeaf7, #e8f6dc);
+  padding: 1rem;
+  box-sizing: border-box;
+}
 .enter {
   text-align: center;
+  margin: 0;
 }
-button {
-  padding: 0.75rem 1.5rem;
+.enter button {
+  padding: 0.9rem 2.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #5b3a22;
+  background: linear-gradient(#ffe3b3, #ffc98a);
+  border: 3px solid #a9744f;
+  border-radius: 999px;
+  cursor: pointer;
 }
 </style>
