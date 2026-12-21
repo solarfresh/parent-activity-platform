@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import BusShelterSign from "@/components/organisms/entrance/BusShelterSign.vue";
+import BusShelterSign from "@/components/molecules/entrance/BusShelterSign.vue";
 import type { LoginProvider } from "@/services/login";
 
 // Waiting shelter (US-061 D07-D09): roof theme, backboard
