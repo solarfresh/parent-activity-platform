@@ -1,5 +1,6 @@
 # Application specific
 docker-compose.override.yml
+docker-vars.env
 docker-vars.override.env
 pytest.ini
 
