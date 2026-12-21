@@ -24,3 +24,14 @@ export async function fetchMe(): Promise<AuthUser | null> {
 export async function logout(): Promise<void> {
   await apiClient.post(endpoints.authLogout);
 }
+
+export async function googleLogin(
+  code: string,
+  redirectUri: string,
+): Promise<AuthUser> {
+  const response = await apiClient.post(endpoints.authGoogle, {
+    code,
+    redirectUri,
+  });
+  return response.data as AuthUser;
+}

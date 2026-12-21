@@ -1,10 +1,41 @@
 <script setup lang="ts">
-import { useRouter } from "vue-router";
+import { onMounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
-// Login page skeleton (US-056 T02): provider buttons are wired
-// by US-052 T06 / US-053 / US-059; not logged in is not forced
-// here while materials are public reading.
+import { finishLogin, startLogin } from "@/services/login";
+import { useAuthStore } from "@/stores/auth";
+import { useToastStore } from "@/stores/toast";
+
 const router = useRouter();
+const route = useRoute();
+const auth = useAuthStore();
+const toast = useToastStore();
+
+function onGoogleLogin() {
+  if (!startLogin("google")) {
+    toast.push({
+      message: "Google 登入尚未設定，請聯絡平台維護者。",
+      severity: "error",
+      code: "auth.google-not-configured",
+    });
+  }
+}
+
+onMounted(async () => {
+  const code = route.query.code;
+  if (typeof code !== "string") return;
+  try {
+    auth.user = await finishLogin("google", code, route.query.state);
+    auth.loaded = true;
+    await router.push({ name: "map" });
+  } catch {
+    toast.push({
+      message: "登入失敗，請再試一次。",
+      severity: "error",
+      code: "auth.login-failed",
+    });
+  }
+});
 </script>
 
 <template>
@@ -12,7 +43,7 @@ const router = useRouter();
     <h1>家長登入</h1>
     <p>用第三方帳號登入，不用另外記密碼。</p>
     <div class="login-providers">
-      <button type="button" disabled>Google 登入（即將開放）</button>
+      <button type="button" @click="onGoogleLogin">Google 登入</button>
       <button type="button" disabled>LINE 登入（即將開放）</button>
       <button type="button" disabled>Meta 登入（即將開放）</button>
     </div>

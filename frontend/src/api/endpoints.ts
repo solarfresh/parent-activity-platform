@@ -7,6 +7,7 @@ export const endpoints = {
     `/api/v1/locations/${encodeURIComponent(locationId)}/situations`,
   situation: (id: string) =>
     `/api/v1/situations/${encodeURIComponent(id)}`,
+  authGoogle: "/api/v1/auth/google",
   authMe: "/api/v1/auth/me",
   authLogout: "/api/v1/auth/logout",
 };
