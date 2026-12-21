@@ -10,6 +10,10 @@ from .exceptions import (
     AccountDeactivated, AccountMergeConflict, ProviderExchangeError)
 from .services import resolve_identity
 from .authentication import CookieJWTAuthentication
+from django.contrib.auth import get_user_model
+
+from .permissions import ACTION_MANAGE_ACCOUNTS, PlatformRolePermission
+from .serializers import AdminAccountSerializer
 from .utils import exchange_google_code, login_response
 
 logger = logging.getLogger(__name__)
@@ -63,3 +67,21 @@ class LogoutView(APIView):
         response = Response(status=204)
         response.delete_cookie("login")
         return response
+
+
+class AdminAccountsView(APIView):
+    """Account list for admins (US-055 T02)."""
+
+    authentication_classes = [CookieJWTAuthentication]
+    permission_classes = [PlatformRolePermission]
+    required_action = ACTION_MANAGE_ACCOUNTS
+
+    serializer_class = AdminAccountSerializer
+
+    async def get(self, request):
+        def accounts():
+            users = get_user_model().objects.prefetch_related(
+                "groups").order_by("pk")
+            return AdminAccountSerializer(users, many=True).data
+
+        return Response(await sync_to_async(accounts)())
