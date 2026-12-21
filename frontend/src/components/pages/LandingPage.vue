@@ -42,9 +42,9 @@ async function onLogout() {
 .landing {
   min-height: 100dvh;
   display: grid;
-  place-content: center;
+  place-items: center;
   gap: 1rem;
-  background: linear-gradient(#cfeaf7, #e8f6dc);
+  background: #fdf6e9;
   padding: 0;
   box-sizing: border-box;
 }
