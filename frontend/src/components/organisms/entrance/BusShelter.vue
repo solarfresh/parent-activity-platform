@@ -3,8 +3,8 @@ import shelterArt from "@/assets/entrance/bus-shelter.webp";
 import BusShelterSign from "@/components/molecules/entrance/BusShelterSign.vue";
 import type { LoginProvider } from "@/services/login";
 
-// Waiting shelter (US-061 T04): illustration carries text;
-// transparent buttons overlay door/sign for interaction.
+// Landing shelter: soft illustration, HTML text and clear
+// high-contrast buttons. Shelter stays main visual.
 defineProps<{ userName: string | null }>();
 const emit = defineEmits<{
   login: [provider: LoginProvider];
@@ -15,14 +15,22 @@ const emit = defineEmits<{
 
 <template>
   <section class="bus-shelter">
-    <img class="art" :src="shelterArt" alt="巴茲兔 Buzto 候車亭" />
-    <button
-      class="hotspot enter-hotspot"
-      type="button"
-      aria-label="進入小鎮"
-      @click="emit('enter')"
-    />
-    <div class="sign">
+    <img class="art" :src="shelterArt" alt="巴茲兔候車亭" />
+    <header class="theme">
+      巴茲兔 Buzto——陪孩子看一個會跟著選擇走的故事
+    </header>
+    <div class="copy">
+      <p>「先看一看，再問一問」：孩子選先看還是先問，劇情跟著走。</p>
+      <ul>
+        <li>故事聽孩子的</li>
+        <li>停一下，一起想</li>
+        <li>下一站，自由選</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <button class="enter" type="button" @click="emit('enter')">
+        進入小鎮
+      </button>
       <BusShelterSign
         :user-name="userName"
         @login="emit('login', $event)"
@@ -33,46 +41,10 @@ const emit = defineEmits<{
 </template>
 
 <style scoped>
-.bus-shelter {
-  position: relative;
-  width: min(100vw, calc(100dvh * 16 / 9));
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-.art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.hotspot {
-  border-radius: 1rem;
-  animation: breathe 2.4s ease-in-out infinite;
-  position: absolute;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-.enter-hotspot {
-  left: 50%;
-  top: 62%;
-  width: 20%;
-  height: 28%;
-}
-.sign {
-  position: absolute;
-  right: 6%;
-  top: 30%;
-  width: 24%;
-  opacity: 0;
-}
-.sign:focus-within {
-  opacity: 1;
-}
-
-
-.hotspot:hover,.hotspot:focus-visible{box-shadow:0 0 0 4px rgba(255,201,138,.9),0 0 28px rgba(255,201,138,.8);outline:none}
-.hotspot:active{box-shadow:0 0 0 6px rgba(255,201,138,1)}
-@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(255,201,138,0)}50%{box-shadow:0 0 0 5px rgba(255,170,60,.9),0 0 36px rgba(255,170,60,.95)}}
+.bus-shelter{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;overflow:hidden}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.theme{position:absolute;top:5%;left:50%;transform:translateX(-50%);background:rgba(255,248,236,.94);color:#5b3a22;font-weight:700;padding:.6em 1.2em;border-radius:999px}
+.copy{position:absolute;left:5%;bottom:18%;width:32%;background:rgba(255,248,236,.94);color:#5b3a22;border-radius:1rem;padding:1rem}
+.actions{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:flex;gap:1rem;align-items:center}
+.enter{background:#c65d3a;color:#fff;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.1rem;font-weight:700;cursor:pointer}
 </style>
