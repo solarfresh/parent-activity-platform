@@ -75,6 +75,8 @@ const emit = defineEmits<{
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  transform: perspective(900px) rotateY(14deg);
+  transform-origin: left center;
   background: rgba(255, 248, 236, 0.92);
   border-radius: 1rem;
   padding: 1rem 1.25rem;
