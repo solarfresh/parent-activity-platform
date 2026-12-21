@@ -36,11 +36,16 @@ const expanded = ref(false);
 
 <style scoped>
 .sign {
+  position: relative;
   display: grid;
   gap: 0.75rem;
   justify-items: center;
 }
 .providers {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
   display: grid;
   gap: 0.5rem;
   width: min(20rem, 100%);
