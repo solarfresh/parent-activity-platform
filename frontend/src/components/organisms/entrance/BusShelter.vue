@@ -41,9 +41,10 @@ const emit = defineEmits<{
 </template>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap');
 .bus-shelter{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;overflow:hidden}
 .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.theme{position:absolute;top:6%;left:5%;width:32%;color:#5b3a22;font-weight:800;font-size:1.6rem;background:transparent}
+.theme{position:absolute;top:14%;left:5%;width:32%;color:#5b3a22;font-weight:800;font-size:1.6rem;font-family:'Noto Serif TC',serif;background:transparent}
 .copy{position:absolute;left:5%;bottom:24%;width:32%;background:rgba(255,248,236,.94);color:#5b3a22;border-radius:1rem;padding:1rem}
 .actions{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);display:flex;gap:1rem;align-items:center}
 .enter{background:#c65d3a;color:#fff;border:0;border-radius:999px;padding:.9rem 2.2rem;font-size:1.1rem;font-weight:700;cursor:pointer}
