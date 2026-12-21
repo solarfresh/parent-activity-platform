@@ -1,4 +1,7 @@
-from django.contrib.auth.models import Group, User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
+
+User = get_user_model()
 from asgiref.sync import async_to_sync
 from django.test import TestCase
 

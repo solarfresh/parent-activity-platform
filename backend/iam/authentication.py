@@ -5,7 +5,9 @@ import logging
 import jwt
 from asgiref.sync import sync_to_async
 from django.conf import settings
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 from rest_framework.authentication import BaseAuthentication
 
 logger = logging.getLogger(__name__)

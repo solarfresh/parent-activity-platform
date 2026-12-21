@@ -1,5 +1,7 @@
 from asgiref.sync import async_to_sync
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
 from django.test import RequestFactory, TestCase
 from rest_framework.response import Response
 

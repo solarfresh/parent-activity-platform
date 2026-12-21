@@ -26,6 +26,8 @@ if not SECRET_KEY:
         )
 ALLOWED_HOSTS = [host.strip() for host in env.list("DJANGO_ALLOWED_HOSTS")
                  if host.strip()]
+AUTH_USER_MODEL = "iam.User"
+
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",

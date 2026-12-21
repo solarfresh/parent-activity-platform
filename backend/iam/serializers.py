@@ -4,7 +4,7 @@ from rest_framework import serializers
 
 
 class AdminAccountSerializer(serializers.Serializer):
-    id = serializers.IntegerField(source="pk")
+    id = serializers.UUIDField(source="pk")
     name = serializers.CharField(source="first_name")
     email = serializers.EmailField()
     roles = serializers.SerializerMethodField()

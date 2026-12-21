@@ -1,6 +1,9 @@
 from unittest.mock import patch
 
-from django.contrib.auth.models import Group, User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
+
+User = get_user_model()
 from django.test import TestCase
 from rest_framework.test import APIClient
 
@@ -170,3 +173,40 @@ class AdminAccountsTests(TestCase):
     def test_anonymous_denied(self):
         response = self.client.get("/api/v1/admin/accounts")
         self.assertIn(response.status_code, (401, 403))
+
+
+class AdminActionTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.admin_group, _ = Group.objects.get_or_create(name="admin")
+        self.admin = User.objects.create(username="a@example.com")
+        self.admin.groups.add(self.admin_group)
+        from .utils import issue_login_cookie
+        from rest_framework.response import Response
+        response = Response()
+        issue_login_cookie(response, self.admin)
+        self.client.cookies["login"] = response.cookies["login"].value
+
+    def test_deactivate_and_log(self):
+        target = User.objects.create(username="t@example.com")
+        response = self.client.post(
+            f"/api/v1/admin/accounts/{target.pk}/deactivate")
+        self.assertEqual(response.status_code, 200)
+        target.refresh_from_db()
+        self.assertFalse(target.is_active)
+        from .models import AdminActionLog
+        self.assertEqual(AdminActionLog.objects.count(), 1)
+
+    def test_last_admin_cannot_deactivate_self(self):
+        response = self.client.post(
+            f"/api/v1/admin/accounts/{self.admin.pk}/deactivate")
+        self.assertEqual(response.status_code, 409)
+
+    def test_change_roles(self):
+        target = User.objects.create(username="t2@example.com")
+        response = self.client.post(
+            f"/api/v1/admin/accounts/{target.pk}/roles",
+            {"roles": ["parent"]}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            list(target.groups.values_list("name", flat=True)), ["parent"])
