@@ -2,7 +2,6 @@
 import { onMounted } from "vue";
 import { RouterView } from "vue-router";
 
-import AuthStatus from "@/components/organisms/AuthStatus.vue";
 import ToastContainer from "@/components/organisms/controls/ToastContainer.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useToastStore } from "@/stores/toast";
@@ -20,7 +19,6 @@ onMounted(() => {
 </script>
 
 <template>
-  <AuthStatus />
   <RouterView />
   <ToastContainer />
 </template>
