@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
-
+import BusShelterSign from "@/components/organisms/BusShelterSign.vue";
 import type { LoginProvider } from "@/services/login";
 
 // Waiting shelter (US-061 D07-D09): roof theme, backboard
@@ -11,7 +10,6 @@ const emit = defineEmits<{
   login: [provider: LoginProvider];
   logout: [];
 }>();
-const expanded = ref(false);
 </script>
 
 <template>
@@ -29,24 +27,7 @@ const expanded = ref(false);
         <li><strong>下一站，自由選</strong>：回到小鎮地圖，挑個新地方出發！</li>
       </ul>
     </div>
-    <div class="sign">
-      <template v-if="userName">
-        <span>{{ userName }}</span>
-        <button type="button" @click="emit('logout')">離開</button>
-      </template>
-      <template v-else>
-        <button type="button" @click="expanded = !expanded">
-          家長登入
-        </button>
-        <div v-if="expanded" class="providers">
-          <button type="button" @click="emit('login', 'google')">
-            Google 登入
-          </button>
-          <button type="button" disabled>LINE 登入（即將開放）</button>
-          <button type="button" disabled>Meta 登入（即將開放）</button>
-        </div>
-      </template>
-    </div>
+    <BusShelterSign :user-name="userName" @login="emit('login', $event)" @logout="emit('logout')" />
   </section>
 </template>
 
@@ -67,18 +48,5 @@ const expanded = ref(false);
   display: grid;
   gap: 0.5rem;
   padding-left: 1.25rem;
-}
-.sign {
-  display: grid;
-  gap: 0.75rem;
-  justify-items: center;
-}
-.providers {
-  display: grid;
-  gap: 0.5rem;
-  width: min(20rem, 100%);
-}
-button {
-  padding: 0.75rem 1rem;
 }
 </style>
