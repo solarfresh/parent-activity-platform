@@ -18,7 +18,7 @@ export async function fetchMe(): Promise<AuthUser | null> {
   } catch (error) {
     if (
       error instanceof CodedError &&
-      error.detail.includes("responded 401")
+      error.detail?.includes("responded 401")
     ) {
       return null;
     }
