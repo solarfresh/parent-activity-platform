@@ -5,10 +5,10 @@ import {
   type RouterHistory,
 } from "vue-router";
 
-import LoginPage from "@/pages/LoginPage.vue";
-import SituationPickerPage from "@/pages/SituationPickerPage.vue";
-import SituationPlayerPage from "@/pages/SituationPlayerPage.vue";
-import TownMapPage from "@/pages/TownMapPage.vue";
+import LoginPage from "@/components/pages/LoginPage.vue";
+import SituationPickerPage from "@/components/pages/SituationPickerPage.vue";
+import SituationPlayerPage from "@/components/pages/SituationPlayerPage.vue";
+import TownMapPage from "@/components/pages/TownMapPage.vue";
 
 /**
  * App routes (T07, approach A): the router owns which screen is
