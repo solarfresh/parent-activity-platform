@@ -10,6 +10,9 @@ services:
   backend:
     environment:
       DJANGO_DEBUG: "1"
+      # Override the production requirement in docker-compose.yml;
+      # development uses the dev secret.
+      DJANGO_SECRET_KEY: dev-only-change-me
     volumes:
       - ./backend:/app
     command: >
