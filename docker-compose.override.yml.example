@@ -1,0 +1,42 @@
+# Development override example: hot reload instead of rebuilding images.
+# Copy once to docker-compose.override.yml (gitignored, local only);
+# compose then loads it automatically with plain `docker compose up`.
+#   cp docker-compose.override.yml.example docker-compose.override.yml
+# Frontend: http://localhost:5555 (Vite dev server, HMR)
+# Backend:  http://localhost:8000 (uvicorn ASGI, auto-reload)
+# After `git pull`, code changes apply via HMR/auto-reload; only
+# dependency changes (package.json / requirements.txt) need a rebuild:
+#   docker compose up --build
+# Production shape explicitly excludes this override:
+#   docker compose -f docker-compose.yml up
+services:
+  backend:
+    environment:
+      # DEBUG on for development. No dev secret override: the secret
+      # key is only enforced by settings when DEBUG is off, and
+      # docker-vars.env supplies the real one when present.
+      DJANGO_DEBUG: "1"
+    volumes:
+      - ./backend:/app
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+      python manage.py import_slice &&
+      python manage.py import_locations &&
+      python manage.py import_events &&
+      python manage.py import_situations &&
+      uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload"
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      # Vite proxy target inside the compose network (see vite.config.ts).
+      API_PROXY_TARGET: http://backend:8000
+      # Poll for file changes so HMR also works when the repo lives on a
+      # filesystem that does not deliver inotify events into the container.
+      VITE_USE_POLLING: "1"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports: !override
+      - "5555:5555"

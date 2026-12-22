@@ -54,24 +54,33 @@ Revoke with `docker compose exec backend python manage.py revoke_api_key my-fami
 
 ### Docker Compose with hot reload
 
+Copy the override example once; compose loads
+`docker-compose.override.yml` (gitignored, local only) automatically,
+so development is plain `docker compose up`:
+
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+cp docker-compose.override.yml.example docker-compose.override.yml
+docker compose up
 # frontend: http://localhost:5555   backend: http://localhost:8000
 ```
+
+The production shape explicitly excludes the override:
+`docker compose -f docker-compose.yml up`.
 
 As in production, the backend container runs `migrate`, `import_slice`,
 `import_locations`, `import_events`, then `import_situations` on startup, so the situation
 scripts are in the database for
 the player to load without a manual import step.
 
-The dev override mounts the source trees into the containers and runs the
-Vite dev server (HMR) plus uvicorn (ASGI, `--reload`) with
-`DJANGO_DEBUG=1`, so code changes — including after `git pull` — apply without rebuilding images.
-Rebuild only when dependencies change (`frontend/package.json` or
+The override mounts the source trees into the containers and runs the
+Vite dev server (HMR) plus uvicorn (ASGI, `--reload`, file watching via
+watchfiles) with `DJANGO_DEBUG=1`, so code changes — including after
+`git pull` — apply without rebuilding images. Rebuild only when
+dependencies change (`frontend/package.json` or
 `backend/requirements.txt`):
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+docker compose up --build
 ```
 
 ### Run locally without Docker
