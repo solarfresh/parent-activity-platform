@@ -97,3 +97,37 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
+
+# Logging always goes to the console (the process stderr, collected by
+# Docker), regardless of DEBUG. Django's default config only sends
+# request errors to the console in debug mode and to mail_admins
+# otherwise, which hid the cause of a production-shaped 500 behind a
+# bare access-log line (issue #189). The root logger is included so
+# application loggers (for example iam.utils) share the same outlet
+# and format; WARNING keeps third-party noise down.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "console": {
+            "format": "%(asctime)s %(levelname)s %(name)s %(message)s",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "console",
+        },
+    },
+    "loggers": {
+        "django": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": "WARNING",
+    },
+}
