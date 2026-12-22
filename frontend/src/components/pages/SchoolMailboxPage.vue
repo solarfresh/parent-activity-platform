@@ -118,12 +118,12 @@ function backToMap() {
   width: 52%;
   height: 31%;
   pointer-events: none;
-  transform-origin: 50% 100%;
+  transform-origin: 0% 50%;
   transition: transform 0.6s ease;
 }
 
 .mailbox.open .mailbox-lid {
-  transform: perspective(400px) rotateX(72deg);
+  transform: perspective(400px) rotateY(-72deg);
 }
 
 .mailbox img {
