@@ -63,7 +63,7 @@ function backToMap() {
   /* Anchor: bottom-center at 82% / 87.5% of the canvas (anchors.ts). */
   left: 82%;
   bottom: 12.5%;
-  height: 48%;
+  width: 15%;
   transform: translateX(-50%);
   display: grid;
   justify-items: center;
@@ -76,7 +76,7 @@ function backToMap() {
 }
 
 .mailbox img {
-  height: calc(100% - 2.5rem);
+  width: 100%;
   display: block;
 }
 
