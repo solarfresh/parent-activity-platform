@@ -3,6 +3,7 @@ import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
 import mailboxBody from "@/assets/school/mailbox-body.webp";
+import mailboxFlag from "@/assets/school/mailbox-flag.webp";
 import { useSpeech } from "@/composables/useSpeech";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 
@@ -33,6 +34,7 @@ function backToMap() {
     />
     <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
     <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
+      <img class="mailbox-flag" :src="mailboxFlag" alt="" />
       <img :src="mailboxBody" alt="" />
       <span class="place-label">信箱</span>
     </button>
