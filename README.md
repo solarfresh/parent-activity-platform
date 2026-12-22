@@ -17,27 +17,36 @@ Material content is in Traditional Chinese (zh-TW) and de-privatized.
 Run with Docker Compose. The frontend image is built and served by nginx;
 code changes require rebuilding the images (`--build`).
 
-Production requires a secret key: settings fail at startup when
-`DJANGO_DEBUG` is off and `DJANGO_SECRET_KEY` is unset (there is no
-development-secret fallback in production). Set it in the shell or a
-local `docker-vars.env` file (see `docker-vars.env.example`);
-the other backend variables
-(`DJANGO_ALLOWED_HOSTS`, `SQLITE_PATH`, `CORS_ALLOW_ORIGIN`) keep
-their defaults unless overridden.
+Backend settings come from one local file: copy
+`docker-vars.env.example` to `docker-vars.env` (gitignored) and fill
+in real values. Production requires a secret key: settings fail at
+startup when `DJANGO_DEBUG` is off and `DJANGO_SECRET_KEY` is unset
+(there is no development-secret fallback in production). The other
+backend variables (`DJANGO_ALLOWED_HOSTS`, `SQLITE_PATH`,
+`CORS_ALLOW_ORIGIN`) keep their defaults unless overridden.
 
 Google login additionally requires `GOOGLE_CLIENT_ID` and
 `GOOGLE_CLIENT_SECRET` from the platform maintainer's Google Cloud
-project (parents never set these up); the secret stays in the
-backend environment, never in the repo. Register each deployment's
-redirect URI (localhost for development, the production domain
-later) in that project. Without these variables the Google login
-endpoint fails loudly; the rest of the platform still runs.
+project (parents never set these up), filled in the same
+`docker-vars.env`; the secret stays in the backend environment,
+never in the repo, and the frontend reads the public client id
+from the backend runtime config (`GET /api/v1/config`), so it is
+filled in exactly once. Register each deployment's redirect URI in
+that project (`http://localhost:5555/login` for development, the
+production domain's `/login` later). Without these variables the
+login button reports that login is not configured; the rest of the
+platform still runs.
 
 ```bash
-DJANGO_SECRET_KEY=<long-random-value> docker compose up --build
+cp docker-vars.env.example docker-vars.env   # then fill in real values
+docker compose -f docker-compose.yml up --build
 # frontend: http://localhost:5173   backend: http://localhost:8000
-docker compose exec backend python manage.py create_api_key my-family
+docker compose -f docker-compose.yml exec backend python manage.py create_api_key my-family
 ```
+
+The explicit `-f docker-compose.yml` keeps the production shape
+even on a machine that has a local `docker-compose.override.yml`
+for development (see Development below).
 
 On startup the backend container runs `migrate`, `import_slice`,
 `import_locations` (town-map locations), `import_events`
@@ -46,9 +55,27 @@ vocabulary) automatically, so the seed data is current after
 every start. All imports are idempotent, so
 re-running them after an update is safe.
 
-Paste the printed key into the frontend "家庭 API key" field and load materials.
-The raw key is printed once; only its SHA-256 hash is stored.
-Revoke with `docker compose exec backend python manage.py revoke_api_key my-family`.
+The printed key is for the family's own AI assistant / API access;
+it never goes into the browser, and the frontend needs no key to
+load published materials. The raw key is printed once; only its
+SHA-256 hash is stored. Revoke with
+`docker compose -f docker-compose.yml exec backend python manage.py revoke_api_key my-family`.
+
+### Rebuilding a stale database volume
+
+If the backend fails with `no such table: ...` after pulling, the
+local database volume predates a migration squash: the recorded
+migration names match, but the tables were never created. There is
+no startup auto-detection for this; rebuild the volume instead.
+This deletes everything in the database (accounts and API keys
+included), so only do it when nothing in there needs keeping:
+
+```bash
+docker compose down
+docker volume ls --filter name=backend-data
+docker volume rm <the backend-data volume name listed above>
+docker compose up   # migrate and the seed imports recreate everything
+```
 
 ## Development
 
@@ -152,8 +179,11 @@ cd frontend && npm run build     # typecheck + bundle
 
 ## Scope
 
-Prototype only: no co-editing proposals/review, no accounts UI, no payments,
-no ranking, no fixed timetable, no private records. Seed materials live in
+Development version, not yet open to parents. Interactive-cartoon
+materials in the strawberry town map, Google login, and an admin
+group-management page exist; no co-editing editor or
+proposals/review yet, no payments, no ranking, no fixed timetable,
+no private records. Seed materials live in
 `backend/materials/data/slice.json`; re-import with `python manage.py import_slice`.
 Seed situation scripts and their vocabulary live in
 `backend/materials/data/situations.json`; re-import with
