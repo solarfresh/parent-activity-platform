@@ -26,7 +26,7 @@ import type { LearningSituationSummary, LocationSummary } from "@/interfaces/map
  * backend can add fields without breaking older frontends.
  */
 
-type FieldKind = "string" | "number";
+type FieldKind = "string" | "number" | "string|null";
 
 function checkSummary(
   value: unknown,
@@ -41,7 +41,12 @@ function checkSummary(
   }
   const record = value as Record<string, unknown>;
   for (const [field, kind] of Object.entries(fields)) {
-    if (typeof record[field] !== kind) {
+    const value = record[field];
+    const matches =
+      kind === "string|null"
+        ? value === null || typeof value === "string"
+        : typeof value === kind;
+    if (!matches) {
       throw new CodedError(
         "api.invalid-shape",
         `${serviceName} summary missing required field ${field}`,
@@ -67,6 +72,9 @@ const SITUATION_FIELDS: Record<keyof LearningSituationSummary, FieldKind> = {
   locationId: "string",
   revision: "number",
   formatVersion: "string",
+  senderId: "string|null",
+  representativePropId: "string|null",
+  invitationText: "string",
 };
 
 async function getList<T>(

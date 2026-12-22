@@ -131,6 +131,13 @@ class LearningSituationSummarySerializer(serializers.Serializer):
     locationId = serializers.UUIDField(source="location_id")
     revision = serializers.IntegerField()
     formatVersion = serializers.CharField(source="format_version")
+    # Invitation-card fields (US-068): ids only, explicit null when
+    # the situation has no card yet, so "no sender" cannot be
+    # mistaken for a valid id.
+    senderId = serializers.UUIDField(source="sender_id", allow_null=True)
+    representativePropId = serializers.UUIDField(
+        source="representative_prop_id", allow_null=True)
+    invitationText = serializers.CharField(source="invitation_text")
 
 
 class LearningSituationWriteSerializer(serializers.ModelSerializer):
