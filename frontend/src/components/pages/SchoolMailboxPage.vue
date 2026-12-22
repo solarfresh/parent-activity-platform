@@ -1,0 +1,199 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+
+import buztoPointRight from "@/assets/character/buzto/point-right.webp";
+import mailboxBody from "@/assets/school/mailbox-body-open.webp";
+import mailboxBodyDoorOpen from "@/assets/school/mailbox-body-door-open.webp";
+import mailboxLid from "@/assets/school/mailbox-lid.webp";
+import mailboxFlag from "@/assets/school/mailbox-flag.webp";
+import { useSpeech } from "@/composables/useSpeech";
+import schoolGateBackground from "@/assets/school/school-gate-background.webp";
+
+// School mailbox page (US-066 T07, step 1): page shell only.
+// Elements compose one by one on this canvas — mailbox layer,
+// Buzto poses, invitation cards, and lines land in later steps,
+// aligned to the anchors in assets/school/anchors.ts.
+const router = useRouter();
+const { speak } = useSpeech();
+
+// Open/close toggle: lid flips out, flag lowers. Cards compose
+// in a later step; the button still speaks its name.
+const isOpen = ref(false);
+
+function onMailbox() {
+  isOpen.value = !isOpen.value;
+  void speak({ kind: "tts", text: "信箱" });
+}
+
+function backToMap() {
+  void router.push({ name: "map" });
+}
+</script>
+
+<template>
+  <main class="school-mailbox">
+    <img
+      class="background"
+      :src="schoolGateBackground"
+      alt="學校校門口"
+    />
+    <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
+    <button type="button" class="mailbox" :class="{ open: isOpen }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
+      <img class="mailbox-flag" :src="mailboxFlag" alt="" />
+      <img :src="mailboxBody" alt="" />
+      <img class="mailbox-door-open" :src="mailboxBodyDoorOpen" alt="" />
+      <img class="mailbox-lid" :src="mailboxLid" alt="" />
+      <span class="place-label">信箱</span>
+    </button>
+    <button type="button" class="back-to-map" @click="backToMap">
+      回地圖
+    </button>
+  </main>
+</template>
+
+<style scoped>
+.school-mailbox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.buzto {
+  position: absolute;
+  /* Anchor: bottom-center at 18% / 96% of the canvas (anchors.ts). */
+  left: 18%;
+  bottom: 4%;
+  height: 55%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
+}
+
+.mailbox {
+  position: absolute;
+  /* Anchor: bottom-center at 82% / 87.5% of the canvas (anchors.ts). */
+  left: 82%;
+  bottom: 12.5%;
+  width: 15%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mailbox .mailbox-flag {
+  position: absolute;
+  left: -22%;
+  top: -34%;
+  height: 62%;
+  width: auto;
+  pointer-events: none;
+  transform-origin: 88% 96%;
+  transition: transform 0.6s ease;
+}
+
+.mailbox.open .mailbox-flag {
+  transform: rotate(-78deg);
+}
+
+.mailbox .mailbox-door-open {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.mailbox.open .mailbox-door-open {
+  opacity: 1;
+}
+
+.mailbox .mailbox-lid {
+  position: absolute;
+  left: 9%;
+  top: 31.5%;
+  width: 52%;
+  height: 31%;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.mailbox.open .mailbox-lid {
+  opacity: 0;
+}
+
+.mailbox img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 8px 8px rgba(91, 58, 34, 0.4));
+}
+
+/* Same text capsule as town map places. */
+.place-label {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(255, 248, 236, 0.96);
+  color: #5b3a22;
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  box-shadow: 0 2px 8px rgba(91, 58, 34, 0.25);
+}
+
+.mailbox:hover .place-label,
+.mailbox:focus-visible .place-label {
+  background: #c65d3a;
+  color: #fff;
+}
+
+.mailbox:focus-visible {
+  outline: none;
+}
+
+.back-to-map {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.45rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.96);
+  color: #5b3a22;
+  font-family: var(--font-body);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(91, 58, 34, 0.25);
+  cursor: pointer;
+}
+
+.back-to-map:hover,
+.back-to-map:focus-visible {
+  background: #c65d3a;
+  color: #fff;
+}
+
+.back-to-map:focus-visible {
+  outline: none;
+}
+</style>

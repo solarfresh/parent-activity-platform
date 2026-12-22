@@ -4,6 +4,8 @@ import { useRouter } from "vue-router";
 
 import { useLocationSituationsQuery, useLocationsQuery } from "@/api/queries";
 import SituationPicker from "@/components/organisms/map/SituationPicker.vue";
+import { hasReceptionScene } from "@/components/organisms/map/locationPlacements";
+import SchoolMailboxPage from "@/components/pages/SchoolMailboxPage.vue";
 import type { LearningSituationSummary } from "@/interfaces/map";
 
 // Picker route (D09): a place's situations. The location summary
@@ -50,8 +52,9 @@ function backToMap() {
 </script>
 
 <template>
+  <SchoolMailboxPage v-if="location && hasReceptionScene(location)" />
   <SituationPicker
-    v-if="location"
+    v-else-if="location"
     :location="location"
     :situations="situations"
     :loading="pickerLoading"
