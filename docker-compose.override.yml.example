@@ -11,6 +11,12 @@
 #   docker compose -f docker-compose.yml up
 services:
   backend:
+    # Same vars file as the base compose file, stated explicitly so
+    # the dev shape does not silently depend on merge inheritance:
+    # secret key and Google client id/secret live in docker-vars.env.
+    env_file:
+      - path: docker-vars.env
+        required: false
     environment:
       # DEBUG on for development. No dev secret override: the secret
       # key is only enforced by settings when DEBUG is off, and
