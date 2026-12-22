@@ -582,3 +582,38 @@ class InvitationCardSeedTests(TestCase):
         self.assertEqual(situation.invitation_text, "來幫我做點心，好嗎？")
         self.assertEqual(situation.title, "小兔子做點心給媽媽")
         self.assertEqual(situation.revision, 2)
+
+
+class InvitationCardApiTests(TestCase):
+    """US-068 T03: card fields in the situation summary API."""
+
+    def setUp(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_situations")
+
+    def test_summary_returns_null_card_fields_without_card(self):
+        data = self.client.get("/api/v1/situations").json()
+        self.assertEqual(len(data["results"]), 2)
+        for item in data["results"]:
+            self.assertIsNone(item["senderId"])
+            self.assertIsNone(item["representativePropId"])
+            self.assertEqual(item["invitationText"], "")
+
+    def test_summary_returns_card_fields(self):
+        situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
+        sender = VocabularyItem.objects.get(
+            kind=VocabularyItem.Kind.CHARACTER, name="兔媽媽")
+        prop = VocabularyItem.objects.get(
+            kind=VocabularyItem.Kind.PROP, name="蛋塔")
+        situation.sender = sender
+        situation.representative_prop = prop
+        situation.invitation_text = "來幫我做點心，好嗎？"
+        situation.save()
+        data = self.client.get(
+            f"/api/v1/locations/{situation.location_id}/situations").json()
+        item = next(row for row in data["results"]
+                    if row["id"] == str(situation.id))
+        self.assertEqual(item["senderId"], str(sender.id))
+        self.assertEqual(item["representativePropId"], str(prop.id))
+        self.assertEqual(item["invitationText"], "來幫我做點心，好嗎？")

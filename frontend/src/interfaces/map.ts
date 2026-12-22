@@ -52,6 +52,11 @@ export interface LearningSituationSummary {
   locationId: string;
   revision: number;
   formatVersion: string;
+  /** Invitation-card fields (US-068): null until the situation has
+   *  a card, so "no sender" cannot be mistaken for a valid id. */
+  senderId: string | null;
+  representativePropId: string | null;
+  invitationText: string;
 }
 
 export interface SituationPickerProps {

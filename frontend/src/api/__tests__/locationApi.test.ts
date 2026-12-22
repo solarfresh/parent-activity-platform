@@ -52,6 +52,9 @@ const situation = {
   locationId: "loc-1",
   revision: 1,
   formatVersion: "1",
+  senderId: null,
+  representativePropId: null,
+  invitationText: "",
 };
 
 afterEach(() => {
@@ -132,6 +135,17 @@ describe("location API required-field shape checks (T04b)", () => {
     const error = (await getLocationSituations("loc-1").catch((e) => e)) as CodedError;
     expect(error.code).toBe("api.invalid-shape");
     expect(error.detail).toContain("locationId");
+  });
+
+  it("accepts invitation-card ids, including null sender and prop", async () => {
+    const withCard = {
+      ...situation,
+      senderId: "char-1",
+      representativePropId: "prop-1",
+      invitationText: "來幫我做點心，好嗎？",
+    };
+    stubAdapter(jsonResponse({ version: null, count: 1, results: [withCard] }));
+    await expect(getLocationSituations("loc-1")).resolves.toEqual([withCard]);
   });
 
   it("rejects a non-object summary item", async () => {

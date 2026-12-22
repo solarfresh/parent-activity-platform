@@ -17,6 +17,9 @@ function situation(id: string, name = "某情境"): LearningSituationSummary {
     locationId: "00000000-0000-5000-8000-000000000001",
     revision: 1,
     formatVersion: "1",
+    senderId: null,
+    representativePropId: null,
+    invitationText: "",
   };
 }
 
