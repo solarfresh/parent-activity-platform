@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 
+import buztoPointRight from "@/assets/character/buzto-point-right.webp";
 import mailboxBody from "@/assets/school/mailbox-body.webp";
 import { useSpeech } from "@/composables/useSpeech";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
@@ -30,6 +31,7 @@ function backToMap() {
       :src="schoolGateBackground"
       alt="學校校門口"
     />
+    <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
     <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
       <span class="place-label">信箱</span>
       <img :src="mailboxBody" alt="" />
@@ -56,6 +58,16 @@ function backToMap() {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.buzto {
+  position: absolute;
+  /* Anchor: bottom-center at 18% / 96% of the canvas (anchors.ts). */
+  left: 18%;
+  bottom: 4%;
+  height: 55%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .mailbox {
