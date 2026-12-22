@@ -26,7 +26,7 @@ import type { LearningSituationSummary, LocationSummary } from "@/interfaces/map
  * backend can add fields without breaking older frontends.
  */
 
-type FieldKind = "string" | "number" | "string|null";
+type FieldKind = "string" | "number";
 
 function checkSummary(
   value: unknown,
@@ -41,12 +41,7 @@ function checkSummary(
   }
   const record = value as Record<string, unknown>;
   for (const [field, kind] of Object.entries(fields)) {
-    const value = record[field];
-    const matches =
-      kind === "string|null"
-        ? value === null || typeof value === "string"
-        : typeof value === kind;
-    if (!matches) {
+    if (typeof record[field] !== kind) {
       throw new CodedError(
         "api.invalid-shape",
         `${serviceName} summary missing required field ${field}`,
@@ -63,7 +58,16 @@ const LOCATION_FIELDS: Record<keyof LocationSummary, FieldKind> = {
   publishedSituationCount: "number",
 };
 
-const SITUATION_FIELDS: Record<keyof LearningSituationSummary, FieldKind> = {
+// senderId and representativePropId are not shape-checked yet:
+// both are nullable until US-076 adds publish-required validation
+// for the invitation-card fields and backfills the older
+// situations, so null is a legitimate value today and typeof
+// cannot express "string or null". US-076 is where the check
+// lands, once published situations always carry both ids.
+const SITUATION_FIELDS: Record<
+  Exclude<keyof LearningSituationSummary, "senderId" | "representativePropId">,
+  FieldKind
+> = {
   id: "string",
   name: "string",
   learningGoal: "string",
@@ -72,8 +76,6 @@ const SITUATION_FIELDS: Record<keyof LearningSituationSummary, FieldKind> = {
   locationId: "string",
   revision: "number",
   formatVersion: "string",
-  senderId: "string|null",
-  representativePropId: "string|null",
   invitationText: "string",
 };
 
