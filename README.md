@@ -48,6 +48,16 @@ The explicit `-f docker-compose.yml` keeps the production shape
 even on a machine that has a local `docker-compose.override.yml`
 for development (see Development below).
 
+The first platform admin is created by the maintainer, because the
+admin page cannot create the first admin nobody can enter yet: log
+in once with Google so the account exists, then promote it by
+email. Later admin changes go through the admin page; the command
+remains the rescue path if every admin is deactivated.
+
+```bash
+docker compose -f docker-compose.yml exec backend python manage.py promote_admin you@example.com
+```
+
 On startup the backend container runs `migrate`, `import_slice`,
 `import_locations` (town-map locations), `import_events`
 (story events), then `import_situations` (situation scripts and
