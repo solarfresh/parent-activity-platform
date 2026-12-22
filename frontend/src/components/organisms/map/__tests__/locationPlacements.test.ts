@@ -61,15 +61,16 @@ describe("town map placements", () => {
   });
 
 
-  it("treats any place with no published situation as under construction", () => {
+  it("treats a place with no published situation as under construction, unless it has a reception scene", () => {
     const school = { ...location(locationIds.school, "學校"), publishedSituationCount: 0 };
     const forest = { ...location("00000000-0000-5000-8000-000000000097", "森林"), publishedSituationCount: 0 };
-    expect(isUnderConstruction(school)).toBe(true);
+    // School has the mailbox reception scene (US-066): enterable
+    // even with an empty mailbox.
+    expect(isUnderConstruction(school)).toBe(false);
+    expect(describeLocation(school)).toBe("學校");
     expect(isUnderConstruction(forest)).toBe(true);
-    expect(describeLocation(school)).toBe("學校，建設中");
     expect(describeLocation(forest)).toBe("森林，建設中");
     expect(isUnderConstruction(location(locationIds.home, "家"))).toBe(false);
-    expect(underConstructionLine(school)).toBe("學校還在建設中，還不能進去喔");
     expect(underConstructionLine(forest)).toBe("森林還在建設中，還不能進去喔");
   });
 });

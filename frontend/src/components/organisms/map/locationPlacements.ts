@@ -31,12 +31,23 @@ export function placementFor(
   );
 }
 
+/** Places with a reception scene (US-066): entering shows the
+ *  invitation-card reception point, so the place is enterable even
+ *  with no published situation yet — an empty mailbox is a real
+ *  state, not construction. School first; home and park join when
+ *  their reception scenes land. */
+const receptionLocationIds = new Set<string>([locationIds.school]);
+
+export function hasReceptionScene(location: LocationSummary): boolean {
+  return receptionLocationIds.has(location.id);
+}
+
 /** A place with no published situation is empty and presented as
- *  under construction . Generic for every place, not only the
- *  school: future forest/shops get the same treatment until their
- *  first situation is published. */
+ *  under construction, unless it has a reception scene. Generic
+ *  for every place: future forest/shops get the same treatment
+ *  until their first situation is published. */
 export function isUnderConstruction(location: LocationSummary): boolean {
-  return location.publishedSituationCount === 0;
+  return location.publishedSituationCount === 0 && !hasReceptionScene(location);
 }
 
 /** Spoken description when a place is hovered or touch-previewed
