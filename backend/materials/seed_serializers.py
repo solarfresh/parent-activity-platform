@@ -208,6 +208,17 @@ class LearningSituationSeedSerializer(SeedItemSerializer):
     # snake_case key is not read as a fallback, so a stale document
     # fails naming formatVersion instead of importing under a
     # second naming set.
+    # Invitation-card fields (US-068): optional and nullable for now
+    # (D03), referenced by vocabulary UUID (D04). Existence and kind
+    # are checked by LearningSituationWriteSerializer at write time,
+    # where this batch's vocabulary is already in the DB.
+    sender = serializers.UUIDField(
+        required=False, allow_null=True, default=None)
+    representativeProp = serializers.UUIDField(
+        required=False, allow_null=True, default=None)
+    invitationText = serializers.CharField(
+        max_length=256, trim_whitespace=False,
+        required=False, allow_blank=True, default="")
     formatVersion = serializers.CharField(max_length=16, trim_whitespace=False)
     # Only the document's shape (an object) is checked here; its
     # contents go through script_validation at write time.
