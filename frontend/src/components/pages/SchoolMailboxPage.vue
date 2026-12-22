@@ -91,7 +91,7 @@ function backToMap() {
 .mailbox img {
   width: 100%;
   display: block;
-  filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
+  filter: drop-shadow(0 8px 8px rgba(91, 58, 34, 0.4));
 }
 
 /* Same text capsule as town map places. */
