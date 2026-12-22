@@ -2,6 +2,7 @@
 import { useRouter } from "vue-router";
 
 import mailboxBody from "@/assets/school/mailbox-body.webp";
+import { useSpeech } from "@/composables/useSpeech";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 
 // School mailbox page (US-066 T07, step 1): page shell only.
@@ -9,6 +10,13 @@ import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 // Buzto poses, invitation cards, and lines land in later steps,
 // aligned to the anchors in assets/school/anchors.ts.
 const router = useRouter();
+const { speak } = useSpeech();
+
+// Opening the mailbox (cards) composes in a later step; for now
+// the button speaks its name, like map place previews.
+function onMailbox() {
+  void speak({ kind: "tts", text: "信箱" });
+}
 
 function backToMap() {
   void router.push({ name: "map" });
@@ -22,7 +30,10 @@ function backToMap() {
       :src="schoolGateBackground"
       alt="學校校門口"
     />
-    <img class="mailbox" :src="mailboxBody" alt="信箱" />
+    <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
+      <img :src="mailboxBody" alt="" />
+      <span class="place-label">信箱</span>
+    </button>
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
     </button>
@@ -49,11 +60,45 @@ function backToMap() {
 
 .mailbox {
   position: absolute;
-  /* Anchor: bottom-center at 82% / 84% of the canvas (anchors.ts). */
+  /* Anchor: bottom-center at 82% / 91% of the canvas (anchors.ts). */
   left: 82%;
-  bottom: 16%;
+  bottom: 9%;
   height: 48%;
   transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mailbox img {
+  height: calc(100% - 2.5rem);
+  display: block;
+}
+
+/* Same text capsule as town map places. */
+.place-label {
+  background: rgba(255, 248, 236, 0.96);
+  color: #5b3a22;
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  box-shadow: 0 2px 8px rgba(91, 58, 34, 0.25);
+}
+
+.mailbox:hover .place-label,
+.mailbox:focus-visible .place-label {
+  background: #c65d3a;
+  color: #fff;
+}
+
+.mailbox:focus-visible {
+  outline: none;
 }
 
 .back-to-map {

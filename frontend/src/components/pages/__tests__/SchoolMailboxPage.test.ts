@@ -13,7 +13,9 @@ describe("SchoolMailboxPage", () => {
   it("shows the school gate background and returns to the map", async () => {
     const wrapper = mount(SchoolMailboxPage);
     expect(wrapper.find("img").attributes("alt")).toBe("學校校門口");
-    await wrapper.find("button").trigger("click");
+    const buttons = wrapper.findAll("button");
+    expect(buttons.map((b) => b.text())).toContain("信箱");
+    await buttons.find((b) => b.text() === "回地圖")!.trigger("click");
     expect(push).toHaveBeenCalledWith({ name: "map" });
   });
 });
