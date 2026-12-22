@@ -33,8 +33,8 @@ function backToMap() {
     />
     <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
     <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
-      <span class="place-label">信箱</span>
       <img :src="mailboxBody" alt="" />
+      <span class="place-label">信箱</span>
     </button>
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
@@ -96,6 +96,11 @@ function backToMap() {
 
 /* Same text capsule as town map places. */
 .place-label {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   background: rgba(255, 248, 236, 0.96);
   color: #5b3a22;
   font-family: var(--font-body);
