@@ -94,8 +94,10 @@ function backToMap() {
 
 .mailbox .mailbox-flag {
   position: absolute;
-  left: 0%;
-  top: -24%;
+  left: 3%;
+  top: -28%;
+  transform: rotate(-8deg);
+  transform-origin: 12% 96%;
   height: 62%;
   width: auto;
   pointer-events: none;
