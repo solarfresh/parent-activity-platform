@@ -32,7 +32,6 @@ services:
       # Poll for file changes so HMR also works when the repo lives on a
       # filesystem that does not deliver inotify events into the container.
       VITE_USE_POLLING: "1"
-      VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     volumes:
       - ./frontend:/app
       - /app/node_modules

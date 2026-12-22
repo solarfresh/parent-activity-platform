@@ -1,5 +1,6 @@
 import { googleLogin, type AuthUser } from "@/api/authApi";
 import { sessionStorageKeys } from "@/constants/storageKeys";
+import { useConfigStore } from "@/stores/config";
 
 /** Google login service (US-052 T06): authorization-code
  *  redirect flow. State guards forged callbacks; backend
@@ -10,9 +11,10 @@ export function googleRedirectUri(): string {
 }
 
 export function startGoogleLogin(): boolean {
-  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as
-    | string
-    | undefined;
+  // Runtime config, loaded by App.vue before pages render
+  // (issue #189 T02); null means the maintainer has not
+  // configured Google login.
+  const clientId = useConfigStore().config?.auth.googleClientId;
   if (!clientId) return false;
   const stateKey = sessionStorageKeys.googleLoginState;
   const state = crypto.randomUUID();

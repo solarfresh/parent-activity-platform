@@ -9,6 +9,8 @@ from iam.views import (
     GoogleLoginView, LogoutView, MeView)
 from materials import views
 
+from .views import RuntimeConfigView
+
 
 # The generated API documentation is a development aid only. In
 # production (DEBUG off) the schema and Swagger UI must not expose
@@ -30,6 +32,7 @@ class DebugOnlyDocsView(SpectacularSwaggerView):
 urlpatterns = [
     path("api/schema", DebugOnlySchemaView.as_view(), name="schema"),
     path("api/docs", DebugOnlyDocsView.as_view(url_name="schema"), name="docs"),
+    path("api/v1/config", RuntimeConfigView.as_view()),
     path("api/v1/auth/google", GoogleLoginView.as_view()),
     path("api/v1/auth/me", MeView.as_view()),
     path("api/v1/auth/logout", LogoutView.as_view()),
