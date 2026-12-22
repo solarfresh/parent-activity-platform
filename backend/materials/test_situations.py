@@ -6,6 +6,7 @@ import uuid
 from pathlib import Path
 
 from django.core.management import call_command
+from django.db.models import ProtectedError
 from django.core.management.base import CommandError
 from django.test import TestCase
 
@@ -429,3 +430,47 @@ class LearningSituationApiTests(TestCase):
         self.assertEqual(self.get("/api/v1/situations/nope").status_code, 404)
         self.assertEqual(
             self.get(f"/api/v1/situations/{uuid.uuid4()}").status_code, 404)
+
+
+class InvitationCardFieldTests(TestCase):
+    """US-068 T01: sender / representative prop / invitation text."""
+
+    def setUp(self):
+        self.location = Location.objects.create(
+            name="學校", world_id=uuid.uuid4())
+        self.sender = VocabularyItem.objects.create(
+            kind=VocabularyItem.Kind.CHARACTER, name="小貓同學")
+        self.prop = VocabularyItem.objects.create(
+            kind=VocabularyItem.Kind.PROP, name="卡盒")
+
+    def make_situation(self, **kwargs):
+        return LearningSituation.objects.create(
+            name="想找聲音卡片", title="校門聽音找卡",
+            location=self.location, format_version="1", **kwargs)
+
+    def test_invitation_card_fields_default_empty(self):
+        situation = self.make_situation()
+        self.assertIsNone(situation.sender)
+        self.assertIsNone(situation.representative_prop)
+        self.assertEqual(situation.invitation_text, "")
+
+    def test_invitation_card_references_readable_both_ways(self):
+        situation = self.make_situation(
+            sender=self.sender, representative_prop=self.prop,
+            invitation_text="我的卡片被風吹散了，來校門口幫我找一找，好嗎？")
+        situation.refresh_from_db()
+        self.assertEqual(situation.sender.name, "小貓同學")
+        self.assertEqual(situation.representative_prop.name, "卡盒")
+        self.assertIn("吹散", situation.invitation_text)
+        self.assertEqual(
+            list(self.sender.sent_situations.all()), [situation])
+        self.assertEqual(
+            list(self.prop.represented_situations.all()), [situation])
+
+    def test_referenced_vocabulary_cannot_be_deleted(self):
+        self.make_situation(sender=self.sender,
+                            representative_prop=self.prop)
+        with self.assertRaises(ProtectedError):
+            self.sender.delete()
+        with self.assertRaises(ProtectedError):
+            self.prop.delete()
