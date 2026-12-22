@@ -90,6 +90,15 @@ function backToMap() {
   font: inherit;
 }
 
+.mailbox .mailbox-flag {
+  position: absolute;
+  left: -30%;
+  top: -28%;
+  height: 62%;
+  width: auto;
+  pointer-events: none;
+}
+
 .mailbox img {
   width: 100%;
   display: block;
@@ -100,7 +109,7 @@ function backToMap() {
 .place-label {
   position: absolute;
   left: 50%;
-  top: 68%;
+  top: 80%;
   transform: translateX(-50%);
   white-space: nowrap;
   background: rgba(255, 248, 236, 0.96);
