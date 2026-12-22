@@ -617,3 +617,60 @@ class InvitationCardApiTests(TestCase):
         self.assertEqual(item["senderId"], str(sender.id))
         self.assertEqual(item["representativePropId"], str(prop.id))
         self.assertEqual(item["invitationText"], "來幫我做點心，好嗎？")
+
+
+class InvitationCardSeedToApiTests(TestCase):
+    """US-068 T04: card fields from seed import through the API.
+
+    T02 covers seed import into the database and T03 covers the
+    summary API from database rows; this class guards the seam
+    US-066 depends on: what the seed file declares is what the
+    situation list returns.
+    """
+
+    def import_seed(self, mutate=None):
+        call_command("import_locations")
+        call_command("import_events")
+        if mutate is None:
+            call_command("import_situations")
+            return
+        data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        mutate(data)
+        with tempfile.NamedTemporaryFile(
+                "w", suffix=".json", delete=False,
+                encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False)
+            path = handle.name
+        call_command("import_situations", path=path)
+
+    def test_seed_card_fields_reach_summary_api(self):
+        declared = {}
+
+        def add_card(data):
+            situation = data["situations"][0]
+            declared["sender"] = next(
+                item["id"] for item in data["vocabulary"]
+                if item["kind"] == "character" and item["name"] == "兔媽媽")
+            declared["representativeProp"] = next(
+                item["id"] for item in data["vocabulary"]
+                if item["kind"] == "prop" and item["name"] == "蛋塔")
+            situation["sender"] = declared["sender"]
+            situation["representativeProp"] = declared["representativeProp"]
+            situation["invitationText"] = "來幫我做點心，好嗎？"
+        self.import_seed(add_card)
+        data = self.client.get("/api/v1/situations").json()
+        item = next(row for row in data["results"]
+                    if row["title"] == "小兔子做點心給媽媽")
+        self.assertEqual(item["senderId"], declared["sender"])
+        self.assertEqual(
+            item["representativePropId"], declared["representativeProp"])
+        self.assertEqual(item["invitationText"], "來幫我做點心，好嗎？")
+
+    def test_seed_without_card_fields_reaches_summary_api_as_null(self):
+        self.import_seed()
+        data = self.client.get("/api/v1/situations").json()
+        self.assertEqual(len(data["results"]), 2)
+        for item in data["results"]:
+            self.assertIsNone(item["senderId"])
+            self.assertIsNone(item["representativePropId"])
+            self.assertEqual(item["invitationText"], "")
