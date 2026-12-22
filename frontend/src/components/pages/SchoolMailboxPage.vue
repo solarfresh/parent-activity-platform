@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
@@ -15,9 +16,12 @@ import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 const router = useRouter();
 const { speak } = useSpeech();
 
-// Opening the mailbox (cards) composes in a later step; for now
-// the button speaks its name, like map place previews.
+// Open/close toggle: lid flips out, flag lowers. Cards compose
+// in a later step; the button still speaks its name.
+const isOpen = ref(false);
+
 function onMailbox() {
+  isOpen.value = !isOpen.value;
   void speak({ kind: "tts", text: "信箱" });
 }
 
@@ -34,7 +38,7 @@ function backToMap() {
       alt="學校校門口"
     />
     <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
-    <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
+    <button type="button" class="mailbox" :class="{ open: isOpen }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
       <img class="mailbox-flag" :src="mailboxFlag" alt="" />
       <img :src="mailboxBody" alt="" />
       <img class="mailbox-lid" :src="mailboxLid" alt="" />
@@ -99,6 +103,12 @@ function backToMap() {
   height: 62%;
   width: auto;
   pointer-events: none;
+  transform-origin: 88% 96%;
+  transition: transform 0.6s ease;
+}
+
+.mailbox.open .mailbox-flag {
+  transform: rotate(-78deg);
 }
 
 .mailbox .mailbox-lid {
@@ -108,6 +118,12 @@ function backToMap() {
   width: 52%;
   height: 31%;
   pointer-events: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.6s ease;
+}
+
+.mailbox.open .mailbox-lid {
+  transform: perspective(400px) rotateX(72deg);
 }
 
 .mailbox img {
