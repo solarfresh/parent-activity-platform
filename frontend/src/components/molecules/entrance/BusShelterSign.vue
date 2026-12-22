@@ -28,7 +28,7 @@ const expanded = ref(false);
       </button>
       <div v-if="expanded" class="providers">
         <button type="button" @click="emit('login', 'google')">
-          G
+          <img :src="googleIcon" alt="Google" />
         </button>
         <button type="button" disabled><img :src="lineIcon" alt="LINE" /></button>
         <button type="button" disabled><img :src="metaIcon" alt="Meta" /></button>
