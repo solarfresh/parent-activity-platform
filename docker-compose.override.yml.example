@@ -1,18 +1,27 @@
-# Development override: hot reload instead of rebuilding images.
-# Usage:
-#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Development override example: hot reload instead of rebuilding images.
+# Copy once to docker-compose.override.yml (gitignored, local only);
+# compose then loads it automatically with plain `docker compose up`.
+#   cp docker-compose.override.yml.example docker-compose.override.yml
 # Frontend: http://localhost:5555 (Vite dev server, HMR)
 # Backend:  http://localhost:8000 (uvicorn ASGI, auto-reload)
 # After `git pull`, code changes apply via HMR/auto-reload; only
 # dependency changes (package.json / requirements.txt) need a rebuild:
-#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+#   docker compose up --build
+# Production shape explicitly excludes this override:
+#   docker compose -f docker-compose.yml up
 services:
   backend:
+    # Same vars file as the base compose file, stated explicitly so
+    # the dev shape does not silently depend on merge inheritance:
+    # secret key and Google client id/secret live in docker-vars.env.
+    env_file:
+      - path: docker-vars.env
+        required: false
     environment:
+      # DEBUG on for development. No dev secret override: the secret
+      # key is only enforced by settings when DEBUG is off, and
+      # docker-vars.env supplies the real one when present.
       DJANGO_DEBUG: "1"
-      # Override the production requirement in docker-compose.yml;
-      # development uses the dev secret.
-      DJANGO_SECRET_KEY: dev-only-change-me
     volumes:
       - ./backend:/app
     command: >
