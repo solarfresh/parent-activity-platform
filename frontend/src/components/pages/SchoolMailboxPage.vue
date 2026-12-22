@@ -117,7 +117,24 @@ function backToMap() {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  padding: 0.5rem 1rem;
+  padding: 0.45rem 1.2rem;
+  border: 0;
   border-radius: 999px;
+  background: rgba(255, 248, 236, 0.96);
+  color: #5b3a22;
+  font-family: var(--font-body);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(91, 58, 34, 0.25);
+  cursor: pointer;
+}
+
+.back-to-map:hover,
+.back-to-map:focus-visible {
+  background: #c65d3a;
+  color: #fff;
+}
+
+.back-to-map:focus-visible {
+  outline: none;
 }
 </style>
