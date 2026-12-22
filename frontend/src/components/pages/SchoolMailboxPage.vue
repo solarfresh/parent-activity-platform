@@ -41,8 +41,9 @@ function backToMap() {
     <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
     <button type="button" class="mailbox" :class="{ open: isOpen }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
       <img class="mailbox-flag" :src="mailboxFlag" alt="" />
-      <img :src="isOpen ? mailboxBodyDoorOpen : mailboxBody" alt="" />
-      <img v-if="!isOpen" class="mailbox-lid" :src="mailboxLid" alt="" />
+      <img :src="mailboxBody" alt="" />
+      <img class="mailbox-door-open" :src="mailboxBodyDoorOpen" alt="" />
+      <img class="mailbox-lid" :src="mailboxLid" alt="" />
       <span class="place-label">信箱</span>
     </button>
     <button type="button" class="back-to-map" @click="backToMap">
@@ -112,6 +113,19 @@ function backToMap() {
   transform: rotate(-78deg);
 }
 
+.mailbox .mailbox-door-open {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.mailbox.open .mailbox-door-open {
+  opacity: 1;
+}
+
 .mailbox .mailbox-lid {
   position: absolute;
   left: 9%;
@@ -119,6 +133,11 @@ function backToMap() {
   width: 52%;
   height: 31%;
   pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.mailbox.open .mailbox-lid {
+  opacity: 0;
 }
 
 .mailbox img {
