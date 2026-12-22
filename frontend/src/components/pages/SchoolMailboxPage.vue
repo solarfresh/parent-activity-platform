@@ -106,7 +106,7 @@ function backToMap() {
   left: 9%;
   top: 31.5%;
   width: 52%;
-  height: 27%;
+  height: 31%;
   pointer-events: none;
 }
 
