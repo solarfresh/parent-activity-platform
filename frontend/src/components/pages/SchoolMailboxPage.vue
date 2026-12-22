@@ -31,8 +31,8 @@ function backToMap() {
       alt="學校校門口"
     />
     <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
-      <img :src="mailboxBody" alt="" />
       <span class="place-label">信箱</span>
+      <img :src="mailboxBody" alt="" />
     </button>
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
