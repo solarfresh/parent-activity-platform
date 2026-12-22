@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 
+import mailboxBody from "@/assets/school/mailbox-body.webp";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 
 // School mailbox page (US-066 T07, step 1): page shell only.
@@ -21,6 +22,7 @@ function backToMap() {
       :src="schoolGateBackground"
       alt="學校校門口"
     />
+    <img class="mailbox" :src="mailboxBody" alt="信箱" />
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
     </button>
@@ -43,6 +45,15 @@ function backToMap() {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.mailbox {
+  position: absolute;
+  /* Anchor: bottom-center at 82% / 84% of the canvas (anchors.ts). */
+  left: 82%;
+  bottom: 16%;
+  height: 48%;
+  transform: translateX(-50%);
 }
 
 .back-to-map {
