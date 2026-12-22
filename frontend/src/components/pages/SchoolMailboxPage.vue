@@ -2,7 +2,8 @@
 import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
-import mailboxBody from "@/assets/school/mailbox-body.webp";
+import mailboxBody from "@/assets/school/mailbox-body-open.webp";
+import mailboxLid from "@/assets/school/mailbox-lid.webp";
 import mailboxFlag from "@/assets/school/mailbox-flag.webp";
 import { useSpeech } from "@/composables/useSpeech";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
@@ -36,6 +37,7 @@ function backToMap() {
     <button type="button" class="mailbox" aria-label="信箱" @click="onMailbox">
       <img class="mailbox-flag" :src="mailboxFlag" alt="" />
       <img :src="mailboxBody" alt="" />
+      <img class="mailbox-lid" :src="mailboxLid" alt="" />
       <span class="place-label">信箱</span>
     </button>
     <button type="button" class="back-to-map" @click="backToMap">
@@ -96,6 +98,15 @@ function backToMap() {
   top: -28%;
   height: 62%;
   width: auto;
+  pointer-events: none;
+}
+
+.mailbox .mailbox-lid {
+  position: absolute;
+  left: 9%;
+  top: 31.5%;
+  width: 52%;
+  height: 27%;
   pointer-events: none;
 }
 
