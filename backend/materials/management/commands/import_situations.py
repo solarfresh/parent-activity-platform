@@ -6,7 +6,7 @@ from django.db import transaction
 
 from materials.models import LearningSituation
 from materials.serializers import LearningSituationWriteSerializer
-from materials.situations import upsert_vocabulary
+from materials.vocabulary import upsert_vocabulary
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
     VocabularySeedSerializer,
