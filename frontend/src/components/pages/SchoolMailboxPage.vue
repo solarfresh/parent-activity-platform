@@ -68,6 +68,7 @@ function backToMap() {
   height: 55%;
   transform: translateX(-50%);
   pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
 }
 
 .mailbox {
@@ -90,6 +91,7 @@ function backToMap() {
 .mailbox img {
   width: 100%;
   display: block;
+  filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
 }
 
 /* Same text capsule as town map places. */
