@@ -2,6 +2,7 @@
  *  reference these instead of scattering path strings. */
 
 export const endpoints = {
+  config: "/api/v1/config",
   locations: "/api/v1/locations",
   locationSituations: (locationId: string) =>
     `/api/v1/locations/${encodeURIComponent(locationId)}/situations`,

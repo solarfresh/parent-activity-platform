@@ -20,7 +20,8 @@ code changes require rebuilding the images (`--build`).
 Production requires a secret key: settings fail at startup when
 `DJANGO_DEBUG` is off and `DJANGO_SECRET_KEY` is unset (there is no
 development-secret fallback in production). Set it in the shell or a
-local `.env` file (see `.env.example`); the other backend variables
+local `docker-vars.env` file (see `docker-vars.env.example`);
+the other backend variables
 (`DJANGO_ALLOWED_HOSTS`, `SQLITE_PATH`, `CORS_ALLOW_ORIGIN`) keep
 their defaults unless overridden.
 
