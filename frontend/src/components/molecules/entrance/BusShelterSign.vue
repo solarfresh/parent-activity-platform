@@ -19,7 +19,6 @@ const expanded = ref(false);
 <template>
   <div class="sign">
     <template v-if="userName">
-      <span>{{ userName }}</span>
       <button type="button" @click="emit('logout')">離開</button>
     </template>
     <template v-else>

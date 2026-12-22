@@ -25,9 +25,9 @@ describe("BusShelter", () => {
     expect(wrapper.emitted("login")).toEqual([["google"]]);
   });
 
-  it("shows name and emits logout when logged in", async () => {
+  it("hides the name and emits logout when logged in", async () => {
     const wrapper = mount(BusShelter, { props: { userName: "Huang" } });
-    expect(wrapper.text()).toContain("Huang");
+    expect(wrapper.text()).not.toContain("Huang");
     await buttonByText(wrapper, "離開").trigger("click");
     expect(wrapper.emitted("logout")).toHaveLength(1);
   });
