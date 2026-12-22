@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 
-import buztoPointRight from "@/assets/character/buzto-point-right.webp";
+import buztoPointRight from "@/assets/character/buzto/point-right.webp";
 import mailboxBody from "@/assets/school/mailbox-body.webp";
 import { useSpeech } from "@/composables/useSpeech";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
