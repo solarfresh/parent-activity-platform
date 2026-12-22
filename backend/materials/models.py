@@ -101,6 +101,24 @@ class LearningSituation(models.Model):
     # location on a future situation instead of failing loudly (B2b).
     location = models.ForeignKey(
         "Location", on_delete=models.PROTECT, related_name="situations")
+    # Invitation-card fields (US-068 D01): the situation is presented
+    # as a card from a sender character with a representative prop and
+    # an invitation sentence, drawn at the location's receiving point
+    # (US-066). Nullable for now and never blocking seed import (D03);
+    # publish-required validation waits for the script editor
+    # (US-076). Kind correctness (sender is a character, prop is a
+    # prop) is enforced with named errors on the seed/write path;
+    # limit_choices_to documents the intent here. PROTECT so a
+    # referenced sender/prop cannot be silently deleted.
+    sender = models.ForeignKey(
+        "VocabularyItem", on_delete=models.PROTECT, null=True, blank=True,
+        limit_choices_to={"kind": "character"},
+        related_name="sent_situations")
+    representative_prop = models.ForeignKey(
+        "VocabularyItem", on_delete=models.PROTECT, null=True, blank=True,
+        limit_choices_to={"kind": "prop"},
+        related_name="represented_situations")
+    invitation_text = models.CharField(max_length=256, blank=True, default="")
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     revision = models.PositiveIntegerField(default=1)
     format_version = models.CharField(max_length=16)
