@@ -11,7 +11,7 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from iam.auth import create_api_key
-from .situations import upsert_situation
+from .serializers import LearningSituationWriteSerializer
 from .models import LearningSituation, LearningSituationVocabularyReference, Event, Location, VocabularyItem
 from .script_validation import ScriptValidationError, extract_references
 
@@ -25,6 +25,25 @@ def home_id():
 def seed_document():
     data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     return data["situations"][0]["script"]
+
+def write_situation(situation_id, name, learning_goal, title, status,
+                    format_version, document, location_id, **card):
+    """Write one situation through the shared write serializer.
+
+    Raises ScriptValidationError carrying the serializer errors, so
+    rejection tests assert on the same messages the seed import
+    reports.
+    """
+    existing = LearningSituation.objects.filter(id=situation_id).first()
+    serializer = LearningSituationWriteSerializer(
+        instance=existing,
+        data={"name": name, "learningGoal": learning_goal,
+              "title": title, "status": status,
+              "formatVersion": format_version, "script": document,
+              "location": location_id, **card})
+    if not serializer.is_valid():
+        raise ScriptValidationError(str(serializer.errors))
+    return serializer.save(id=situation_id)
 
 
 class LearningSituationImportTests(TestCase):
@@ -175,7 +194,7 @@ class LearningSituationImportTests(TestCase):
         unknown = str(uuid.uuid4())
         document["scenes"][1]["eventIds"] = [unknown]
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn(unknown, str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
@@ -186,7 +205,7 @@ class LearningSituationImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         for scene in document["scenes"]:
             scene.pop("eventIds", None)
-        situation = upsert_situation(str(uuid.uuid4()), "無事件情境", "測試目標", "無事件情境", "published", "1",
+        situation = write_situation(str(uuid.uuid4()), "無事件情境", "測試目標", "無事件情境", "published", "1",
                                  document, home_id())
         self.assertTrue(all("eventIds" not in scene
                             for scene in situation.script["scenes"]))
@@ -229,7 +248,7 @@ class LearningSituationImportTests(TestCase):
                     if "unlockEventIds" in option:
                         option["unlockEventIds"] = [unknown]
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn(unknown, str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
@@ -242,7 +261,7 @@ class LearningSituationImportTests(TestCase):
             for segment in scene["segments"]:
                 for option in segment.get("options") or []:
                     option.pop("unlockEventIds", None)
-        situation = upsert_situation(str(uuid.uuid4()), "無解鎖情境", "測試目標", "無解鎖情境", "published", "1",
+        situation = write_situation(str(uuid.uuid4()), "無解鎖情境", "測試目標", "無解鎖情境", "published", "1",
                                  document, home_id())
         self.assertTrue(all(
             "unlockEventIds" not in option
@@ -257,7 +276,7 @@ class LearningSituationImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][0]["options"][0]["pictureId"] = "no-such-prop"
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("no-such-prop", str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
@@ -268,7 +287,7 @@ class LearningSituationImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         document["scenes"][0]["segments"][1]["next"] = "s99"
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("s99", str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
@@ -279,7 +298,7 @@ class LearningSituationImportTests(TestCase):
         document = copy.deepcopy(seed_document())
         document["start"] = "nowhere"
         with self.assertRaises(ScriptValidationError):
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_unsupported_format_version_rejected_not_written(self):
@@ -287,7 +306,7 @@ class LearningSituationImportTests(TestCase):
         call_command("import_events")
         call_command("import_situations")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "99", seed_document(), home_id())
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "99", seed_document(), home_id())
         self.assertIn("99", str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
@@ -339,9 +358,9 @@ class LearningSituationImportTests(TestCase):
         call_command("import_events")
         call_command("import_situations")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
                            seed_document(), str(uuid.uuid4()))
-        self.assertIn("unknown location", str(caught.exception))
+        self.assertIn("'location'", str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_missing_location_rejected_not_written(self):
@@ -349,9 +368,9 @@ class LearningSituationImportTests(TestCase):
         call_command("import_events")
         call_command("import_situations")
         with self.assertRaises(ScriptValidationError) as caught:
-            upsert_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
+            write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
                            seed_document(), None)
-        self.assertIn("missing", str(caught.exception))
+        self.assertIn("'location'", str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 2)
 
     def test_location_field_required_without_default(self):
@@ -397,8 +416,8 @@ class LearningSituationApiTests(TestCase):
 
     def test_unpublished_situation_not_exposed(self):
         draft_id, review_id = str(uuid.uuid4()), str(uuid.uuid4())
-        upsert_situation(draft_id, "草稿情境", "", "草稿情境", "draft", "1", seed_document(), home_id())
-        upsert_situation(review_id, "待審情境", "", "待審情境", "inReview", "1", seed_document(), home_id())
+        write_situation(draft_id, "草稿情境", "", "草稿情境", "draft", "1", seed_document(), home_id())
+        write_situation(review_id, "待審情境", "", "待審情境", "inReview", "1", seed_document(), home_id())
         ids = {item["id"] for item in self.get("/api/v1/situations").json()["results"]}
         self.assertNotIn(draft_id, ids)
         self.assertNotIn(review_id, ids)
@@ -474,3 +493,92 @@ class InvitationCardFieldTests(TestCase):
             self.sender.delete()
         with self.assertRaises(ProtectedError):
             self.prop.delete()
+
+
+class InvitationCardSeedTests(TestCase):
+    """US-068 T02: card fields through seed import and PATCH."""
+
+    def import_seed(self, mutate=None):
+        call_command("import_locations")
+        call_command("import_events")
+        if mutate is None:
+            call_command("import_situations")
+            return
+        data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
+        mutate(data)
+        with tempfile.NamedTemporaryFile(
+                "w", suffix=".json", delete=False,
+                encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False)
+            path = handle.name
+        call_command("import_situations", path=path)
+
+    def vocabulary_id(self, data, kind, name):
+        return next(item["id"] for item in data["vocabulary"]
+                    if item["kind"] == kind and item["name"] == name)
+
+    def test_seed_without_card_fields_imports_empty(self):
+        self.import_seed()
+        for situation in LearningSituation.objects.all():
+            self.assertIsNone(situation.sender)
+            self.assertIsNone(situation.representative_prop)
+            self.assertEqual(situation.invitation_text, "")
+
+    def test_seed_card_fields_import_and_bump_revision_on_change(self):
+        def add_card(data):
+            situation = data["situations"][0]
+            situation["sender"] = self.vocabulary_id(
+                data, "character", "兔媽媽")
+            situation["representativeProp"] = self.vocabulary_id(
+                data, "prop", "蛋塔")
+            situation["invitationText"] = "來幫我做點心，好嗎？"
+        self.import_seed(add_card)
+        situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
+        self.assertEqual(situation.sender.name, "兔媽媽")
+        self.assertEqual(situation.representative_prop.name, "蛋塔")
+        self.assertEqual(situation.invitation_text, "來幫我做點心，好嗎？")
+        self.assertEqual(situation.revision, 1)
+        # Reimport unchanged keeps revision; changing only the
+        # invitation sentence bumps it.
+        self.import_seed(add_card)
+        situation.refresh_from_db()
+        self.assertEqual(situation.revision, 1)
+
+        def change_text(data):
+            add_card(data)
+            data["situations"][0]["invitationText"] = "點心時間到了，來幫忙吧！"
+        self.import_seed(change_text)
+        situation.refresh_from_db()
+        self.assertEqual(situation.revision, 2)
+        self.assertEqual(situation.invitation_text, "點心時間到了，來幫忙吧！")
+
+    def test_seed_unknown_sender_rejected_not_written(self):
+        def bad_sender(data):
+            data["situations"][0]["sender"] = str(uuid.uuid4())
+        with self.assertRaises(CommandError) as caught:
+            self.import_seed(bad_sender)
+        self.assertIn("'sender'", str(caught.exception))
+        self.assertEqual(LearningSituation.objects.count(), 0)
+
+    def test_seed_wrong_kind_sender_rejected_not_written(self):
+        def prop_sender(data):
+            data["situations"][0]["sender"] = self.vocabulary_id(
+                data, "prop", "蛋塔")
+        with self.assertRaises(CommandError) as caught:
+            self.import_seed(prop_sender)
+        self.assertIn("'sender'", str(caught.exception))
+        self.assertEqual(LearningSituation.objects.count(), 0)
+
+    def test_patch_invitation_text_only(self):
+        self.import_seed()
+        situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
+        serializer = LearningSituationWriteSerializer(
+            instance=situation,
+            data={"invitationText": "來幫我做點心，好嗎？"},
+            partial=True)
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        serializer.save()
+        situation.refresh_from_db()
+        self.assertEqual(situation.invitation_text, "來幫我做點心，好嗎？")
+        self.assertEqual(situation.title, "小兔子做點心給媽媽")
+        self.assertEqual(situation.revision, 2)

@@ -8,12 +8,25 @@
 # its camelCase keys explicitly (option A) rather than running a generic
 # conversion, so the API shape is readable at the serializer.
 #
-# Serializers are DRF Serializer classes (tracker T02). They stay
-# sync: they only read fields (and prefetched relations) already
-# loaded by the async views, so no ORM query runs inside them.
+# Serializers are DRF Serializer classes (tracker T02). Output
+# serializers stay sync: they only read fields (and prefetched
+# relations) already loaded by the async views, so no ORM query
+# runs inside them. The one write serializer at the bottom is the
+# exception: it validates references against the DB and saves, so
+# async callers run it through sync_to_async.
 
+from django.db import transaction
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
+
+from .models import (
+    Event,
+    LearningSituation,
+    LearningSituationVocabularyReference,
+    Location,
+    VocabularyItem,
+)
+from .script_validation import ScriptValidationError, validate_script_document
 
 
 def _renamed(mapping, renames):
@@ -118,6 +131,116 @@ class LearningSituationSummarySerializer(serializers.Serializer):
     locationId = serializers.UUIDField(source="location_id")
     revision = serializers.IntegerField()
     formatVersion = serializers.CharField(source="format_version")
+
+
+class LearningSituationWriteSerializer(serializers.ModelSerializer):
+    """The one validated write path for a whole situation document.
+
+    Seed import feeds it the validated seed item today; the future
+    co-editing endpoint reuses it for PUT (full) and PATCH
+    (``partial=True``) and only adds a view and permissions, so
+    validation never exists in two places. Input keys are camelCase,
+    the same naming set as the API output and the seed envelope.
+
+    ``sender`` and ``representativeProp`` resolve through
+    kind-filtered querysets, so an unknown id and a wrong-kind id
+    are both rejected naming the field. Saving bumps ``revision``
+    only when content actually changed, so a later whole-document
+    write can detect a concurrent edit by revision mismatch instead
+    of silently overwriting it, and keeps the derived vocabulary
+    reference index in sync with the script.
+    """
+
+    name = serializers.CharField(max_length=128, trim_whitespace=False)
+    title = serializers.CharField(max_length=128, trim_whitespace=False)
+    learningGoal = serializers.CharField(
+        source="learning_goal", max_length=128, trim_whitespace=False,
+        required=False, allow_blank=True, default="")
+    location = serializers.PrimaryKeyRelatedField(
+        queryset=Location.objects.all())
+    formatVersion = serializers.CharField(
+        source="format_version", max_length=16, trim_whitespace=False)
+    script = serializers.DictField()
+    sortOrder = serializers.IntegerField(
+        source="sort_order", required=False, default=0)
+    sender = serializers.PrimaryKeyRelatedField(
+        queryset=VocabularyItem.objects.filter(
+            kind=VocabularyItem.Kind.CHARACTER),
+        required=False, allow_null=True, default=None)
+    representativeProp = serializers.PrimaryKeyRelatedField(
+        source="representative_prop",
+        queryset=VocabularyItem.objects.filter(
+            kind=VocabularyItem.Kind.PROP),
+        required=False, allow_null=True, default=None)
+    invitationText = serializers.CharField(
+        source="invitation_text", max_length=256, trim_whitespace=False,
+        required=False, allow_blank=True, default="")
+
+    class Meta:
+        model = LearningSituation
+        fields = [
+            "name", "learningGoal", "title", "location", "status",
+            "formatVersion", "script", "sortOrder",
+            "sender", "representativeProp", "invitationText",
+        ]
+
+    def validate(self, attrs):
+        # Cross-field rules see the merged document: on PATCH the
+        # fields not sent keep their stored values.
+        def merged(field):
+            if field in attrs:
+                return attrs[field]
+            return getattr(self.instance, field, None)
+
+        if (merged("status") == LearningSituation.Status.PUBLISHED
+                and not merged("learning_goal")):
+            raise serializers.ValidationError(
+                {"learningGoal":
+                 "published situation requires a learning goal"})
+        self._references = None
+        self._vocabulary = None
+        if "script" in attrs or "format_version" in attrs:
+            vocabulary = {(item.kind, str(item.id)): item
+                          for item in VocabularyItem.objects.all()}
+            try:
+                self._references = validate_script_document(
+                    merged("script"), merged("format_version"),
+                    set(vocabulary),
+                    {str(event_id) for event_id in
+                     Event.objects.values_list("id", flat=True)})
+            except ScriptValidationError as error:
+                raise serializers.ValidationError(
+                    {"script": str(error)}) from error
+            self._vocabulary = vocabulary
+        return attrs
+
+    def save(self, **kwargs):
+        # ``id`` is accepted for seed import, which writes rows under
+        # the seed file's UUIDs; an update keeps its existing id.
+        situation_id = kwargs.pop("id", None)
+        with transaction.atomic():
+            if self.instance is None:
+                if situation_id is not None:
+                    self.validated_data["id"] = situation_id
+                situation = super().save(**kwargs)
+            else:
+                changed = any(
+                    getattr(self.instance, field) != value
+                    for field, value in self.validated_data.items())
+                situation = super().save(**kwargs)
+                if changed:
+                    situation.revision += 1
+                    situation.save(update_fields=["revision", "updated_at"])
+            if self._references is not None:
+                LearningSituationVocabularyReference.objects.filter(
+                    situation=situation).exclude(
+                    vocabulary__in=[self._vocabulary[key]
+                                    for key in self._references]).delete()
+                for key in self._references:
+                    LearningSituationVocabularyReference.objects.get_or_create(
+                        situation=situation,
+                        vocabulary=self._vocabulary[key])
+        return situation
 
 
 class LocationSerializer(serializers.Serializer):

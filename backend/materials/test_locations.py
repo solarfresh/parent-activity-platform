@@ -4,9 +4,8 @@ from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
-from .situations import upsert_situation
 from .models import Location
-from .test_situations import seed_document
+from .test_situations import seed_document, write_situation
 
 
 class LocationImportTests(TestCase):
@@ -74,7 +73,7 @@ class LocationApiTests(TestCase):
     def test_location_situations_only_published(self):
         home = Location.objects.get(name="家")
         draft_id = str(uuid.uuid4())
-        upsert_situation(draft_id, "草稿情境", "", "草稿情境", "draft", "1", seed_document(),
+        write_situation(draft_id, "草稿情境", "", "草稿情境", "draft", "1", seed_document(),
                        str(home.id))
         data = self.client.get(f"/api/v1/locations/{home.id}/situations").json()
         titles = {item["title"] for item in data["results"]}
