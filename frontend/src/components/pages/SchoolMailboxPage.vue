@@ -60,9 +60,9 @@ function backToMap() {
 
 .mailbox {
   position: absolute;
-  /* Anchor: bottom-center at 82% / 91% of the canvas (anchors.ts). */
+  /* Anchor: bottom-center at 82% / 87.5% of the canvas (anchors.ts). */
   left: 82%;
-  bottom: 9%;
+  bottom: 12.5%;
   height: 48%;
   transform: translateX(-50%);
   display: grid;
