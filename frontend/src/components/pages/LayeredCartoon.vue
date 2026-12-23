@@ -198,7 +198,7 @@ onMounted(speakCurrent);
       回地圖
     </button>
     <button
-      v-if="lineDone && !isLast"
+      v-if="ended"
       type="button"
       class="layered-next capsule"
       @click="advance"
