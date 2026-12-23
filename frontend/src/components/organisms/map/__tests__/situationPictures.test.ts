@@ -5,7 +5,7 @@ import {
   situationPictureFor,
 } from "@/components/organisms/map/situationPictures";
 import type { LearningSituationSummary } from "@/interfaces/map";
-import { situationIds } from "@/locationIds";
+import { situationIds } from "@/constants/locationIds";
 
 function situation(id: string, name = "某情境"): LearningSituationSummary {
   return {

@@ -2,6 +2,16 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import "@/__tests__/seedCatalog";
+import { propPictureIds } from "@/components/molecules/props/propPictures";
+import {
+  layerBackgrounds,
+  layerPictures,
+} from "@/components/organisms/scene/layerPictures";
+import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
+import { validateScript } from "@/composables/useScriptFlow";
+import type { ScriptData } from "@/interfaces/flow";
+
 /**
  * T04c: the script document uses the same camelCase naming set as
  * the API and the flow interfaces (interfaces/flow.ts). The seed
@@ -19,7 +29,7 @@ const seed = JSON.parse(
   ),
 ) as {
   vocabulary: { kind: string }[];
-  situations: { formatVersion: string; script: unknown }[];
+  situations: { id: string; formatVersion: string; script: ScriptData }[];
 };
 
 function snakeCaseKeys(node: unknown, found: string[] = []): string[] {
@@ -51,5 +61,21 @@ describe("seed script document shape (T04c)", () => {
     const kinds = new Set(seed.vocabulary.map((item) => item.kind));
     expect(kinds.has("stageMode")).toBe(true);
     expect(kinds.has("stage_mode")).toBe(false);
+  });
+
+  it("every seed script passes the player's load-time validation", () => {
+    // Same known-id lists as useSituationScriptQuery: a seed
+    // script the loader would reject must fail here, not on the
+    // owner's machine (US-069 S2 anchor cards are layered
+    // pictures, not component props).
+    for (const situation of seed.situations) {
+      expect(() =>
+        validateScript(
+          situation.script,
+          [...propPictureIds, ...Object.keys(layerPictures)],
+          [...sceneBackgroundIds, ...Object.keys(layerBackgrounds)],
+        ),
+      ).not.toThrow();
+    }
   });
 });

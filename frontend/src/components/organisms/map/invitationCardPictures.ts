@@ -1,6 +1,6 @@
 import cardBoxPicture from "@/assets/school/card-box.webp";
 import mimiWavePicture from "@/assets/character/mimi/wave.webp";
-import { characterKeys as characterIds, propKeys as propIds } from "@/vocabularyKeys";
+import { characterKeys as characterIds, propKeys as propIds } from "@/constants/vocabularyKeys";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 /**

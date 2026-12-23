@@ -23,7 +23,7 @@ import {
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
-import { effectKeys as effectVocabularyIds, propKeys as propIds } from "@/vocabularyKeys";
+import { effectKeys as effectVocabularyIds, propKeys as propIds } from "@/constants/vocabularyKeys";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import { useFullscreen } from "@/composables/useFullscreen";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";

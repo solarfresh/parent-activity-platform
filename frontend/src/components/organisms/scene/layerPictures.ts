@@ -1,12 +1,13 @@
 import courtyardTreeBackground from "@/assets/school/courtyard-tree-background.webp";
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
 import mimiHoldBox from "@/assets/character/mimi/hold-box.webp";
+import mimiAskFront from "@/assets/character/mimi/ask-front.webp";
 import mimiWave from "@/assets/character/mimi/wave.webp";
 import anchorCup from "@/assets/zhuyin/anchor-cup.webp";
 import blankCard from "@/assets/zhuyin/blank-card.webp";
 import anchorDoor from "@/assets/zhuyin/anchor-door.webp";
 import anchorSprout from "@/assets/zhuyin/anchor-sprout.webp";
-import { backgroundKeys as backgroundIds, characterKeys as characterIds, zhuyinCardKeys as zhuyinCardIds } from "@/vocabularyKeys";
+import { backgroundKeys as backgroundIds, characterKeys as characterIds, zhuyinCardKeys as zhuyinCardIds } from "@/constants/vocabularyKeys";
 
 /**
  * Layer-stage registries (US-069, brief option B): raster layer
@@ -32,6 +33,7 @@ export const characterPosePictures: Record<
   },
   [characterIds.cat]: {
     "hold-box": { label: "咪咪抱卡盒", src: mimiHoldBox },
+    "ask-front": { label: "咪咪正面提問", src: mimiAskFront },
     wave: { label: "咪咪揮手", src: mimiWave },
   },
 };

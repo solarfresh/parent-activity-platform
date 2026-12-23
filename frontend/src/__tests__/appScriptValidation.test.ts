@@ -23,9 +23,11 @@ const appSource = readFileSync(
 describe("Player page pre-mount script validation (T01)", () => {
   it("validates with both registries inside the script queryFn", () => {
     const fetchAt = appSource.indexOf("getSituationScript(situationId.value)");
-    const validateAt = appSource.indexOf(
-      "validateScript(loaded, propPictureIds, [",
-    );
+    const validateAt = appSource.indexOf("validateScript(");
+    const picturesAt = appSource.indexOf("...propPictureIds");
+    const layeredAt = appSource.indexOf("...Object.keys(layerPictures)");
+    expect(picturesAt).toBeGreaterThan(validateAt);
+    expect(layeredAt).toBeGreaterThan(validateAt);
     const returnAt = appSource.indexOf("return loaded;");
     expect(fetchAt).toBeGreaterThan(-1);
     expect(validateAt).toBeGreaterThan(fetchAt);

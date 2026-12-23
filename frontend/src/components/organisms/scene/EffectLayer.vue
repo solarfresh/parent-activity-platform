@@ -2,7 +2,7 @@
 import { computed } from "vue";
 
 import type { ResolvedEffect } from "@/interfaces/flow";
-import { effectKeys as effectIds } from "@/vocabularyKeys";
+import { effectKeys as effectIds } from "@/constants/vocabularyKeys";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 /**

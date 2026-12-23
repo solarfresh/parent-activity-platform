@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
-import { backgroundKeys as backgroundVocabularyIds } from "@/vocabularyKeys";
+import { backgroundKeys as backgroundVocabularyIds } from "@/constants/vocabularyKeys";
 import { propIds } from "@/composables/__tests__/scriptFlowTestUtils";
 
 import { parkLearningSituation, play } from "./scriptFlowTestUtils";

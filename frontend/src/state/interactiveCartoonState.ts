@@ -22,7 +22,7 @@ import {
   backgroundKeys as backgroundIds,
   characterKeys as characterIds,
   stageModeKeys as stageModeIds,
-} from "@/vocabularyKeys";
+} from "@/constants/vocabularyKeys";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 /**

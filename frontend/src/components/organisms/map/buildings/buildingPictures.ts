@@ -1,6 +1,6 @@
 import type { Component } from "vue";
 
-import { locationIds } from "@/locationIds";
+import { locationIds } from "@/constants/locationIds";
 import GenericBuilding from "./GenericBuilding.vue";
 import HomeBuilding from "./HomeBuilding.vue";
 import ParkBuilding from "./ParkBuilding.vue";

@@ -13,7 +13,7 @@ import InvitationCard from "@/components/molecules/InvitationCard.vue";
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import { useSpeech } from "@/composables/useSpeech";
 import type { LearningSituationSummary } from "@/interfaces/map";
-import { characterKeys, propKeys } from "@/vocabularyKeys";
+import { characterKeys, propKeys } from "@/constants/vocabularyKeys";
 import { vocabularyIdOf } from "@/state/vocabularyCatalog";
 import arrivalAudio from "@/assets/audio/buzto/arrival.mp3";
 import boardAudio from "@/assets/audio/buzto/board.mp3";
