@@ -127,9 +127,11 @@ function backToMap() {
 
 .arrival-bubble {
   position: absolute;
-  left: 25%;
-  top: 16%;
-  max-width: 34%;
+  left: 24%;
+  top: 22%;
+  max-width: 24%;
+  transform: scale(0.8);
+  transform-origin: bottom left;
 }
 
 .mailbox {
