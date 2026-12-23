@@ -199,7 +199,7 @@ onMounted(speakCurrent);
     </button>
     <div v-if="ended" class="layered-end">
       <button type="button" class="capsule" @click="emit('replay')">重播</button>
-      <button type="button" class="capsule layered-next" @click="advance">
+      <button type="button" class="capsule" @click="advance">
         繼續
       </button>
     </div>
@@ -262,10 +262,6 @@ onMounted(speakCurrent);
   position: absolute;
   right: 2%;
   top: 3%;
-}
-
-.layered-next {
-  font-size: 1.2rem;
 }
 
 .layered-end {
