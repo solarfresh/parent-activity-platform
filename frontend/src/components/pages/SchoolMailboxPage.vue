@@ -46,7 +46,13 @@ const isOpen = ref(false);
 const arrivalLine = "到學校了！看看今天信箱裡有什麼。";
 // S2 line (T07-2, pose stays T06-1): cards spread in the top row,
 // bubble moves to Buzto's upper left so cards do not cover it.
-const cardsLine = "今天收到三張邀請，先去找誰呢？";
+// Preview count for the fewer-than-three screen check (T07-3);
+// the draw session supplies the real count when wired.
+const previewCount = 3;
+const cardsLine =
+  previewCount === 0
+    ? "今天信箱裡沒有邀請，我們去公告欄看看。"
+    : `今天收到${["", "一", "兩", "三"][previewCount]}張邀請，先去找誰呢？`;
 const currentLine = computed(() => (isOpen.value ? cardsLine : arrivalLine));
 function speakLine() {
   void speak({ kind: "tts", text: currentLine.value });
@@ -88,10 +94,10 @@ function backToMap() {
     </button>
     <template v-if="isOpen">
       <InvitationCard
-        v-for="n in 3"
+        v-for="n in previewCount"
         :key="n"
         class="scene-card"
-        :class="`scene-card-${n}`"
+        :class="`scene-card-${previewCount}-${n}`"
         :situation="previewCard"
       />
     </template>
@@ -274,7 +280,11 @@ function backToMap() {
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
 }
 
-.scene-card-1 { left: 32%; }
-.scene-card-2 { left: 50%; }
-.scene-card-3 { left: 68%; }
+/* Card row centers as a group when fewer than three (T07-3). */
+.scene-card-3-1 { left: 32%; }
+.scene-card-3-2 { left: 50%; }
+.scene-card-3-3 { left: 68%; }
+.scene-card-2-1 { left: 41%; }
+.scene-card-2-2 { left: 59%; }
+.scene-card-1-1 { left: 50%; }
 </style>
