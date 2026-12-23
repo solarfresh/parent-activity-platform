@@ -207,9 +207,6 @@ onMounted(speakCurrent);
     </button>
     <div v-if="ended" class="layered-end">
       <button type="button" class="capsule" @click="emit('replay')">重播</button>
-      <button type="button" class="capsule" @click="emit('backToMap')">
-        回地圖
-      </button>
     </div>
   </div>
 </template>
