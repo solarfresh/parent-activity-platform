@@ -2575,16 +2575,16 @@
         "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "pose": "point-right",
         "x": 13,
-        "y": 71,
-        "height": 44
+        "y": 69,
+        "height": 48
        },
        {
         "kind": "character",
         "id": "32123945-e527-5ff6-b5aa-a470087a3885",
         "pose": "ask-front",
         "x": 87,
-        "y": 75.5,
-        "height": 35
+        "y": 73,
+        "height": 40
        },
        {
         "kind": "picture",
