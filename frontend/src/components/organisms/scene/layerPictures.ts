@@ -3,6 +3,7 @@ import buztoPointRight from "@/assets/character/buzto/point-right.webp";
 import mimiHoldBox from "@/assets/character/mimi/hold-box.webp";
 import mimiWave from "@/assets/character/mimi/wave.webp";
 import anchorCup from "@/assets/zhuyin/anchor-cup.webp";
+import blankCard from "@/assets/zhuyin/blank-card.webp";
 import anchorDoor from "@/assets/zhuyin/anchor-door.webp";
 import anchorSprout from "@/assets/zhuyin/anchor-sprout.webp";
 import { backgroundIds, characterIds, zhuyinCardIds } from "@/vocabularyIds";
@@ -36,6 +37,7 @@ export const characterPosePictures: Record<
 };
 
 export const layerPictures: Record<string, { label: string; src: string }> = {
+  [zhuyinCardIds.blank]: { label: "空白小卡", src: blankCard },
   [zhuyinCardIds.cup]: { label: "注音卡 ㄅ 杯子", src: anchorCup },
   [zhuyinCardIds.door]: { label: "注音卡 ㄇ 門", src: anchorDoor },
   [zhuyinCardIds.sprout]: { label: "注音卡 ㄚ 芽", src: anchorSprout },

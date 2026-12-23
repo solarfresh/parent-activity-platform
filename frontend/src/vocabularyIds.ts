@@ -44,6 +44,7 @@ export const backgroundIds = {
  *  anchor image without the symbol (S1/S2), symbol variants join
  *  when their scenes land. */
 export const zhuyinCardIds = {
+  blank: "a4550396-1e04-41fc-aae3-76dee23bfe8d",
   cup: "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
   door: "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
   sprout: "b1c3df4f-226a-4e1e-af95-0806db14bc15",
