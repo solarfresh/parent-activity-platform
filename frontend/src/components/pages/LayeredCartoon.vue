@@ -8,8 +8,9 @@ import {
   layerPictures,
 } from "@/components/organisms/scene/layerPictures";
 import { useSpeech } from "@/composables/useSpeech";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import type { LineSegment, ScriptData, ScriptScene } from "@/interfaces/flow";
-import { characterIds } from "@/vocabularyIds";
+import { characterKeys as characterIds } from "@/vocabularyKeys";
 
 import buztoS1 from "@/assets/audio/buzto/us069-s1.mp3";
 import mimiS1 from "@/assets/audio/mimi/us069-s1.mp3";
@@ -68,15 +69,15 @@ const chain = computed<ChainItem[]>(() => {
 
 const layerError = computed<string | null>(() => {
   for (const scene of props.script.scenes) {
-    if (!layerBackgrounds[scene.backgroundId]) {
+    if (!layerBackgrounds[vocabularyKeyOrSelf(scene.backgroundId)]) {
       return `未登記的圖層背景：${scene.backgroundId}`;
     }
     for (const layer of scene.layers ?? []) {
       if (layer.kind === "character") {
-        if (!characterPosePictures[layer.id]?.[layer.pose ?? ""]) {
+        if (!characterPosePictures[vocabularyKeyOrSelf(layer.id)]?.[layer.pose ?? ""]) {
           return `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`;
         }
-      } else if (!layerPictures[layer.id]) {
+      } else if (!layerPictures[vocabularyKeyOrSelf(layer.id)]) {
         return `未登記的圖層圖片：${layer.id}`;
       }
     }
@@ -93,8 +94,8 @@ const ended = computed(() => lineDone.value && isLast.value);
 
 function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
   return layer.kind === "character"
-    ? characterPosePictures[layer.id][layer.pose ?? ""].src
-    : layerPictures[layer.id].src;
+    ? characterPosePictures[vocabularyKeyOrSelf(layer.id)][layer.pose ?? ""].src
+    : layerPictures[vocabularyKeyOrSelf(layer.id)].src;
 }
 
 function speakCurrent() {
@@ -170,8 +171,8 @@ onMounted(speakCurrent);
   <div v-else-if="current" class="layered-stage">
     <img
       class="layered-bg"
-      :src="layerBackgrounds[current.scene.backgroundId].src"
-      :alt="layerBackgrounds[current.scene.backgroundId].label"
+      :src="layerBackgrounds[vocabularyKeyOrSelf(current.scene.backgroundId)].src"
+      :alt="layerBackgrounds[vocabularyKeyOrSelf(current.scene.backgroundId)].label"
     />
     <img
       v-for="(layer, i) in current.scene.layers ?? []"
@@ -189,7 +190,7 @@ onMounted(speakCurrent);
     <SpeechBubble
       class="layered-bubble"
       :text="current.segment.text"
-      :speaker="speakerNames[current.segment.speaker] ?? ''"
+      :speaker="speakerNames[vocabularyKeyOrSelf(current.segment.speaker)] ?? ''"
       tail="left"
       :visible="true"
       @replay="speakCurrent"

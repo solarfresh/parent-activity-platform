@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  backgroundIds as backgroundVocabularyIds,
-  propIds,
-} from "@/vocabularyIds";
+import { backgroundKeys as backgroundVocabularyIds } from "@/vocabularyKeys";
+import { propIds } from "@/composables/__tests__/scriptFlowTestUtils";
 import { rabbitAppearance } from "@/state/interactiveCartoonState";
 
 import { play, snackLearningSituation as situation } from "./scriptFlowTestUtils";

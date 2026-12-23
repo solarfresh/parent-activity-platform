@@ -64,7 +64,7 @@ class SeedItemSerializer(serializers.Serializer):
         return items
 
     @classmethod
-    def validate_item(cls, item, seen_ids=None):
+    def validate_item(cls, item, seen_ids=None, seen_keys=None):
         """Validate one raw item; return its validated values.
 
         Raises CommandError for the first problem found, naming the
@@ -91,6 +91,12 @@ class SeedItemSerializer(serializers.Serializer):
                     f"{cls.section} item id is duplicated in the "
                     f"seed batch: {validated['id']}")
             seen_ids.add(validated["id"])
+        if seen_keys is not None:
+            if validated["key"] in seen_keys:
+                raise CommandError(
+                    f"{cls.section} item key is duplicated in the "
+                    f"seed batch: {validated['key']}")
+            seen_keys.add(validated["key"])
         return validated
 
     @classmethod
@@ -180,6 +186,7 @@ class EventSeedSerializer(SeedItemSerializer):
 
 class VocabularySeedSerializer(SeedItemSerializer):
     section = "vocabulary"
+    key = serializers.SlugField(max_length=128)
     kind = serializers.ChoiceField(choices=VocabularyItem.Kind.values)
     name = serializers.CharField(max_length=128, trim_whitespace=False)
     status = serializers.ChoiceField(

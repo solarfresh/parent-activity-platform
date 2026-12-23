@@ -1,4 +1,5 @@
 import { computed, onBeforeUnmount, ref } from "vue";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 import {
   resolvePracticeWord,
@@ -67,7 +68,7 @@ export function validateScript(
   if (knownBackgroundIds) {
     const knownBackgrounds = new Set(knownBackgroundIds);
     for (const scene of script.scenes) {
-      if (!knownBackgrounds.has(scene.backgroundId)) {
+      if (!knownBackgrounds.has(vocabularyKeyOrSelf(scene.backgroundId))) {
         problems.push(
           `scene "${scene.id}" references unknown background id "${scene.backgroundId}"`,
         );
@@ -93,7 +94,7 @@ export function validateScript(
     // Practice pictures render since R4b, so word-table picture
     // ids are validated like option and centre-prop ids.
     for (const [wordId, entry] of Object.entries(script.words)) {
-      if (entry.pictureId && !knownPictures.has(entry.pictureId)) {
+      if (entry.pictureId && !knownPictures.has(vocabularyKeyOrSelf(entry.pictureId))) {
         problems.push(
           `word "${wordId}" references unknown picture id "${entry.pictureId}"`,
         );
@@ -131,14 +132,14 @@ export function validateScript(
       if (knownPictures) {
         if (segment.type === "choice") {
           for (const option of segment.options) {
-            if (!knownPictures.has(option.pictureId)) {
+            if (!knownPictures.has(vocabularyKeyOrSelf(option.pictureId))) {
               problems.push(
                 `segment "${segment.id}" option "${option.id}" references unknown picture id "${option.pictureId}"`,
               );
             }
           }
         }
-        if (segment.prop && !knownPictures.has(segment.prop.id)) {
+        if (segment.prop && !knownPictures.has(vocabularyKeyOrSelf(segment.prop.id))) {
           problems.push(
             `segment "${segment.id}" centre prop references unknown picture id "${segment.prop.id}"`,
           );

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import InvitationCard from "@/components/molecules/InvitationCard.vue";
 import type { LearningSituationSummary } from "@/interfaces/map";
-import { characterIds, propIds } from "@/vocabularyIds";
+import { characterIds, propIds } from "@/__tests__/seedCatalog";
 
 function situation(
   overrides: Partial<LearningSituationSummary> = {},

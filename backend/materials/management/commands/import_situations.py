@@ -40,11 +40,13 @@ class Command(BaseCommand):
         situation_items = LearningSituationSeedSerializer.section_items(data)
         with transaction.atomic():
             seen_ids = set()
+            seen_keys = set()
             for raw in vocabulary_items:
-                item = VocabularySeedSerializer.validate_item(raw, seen_ids)
+                item = VocabularySeedSerializer.validate_item(
+                    raw, seen_ids, seen_keys)
                 upsert_vocabulary(
                     item["kind"], item["id"], item["name"],
-                    item["status"], item["data"])
+                    item["status"], item["data"], key=item["key"])
             seen_ids = set()
             for raw in situation_items:
                 item = LearningSituationSeedSerializer.validate_item(raw, seen_ids)

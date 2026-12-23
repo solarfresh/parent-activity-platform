@@ -3,6 +3,7 @@
 
 export const endpoints = {
   config: "/api/v1/config",
+  vocabulary: "/api/v1/vocabulary",
   locations: "/api/v1/locations",
   locationSituations: (locationId: string) =>
     `/api/v1/locations/${encodeURIComponent(locationId)}/situations`,

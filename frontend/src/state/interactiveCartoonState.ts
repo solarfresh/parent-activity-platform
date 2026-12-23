@@ -18,11 +18,12 @@ import type { MaterialItem, MaterialState } from "@/interfaces/props";
 import type { StageFocus, StageMode } from "@/interfaces/scene";
 import type { SlideTrackMode } from "@/interfaces/track";
 import {
-  actionIds,
-  backgroundIds,
-  characterIds,
-  stageModeIds,
-} from "@/vocabularyIds";
+  actionKeys as actionIds,
+  backgroundKeys as backgroundIds,
+  characterKeys as characterIds,
+  stageModeKeys as stageModeIds,
+} from "@/vocabularyKeys";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 /**
  * State package for the interactive-cartoon player (T25): current
@@ -90,7 +91,7 @@ export function bubbleZhuyin(
  *  The scene carries the persistent setting; unknown vocabulary
  *  ids keep the warm kitchen rather than blanking the stage. */
 export function sceneStageMode(scene: ScriptScene | null): StageMode {
-  switch (scene?.stageMode) {
+  switch (scene ? vocabularyKeyOrSelf(scene.stageMode) : undefined) {
     case stageModeIds.cool:
       return "cool";
     case stageModeIds.magic:
@@ -108,19 +109,20 @@ export function sceneStageMode(scene: ScriptScene | null): StageMode {
  *  is entered (start panel) the kitchen shows. An unknown id
  *  passes through untouched so load validation and the page can
  *  reject it by name — never a silent fallback background. */
-export function sceneBackgroundId(scene: ScriptScene | null): string {
-  return scene?.backgroundId ?? backgroundIds.kitchen;
+export function sceneBackgroundKey(scene: ScriptScene | null): string {
+  return scene ? vocabularyKeyOrSelf(scene.backgroundId) : backgroundIds.kitchen;
 }
 
 /** Parent-facing label for the current speaker. Character ids are
  *  UUID vocabulary; this player knows its two recurring speakers by
- *  name (vocabularyIds) and shows no label for a future character
+ *  name by vocabulary key (vocabularyKeys) and shows no label for a future character
  *  until it is registered there — never the raw UUID. */
 export function bubbleSpeaker(segment: ScriptSegment | null): string {
-  if (segment?.speaker === characterIds.mother) return "兔媽媽";
-  if (segment?.speaker === characterIds.rabbit) return "小兔子";
-  if (segment?.speaker === characterIds.bear) return "小熊";
-  if (segment?.speaker === characterIds.cat) return "小貓";
+  const speaker = segment ? vocabularyKeyOrSelf(segment.speaker) : "";
+  if (speaker === characterIds.mother) return "兔媽媽";
+  if (speaker === characterIds.rabbit) return "小兔子";
+  if (speaker === characterIds.bear) return "小熊";
+  if (speaker === characterIds.cat) return "小貓";
   return "";
 }
 
@@ -172,17 +174,18 @@ export function rabbitAction(
 ): RabbitAction {
   if (!segment) return "idle";
   if (
-    segment.speaker === characterIds.rabbit &&
+    vocabularyKeyOrSelf(segment.speaker) === characterIds.rabbit &&
     "action" in segment &&
     segment.action &&
-    RABBIT_ACTIONS[segment.action]
+    RABBIT_ACTIONS[vocabularyKeyOrSelf(segment.action)]
   ) {
-    return RABBIT_ACTIONS[segment.action];
+    return RABBIT_ACTIONS[vocabularyKeyOrSelf(segment.action)];
   }
   if (segment.type === "choice" || segment.type === "material") {
     return "pointing";
   }
-  if (speaking && segment.speaker === characterIds.rabbit) return "speaking";
+  if (speaking && vocabularyKeyOrSelf(segment.speaker) === characterIds.rabbit)
+    return "speaking";
   return "idle";
 }
 
@@ -198,9 +201,14 @@ export function motherAction(
   segment: ScriptSegment | null,
   speaking: boolean,
 ): MotherAction {
-  if (!segment || segment.speaker !== characterIds.mother) return "idle";
-  if ("action" in segment && segment.action && MOTHER_ACTIONS[segment.action]) {
-    return MOTHER_ACTIONS[segment.action];
+  if (!segment || vocabularyKeyOrSelf(segment.speaker) !== characterIds.mother)
+    return "idle";
+  if (
+    "action" in segment &&
+    segment.action &&
+    MOTHER_ACTIONS[vocabularyKeyOrSelf(segment.action)]
+  ) {
+    return MOTHER_ACTIONS[vocabularyKeyOrSelf(segment.action)];
   }
   return speaking ? "speaking" : "idle";
 }
@@ -208,15 +216,21 @@ export function motherAction(
 /** Characters present come from the scene (R2b); before a scene
  *  is entered the rabbit leads and the mother is absent. */
 export function rabbitVisible(scene: ScriptScene | null): boolean {
-  return !scene || scene.characters.includes(characterIds.rabbit);
+  return (
+    !scene ||
+    scene.characters.some((id) => vocabularyKeyOrSelf(id) === characterIds.rabbit)
+  );
 }
 
 export function motherVisible(
   segment: ScriptSegment | null,
   scene?: ScriptScene | null,
 ): boolean {
-  if (scene) return scene.characters.includes(characterIds.mother);
-  return segment?.speaker === characterIds.mother;
+  if (scene)
+    return scene.characters.some(
+      (id) => vocabularyKeyOrSelf(id) === characterIds.mother,
+    );
+  return segment ? vocabularyKeyOrSelf(segment.speaker) === characterIds.mother : false;
 }
 
 const SOCIAL_ACTIONS: Record<string, BearAction> = {
@@ -233,13 +247,17 @@ function socialAction(
   speaking: boolean,
   speakerId: string,
 ): BearAction {
-  if (!segment || segment.speaker !== speakerId) {
+  if (!segment || vocabularyKeyOrSelf(segment.speaker) !== speakerId) {
     // A tired/sitting cat keeps resting while others speak in the
     // rest scene; the segment action still names her state there.
     return "idle";
   }
-  if ("action" in segment && segment.action && SOCIAL_ACTIONS[segment.action]) {
-    return SOCIAL_ACTIONS[segment.action];
+  if (
+    "action" in segment &&
+    segment.action &&
+    SOCIAL_ACTIONS[vocabularyKeyOrSelf(segment.action)]
+  ) {
+    return SOCIAL_ACTIONS[vocabularyKeyOrSelf(segment.action)];
   }
   return speaking ? "speaking" : "idle";
 }
@@ -251,10 +269,14 @@ export function catAction(segment: ScriptSegment | null, speaking: boolean): Cat
   return socialAction(segment, speaking, characterIds.cat);
 }
 export function bearVisible(scene: ScriptScene | null): boolean {
-  return Boolean(scene?.characters.includes(characterIds.bear));
+  return Boolean(
+    scene?.characters.some((id) => vocabularyKeyOrSelf(id) === characterIds.bear),
+  );
 }
 export function catVisible(scene: ScriptScene | null): boolean {
-  return Boolean(scene?.characters.includes(characterIds.cat));
+  return Boolean(
+    scene?.characters.some((id) => vocabularyKeyOrSelf(id) === characterIds.cat),
+  );
 }
 
 /** Track presentation mode from the practice phase. */

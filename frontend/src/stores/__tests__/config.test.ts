@@ -7,6 +7,10 @@ vi.mock("@/api/configApi", () => ({
   fetchRuntimeConfig: vi.fn(),
 }));
 
+vi.mock("@/api/vocabularyApi", () => ({
+  fetchVocabularyCatalog: vi.fn().mockResolvedValue([]),
+}));
+
 import { fetchRuntimeConfig } from "@/api/configApi";
 
 describe("config store (issue #189 T02)", () => {

@@ -215,3 +215,35 @@ class PublishedLearningGoalTests(SeedImportTestCase):
         self.import_data("import_situations", data)
         situation = LearningSituation.objects.get(name="想做點心給媽媽")
         self.assertEqual(situation.learning_goal, "")
+
+
+class VocabularyKeySeedTests(SeedImportTestCase):
+    """Vocabulary keys: required, unique in the batch, and served by
+    the catalog API (the frontend binds pictures by key)."""
+
+    def test_seed_vocabulary_all_keyed_and_unique(self):
+        data = load_seed("situations.json")
+        keys = [item["key"] for item in data["vocabulary"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertTrue(all(keys))
+
+    def test_missing_key_fails_without_writing(self):
+        data = load_seed("situations.json")
+        del data["vocabulary"][0]["key"]
+        with self.assertRaises(CommandError):
+            self.import_data("import_situations", data)
+        self.assertEqual(VocabularyItem.objects.count(), 0)
+
+    def test_duplicate_key_fails_without_writing(self):
+        data = load_seed("situations.json")
+        data["vocabulary"][1]["key"] = data["vocabulary"][0]["key"]
+        with self.assertRaises(CommandError):
+            self.import_data("import_situations", data)
+        self.assertEqual(VocabularyItem.objects.count(), 0)
+
+    def test_catalog_serves_keys(self):
+        self.import_data("import_locations", load_seed("locations.json"))
+        self.import_data("import_events", load_seed("events.json"))
+        self.import_data("import_situations", load_seed("situations.json"))
+        item = VocabularyItem.objects.get(key="character-mimi")
+        self.assertEqual(item.name, "小貓")

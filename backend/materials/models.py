@@ -158,6 +158,11 @@ class VocabularyItem(models.Model):
         PUBLISHED = "published", "已發布"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    # Stable human-readable key (vocabulary key catalog): the one
+    # name other systems bind to (frontend picture registries key
+    # on it). The UUID stays the internal identity scripts and
+    # relations reference; the key is unique and never recycled.
+    key = models.SlugField(max_length=128, unique=True)
     kind = models.CharField(max_length=16, choices=Kind.choices)
     name = models.CharField(max_length=128)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)

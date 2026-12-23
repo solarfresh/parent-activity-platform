@@ -460,9 +460,11 @@ class InvitationCardFieldTests(TestCase):
         self.location = Location.objects.create(
             name="學校", world_id=uuid.uuid4())
         self.sender = VocabularyItem.objects.create(
-            kind=VocabularyItem.Kind.CHARACTER, name="小貓同學")
+            kind=VocabularyItem.Kind.CHARACTER, key="character-test-cat",
+            name="小貓同學")
         self.prop = VocabularyItem.objects.create(
-            kind=VocabularyItem.Kind.PROP, name="卡盒")
+            kind=VocabularyItem.Kind.PROP, key="prop-test-card-box",
+            name="卡盒")
 
     def make_situation(self, **kwargs):
         return LearningSituation.objects.create(
