@@ -68,19 +68,20 @@ const propPicture = computed(() =>
 
 .goal-title {
   position: absolute;
-  top: 5%;
+  top: 8%;
   left: 12%;
   right: 12%;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 10cqw;
+  font-size: 9cqw;
+  letter-spacing: 0.18em;
   color: #c65d3a;
   text-align: center;
 }
 
 .invitation-text {
   position: absolute;
-  top: 16%;
+  top: 20%;
   left: 12%;
   right: 12%;
   font-family: var(--font-display);
