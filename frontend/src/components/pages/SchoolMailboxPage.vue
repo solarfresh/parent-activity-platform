@@ -58,9 +58,20 @@ const cardsLine =
 // S3 (T08-1, pose T06-2 ask-front): tapping a card enlarges it,
 // the sender reads the invitation, Buzto asks the question.
 const selected = ref<number | null>(null);
+const batch = ref(1);
 const questionLine = "要去找他嗎？";
 const currentLine = computed(() =>
-  departing.value ? "走吧，去找他！" : selected.value !== null ? questionLine : isOpen.value ? cardsLine : arrivalLine,
+  departing.value
+    ? "走吧，去找他！"
+    : selected.value !== null
+      ? questionLine
+      : isOpen.value
+        ? batch.value >= 3
+          ? "信箱裡的都看過了，我們去公告欄看看。"
+          : batch.value === 2
+            ? "信箱裡還有喔，換一批看看。"
+            : cardsLine
+        : arrivalLine,
 );
 // S4 (T08-2, pose T06-4 walk-away): card flies to the backpack,
 // Buzto walks into the gate shrinking, then the player opens.
@@ -93,7 +104,6 @@ function onCard(n: number) {
 // S5 (T09, pose stays T06-1): reshuffle up to three batches;
 // after the third the board is the only way. Board page (US-067)
 // not built yet, capsule waits for its route.
-const batch = ref(1);
 const mustUseBoard = computed(() => batch.value >= 3);
 function reshuffle() {
   if (mustUseBoard.value) return;
