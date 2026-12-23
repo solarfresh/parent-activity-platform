@@ -112,8 +112,8 @@ const propPicture = computed(() =>
   position: absolute;
   left: 8%;
   right: 8%;
-  bottom: 2.5%;
-  font-size: 5cqw;
+  bottom: 4%;
+  font-size: 6.5cqw;
   color: #8a6a4f;
   text-align: center;
 }
