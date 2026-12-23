@@ -19,6 +19,13 @@ describe("SchoolMailboxPage", () => {
     expect(push).toHaveBeenCalledWith({ name: "map" });
   });
 
+  it("shows the S1 arrival line in a speech bubble", () => {
+    const wrapper = mount(SchoolMailboxPage);
+    const bubble = wrapper.find(".arrival-bubble");
+    expect(bubble.exists()).toBe(true);
+    expect(bubble.text()).toContain("到學校了！看看今天信箱裡有什麼。");
+  });
+
   it("spreads three same invitation cards when the mailbox opens", async () => {
     const wrapper = mount(SchoolMailboxPage);
     expect(wrapper.findAll(".scene-card")).toHaveLength(0);

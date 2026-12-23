@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
@@ -8,6 +8,7 @@ import mailboxBodyDoorOpen from "@/assets/school/mailbox-body-door-open.webp";
 import mailboxLid from "@/assets/school/mailbox-lid.webp";
 import mailboxFlag from "@/assets/school/mailbox-flag.webp";
 import InvitationCard from "@/components/molecules/InvitationCard.vue";
+import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import { useSpeech } from "@/composables/useSpeech";
 import type { LearningSituationSummary } from "@/interfaces/map";
 import { characterIds, propIds } from "@/vocabularyIds";
@@ -39,6 +40,15 @@ const previewCard: LearningSituationSummary = {
 };
 const isOpen = ref(false);
 
+// S1 arrival line (T07-1, pose T06-1): bubble at Buzto's upper
+// right; tap replays. Computer TTS for now — pre-generated audio
+// in the decided voice recipe replaces it in a later step.
+const arrivalLine = "到學校了！看看今天信箱裡有什麼。";
+function speakArrival() {
+  void speak({ kind: "tts", text: arrivalLine });
+}
+onMounted(speakArrival);
+
 function onMailbox() {
   isOpen.value = !isOpen.value;
   void speak({ kind: "tts", text: "信箱" });
@@ -57,6 +67,13 @@ function backToMap() {
       alt="學校校門口"
     />
     <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
+    <SpeechBubble
+      class="arrival-bubble"
+      :text="arrivalLine"
+      speaker="巴茲兔"
+      tail="left"
+      @replay="speakArrival"
+    />
     <button type="button" class="mailbox" :class="{ open: isOpen }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
       <img class="mailbox-flag" :src="mailboxFlag" alt="" />
       <img :src="mailboxBody" alt="" />
@@ -106,6 +123,13 @@ function backToMap() {
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
+}
+
+.arrival-bubble {
+  position: absolute;
+  left: 25%;
+  top: 16%;
+  max-width: 34%;
 }
 
 .mailbox {
