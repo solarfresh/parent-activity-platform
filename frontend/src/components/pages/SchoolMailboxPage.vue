@@ -132,7 +132,7 @@ function backToMap() {
   max-width: 24%;
   transform: scale(0.8);
   transform-origin: bottom left;
-  color: #6b4a3a;
+  color: #5b3a22;
 }
 
 .mailbox {
