@@ -63,7 +63,7 @@ class LocationApiTests(TestCase):
             self.assertNotIn("learningGoal", item)
         self.assertEqual(
             [item["publishedSituationCount"] for item in data["results"]],
-            [1, 1, 0])
+            [1, 1, 1])
         self.assertEqual([item["sortOrder"] for item in data["results"]],
                          sorted(item["sortOrder"] for item in data["results"]))
         for item in data["results"]:

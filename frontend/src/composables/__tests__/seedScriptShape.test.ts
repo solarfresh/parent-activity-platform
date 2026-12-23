@@ -43,6 +43,7 @@ describe("seed script document shape (T04c)", () => {
     expect(seed.situations.map((situation) => situation.formatVersion)).toEqual([
       "1",
       "1",
+      "1",
     ]);
   });
 

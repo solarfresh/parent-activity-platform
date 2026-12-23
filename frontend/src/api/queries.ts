@@ -6,6 +6,7 @@ import { CodedError } from "@/api/errors";
 import { getSituationScript } from "@/api/situationApi";
 import { getLocationSituations, getLocations } from "@/api/locationApi";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
+import { layerBackgrounds } from "@/components/organisms/scene/layerPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
 import { useToastStore } from "@/stores/toast";
@@ -67,7 +68,10 @@ export function useSituationScriptQuery(situationId: Ref<string>) {
     queryFn: async () => {
       const loaded = await getSituationScript(situationId.value);
       try {
-        validateScript(loaded, propPictureIds, sceneBackgroundIds);
+        validateScript(loaded, propPictureIds, [
+          ...sceneBackgroundIds,
+          ...Object.keys(layerBackgrounds),
+        ]);
       } catch (error) {
         // Registry message for parents; the problem list stays in
         // detail/console for whoever fixes the script.

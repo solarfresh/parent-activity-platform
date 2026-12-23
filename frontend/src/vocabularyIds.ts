@@ -37,6 +37,16 @@ export const backgroundIds = {
   kitchen: "b06edc92-45bc-5153-a9b9-5c660301dbe6",
   garden: "87ae0b06-8689-5d6b-b211-d5602efa2452",
   park: "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+  courtyardTree: "eea283ca-f73e-464b-aba5-de833cdd687f",
+} as const;
+
+/** Zhuyin anchor-card picture ids (US-069): one card per symbol,
+ *  anchor image without the symbol (S1/S2), symbol variants join
+ *  when their scenes land. */
+export const zhuyinCardIds = {
+  cup: "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
+  door: "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
+  sprout: "b1c3df4f-226a-4e1e-af95-0806db14bc15",
 } as const;
 
 /** Stage-mode vocabulary ids; sceneStageMode maps them to palettes. */
