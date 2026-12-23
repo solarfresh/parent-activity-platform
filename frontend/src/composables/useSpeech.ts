@@ -80,10 +80,28 @@ export function useSpeech({
     options: { rate?: number } = {},
   ): Promise<boolean> {
     if (source.kind === "recording") {
-      // Reserved in the interface; recordings are not implemented yet.
-      return Promise.reject(
-        new Error("Recorded speech source is reserved, not implemented"),
-      );
+      if (muted.value) return speakMuted("");
+      cancel();
+      const audio = new Audio(source.url);
+      speaking.value = true;
+      return new Promise<boolean>((resolve) => {
+        settle = resolve;
+        audio.onended = () => {
+          speaking.value = false;
+          settle = null;
+          resolve(true);
+        };
+        audio.onerror = () => {
+          speaking.value = false;
+          settle = null;
+          resolve(false);
+        };
+        void audio.play().catch(() => {
+          speaking.value = false;
+          settle = null;
+          resolve(false);
+        });
+      });
     }
     const text = source.zhuyin ? `${source.text}，${source.zhuyin}` : source.text;
     if (muted.value) return speakMuted(text);
