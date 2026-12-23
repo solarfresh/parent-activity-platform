@@ -36,15 +36,13 @@ const propPicture = computed(() =>
     @click="emit('select', situation)"
   >
     <img class="card-face" :src="cardPicture" alt="" />
+    <span v-if="situation.learningGoal" class="goal-title">
+      {{ situation.learningGoal }}
+    </span>
     <span class="invitation-text">{{ situation.invitationText }}</span>
     <img v-if="senderPicture" class="sender" :src="senderPicture" alt="" />
     <img v-if="propPicture" class="prop" :src="propPicture" alt="" />
-    <span class="corner">
-      {{ situation.name }}
-      <template v-if="situation.learningGoal">
-        · {{ situation.learningGoal }}
-      </template>
-    </span>
+    <span class="corner">{{ situation.name }}</span>
   </button>
 </template>
 
@@ -68,9 +66,21 @@ const propPicture = computed(() =>
   object-fit: contain;
 }
 
+.goal-title {
+  position: absolute;
+  top: 5%;
+  left: 12%;
+  right: 12%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 10cqw;
+  color: #c65d3a;
+  text-align: center;
+}
+
 .invitation-text {
   position: absolute;
-  top: 9%;
+  top: 16%;
   left: 12%;
   right: 12%;
   font-family: var(--font-display);
