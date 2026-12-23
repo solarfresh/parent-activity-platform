@@ -528,6 +528,13 @@
       "name": "累了",
       "status": "published",
       "data": {}
+    },
+    {
+      "kind": "prop",
+      "id": "398b9c49-8323-4f99-a10e-1543d2310661",
+      "name": "符號卡盒",
+      "status": "published",
+      "data": {}
     }
   ],
   "situations": [

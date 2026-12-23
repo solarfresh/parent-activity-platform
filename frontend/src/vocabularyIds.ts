@@ -73,6 +73,7 @@ export const actionIds = {
 /** Prop vocabulary ids (labels and drawings in propPictures). milk/juice are registered pictures without vocabulary rows yet (US-036). */
 export const propIds = {
   eggTart: "ff416774-58ff-5e71-a187-3598d074625a",
+  symbolCardBox: "398b9c49-8323-4f99-a10e-1543d2310661",
   milkCustard: "f96a97c3-50ea-5002-bbec-4e69efd5732a",
   oven: "c9467bcd-7b78-56c6-8891-77c4a74ba006",
   refrigerator: "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",

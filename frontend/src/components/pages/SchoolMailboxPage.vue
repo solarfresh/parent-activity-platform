@@ -7,7 +7,10 @@ import mailboxBody from "@/assets/school/mailbox-body-open.webp";
 import mailboxBodyDoorOpen from "@/assets/school/mailbox-body-door-open.webp";
 import mailboxLid from "@/assets/school/mailbox-lid.webp";
 import mailboxFlag from "@/assets/school/mailbox-flag.webp";
+import InvitationCard from "@/components/molecules/InvitationCard.vue";
 import { useSpeech } from "@/composables/useSpeech";
+import type { LearningSituationSummary } from "@/interfaces/map";
+import { characterIds, propIds } from "@/vocabularyIds";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 
 // School mailbox page (US-066 T07, step 1): page shell only.
@@ -17,8 +20,23 @@ import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 const router = useRouter();
 const { speak } = useSpeech();
 
-// Open/close toggle: lid flips out, flag lowers. Cards compose
-// in a later step; the button still speaks its name.
+// Open/close toggle: lid flips out, flag lowers, cards spread.
+// Size-check step (owner, 2026-12-23): opening shows three copies
+// of the same card to judge card size in the scene before the
+// draw session supplies real cards (T07 wiring replaces this).
+const previewCard: LearningSituationSummary = {
+  id: "preview",
+  name: "校門聽音找卡",
+  learningGoal: "認識注音",
+  title: "校門聽音找卡",
+  status: "published",
+  locationId: "preview",
+  revision: 1,
+  formatVersion: "1",
+  senderId: characterIds.cat,
+  representativePropId: propIds.symbolCardBox,
+  invitationText: "卡片被風吹散了，幫我找一找！",
+};
 const isOpen = ref(false);
 
 function onMailbox() {
@@ -46,6 +64,15 @@ function backToMap() {
       <img class="mailbox-lid" :src="mailboxLid" alt="" />
       <span class="place-label">信箱</span>
     </button>
+    <template v-if="isOpen">
+      <InvitationCard
+        v-for="n in 3"
+        :key="n"
+        class="scene-card"
+        :class="`scene-card-${n}`"
+        :situation="previewCard"
+      />
+    </template>
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
     </button>
@@ -196,4 +223,16 @@ function backToMap() {
 .back-to-map:focus-visible {
   outline: none;
 }
+.scene-card {
+  position: absolute;
+  /* Top row (owner size check 2026-12-23): card slightly larger, text halved. */
+  top: 7%;
+  height: 42%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
+}
+
+.scene-card-1 { left: 32%; }
+.scene-card-2 { left: 50%; }
+.scene-card-3 { left: 68%; }
 </style>
