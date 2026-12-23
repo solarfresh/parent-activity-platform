@@ -2366,82 +2366,98 @@
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 30,
-        "y": 78,
-        "height": 10,
-        "rotation": -20
+        "x": 42,
+        "y": 80,
+        "height": 8,
+        "rotation": -18
        },
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 44,
-        "y": 88,
-        "height": 12,
-        "rotation": 15
+        "x": 46,
+        "y": 93,
+        "height": 7,
+        "rotation": 14
        },
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 58,
-        "y": 82,
-        "height": 9,
+        "x": 40,
+        "y": 66,
+        "height": 6,
         "rotation": -8
        },
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 70,
+        "x": 87,
+        "y": 88,
+        "height": 8,
+        "rotation": 22
+       },
+       {
+        "kind": "picture",
+        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
+        "x": 93,
+        "y": 76,
+        "height": 6,
+        "rotation": -26
+       },
+       {
+        "kind": "picture",
+        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
+        "x": 6,
         "y": 90,
-        "height": 11,
-        "rotation": 25
-       },
-       {
-        "kind": "picture",
-        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 24,
-        "y": 93,
-        "height": 12,
-        "rotation": -30
-       },
-       {
-        "kind": "picture",
-        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 80,
-        "y": 84,
-        "height": 10,
-        "rotation": 5
-       },
-       {
-        "kind": "picture",
-        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 33,
-        "y": 63,
-        "height": 10,
+        "height": 7,
         "rotation": -12
        },
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 18,
-        "y": 84,
-        "height": 9,
+        "x": 11,
+        "y": 72,
+        "height": 6,
         "rotation": 18
        },
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
-        "x": 64,
-        "y": 70,
-        "height": 8,
-        "rotation": -22
+        "x": 18,
+        "y": 59,
+        "height": 7,
+        "rotation": -10
        },
        {
         "kind": "picture",
         "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
         "x": 50,
-        "y": 95,
-        "height": 10,
-        "rotation": 32
+        "y": 56,
+        "height": 6,
+        "rotation": 28
+       },
+       {
+        "kind": "picture",
+        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
+        "x": 89,
+        "y": 58,
+        "height": 6,
+        "rotation": -20
+       },
+       {
+        "kind": "picture",
+        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
+        "x": 4,
+        "y": 80,
+        "height": 8,
+        "rotation": 9
+       },
+       {
+        "kind": "picture",
+        "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
+        "x": 55,
+        "y": 97,
+        "height": 7,
+        "rotation": -32
        }
       ],
       "segments": [
