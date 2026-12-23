@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
@@ -44,14 +44,18 @@ const isOpen = ref(false);
 // right; tap replays. Computer TTS for now — pre-generated audio
 // in the decided voice recipe replaces it in a later step.
 const arrivalLine = "到學校了！看看今天信箱裡有什麼。";
-function speakArrival() {
-  void speak({ kind: "tts", text: arrivalLine });
+// S2 line (T07-2, pose stays T06-1): cards spread in the top row,
+// bubble moves to Buzto's upper left so cards do not cover it.
+const cardsLine = "今天收到三張邀請，先去找誰呢？";
+const currentLine = computed(() => (isOpen.value ? cardsLine : arrivalLine));
+function speakLine() {
+  void speak({ kind: "tts", text: currentLine.value });
 }
-onMounted(speakArrival);
+onMounted(speakLine);
 
 function onMailbox() {
   isOpen.value = !isOpen.value;
-  void speak({ kind: "tts", text: "信箱" });
+  speakLine();
 }
 
 function backToMap() {
@@ -69,10 +73,11 @@ function backToMap() {
     <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
     <SpeechBubble
       class="arrival-bubble"
-      :text="arrivalLine"
+      :class="{ 'bubble-open': isOpen }"
+      :text="currentLine"
       speaker="巴茲兔"
       tail="left"
-      @replay="speakArrival"
+      @replay="speakLine"
     />
     <button type="button" class="mailbox" :class="{ open: isOpen }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
       <img class="mailbox-flag" :src="mailboxFlag" alt="" />
@@ -133,6 +138,12 @@ function backToMap() {
   transform: scale(0.8);
   transform-origin: bottom left;
   color: #5b3a22;
+  transition: left 0.4s ease, top 0.4s ease;
+}
+
+.school-mailbox .arrival-bubble.bubble-open {
+  left: 2%;
+  top: 6%;
 }
 
 .mailbox {
