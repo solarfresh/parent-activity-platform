@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import {
@@ -106,8 +106,9 @@ function speakCurrent() {
   // policies can refuse audio before any tap, and the child must
   // never be stuck on a line they cannot hear (the bubble replays
   // on tap).
-  const done = () => {
+  const done = (finished: boolean) => {
     lineDone.value = true;
+    if (!finished) armTapReplay();
   };
   if (item.segment.audio && !url) {
     console.error(`未登記的台詞音檔：${item.segment.audio}`);
@@ -130,6 +131,22 @@ function advance() {
   index.value += 1;
   speakCurrent();
 }
+
+/** Autoplay can refuse the line before the first tap; the first
+ *  tap anywhere then plays the current line once. */
+let tapArmed = false;
+function armTapReplay() {
+  if (tapArmed) return;
+  tapArmed = true;
+  window.addEventListener("pointerdown", onFirstTap, { once: true });
+}
+function onFirstTap() {
+  tapArmed = false;
+  speakCurrent();
+}
+onBeforeUnmount(() => {
+  window.removeEventListener("pointerdown", onFirstTap);
+});
 
 onMounted(speakCurrent);
 </script>
