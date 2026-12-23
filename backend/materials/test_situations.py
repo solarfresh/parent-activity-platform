@@ -196,7 +196,7 @@ class LearningSituationImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn(unknown, str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_missing_event_ids_treated_as_no_events(self):
         call_command("import_locations")
@@ -250,7 +250,7 @@ class LearningSituationImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn(unknown, str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_missing_unlock_event_ids_treated_as_unlocks_nothing(self):
         call_command("import_locations")
@@ -278,7 +278,7 @@ class LearningSituationImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("no-such-prop", str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_invalid_jump_rejected_not_written(self):
         call_command("import_locations")
@@ -289,7 +289,7 @@ class LearningSituationImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("s99", str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_unknown_start_rejected(self):
         call_command("import_locations")
@@ -299,7 +299,7 @@ class LearningSituationImportTests(TestCase):
         document["start"] = "nowhere"
         with self.assertRaises(ScriptValidationError):
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_unsupported_format_version_rejected_not_written(self):
         call_command("import_locations")
@@ -308,7 +308,7 @@ class LearningSituationImportTests(TestCase):
         with self.assertRaises(ScriptValidationError) as caught:
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "99", seed_document(), home_id())
         self.assertIn("99", str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_seed_script_document_uses_camelcase_keys_only(self):
         # T04c: one naming set across the API and the script
@@ -361,7 +361,7 @@ class LearningSituationImportTests(TestCase):
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
                            seed_document(), str(uuid.uuid4()))
         self.assertIn("'location'", str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_missing_location_rejected_not_written(self):
         call_command("import_locations")
@@ -371,7 +371,7 @@ class LearningSituationImportTests(TestCase):
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1",
                            seed_document(), None)
         self.assertIn("'location'", str(caught.exception))
-        self.assertEqual(LearningSituation.objects.count(), 2)
+        self.assertEqual(LearningSituation.objects.count(), 3)
 
     def test_location_field_required_without_default(self):
         field = LearningSituation._meta.get_field("location")
@@ -393,15 +393,17 @@ class LearningSituationApiTests(TestCase):
 
     def test_situation_list_public_without_key(self):
         data = self.get("/api/v1/situations").json()
-        self.assertEqual(data["count"], 2)
+        self.assertEqual(data["count"], 3)
         for item in data["results"]:
             uuid.UUID(item["id"])  # id is a UUID, not a slug
             self.assertEqual(item["formatVersion"], "1")
         self.assertEqual({item["title"] for item in data["results"]},
-                         {"小兔子做點心給媽媽", "先看一看，再問一問"})
+                         {"小兔子做點心給媽媽", "先看一看，再問一問",
+                          "大樹下聽音找卡"})
         self.assertEqual(
             {(item["name"], item["learningGoal"]) for item in data["results"]},
-            {("想做點心給媽媽", "注音二拼"), ("想加入朋友一起玩", "社會參照")})
+            {("想做點心給媽媽", "注音二拼"), ("想加入朋友一起玩", "社會參照"),
+             ("大樹下聽音找卡", "認識注音")})
 
     def test_old_episodes_path_gone(self):
         self.assertEqual(self.get("/api/v1/episodes").status_code, 404)
@@ -519,7 +521,8 @@ class InvitationCardSeedTests(TestCase):
 
     def test_seed_without_card_fields_imports_empty(self):
         self.import_seed()
-        for situation in LearningSituation.objects.all():
+        for situation in LearningSituation.objects.exclude(
+                title="大樹下聽音找卡"):
             self.assertIsNone(situation.sender)
             self.assertIsNone(situation.representative_prop)
             self.assertEqual(situation.invitation_text, "")
@@ -594,8 +597,13 @@ class InvitationCardApiTests(TestCase):
 
     def test_summary_returns_null_card_fields_without_card(self):
         data = self.client.get("/api/v1/situations").json()
-        self.assertEqual(len(data["results"]), 2)
-        for item in data["results"]:
+        self.assertEqual(len(data["results"]), 3)
+        cardless = [
+            item for item in data["results"]
+            if item["title"] != "大樹下聽音找卡"
+        ]
+        self.assertEqual(len(cardless), 2)
+        for item in cardless:
             self.assertIsNone(item["senderId"])
             self.assertIsNone(item["representativePropId"])
             self.assertEqual(item["invitationText"], "")
@@ -669,8 +677,13 @@ class InvitationCardSeedToApiTests(TestCase):
     def test_seed_without_card_fields_reaches_summary_api_as_null(self):
         self.import_seed()
         data = self.client.get("/api/v1/situations").json()
-        self.assertEqual(len(data["results"]), 2)
-        for item in data["results"]:
+        self.assertEqual(len(data["results"]), 3)
+        cardless = [
+            item for item in data["results"]
+            if item["title"] != "大樹下聽音找卡"
+        ]
+        self.assertEqual(len(cardless), 2)
+        for item in cardless:
             self.assertIsNone(item["senderId"])
             self.assertIsNone(item["representativePropId"])
             self.assertEqual(item["invitationText"], "")

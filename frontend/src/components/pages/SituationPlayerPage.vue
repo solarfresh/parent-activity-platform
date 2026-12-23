@@ -4,6 +4,7 @@ import { useRouter } from "vue-router";
 
 import { useSituationScriptQuery } from "@/api/queries";
 import InteractiveCartoon from "@/components/pages/InteractiveCartoon.vue";
+import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
 
 // Player route (D10): loads the situation's script into the
 // player; playback stops at the ending and the parent goes back
@@ -41,8 +42,15 @@ function backToMap() {
 </script>
 
 <template>
+  <LayeredCartoon
+    v-if="script && !scriptQuery.isFetching.value && script.presentation === 'layered'"
+    :key="`${props.id}:layered:${replayCount}`"
+    :script="script"
+    @back-to-map="backToMap"
+    @replay="onReplay"
+  />
   <InteractiveCartoon
-    v-if="script && !scriptQuery.isFetching.value"
+    v-else-if="script && !scriptQuery.isFetching.value"
     :key="`${props.id}:${replayCount}`"
     :script="script"
     @back-to-map="backToMap"

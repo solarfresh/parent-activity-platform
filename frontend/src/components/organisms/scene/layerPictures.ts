@@ -1,0 +1,44 @@
+import courtyardTreeBackground from "@/assets/school/courtyard-tree-background.webp";
+import buztoPointRight from "@/assets/character/buzto/point-right.webp";
+import mimiHoldBox from "@/assets/character/mimi/hold-box.webp";
+import mimiWave from "@/assets/character/mimi/wave.webp";
+import anchorCup from "@/assets/zhuyin/anchor-cup.webp";
+import blankCard from "@/assets/zhuyin/blank-card.webp";
+import anchorDoor from "@/assets/zhuyin/anchor-door.webp";
+import anchorSprout from "@/assets/zhuyin/anchor-sprout.webp";
+import { backgroundIds, characterIds, zhuyinCardIds } from "@/vocabularyIds";
+
+/**
+ * Layer-stage registries (US-069, brief option B): raster layer
+ * pictures for scripts whose scenes declare `layers`. Backgrounds,
+ * character poses and pictures are keyed by vocabulary id, like
+ * sceneBackgrounds and propPictures; an id with no entry is a
+ * script error the layered player reports, never a fallback image.
+ */
+export const layerBackgrounds: Record<string, { label: string; src: string }> = {
+  [backgroundIds.courtyardTree]: {
+    label: "校園中庭大樹下",
+    src: courtyardTreeBackground,
+  },
+};
+
+/** Poses per character id: pose name (script `pose`) to image. */
+export const characterPosePictures: Record<
+  string,
+  Record<string, { label: string; src: string }>
+> = {
+  [characterIds.rabbit]: {
+    "point-right": { label: "巴茲兔指右", src: buztoPointRight },
+  },
+  [characterIds.cat]: {
+    "hold-box": { label: "咪咪抱卡盒", src: mimiHoldBox },
+    wave: { label: "咪咪揮手", src: mimiWave },
+  },
+};
+
+export const layerPictures: Record<string, { label: string; src: string }> = {
+  [zhuyinCardIds.blank]: { label: "空白小卡", src: blankCard },
+  [zhuyinCardIds.cup]: { label: "注音卡 ㄅ 杯子", src: anchorCup },
+  [zhuyinCardIds.door]: { label: "注音卡 ㄇ 門", src: anchorDoor },
+  [zhuyinCardIds.sprout]: { label: "注音卡 ㄚ 芽", src: anchorSprout },
+};

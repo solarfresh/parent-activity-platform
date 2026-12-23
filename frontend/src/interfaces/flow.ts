@@ -125,6 +125,9 @@ export interface LineSegment extends SegmentBase {
   speaker: SpeakerId;
   /** Spoken aloud; small text is for the co-viewing parent. */
   text: string;
+  /** Pre-generated recording key (layered player line audio
+   *  registry); omitted means computer voice. */
+  audio?: string;
   zhuyin?: string;
   /** Character action vocabulary id while speaking. */
   action?: string;
@@ -234,6 +237,21 @@ export type ScriptSegment =
 /** One scene: the persistent stage setting plus its segments.
  *  Entering a scene sets the stage once; segments inside only
  *  carry what changes. */
+/** One raster layer of a layered scene (US-069 option B):
+ *  a character pose or a picture at a stage position, sizes in
+ *  percent of stage height, x/y the layer centre in percent. */
+export interface SceneLayer {
+  kind: "character" | "picture";
+  /** Character or picture vocabulary id. */
+  id: string;
+  /** Character pose name (character layers). */
+  pose?: string;
+  x: number;
+  y: number;
+  height: number;
+  rotation?: number;
+}
+
 export interface ScriptScene {
   id: string;
   /** Background UUID vocabulary id (backgroundIds: kitchen, garden). */
@@ -247,6 +265,9 @@ export interface ScriptScene {
   stepLabel?: string;
   /** Story events this scene holds; missing means none. */
   eventIds?: string[];
+  /** Raster layers for the layered player; present only on
+   *  scenes of a `layered` script. */
+  layers?: SceneLayer[];
   segments: ScriptSegment[];
 }
 
@@ -273,6 +294,9 @@ export interface Derivation {
 export interface ScriptData {
   id: string;
   title: string;
+  /** "layered" renders through the raster layer player (US-069
+   *  option B); omitted is the original component player. */
+  presentation?: "layered";
   /** First segment id. */
   start: string;
   /** Word table, by word id. */
