@@ -18,4 +18,13 @@ describe("SchoolMailboxPage", () => {
     await buttons.find((b) => b.text() === "回地圖")!.trigger("click");
     expect(push).toHaveBeenCalledWith({ name: "map" });
   });
+
+  it("spreads three same invitation cards when the mailbox opens", async () => {
+    const wrapper = mount(SchoolMailboxPage);
+    expect(wrapper.findAll(".scene-card")).toHaveLength(0);
+    await wrapper.find("button.mailbox").trigger("click");
+    expect(wrapper.findAll(".scene-card")).toHaveLength(3);
+    await wrapper.find("button.mailbox").trigger("click");
+    expect(wrapper.findAll(".scene-card")).toHaveLength(0);
+  });
 });
