@@ -108,7 +108,18 @@ function speakCurrent() {
   // on tap).
   const done = (finished: boolean) => {
     lineDone.value = true;
-    if (!finished) armTapReplay();
+    if (!finished) {
+      armTapReplay();
+      return;
+    }
+    // Lines connect by themselves: a finished line hands over
+    // to the next speaker after a short beat. Only the last
+    // line waits for the continue button (the next scene).
+    if (!isLast.value) {
+      setTimeout(() => {
+        if (current.value === item) advance();
+      }, 450);
+    }
   };
   if (item.segment.audio && !url) {
     console.error(`未登記的台詞音檔：${item.segment.audio}`);
