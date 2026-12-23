@@ -226,7 +226,7 @@ function backToMap() {
 .scene-card {
   position: absolute;
   /* Top row (owner size check 2026-12-23): card slightly larger, text halved. */
-  top: 5%;
+  top: 7%;
   height: 42%;
   transform: translateX(-50%);
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
