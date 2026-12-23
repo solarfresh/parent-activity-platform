@@ -2574,38 +2574,38 @@
         "kind": "character",
         "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "pose": "point-right",
-        "x": 13,
-        "y": 69,
-        "height": 48
+        "x": 10,
+        "y": 72,
+        "height": 42
        },
        {
         "kind": "character",
         "id": "32123945-e527-5ff6-b5aa-a470087a3885",
         "pose": "ask-front",
-        "x": 87,
-        "y": 73,
-        "height": 40
+        "x": 89,
+        "y": 76,
+        "height": 34
        },
        {
         "kind": "picture",
         "id": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
         "x": 27,
-        "y": 44,
-        "height": 42
+        "y": 38,
+        "height": 40
        },
        {
         "kind": "picture",
         "id": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
         "x": 50,
-        "y": 44,
-        "height": 42
+        "y": 38,
+        "height": 40
        },
        {
         "kind": "picture",
         "id": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
         "x": 73,
-        "y": 44,
-        "height": 42
+        "y": 38,
+        "height": 40
        }
       ],
       "segments": [
