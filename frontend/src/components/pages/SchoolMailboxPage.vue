@@ -130,7 +130,18 @@ function putBack() {
 function speakLine() {
   void speak({ kind: "tts", text: currentLine.value });
 }
-onMounted(speakLine);
+onMounted(() => {
+  speakLine();
+  // T13 preload: decode card and pose layers while the child
+  // looks at the mailbox, so opening shows no blank flash.
+  for (const src of [buztoAskFront, buztoWalkAway]) {
+    const img = new Image();
+    img.src = src;
+    if (typeof img.decode === "function") {
+      void img.decode().catch(() => undefined);
+    }
+  }
+});
 
 function onMailbox() {
   isOpen.value = !isOpen.value;
@@ -405,6 +416,23 @@ function backToMap() {
 .scene-card {
   transition: left 0.4s ease, height 0.4s ease, opacity 0.4s ease;
   cursor: pointer;
+  animation: card-fly-in 0.55s ease-out both;
+}
+
+.scene-card-3-2, .scene-card-2-2 { animation-delay: 0.12s; }
+.scene-card-3-3 { animation-delay: 0.24s; }
+
+/* T13 fly-in: cards rise from the mailbox side, transform and
+   opacity only so layout never reflows mid-animation. */
+@keyframes card-fly-in {
+  from {
+    opacity: 0;
+    transform: translate(18vw, 32vh) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
 }
 
 .scene-card.card-selected {
