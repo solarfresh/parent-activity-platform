@@ -1,5 +1,5 @@
 import type { LocationPlacement, LocationSummary } from "@/interfaces/map";
-import { locationIds } from "@/vocabularyIds";
+import { locationIds } from "@/locationIds";
 
 /**
  * Town-scene placement for known places (F1 option B). Coordinates

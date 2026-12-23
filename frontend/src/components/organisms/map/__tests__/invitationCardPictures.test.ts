@@ -4,7 +4,7 @@ import {
   propPictureFor,
   senderPictureFor,
 } from "@/components/organisms/map/invitationCardPictures";
-import { characterIds, propIds } from "@/vocabularyIds";
+import { characterIds, propIds } from "@/__tests__/seedCatalog";
 
 describe("invitation card picture registry", () => {
   it("gives the registered sender and prop their pictures by UUID", () => {

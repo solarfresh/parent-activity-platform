@@ -1,5 +1,5 @@
 import type { LearningSituationSummary } from "@/interfaces/map";
-import { situationIds } from "@/vocabularyIds";
+import { situationIds } from "@/locationIds";
 
 /**
  * LearningSituation picture registry (F2 option A): dedicated artwork keyed

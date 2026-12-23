@@ -1,8 +1,9 @@
 {
  "vocabulary": [
   {
-   "kind": "word",
    "id": "7419183f-fe6c-57b2-82c3-4a1f5f7598d5",
+   "key": "word-ma",
+   "kind": "word",
    "name": "媽",
    "status": "published",
    "data": {
@@ -14,8 +15,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "bbd5f9d2-9a64-5fbf-8cbf-cf1b780b9162",
+   "key": "word-ta",
+   "kind": "word",
    "name": "塔",
    "status": "published",
    "data": {
@@ -27,8 +29,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "785f97ad-3b25-5284-b816-38fa00d4e2cf",
+   "key": "word-tang",
+   "kind": "word",
    "name": "糖",
    "status": "published",
    "data": {
@@ -40,127 +43,145 @@
    }
   },
   {
-   "kind": "prop",
    "id": "ff416774-58ff-5e71-a187-3598d074625a",
+   "key": "prop-egg-tart",
+   "kind": "prop",
    "name": "蛋塔",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
+   "key": "prop-panna-cotta",
+   "kind": "prop",
    "name": "奶酪",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "c9467bcd-7b78-56c6-8891-77c4a74ba006",
+   "key": "prop-oven",
+   "kind": "prop",
    "name": "烤箱",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",
+   "key": "prop-fridge",
+   "kind": "prop",
    "name": "冰箱",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956",
+   "key": "prop-strawberry-sauce",
+   "kind": "prop",
    "name": "草莓醬",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "83c338a2-5269-5538-8cb7-89c43c268a79",
+   "key": "prop-caramel-sauce",
+   "kind": "prop",
    "name": "焦糖醬",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "2627f331-2774-56d6-8d68-91bbd1fa462c",
+   "key": "prop-rabbit",
+   "kind": "prop",
    "name": "兔子",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "background",
    "id": "b06edc92-45bc-5153-a9b9-5c660301dbe6",
+   "key": "background-kitchen",
+   "kind": "background",
    "name": "廚房",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "background",
    "id": "87ae0b06-8689-5d6b-b211-d5602efa2452",
+   "key": "background-garden",
+   "kind": "background",
    "name": "花園",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "character",
    "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
+   "key": "character-buzto",
+   "kind": "character",
    "name": "小兔子",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "character",
    "id": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
+   "key": "character-rabbit-mom",
+   "kind": "character",
    "name": "兔媽媽",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "stageMode",
    "id": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+   "key": "stage-warm",
+   "kind": "stageMode",
    "name": "溫暖",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "stageMode",
    "id": "728d5670-c5d2-5598-bcd8-f17ce85a8543",
+   "key": "stage-magic",
+   "kind": "stageMode",
    "name": "魔法",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "stageMode",
    "id": "791e3adf-d557-55be-92bf-77ec40481ee1",
+   "key": "stage-garden",
+   "kind": "stageMode",
    "name": "花園",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "46bf4512-6daa-583a-83e3-9345c9de4945",
+   "key": "action-stir",
+   "kind": "action",
    "name": "攪拌",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "081c3597-5972-5909-af20-9119c067e7d1",
+   "key": "action-happy",
+   "kind": "action",
    "name": "開心",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "32646584-1833-523f-8b4d-dc8fe367bf9d",
+   "key": "action-eat",
+   "kind": "action",
    "name": "吃",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "word",
    "id": "99ec5750-78be-5509-a491-8d144a390ef9",
+   "key": "word-nai",
+   "kind": "word",
    "name": "奶",
    "status": "published",
    "data": {
@@ -172,8 +193,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "df0c6e7e-284e-587c-8303-38559fbfa445",
+   "key": "word-kao",
+   "kind": "word",
    "name": "烤",
    "status": "published",
    "data": {
@@ -185,8 +207,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "8d94e2fe-6433-5b5c-b56c-0e961645037e",
+   "key": "word-bing",
+   "kind": "word",
    "name": "冰",
    "status": "published",
    "data": {
@@ -198,8 +221,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "88176be9-4501-5247-82bb-ca32a2f9e419",
+   "key": "word-mei",
+   "kind": "word",
    "name": "莓",
    "status": "published",
    "data": {
@@ -211,8 +235,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "f479adbd-9977-52c6-8529-644c83b8de48",
+   "key": "word-bai",
+   "kind": "word",
    "name": "擺",
    "status": "published",
    "data": {
@@ -224,8 +249,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "7b77e146-9bc6-52ad-be3b-5c4ecf9f09e8",
+   "key": "word-mai",
+   "kind": "word",
    "name": "麥",
    "status": "published",
    "data": {
@@ -237,8 +263,9 @@
    }
   },
   {
-   "kind": "word",
    "id": "3f2e81b4-0bd6-5343-8a84-b77d7a4dcdd5",
+   "key": "word-hong",
+   "kind": "word",
    "name": "紅",
    "status": "published",
    "data": {
@@ -250,324 +277,386 @@
    }
   },
   {
-   "kind": "prop",
    "id": "9e79c7f2-6793-5e55-9ebf-6d67641fda60",
+   "key": "prop-plate",
+   "kind": "prop",
    "name": "盤子",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "1aff3ffb-598c-5a88-9c12-4090d73d3961",
+   "key": "prop-barley-tea",
+   "kind": "prop",
    "name": "麥茶",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "52154593-3ef6-5aad-b9ef-8325d6afe37b",
+   "key": "prop-black-tea",
+   "kind": "prop",
    "name": "紅茶",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "stageMode",
    "id": "87101a7f-c9fd-5378-92a2-512c5fa2debd",
+   "key": "stage-cool",
+   "kind": "stageMode",
    "name": "涼爽",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "effect",
    "id": "08d04c67-4a08-55db-bd8b-02a1de803947",
+   "key": "effect-chant",
+   "kind": "effect",
    "name": "口號",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "effect",
    "id": "c5a6a551-d469-567b-b279-79ab40ccaa84",
+   "key": "effect-hearts",
+   "kind": "effect",
    "name": "愛心",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "effect",
    "id": "fe0a43ba-4484-50df-b136-a190e04e3d7b",
+   "key": "effect-confetti",
+   "kind": "effect",
    "name": "彩帶",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "effect",
    "id": "1efdc6ea-585d-5e01-be56-308660c9f041",
+   "key": "effect-snow",
+   "kind": "effect",
    "name": "雪花",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "effect",
    "id": "4422c7ec-4794-575b-b26c-eed567aa6ce3",
+   "key": "effect-steam",
+   "kind": "effect",
    "name": "熱氣",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "b74b6e56-82d8-555b-a092-13cf6781546e",
+   "key": "action-wave",
+   "kind": "action",
    "name": "揮手",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "d8f43cdd-3ad8-58c0-a71f-b292a5161add",
+   "key": "action-point",
+   "kind": "action",
    "name": "指",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "ca3da334-fcd0-5fc6-b3d1-06b3eefaffd8",
+   "key": "action-catch",
+   "kind": "action",
    "name": "接",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "104fff6c-4eae-508a-99d1-c418476a529e",
+   "key": "prop-apron",
+   "kind": "prop",
    "name": "圍裙",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "ed2f0684-fddc-5b80-845c-8a4fee935695",
+   "key": "prop-pink-dress",
+   "kind": "prop",
    "name": "粉紅洋裝",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "5ea834fd-9f7d-59a3-bc1c-0d753a32ab62",
+   "key": "prop-overalls",
+   "kind": "prop",
    "name": "吊帶褲",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "af86680e-e7f6-5f44-98d0-321002308377",
+   "key": "prop-mixing-bowl",
+   "kind": "prop",
    "name": "攪拌碗",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "e8dda2de-ff4d-5eb2-97dd-47d150ffaa37",
+   "key": "prop-lid",
+   "kind": "prop",
    "name": "蓋子",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "ddec6c63-8922-5464-8dc6-10e8c6753e36",
+   "key": "prop-snack",
+   "kind": "prop",
    "name": "點心",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "758e177a-d931-5e53-b82e-db39374073b0",
+   "key": "prop-snack-plated",
+   "kind": "prop",
    "name": "擺好的點心",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "character",
    "id": "8c94005b-6d02-5eb5-97b8-0d1a2aa5c8d9",
+   "key": "character-bear",
+   "kind": "character",
    "name": "小熊",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "character",
    "id": "32123945-e527-5ff6-b5aa-a470087a3885",
+   "key": "character-mimi",
+   "kind": "character",
    "name": "小貓",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "background",
    "id": "5c024db2-86ea-5bd6-b6f1-5594e15d49b7",
+   "key": "background-park",
+   "kind": "background",
    "name": "公園",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "a9c0868f-4c3a-5912-89f5-39c10094015f",
+   "key": "prop-ball",
+   "kind": "prop",
    "name": "球",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
+   "key": "prop-run-in-grab-ball",
+   "kind": "prop",
    "name": "跑進去搶球",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "9c5e505c-8780-50d9-82f4-446116bd345e",
+   "key": "prop-wave-wait",
+   "kind": "prop",
    "name": "揮手等待",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "48cfbd82-3254-5efc-8229-2a0a156c1789",
+   "key": "prop-shout-stop",
+   "kind": "prop",
    "name": "大聲叫停",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "4e9aeea3-5d8e-5c0f-851c-5f7265dc10d7",
+   "key": "prop-ask",
+   "kind": "prop",
    "name": "開口問",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "be2f7643-3393-5eb4-b532-18ad74f6e823",
+   "key": "prop-turn-away",
+   "kind": "prop",
    "name": "轉身走開",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "115abb5f-90a5-5cb9-a441-6dac5e7cbe46",
+   "key": "prop-ignore-her",
+   "kind": "prop",
    "name": "不理她",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "d8df1dea-27f2-5ea7-a0e9-39b9125670ef",
+   "key": "prop-greet-move",
+   "kind": "prop",
    "name": "打招呼挪位置",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "eb679a45-cf0d-5a94-88c9-dbe816b66122",
+   "key": "prop-hide-ball",
+   "kind": "prop",
    "name": "把球藏起來",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "33c10fe5-ce4f-5fe6-8a4a-69d129ce639e",
+   "key": "prop-keep-throwing",
+   "kind": "prop",
    "name": "繼續丟球",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "94cafede-52b4-54c8-95d8-6377c486e874",
+   "key": "prop-shout-wake",
+   "kind": "prop",
    "name": "大聲叫她起來",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "50b60e4f-89a9-57fe-8f49-05a9e5bee830",
+   "key": "prop-sit-with-her",
+   "kind": "prop",
    "name": "陪她坐下",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "7faac5a6-5b97-509d-ade2-54385e6200cf",
+   "key": "prop-red-heart-shirt",
+   "kind": "prop",
    "name": "紅色愛心衣",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "2d958dcd-4d63-54fa-9dc0-dd479b4d431e",
+   "key": "prop-blue-star-shirt",
+   "kind": "prop",
    "name": "藍色星星衣",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "a074e2ad-78de-5f21-84cd-03e389ba1221",
+   "key": "action-clap",
+   "kind": "action",
    "name": "拍手",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "131e6fee-2b59-5cc0-8db2-2dd0f9acc5c2",
+   "key": "action-sit",
+   "kind": "action",
    "name": "坐下",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "c71d03c1-5a46-536e-a474-00d0aaa655f7",
+   "key": "action-cover-ears",
+   "kind": "action",
    "name": "摀耳朵",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "action",
    "id": "179b1786-17fa-5a30-9e1b-31ff2a508686",
+   "key": "action-tired",
+   "kind": "action",
    "name": "累了",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "398b9c49-8323-4f99-a10e-1543d2310661",
+   "key": "prop-symbol-card-box",
+   "kind": "prop",
    "name": "符號卡盒",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "background",
    "id": "eea283ca-f73e-464b-aba5-de833cdd687f",
+   "key": "background-courtyard-tree",
+   "kind": "background",
    "name": "校園中庭大樹下",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
+   "key": "prop-zhuyin-card-cup",
+   "kind": "prop",
    "name": "注音卡-杯子",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
+   "key": "prop-zhuyin-card-door",
+   "kind": "prop",
    "name": "注音卡-門",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
+   "key": "prop-zhuyin-card-sprout",
+   "kind": "prop",
    "name": "注音卡-芽",
    "status": "published",
    "data": {}
   },
   {
-   "kind": "prop",
    "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
+   "key": "prop-blank-card",
+   "kind": "prop",
    "name": "空白小卡",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "f53dcfc2-4708-5193-b5cb-0e3e21e798f9",
+   "key": "prop-milk",
+   "kind": "prop",
+   "name": "牛奶",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "c690d707-8021-5415-9978-92b6616239fe",
+   "key": "prop-juice",
+   "kind": "prop",
+   "name": "果汁",
    "status": "published",
    "data": {}
   }

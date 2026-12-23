@@ -23,7 +23,8 @@ import {
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
-import { effectIds as effectVocabularyIds, propIds } from "@/vocabularyIds";
+import { effectKeys as effectVocabularyIds, propKeys as propIds } from "@/vocabularyKeys";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import { useFullscreen } from "@/composables/useFullscreen";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
@@ -48,7 +49,7 @@ import {
   rabbitAction,
   rabbitAppearance,
   rabbitVisible,
-  sceneBackgroundId,
+  sceneBackgroundKey,
   sceneStageMode,
   stageFocus,
   stepLabel,
@@ -201,7 +202,7 @@ const stageMode = computed(() => sceneStageMode(flow.scene.value));
  *  reaches here it is a programming error, so fail loudly naming
  *  the id instead of silently showing the kitchen. */
 const backgroundComponent = computed(() => {
-  const backgroundId = sceneBackgroundId(flow.scene.value);
+  const backgroundId = sceneBackgroundKey(flow.scene.value);
   const entry = getSceneBackground(backgroundId);
   if (!entry) {
     throw new Error(`Unknown scene background id "${backgroundId}"`);
@@ -227,9 +228,15 @@ const centrePropKey = computed(() =>
     : "",
 );
 const centrePropClass = computed(() => ({
-  "is-dome": centreProp.value?.id === propIds.dome,
-  "is-ball": centreProp.value?.id === propIds.ball,
-  "is-reveal": flow.effects.value.some((effect) => effect.id === effectVocabularyIds.slogan),
+  "is-dome":
+    centreProp.value !== null &&
+    vocabularyKeyOrSelf(centreProp.value.id) === propIds.dome,
+  "is-ball":
+    centreProp.value !== null &&
+    vocabularyKeyOrSelf(centreProp.value.id) === propIds.ball,
+  "is-reveal": flow.effects.value.some(
+    (effect) => vocabularyKeyOrSelf(effect.id) === effectVocabularyIds.slogan,
+  ),
 }));
 const rabbit = computed(() =>
   rabbitAction(segment.value, speech.speaking.value),

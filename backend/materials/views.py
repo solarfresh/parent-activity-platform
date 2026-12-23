@@ -201,8 +201,19 @@ class LocationSituationsView(APIView):
         return _list_response(items, None)
 
 
-class VocabularyListView(ApiKeyAPIView):
-    @extend_schema(operation_id="vocabulary_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode")], responses={200: _envelope("VocabularyList", VocabularySerializer), 400: ErrorSerializer, 401: ErrorSerializer})
+class VocabularyListView(APIView):
+    """Public catalog of PUBLISHED vocabulary (US-078 D06).
+
+    The boundary follows the vocabulary item's own status, not any
+    one script's visibility: published items are shared building
+    blocks that public and signed-in players alike assemble
+    pictures from, so this list is public like the situation and
+    location lists. Draft or private vocabulary must never be
+    served here; it gets a separate authenticated endpoint when
+    it exists.
+    """
+
+    @extend_schema(operation_id="vocabulary_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode")], responses={200: _envelope("VocabularyList", VocabularySerializer), 400: ErrorSerializer})
     async def get(self, request):
         items = VocabularyItem.objects.filter(
             status=VocabularyItem.Status.PUBLISHED)

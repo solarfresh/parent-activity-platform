@@ -46,7 +46,7 @@
 import type { Ref } from "vue";
 
 /** Who is speaking or acting, by UUID vocabulary id (characterIds
- *  in vocabularyIds). The assembling page maps ids to components. */
+ *  in vocabularyKeys). The assembling page maps ids to components. */
 export type SpeakerId = string;
 
 /** A conditional jump: taken when every recorded choice in `when`

@@ -265,6 +265,7 @@ class LocationSerializer(serializers.Serializer):
 class VocabularySerializer(serializers.Serializer):
     kind = serializers.CharField()
     id = serializers.UUIDField()
+    key = serializers.CharField()
     name = serializers.CharField()
     status = serializers.CharField()
     data = serializers.JSONField()

@@ -9,7 +9,7 @@ import {
   characterIds,
   propIds,
   stageModeIds,
-} from "@/vocabularyIds";
+} from "@/composables/__tests__/scriptFlowTestUtils";
 
 import {
   makeFlow,

@@ -5,11 +5,12 @@ import {
   sceneBackgroundIds,
 } from "@/components/organisms/scene/sceneBackgrounds";
 import type { ScriptScene } from "@/interfaces/flow";
-import { backgroundIds, characterIds, stageModeIds } from "@/vocabularyIds";
+import { backgroundIds, characterIds, stageModeIds } from "@/composables/__tests__/scriptFlowTestUtils";
+import { backgroundKeys } from "@/vocabularyKeys";
 import {
   fillRecord,
   rabbitAppearance,
-  sceneBackgroundId,
+  sceneBackgroundKey,
   sceneStageMode,
 } from "@/state/interactiveCartoonState";
 
@@ -74,7 +75,7 @@ describe("rabbitAppearance", () => {
   });
 });
 
-describe("sceneBackgroundId and the background registry", () => {
+describe("sceneBackgroundKey and the background registry", () => {
   const scene = (backgroundId: string): ScriptScene => ({
     id: "s",
     backgroundId,
@@ -84,28 +85,32 @@ describe("sceneBackgroundId and the background registry", () => {
   });
 
   it("resolves kitchen and garden to distinct registered backgrounds", () => {
-    expect(sceneBackgroundId(scene(backgroundIds.kitchen))).toBe(backgroundIds.kitchen);
-    expect(sceneBackgroundId(scene(backgroundIds.garden))).toBe(backgroundIds.garden);
-    expect(sceneBackgroundIds).toEqual([backgroundIds.kitchen, backgroundIds.garden, backgroundIds.park]);
-    const kitchen = getSceneBackground(backgroundIds.kitchen);
-    const garden = getSceneBackground(backgroundIds.garden);
+    expect(sceneBackgroundKey(scene(backgroundIds.kitchen))).toBe(backgroundKeys.kitchen);
+    expect(sceneBackgroundKey(scene(backgroundIds.garden))).toBe(backgroundKeys.garden);
+    expect(sceneBackgroundIds).toEqual([
+      backgroundKeys.kitchen,
+      backgroundKeys.garden,
+      backgroundKeys.park,
+    ]);
+    const kitchen = getSceneBackground(backgroundKeys.kitchen);
+    const garden = getSceneBackground(backgroundKeys.garden);
     expect(kitchen?.label).toBe("廚房");
     expect(garden?.label).toBe("花園");
     expect(kitchen?.component).toBeDefined();
     expect(garden?.component).toBeDefined();
     expect(garden?.component).not.toBe(kitchen?.component);
-    const park = getSceneBackground(backgroundIds.park);
+    const park = getSceneBackground(backgroundKeys.park);
     expect(park?.label).toBe("公園");
     expect(park?.component).toBeDefined();
     expect(park?.component).not.toBe(garden?.component);
   });
 
   it("shows the kitchen before a scene is entered", () => {
-    expect(sceneBackgroundId(null)).toBe(backgroundIds.kitchen);
+    expect(sceneBackgroundKey(null)).toBe(backgroundKeys.kitchen);
   });
 
   it("passes unknown ids through for validation, never a fallback", () => {
-    expect(sceneBackgroundId(scene("underwater"))).toBe("underwater");
+    expect(sceneBackgroundKey(scene("underwater"))).toBe("underwater");
     expect(getSceneBackground("underwater")).toBeUndefined();
   });
 });
