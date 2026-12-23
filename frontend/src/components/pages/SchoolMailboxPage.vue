@@ -75,12 +75,16 @@ const buztoPose = computed(() =>
 function goFindHim() {
   departing.value = true;
   void speak({ kind: "tts", text: "走吧，去找他！" });
-  window.setTimeout(() => {
-    void router.push({
-      name: "player",
-      params: { id: previewCard.id },
-    });
-  }, 2600);
+  // Preview card has no real situation yet; routing waits for the
+  // draw session wiring (T07) so the walk can be judged in-scene.
+  if (previewCard.id !== "preview") {
+    window.setTimeout(() => {
+      void router.push({
+        name: "player",
+        params: { id: previewCard.id },
+      });
+    }, 2600);
+  }
 }
 function onCard(n: number) {
   selected.value = n;
