@@ -14,6 +14,16 @@ import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import { useSpeech } from "@/composables/useSpeech";
 import type { LearningSituationSummary } from "@/interfaces/map";
 import { characterIds, propIds } from "@/vocabularyIds";
+import arrivalAudio from "@/assets/audio/buzto/arrival.mp3";
+import boardAudio from "@/assets/audio/buzto/board.mp3";
+import cards1Audio from "@/assets/audio/buzto/cards-1.mp3";
+import cards2Audio from "@/assets/audio/buzto/cards-2.mp3";
+import cards3Audio from "@/assets/audio/buzto/cards-3.mp3";
+import departAudio from "@/assets/audio/buzto/depart.mp3";
+import emptyAudio from "@/assets/audio/buzto/empty.mp3";
+import questionAudio from "@/assets/audio/buzto/question.mp3";
+import reshuffleAudio from "@/assets/audio/buzto/reshuffle.mp3";
+import returnedAudio from "@/assets/audio/buzto/returned.mp3";
 import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 
 // School mailbox page (US-066 T07, step 1): page shell only.
@@ -92,7 +102,7 @@ const buztoPose = computed(() =>
 );
 function goFindHim() {
   departing.value = true;
-  void speak({ kind: "tts", text: "走吧，去找他！" });
+  void speak({ kind: "recording", url: departAudio });
   // Preview card has no real situation yet; routing waits for the
   // draw session wiring (T07) so the walk can be judged in-scene.
   if (previewCard.id !== "preview") {
@@ -117,18 +127,33 @@ function reshuffle() {
   batch.value += 1;
   selected.value = null;
   void speak({
-    kind: "tts",
-    text: mustUseBoard.value
-      ? "信箱裡的都看過了，我們去公告欄看看。"
-      : "信箱裡還有喔，換一批看看。",
+    kind: "recording",
+    url: mustUseBoard.value ? boardAudio : reshuffleAudio,
   });
 }
 function putBack() {
   selected.value = null;
   speakLine();
 }
+// Buzto fixed lines are pre-generated recordings (decided voice
+// recipe); invitation sentences stay TTS until US-077.
+const lineAudio: Record<string, string> = {
+  [arrivalLine]: arrivalAudio,
+  "今天收到一張邀請，先去找誰呢？": cards1Audio,
+  "今天收到兩張邀請，先去找誰呢？": cards2Audio,
+  "今天收到三張邀請，先去找誰呢？": cards3Audio,
+  "今天信箱裡沒有邀請，我們去公告欄看看。": emptyAudio,
+  [questionLine]: questionAudio,
+  "走吧，去找他！": departAudio,
+  "信箱裡還有喔，換一批看看。": reshuffleAudio,
+  "信箱裡的都看過了，我們去公告欄看看。": boardAudio,
+  "回來了！還想找誰呢？": returnedAudio,
+};
 function speakLine() {
-  void speak({ kind: "tts", text: currentLine.value });
+  const url = lineAudio[currentLine.value];
+  void speak(
+    url ? { kind: "recording", url } : { kind: "tts", text: currentLine.value },
+  );
 }
 onMounted(() => {
   speakLine();
