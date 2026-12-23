@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
+import buztoAskFront from "@/assets/character/buzto/ask-front.webp";
 import mailboxBody from "@/assets/school/mailbox-body-open.webp";
 import mailboxBodyDoorOpen from "@/assets/school/mailbox-body-door-open.webp";
 import mailboxLid from "@/assets/school/mailbox-lid.webp";
@@ -48,12 +49,29 @@ const arrivalLine = "到學校了！看看今天信箱裡有什麼。";
 // bubble moves to Buzto's upper left so cards do not cover it.
 // Preview count for the fewer-than-three screen check (T07-3);
 // the draw session supplies the real count when wired.
-const previewCount = 3;
+const previewCount: number = 3;
 const cardsLine =
   previewCount === 0
     ? "今天信箱裡沒有邀請，我們去公告欄看看。"
     : `今天收到${["", "一", "兩", "三"][previewCount]}張邀請，先去找誰呢？`;
-const currentLine = computed(() => (isOpen.value ? cardsLine : arrivalLine));
+// S3 (T08-1, pose T06-2 ask-front): tapping a card enlarges it,
+// the sender reads the invitation, Buzto asks the question.
+const selected = ref<number | null>(null);
+const questionLine = "要去找他嗎？";
+const currentLine = computed(() =>
+  selected.value !== null ? questionLine : isOpen.value ? cardsLine : arrivalLine,
+);
+const buztoPose = computed(() =>
+  selected.value !== null ? buztoAskFront : buztoPointRight,
+);
+function onCard(n: number) {
+  selected.value = n;
+  void speak({ kind: "tts", text: previewCard.invitationText });
+}
+function putBack() {
+  selected.value = null;
+  speakLine();
+}
 function speakLine() {
   void speak({ kind: "tts", text: currentLine.value });
 }
@@ -61,6 +79,7 @@ onMounted(speakLine);
 
 function onMailbox() {
   isOpen.value = !isOpen.value;
+  if (!isOpen.value) selected.value = null;
   speakLine();
 }
 
@@ -76,7 +95,7 @@ function backToMap() {
       :src="schoolGateBackground"
       alt="學校校門口"
     />
-    <img class="buzto" :src="buztoPointRight" alt="巴茲兔" />
+    <img class="buzto" :src="buztoPose" alt="巴茲兔" />
     <SpeechBubble
       class="arrival-bubble"
       :class="{ 'bubble-open': isOpen }"
@@ -97,9 +116,21 @@ function backToMap() {
         v-for="n in previewCount"
         :key="n"
         class="scene-card"
-        :class="`scene-card-${previewCount}-${n}`"
+        :class="[
+          `scene-card-${previewCount}-${n}`,
+          { 'card-selected': selected === n, 'card-dimmed': selected !== null && selected !== n },
+        ]"
         :situation="previewCard"
+        @select="onCard(n)"
       />
+      <div v-if="selected !== null" class="choice-buttons">
+        <button type="button" class="choice-button" @click="putBack">
+          放回去
+        </button>
+        <button type="button" class="choice-button choice-go">
+          去找他
+        </button>
+      </div>
     </template>
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
@@ -287,4 +318,49 @@ function backToMap() {
 .scene-card-2-1 { left: 41%; }
 .scene-card-2-2 { left: 59%; }
 .scene-card-1-1 { left: 50%; }
+
+.scene-card {
+  transition: left 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+  cursor: pointer;
+}
+
+.scene-card.card-selected {
+  left: 50%;
+  height: 58%;
+  z-index: 3;
+}
+
+.scene-card.card-dimmed {
+  opacity: 0.45;
+  height: 32%;
+}
+
+.choice-buttons {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.2rem;
+  z-index: 4;
+}
+
+.choice-button {
+  padding: 0.7rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.96);
+  color: #5b3a22;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(91, 58, 34, 0.25);
+}
+
+.choice-button:hover,
+.choice-button:focus-visible {
+  background: #c65d3a;
+  color: #fff;
+}
 </style>
