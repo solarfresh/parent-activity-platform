@@ -197,16 +197,11 @@ onMounted(speakCurrent);
     <button type="button" class="layered-map capsule" @click="emit('backToMap')">
       回地圖
     </button>
-    <button
-      v-if="ended"
-      type="button"
-      class="layered-next capsule"
-      @click="advance"
-    >
-      繼續
-    </button>
     <div v-if="ended" class="layered-end">
       <button type="button" class="capsule" @click="emit('replay')">重播</button>
+      <button type="button" class="capsule layered-next" @click="advance">
+        繼續
+      </button>
     </div>
   </div>
 </template>
@@ -270,9 +265,6 @@ onMounted(speakCurrent);
 }
 
 .layered-next {
-  position: absolute;
-  right: 4%;
-  bottom: 5%;
   font-size: 1.2rem;
 }
 
