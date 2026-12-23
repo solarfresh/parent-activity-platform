@@ -5,6 +5,7 @@ import { createRenderer, defineComponent, h } from "vue";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { useScriptFlow } from "@/composables/useScriptFlow";
+import { setVocabularyCatalog } from "@/state/vocabularyCatalog";
 import type {
   ResolvedProp,
   ScriptData,
@@ -12,7 +13,7 @@ import type {
 } from "@/interfaces/flow";
 import {
   bubbleText,
-  sceneBackgroundId,
+  sceneBackgroundKey,
   sceneStageMode,
 } from "@/state/interactiveCartoonState";
 
@@ -31,7 +32,102 @@ const seed = JSON.parse(
     ),
     "utf-8",
   ),
-) as { situations: { script: ScriptData }[] };
+) as {
+  situations: { script: ScriptData }[];
+  vocabulary: { id: string; key: string; kind: string; name: string }[];
+};
+
+// Tests resolve script vocabulary ids through the real seed
+// catalog, exactly like the app does through the catalog API.
+setVocabularyCatalog(seed.vocabulary);
+const seedIdByKey = new Map(seed.vocabulary.map((item) => [item.key, item.id]));
+function seedId(key: string): string {
+  const id = seedIdByKey.get(key);
+  if (!id) throw new Error(`seed vocabulary has no key "${key}"`);
+  return id;
+}
+
+/** Seed vocabulary UUIDs by the member names the old frontend
+ *  constants used, for tests that build or assert script data. */
+export const characterIds = {
+  rabbit: seedId("character-buzto"),
+  mother: seedId("character-rabbit-mom"),
+  bear: seedId("character-bear"),
+  cat: seedId("character-mimi"),
+};
+export const backgroundIds = {
+  kitchen: seedId("background-kitchen"),
+  garden: seedId("background-garden"),
+  park: seedId("background-park"),
+  courtyardTree: seedId("background-courtyard-tree"),
+};
+export const stageModeIds = {
+  warm: seedId("stage-warm"),
+  cool: seedId("stage-cool"),
+  magic: seedId("stage-magic"),
+  garden: seedId("stage-garden"),
+};
+export const effectIds = {
+  slogan: seedId("effect-chant"),
+  hearts: seedId("effect-hearts"),
+  confetti: seedId("effect-confetti"),
+  snow: seedId("effect-snow"),
+  heat: seedId("effect-steam"),
+};
+export const actionIds = {
+  stirring: seedId("action-stir"),
+  happy: seedId("action-happy"),
+  eating: seedId("action-eat"),
+  waving: seedId("action-wave"),
+  pointing: seedId("action-point"),
+  receiving: seedId("action-catch"),
+  clapping: seedId("action-clap"),
+  sitting: seedId("action-sit"),
+  coveringEars: seedId("action-cover-ears"),
+  tired: seedId("action-tired"),
+};
+export const propIds = {
+  eggTart: seedId("prop-egg-tart"),
+  symbolCardBox: seedId("prop-symbol-card-box"),
+  milkCustard: seedId("prop-panna-cotta"),
+  oven: seedId("prop-oven"),
+  refrigerator: seedId("prop-fridge"),
+  strawberrySauce: seedId("prop-strawberry-sauce"),
+  caramelSauce: seedId("prop-caramel-sauce"),
+  milk: seedId("prop-milk"),
+  juice: seedId("prop-juice"),
+  outfitApron: seedId("prop-apron"),
+  outfitDress: seedId("prop-pink-dress"),
+  outfitOveralls: seedId("prop-overalls"),
+  barleyTea: seedId("prop-barley-tea"),
+  blackTea: seedId("prop-black-tea"),
+  mixingBowl: seedId("prop-mixing-bowl"),
+  dome: seedId("prop-lid"),
+  plate: seedId("prop-plate"),
+  rabbit: seedId("prop-rabbit"),
+  snack: seedId("prop-snack"),
+  platedSnack: seedId("prop-snack-plated"),
+  ball: seedId("prop-ball"),
+  grabBall: seedId("prop-run-in-grab-ball"),
+  waveHand: seedId("prop-wave-wait"),
+  shout: seedId("prop-shout-stop"),
+  ask: seedId("prop-ask"),
+  walkAway: seedId("prop-turn-away"),
+  ignore: seedId("prop-ignore-her"),
+  greetMove: seedId("prop-greet-move"),
+  hideBall: seedId("prop-hide-ball"),
+  keepThrow: seedId("prop-keep-throwing"),
+  shoutWake: seedId("prop-shout-wake"),
+  sitTogether: seedId("prop-sit-with-her"),
+  outfitHeart: seedId("prop-red-heart-shirt"),
+  outfitStar: seedId("prop-blue-star-shirt"),
+};
+export const zhuyinCardIds = {
+  blank: seedId("prop-blank-card"),
+  cup: seedId("prop-zhuyin-card-cup"),
+  door: seedId("prop-zhuyin-card-door"),
+  sprout: seedId("prop-zhuyin-card-sprout"),
+};
 export const snackLearningSituation = seed.situations[0].script;
 export const parkLearningSituation = seed.situations[1].script;
 
@@ -125,7 +221,7 @@ export function play(
     );
     propBySegment.set(segment.id, flow.centreProp.value);
     stageModes.add(sceneStageMode(flow.scene.value));
-    backgroundIds.add(sceneBackgroundId(flow.scene.value));
+    backgroundIds.add(sceneBackgroundKey(flow.scene.value));
 
     switch (segment.type) {
       case "choice": {

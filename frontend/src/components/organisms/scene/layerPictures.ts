@@ -6,7 +6,7 @@ import anchorCup from "@/assets/zhuyin/anchor-cup.webp";
 import blankCard from "@/assets/zhuyin/blank-card.webp";
 import anchorDoor from "@/assets/zhuyin/anchor-door.webp";
 import anchorSprout from "@/assets/zhuyin/anchor-sprout.webp";
-import { backgroundIds, characterIds, zhuyinCardIds } from "@/vocabularyIds";
+import { backgroundKeys as backgroundIds, characterKeys as characterIds, zhuyinCardKeys as zhuyinCardIds } from "@/vocabularyKeys";
 
 /**
  * Layer-stage registries (US-069, brief option B): raster layer

@@ -8,9 +8,9 @@ import and the future co-editing PUT/PATCH endpoint.
 from .models import VocabularyItem
 
 
-def upsert_vocabulary(kind, item_id, name, status, data=None):
+def upsert_vocabulary(kind, item_id, name, status, data=None, key=""):
     item, _ = VocabularyItem.objects.update_or_create(
         id=item_id,
-        defaults={"kind": kind, "name": name, "status": status,
-                  "data": data or {}})
+        defaults={"kind": kind, "key": key, "name": name,
+                  "status": status, "data": data or {}})
     return item

@@ -1,6 +1,7 @@
 import type { Component } from "vue";
 
-import { propIds } from "@/vocabularyIds";
+import { propKeys as propIds } from "@/vocabularyKeys";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import BarleyTeaPicture from "./pictures/BarleyTeaPicture.vue";
 import BlackTeaPicture from "./pictures/BlackTeaPicture.vue";
 import CaramelSaucePicture from "./pictures/CaramelSaucePicture.vue";
@@ -37,7 +38,7 @@ import OutfitStarPicture from "./pictures/OutfitStarPicture.vue";
 
 /**
  * Prop picture registry: the platform's illustration vocabulary as
- * data. Script data references a picture by its UUID id (vocabularyIds); this object
+ * data. Script data references a picture by its UUID id by vocabulary key (vocabularyKeys); this object
  * maps each id to its information (label, viewBox) and to the
  * component that draws it. Drawings stay component templates — no
  * SVG strings, no v-html — so parameters and animation can be
@@ -153,5 +154,7 @@ export const propPictureIds = Object.keys(propPictures) as PropPictureId[];
 
 /** Registry lookup that accepts any script string id. */
 export function getPropPicture(pictureId: string): PropPictureEntry | undefined {
-  return (propPictures as Record<string, PropPictureEntry>)[pictureId];
+  return (propPictures as Record<string, PropPictureEntry>)[
+    vocabularyKeyOrSelf(pictureId)
+  ];
 }

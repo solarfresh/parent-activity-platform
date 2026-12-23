@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { propIds } from "@/vocabularyIds";
+import { propKeys as propIds } from "@/vocabularyKeys";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 import EggTartPicture from "./EggTartPicture.vue";
 import MilkCustardPicture from "./MilkCustardPicture.vue";
@@ -14,7 +15,7 @@ const props = defineProps<{ kind?: string; sauce?: string }>();
 </script>
 
 <template>
-  <MilkCustardPicture v-if="props.kind === propIds.milkCustard" :sauce="props.sauce" />
+  <MilkCustardPicture v-if="props.kind && vocabularyKeyOrSelf(props.kind) === propIds.milkCustard" :sauce="props.sauce" />
   <EggTartPicture v-else :sauce="props.sauce" />
   <!-- Sauce pour (R5): a stream falls onto the snack while the
        sauce parameter is set, coloured by the chosen sauce. -->

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
 import type { ScriptData } from "@/interfaces/flow";
-import { backgroundIds, characterIds, zhuyinCardIds } from "@/vocabularyIds";
+import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
 
 function s1Script(): ScriptData {
   return {

@@ -4,7 +4,7 @@ from django.test import AsyncClient, TransactionTestCase
 
 from iam.auth import hash_key
 from iam.models import ApiKey
-from .models import Activity, Location, Stage
+from .models import Activity, Location, Stage, VocabularyItem
 
 
 # The API views are async (ASGI, tracker T01). The existing sync-client
@@ -61,6 +61,21 @@ class AsyncApiTests(TransactionTestCase):
             "/api/v1/stages", headers={"Authorization": "Bearer pap_test-key"})
         self.assertEqual(authorized.status_code, 200)
         self.assertEqual(authorized.json()["count"], 0)
+
+    async def test_vocabulary_catalog_is_public(self):
+        # US-078 D06: the catalog serves published vocabulary only
+        # and is public (players load it before sign-in); the family
+        # API key gate on the agent resources must not block it.
+        await ApiKey.objects.acreate(
+            name="family", key_hash=hash_key("pap_test-key"))
+        await VocabularyItem.objects.acreate(
+            key="character-test-cat", kind=VocabularyItem.Kind.CHARACTER,
+            name="測試貓", status=VocabularyItem.Status.PUBLISHED)
+        response = await AsyncClient().get("/api/v1/vocabulary")
+        self.assertEqual(response.status_code, 200)
+        results = response.json()["results"]
+        self.assertEqual([item["key"] for item in results],
+                         ["character-test-cat"])
 
     async def test_activity_list_reads_prefetched_stage_ids(self):
         await ApiKey.objects.acreate(

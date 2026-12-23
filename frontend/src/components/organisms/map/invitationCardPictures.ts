@@ -1,6 +1,7 @@
 import cardBoxPicture from "@/assets/school/card-box.webp";
 import mimiWavePicture from "@/assets/character/mimi/wave.webp";
-import { characterIds, propIds } from "@/vocabularyIds";
+import { characterKeys as characterIds, propKeys as propIds } from "@/vocabularyKeys";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 /**
  * Invitation-card picture registry (US-066 T05): sender and
@@ -24,10 +25,10 @@ const propPictures: Record<string, string> = {
 
 export function senderPictureFor(senderId: string | null): string | null {
   if (senderId === null) return null;
-  return senderPictures[senderId] ?? null;
+  return senderPictures[vocabularyKeyOrSelf(senderId)] ?? null;
 }
 
 export function propPictureFor(propId: string | null): string | null {
   if (propId === null) return null;
-  return propPictures[propId] ?? null;
+  return propPictures[vocabularyKeyOrSelf(propId)] ?? null;
 }
