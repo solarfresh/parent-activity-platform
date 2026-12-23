@@ -6,7 +6,7 @@ import {
 } from "@/components/organisms/scene/sceneBackgrounds";
 import type { ScriptScene } from "@/interfaces/flow";
 import { backgroundIds, characterIds, stageModeIds } from "@/composables/__tests__/scriptFlowTestUtils";
-import { backgroundKeys } from "@/vocabularyKeys";
+import { backgroundKeys } from "@/constants/vocabularyKeys";
 import {
   fillRecord,
   rabbitAppearance,

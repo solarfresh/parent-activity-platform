@@ -1,6 +1,6 @@
 import type { Component } from "vue";
 
-import { propKeys as propIds } from "@/vocabularyKeys";
+import { propKeys as propIds } from "@/constants/vocabularyKeys";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import BarleyTeaPicture from "./pictures/BarleyTeaPicture.vue";
 import BlackTeaPicture from "./pictures/BlackTeaPicture.vue";

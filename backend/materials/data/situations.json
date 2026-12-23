@@ -2539,7 +2539,7 @@
         "type": "line",
         "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
         "text": "巴茲兔！一陣風把我的注音卡片吹散了，幫我一起找，好嗎？",
-        "audio": "mimi-us069-s1",
+        "audio": "mimi-courtyard-wind-scattered",
         "next": "s1-buzto"
        },
        {
@@ -2547,14 +2547,93 @@
         "type": "line",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "text": "好，別擔心，我們一張一張撿回來。",
-        "audio": "buzto-us069-s1",
-        "next": "s1-end"
+        "audio": "buzto-courtyard-lets-pick-up",
+        "next": "s2-pick"
+       }
+      ]
+     },
+     {
+      "id": "courtyard-pick",
+      "backgroundId": "eea283ca-f73e-464b-aba5-de833cdd687f",
+      "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+      "characters": [
+       "695fc148-450a-5b82-8196-79acaf99b8b9",
+       "32123945-e527-5ff6-b5aa-a470087a3885"
+      ],
+      "stepLabel": "選符號",
+      "layers": [
+       {
+        "kind": "character",
+        "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
+        "pose": "point-right",
+        "x": 13,
+        "y": 71,
+        "height": 44
        },
        {
-        "id": "s1-end",
+        "kind": "character",
+        "id": "32123945-e527-5ff6-b5aa-a470087a3885",
+        "pose": "ask-front",
+        "x": 87,
+        "y": 73,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
+        "x": 32,
+        "y": 44,
+        "height": 42
+       },
+       {
+        "kind": "picture",
+        "id": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
+        "x": 50,
+        "y": 44,
+        "height": 42
+       },
+       {
+        "kind": "picture",
+        "id": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
+        "x": 68,
+        "y": 44,
+        "height": 42
+       }
+      ],
+      "segments": [
+       {
+        "id": "s2-pick",
+        "type": "choice",
+        "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+        "prompt": "先撿哪一張？",
+        "audio": "mimi-courtyard-pick-card",
+        "recordAs": "symbol",
+        "options": [
+         {
+          "id": "cup",
+          "pictureId": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
+          "name": "杯子",
+          "next": "s2-picked"
+         },
+         {
+          "id": "door",
+          "pictureId": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
+          "name": "門",
+          "next": "s2-picked"
+         },
+         {
+          "id": "sprout",
+          "pictureId": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
+          "name": "芽",
+          "next": "s2-picked"
+         }
+        ]
+       },
+       {
+        "id": "s2-picked",
         "type": "ending",
-        "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
-        "text": "好，別擔心，我們一張一張撿回來。"
+        "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+        "text": ""
        }
       ]
      }

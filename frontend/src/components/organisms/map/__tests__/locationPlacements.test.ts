@@ -12,7 +12,7 @@ import {
   underConstructionLine,
 } from "@/components/organisms/map/locationPlacements";
 import type { LocationSummary } from "@/interfaces/map";
-import { locationIds } from "@/locationIds";
+import { locationIds } from "@/constants/locationIds";
 
 function location(id: string, name: string): LocationSummary {
   return {

@@ -9,20 +9,35 @@ import {
 } from "@/components/organisms/scene/layerPictures";
 import { useSpeech } from "@/composables/useSpeech";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
-import type { LineSegment, ScriptData, ScriptScene } from "@/interfaces/flow";
-import { characterKeys as characterIds } from "@/vocabularyKeys";
+import { zhuyinSymbolByCardKey, zhuyinSymbols } from "@/constants/zhuyinSymbols";
+import { planZhuyinBatches } from "@/services/zhuyinBatches";
+import type {
+  ChoiceSegment,
+  ScriptData,
+  ScriptScene,
+  ScriptSegment,
+} from "@/interfaces/flow";
+import { characterKeys as characterIds } from "@/constants/vocabularyKeys";
 
-import buztoS1 from "@/assets/audio/buzto/us069-s1.mp3";
-import mimiS1 from "@/assets/audio/mimi/us069-s1.mp3";
+import buztoLetsPickUp from "@/assets/audio/buzto/courtyard-lets-pick-up.mp3";
+import mimiNoMoreCards from "@/assets/audio/mimi/courtyard-no-more-cards.mp3";
+import mimiPickCard from "@/assets/audio/mimi/courtyard-pick-card.mp3";
+import mimiWindScattered from "@/assets/audio/mimi/courtyard-wind-scattered.mp3";
 
 /**
  * Layered player (US-069, brief option B): plays a script whose
  * scenes are raster layers — background image, character pose
  * images, picture layers — while segments still drive lines and
  * flow from the script data, so layered situations stay shareable
- * content like the component player's. Scope so far: line
- * segments in one chain; a new segment type is added here when a
- * scene first needs it, not ahead of need.
+ * content like the component player's.
+ *
+ * The child's tap decides where the story goes (the platform's
+ * first principle): choice segments record the picked option
+ * under recordAs and follow that option's own next, exactly like
+ * the component player. Line segments hand over to the next
+ * speaker automatically inside a scene; crossing into another
+ * scene waits for the continue button, so a scene change is
+ * always the child's (or co-viewing parent's) act.
  *
  * Unknown background, pose or picture ids are script errors and
  * surface as a load error naming the id; there is no fallback
@@ -32,8 +47,10 @@ const props = defineProps<{ script: ScriptData }>();
 const emit = defineEmits<{ backToMap: []; replay: [] }>();
 
 const lineAudio: Record<string, string> = {
-  "mimi-us069-s1": mimiS1,
-  "buzto-us069-s1": buztoS1,
+  "mimi-courtyard-wind-scattered": mimiWindScattered,
+  "buzto-courtyard-lets-pick-up": buztoLetsPickUp,
+  "mimi-courtyard-pick-card": mimiPickCard,
+  "mimi-courtyard-no-more-cards": mimiNoMoreCards,
 };
 
 const speakerNames: Record<string, string> = {
@@ -43,28 +60,19 @@ const speakerNames: Record<string, string> = {
   [characterIds.bear]: "小熊",
 };
 
-interface ChainItem {
+interface Located {
   scene: ScriptScene;
-  segment: LineSegment;
+  segment: ScriptSegment;
 }
 
-const chain = computed<ChainItem[]>(() => {
-  const byId = new Map<string, ChainItem>();
+const located = computed<Map<string, Located>>(() => {
+  const map = new Map<string, Located>();
   for (const scene of props.script.scenes) {
     for (const segment of scene.segments) {
-      if (segment.type === "line") byId.set(segment.id, { scene, segment });
+      map.set(segment.id, { scene, segment });
     }
   }
-  const items: ChainItem[] = [];
-  let id: string | null = props.script.start;
-  const guard = new Set<string>();
-  while (id && byId.has(id) && !guard.has(id)) {
-    guard.add(id);
-    const item: ChainItem = byId.get(id)!;
-    items.push(item);
-    id = typeof item.segment.next === "string" ? item.segment.next : null;
-  }
-  return items;
+  return map;
 });
 
 const layerError = computed<string | null>(() => {
@@ -81,16 +89,106 @@ const layerError = computed<string | null>(() => {
         return `未登記的圖層圖片：${layer.id}`;
       }
     }
+    for (const segment of scene.segments) {
+      if (segment.type === "choice") {
+        for (const option of segment.options) {
+          if (!layerPictures[vocabularyKeyOrSelf(option.pictureId)]) {
+            return `未登記的選項圖片：${option.pictureId}`;
+          }
+          if (
+            !(scene.layers ?? []).some(
+              (layer) => layer.id === option.pictureId,
+            )
+          ) {
+            return `選項圖片不在場景圖層中：${option.pictureId}`;
+          }
+        }
+      }
+    }
   }
   return null;
 });
 
 const speech = useSpeech();
-const index = ref(0);
+const currentId = ref(props.script.start);
+const current = computed<Located | null>(
+  () => located.value.get(currentId.value) ?? null,
+);
 const lineDone = ref(false);
-const current = computed(() => chain.value[index.value] ?? null);
-const isLast = computed(() => index.value >= chain.value.length - 1);
-const ended = computed(() => lineDone.value && isLast.value);
+const records = ref<Record<string, string>>({});
+const pickedPictureId = ref<string | null>(null);
+const message = ref<string | null>(null);
+const parentListOpen = ref(false);
+const batchIndex = ref(0);
+
+const segmentText = computed<string>(() => {
+  const segment = current.value?.segment;
+  if (!segment) return "";
+  if (segment.type === "choice") return segment.prompt;
+  if (segment.type === "line" || segment.type === "ending") return segment.text;
+  return "";
+});
+const bubbleText = computed(() => message.value ?? segmentText.value);
+const bubbleSpeaker = computed(() => {
+  const segment = current.value?.segment;
+  if (!segment || !("speaker" in segment)) return "";
+  return speakerNames[vocabularyKeyOrSelf(segment.speaker)] ?? "";
+});
+
+/** Card layers of the current scene that are choice options. */
+const optionLayers = computed(() => {
+  const item = current.value;
+  if (!item || item.segment.type !== "choice") return [];
+  const pictureIds = new Set(item.segment.options.map((o) => o.pictureId));
+  return (item.scene.layers ?? []).filter((layer) =>
+    pictureIds.has(layer.id),
+  );
+});
+
+const batches = computed(() => {
+  const item = current.value;
+  if (!item || item.segment.type !== "choice") return [];
+  const optionByCardKey = new Map(
+    item.segment.options.map((o) => [vocabularyKeyOrSelf(o.pictureId), o]),
+  );
+  const symbols = item.segment.options
+    .map((o) => zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(o.pictureId)))
+    .filter((symbol) => symbol !== undefined);
+  return planZhuyinBatches(symbols).map((batch) =>
+    batch
+      .map((symbol) => optionByCardKey.get(symbol.cardKey!))
+      .filter((option) => option !== undefined),
+  );
+});
+
+/** Every option picture id in the script's choice segments, so
+ *  the picked ending can hide the unpicked cards. */
+const allOptionPictureIds = computed(() => {
+  const ids = new Set<string>();
+  for (const { segment } of located.value.values()) {
+    if (segment.type === "choice") {
+      for (const option of segment.options) ids.add(option.pictureId);
+    }
+  }
+  return ids;
+});
+
+const visibleOptions = computed(
+  () => batches.value[batchIndex.value] ?? [],
+);
+const isPickedEnding = computed(
+  () => current.value?.segment.type === "ending" && pickedPictureId.value,
+);
+
+const showContinue = computed(() => {
+  const item = current.value;
+  if (!item || item.segment.type !== "line" || !lineDone.value) return false;
+  const next =
+    typeof item.segment.next === "string"
+      ? located.value.get(item.segment.next)
+      : undefined;
+  return !!next && next.scene.id !== item.scene.id;
+});
 
 function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
   return layer.kind === "character"
@@ -98,11 +196,33 @@ function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
     : layerPictures[vocabularyKeyOrSelf(layer.id)].src;
 }
 
-function speakCurrent() {
+function speakSegment() {
   const item = current.value;
   if (!item) return;
   lineDone.value = false;
-  const url = item.segment.audio ? lineAudio[item.segment.audio] : undefined;
+  message.value = null;
+  const segment = item.segment;
+  const text = segmentText.value;
+  if (!text) {
+    lineDone.value = true;
+    return;
+  }
+  const audioKey =
+    segment.type === "line" || segment.type === "choice"
+      ? segment.audio
+      : undefined;
+  const url = audioKey ? lineAudio[audioKey] : undefined;
+  if (audioKey && !url) {
+    console.error(`未登記的台詞音檔：${audioKey}`);
+  }
+  speakText(text, url, segment);
+}
+
+function speakText(
+  text: string,
+  url: string | undefined,
+  segment: ScriptSegment,
+) {
   // A blocked or failed line still unlocks advance: autoplay
   // policies can refuse audio before any tap, and the child must
   // never be stuck on a line they cannot hear (the bubble replays
@@ -113,35 +233,78 @@ function speakCurrent() {
       armTapReplay();
       return;
     }
-    // Lines connect by themselves: a finished line hands over
-    // to the next speaker after a short beat. Only the last
-    // line waits for the continue button (the next scene).
-    if (!isLast.value) {
-      setTimeout(() => {
-        if (current.value === item) advance();
-      }, 450);
+    // Lines connect by themselves inside a scene: a finished line
+    // hands over to the next segment after a short beat. Crossing
+    // scenes and choices wait for the child's tap.
+    if (segment.type === "line") {
+      const next =
+        typeof segment.next === "string"
+          ? located.value.get(segment.next)
+          : undefined;
+      if (next && next.scene.id === current.value?.scene.id) {
+        const from = currentId.value;
+        setTimeout(() => {
+          if (currentId.value === from) goTo(segment.next as string);
+        }, 450);
+      }
     }
   };
-  if (item.segment.audio && !url) {
-    console.error(`未登記的台詞音檔：${item.segment.audio}`);
-  }
   void speech
-    .speak(
-      url
-        ? { kind: "recording", url }
-        : { kind: "tts", text: item.segment.text },
-    )
+    .speak(url ? { kind: "recording", url } : { kind: "tts", text })
     .then(done)
     .catch(() => {
       lineDone.value = true;
     });
 }
 
-function advance() {
-  if (ended.value) return;
-  if (isLast.value) return;
-  index.value += 1;
-  speakCurrent();
+function goTo(id: string) {
+  if (!located.value.has(id)) {
+    console.error(`劇本跳到不存在的段落：${id}`);
+    return;
+  }
+  currentId.value = id;
+  batchIndex.value = 0;
+  parentListOpen.value = false;
+  speakSegment();
+}
+
+function pick(optionId: string) {
+  const item = current.value;
+  if (!item || item.segment.type !== "choice") return;
+  const option = item.segment.options.find((o) => o.id === optionId);
+  if (!option) return;
+  records.value = { ...records.value, [item.segment.recordAs]: option.id };
+  pickedPictureId.value = option.pictureId;
+  if (typeof option.next === "string") goTo(option.next);
+}
+
+function reshuffle() {
+  if (batchIndex.value < batches.value.length - 1) {
+    batchIndex.value += 1;
+    return;
+  }
+  // No next batch: the cards stay and Mimi says so — the same
+  // rule as the mailbox reshuffle running out (US-066/US-069).
+  message.value = "沒有其他卡片了，從這幾張挑一張吧！";
+  lineDone.value = false;
+  const url = lineAudio["mimi-courtyard-no-more-cards"];
+  void speech
+    .speak({ kind: "recording", url })
+    .then(() => {
+      lineDone.value = true;
+    })
+    .catch(() => {
+      lineDone.value = true;
+    });
+}
+
+function parentPick(cardKey: string) {
+  const item = current.value;
+  if (!item || item.segment.type !== "choice") return;
+  const option = item.segment.options.find(
+    (o) => vocabularyKeyOrSelf(o.pictureId) === cardKey,
+  );
+  if (option) pick(option.id);
 }
 
 /** Autoplay can refuse the line before the first tap; the first
@@ -154,13 +317,13 @@ function armTapReplay() {
 }
 function onFirstTap() {
   tapArmed = false;
-  speakCurrent();
+  speakSegment();
 }
 onBeforeUnmount(() => {
   window.removeEventListener("pointerdown", onFirstTap);
 });
 
-onMounted(speakCurrent);
+onMounted(speakSegment);
 </script>
 
 <template>
@@ -174,35 +337,137 @@ onMounted(speakCurrent);
       :src="layerBackgrounds[vocabularyKeyOrSelf(current.scene.backgroundId)].src"
       :alt="layerBackgrounds[vocabularyKeyOrSelf(current.scene.backgroundId)].label"
     />
-    <img
-      v-for="(layer, i) in current.scene.layers ?? []"
-      :key="i"
-      class="layered-layer"
-      :src="layerSrc(layer)"
-      alt=""
-      :style="{
-        left: `${layer.x}%`,
-        top: `${layer.y}%`,
-        height: `${layer.height}%`,
-        transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
-      }"
-    />
+    <template v-if="isPickedEnding">
+      <img
+        v-for="(layer, i) in (current.scene.layers ?? []).filter(
+          (layer) => !allOptionPictureIds.has(layer.id),
+        )"
+        :key="`base-${i}`"
+        class="layered-layer"
+        :src="layerSrc(layer)"
+        alt=""
+        :style="{
+          left: `${layer.x}%`,
+          top: `${layer.y}%`,
+          height: `${layer.height}%`,
+          transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
+        }"
+      />
+      <img
+        class="layered-layer layered-picked"
+        :src="layerPictures[vocabularyKeyOrSelf(pickedPictureId!)].src"
+        :alt="layerPictures[vocabularyKeyOrSelf(pickedPictureId!)].label"
+        :style="{ left: '50%', top: '44%', height: '58%' }"
+      />
+    </template>
+    <template v-else>
+      <template
+        v-for="(layer, i) in current.scene.layers ?? []"
+        :key="i"
+      >
+        <button
+          v-if="
+            current.segment.type === 'choice' &&
+            optionLayers.some((o) => o.id === layer.id) &&
+            visibleOptions.some((o) => o.pictureId === layer.id)
+          "
+          type="button"
+          class="layered-layer layered-card"
+          :style="{
+            left: `${layer.x}%`,
+            top: `${layer.y}%`,
+            height: `${layer.height}%`,
+            transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
+          }"
+          @click="
+            pick(
+              (current.segment as ChoiceSegment).options.find(
+                (o) => o.pictureId === layer.id,
+              )!.id,
+            )
+          "
+        >
+          <img :src="layerSrc(layer)" alt="" />
+        </button>
+        <img
+          v-else-if="
+            !(
+              current.segment.type === 'choice' &&
+              optionLayers.some((o) => o.id === layer.id)
+            )
+          "
+          class="layered-layer"
+          :src="layerSrc(layer)"
+          alt=""
+          :style="{
+            left: `${layer.x}%`,
+            top: `${layer.y}%`,
+            height: `${layer.height}%`,
+            transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
+          }"
+        />
+      </template>
+    </template>
     <SpeechBubble
+      v-if="bubbleText"
       class="layered-bubble"
-      :text="current.segment.text"
-      :speaker="speakerNames[vocabularyKeyOrSelf(current.segment.speaker)] ?? ''"
+      :class="{ 'layered-bubble--choice': current.segment.type === 'choice' }"
+      :text="bubbleText"
+      :speaker="bubbleSpeaker"
       tail="left"
       :visible="true"
-      @replay="speakCurrent"
+      @replay="speakSegment"
     />
     <button type="button" class="layered-map capsule" @click="emit('backToMap')">
       回地圖
     </button>
-    <div v-if="ended" class="layered-end">
-      <button type="button" class="capsule" @click="emit('replay')">重播</button>
-      <button type="button" class="capsule" @click="advance">
+    <div v-if="current.segment.type === 'choice'" class="layered-pick-bar">
+      <button type="button" class="capsule" @click="reshuffle">換一批</button>
+      <button type="button" class="capsule" @click="parentListOpen = true">
+        家長指定
+      </button>
+    </div>
+    <div v-if="showContinue" class="layered-end">
+      <button
+        type="button"
+        class="capsule"
+        @click="goTo((current.segment as { next: string }).next)"
+      >
         繼續
       </button>
+    </div>
+    <div v-if="current.segment.type === 'ending'" class="layered-end">
+      <button type="button" class="capsule" @click="emit('replay')">重播</button>
+    </div>
+    <div v-if="parentListOpen" class="layered-parent-list">
+      <div class="layered-parent-panel">
+        <p class="layered-parent-title">家長指定：點一個注音符號</p>
+        <div class="layered-parent-grid">
+          <template v-for="symbol in zhuyinSymbols" :key="symbol.glyph">
+            <button
+              v-if="
+                symbol.cardKey &&
+                (current.segment as ChoiceSegment).options.some(
+                  (o) => vocabularyKeyOrSelf(o.pictureId) === symbol.cardKey,
+                )
+              "
+              type="button"
+              class="layered-parent-glyph"
+              @click="parentPick(symbol.cardKey)"
+            >
+              {{ symbol.glyph }}
+            </button>
+            <span v-else class="layered-parent-glyph">{{ symbol.glyph }}</span>
+          </template>
+        </div>
+        <button
+          type="button"
+          class="capsule"
+          @click="parentListOpen = false"
+        >
+          關閉
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -231,6 +496,23 @@ onMounted(speakCurrent);
   width: auto;
 }
 
+.layered-card {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.layered-card img {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+.layered-picked {
+  transform: translate(-50%, -50%);
+}
+
 .layered-bubble {
   position: absolute;
   left: 30%;
@@ -238,6 +520,13 @@ onMounted(speakCurrent);
   max-width: 28%;
   transform: scale(0.85);
   transform-origin: top left;
+}
+
+.layered-bubble--choice {
+  left: 50%;
+  top: 2%;
+  transform: translateX(-50%) scale(0.85);
+  transform-origin: top center;
 }
 
 .layered-stage :deep(.speech-bubble) {
@@ -265,12 +554,71 @@ onMounted(speakCurrent);
   top: 3%;
 }
 
+.layered-pick-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.6rem;
+}
+
 .layered-end {
   position: absolute;
   right: 4%;
   bottom: 5%;
   display: flex;
   gap: 0.6rem;
+}
+
+.layered-parent-list {
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 42, 32, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layered-parent-panel {
+  background: #fff8ec;
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  max-width: 70%;
+  text-align: center;
+}
+
+.layered-parent-title {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  color: #5b3a22;
+}
+
+.layered-parent-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.layered-parent-glyph {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: #5b3a22;
+  background: none;
+  border: none;
+  padding: 0.15rem;
+}
+
+button.layered-parent-glyph {
+  cursor: pointer;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+button.layered-parent-glyph:hover {
+  background: #c65d3a;
+  color: #fff8ec;
 }
 
 .layered-error {

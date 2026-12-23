@@ -159,6 +159,9 @@ export interface ChoiceSegment extends SegmentBase {
   type: "choice";
   speaker: SpeakerId;
   prompt: string;
+  /** Pre-generated recording key for the prompt (layered player
+   *  line audio registry); omitted means computer voice. */
+  audio?: string;
   zhuyin?: string;
   /** Record key for the chosen option id, e.g. "want", "method". */
   recordAs: string;

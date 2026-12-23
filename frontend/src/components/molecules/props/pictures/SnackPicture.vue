@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { propKeys as propIds } from "@/vocabularyKeys";
+import { propKeys as propIds } from "@/constants/vocabularyKeys";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 import EggTartPicture from "./EggTartPicture.vue";

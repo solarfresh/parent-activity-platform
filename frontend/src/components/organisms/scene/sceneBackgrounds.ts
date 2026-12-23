@@ -1,6 +1,6 @@
 import type { Component } from "vue";
 
-import { backgroundKeys } from "@/vocabularyKeys";
+import { backgroundKeys } from "@/constants/vocabularyKeys";
 
 import GardenScene from "./GardenScene.vue";
 import KitchenScene from "./KitchenScene.vue";
