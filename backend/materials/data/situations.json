@@ -2548,6 +2548,14 @@
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "text": "好，別擔心，我們一張一張撿回來。",
         "audio": "buzto-courtyard-lets-pick-up",
+        "next": "s1-mimi-magic"
+       },
+       {
+        "id": "s1-mimi-magic",
+        "type": "line",
+        "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+        "text": "這些卡片有魔法喔！要先認識它、陪它過小考驗，它才肯回卡盒。",
+        "audio": "mimi-courtyard-magic-cards",
         "next": "s2-pick"
        }
       ]
@@ -2605,8 +2613,8 @@
         "id": "s2-pick",
         "type": "choice",
         "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
-        "prompt": "先撿哪一張？",
-        "audio": "mimi-courtyard-pick-card",
+        "prompt": "你想先認識哪一張？",
+        "audio": "mimi-courtyard-meet-card",
         "recordAs": "symbol",
         "options": [
          {

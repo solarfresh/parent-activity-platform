@@ -21,7 +21,8 @@ import { characterKeys as characterIds } from "@/constants/vocabularyKeys";
 
 import buztoLetsPickUp from "@/assets/audio/buzto/courtyard-lets-pick-up.mp3";
 import mimiNoMoreCards from "@/assets/audio/mimi/courtyard-no-more-cards.mp3";
-import mimiPickCard from "@/assets/audio/mimi/courtyard-pick-card.mp3";
+import mimiMagicCards from "@/assets/audio/mimi/courtyard-magic-cards.mp3";
+import mimiMeetCard from "@/assets/audio/mimi/courtyard-meet-card.mp3";
 import mimiWindScattered from "@/assets/audio/mimi/courtyard-wind-scattered.mp3";
 
 /**
@@ -49,7 +50,8 @@ const emit = defineEmits<{ backToMap: []; replay: [] }>();
 const lineAudio: Record<string, string> = {
   "mimi-courtyard-wind-scattered": mimiWindScattered,
   "buzto-courtyard-lets-pick-up": buztoLetsPickUp,
-  "mimi-courtyard-pick-card": mimiPickCard,
+  "mimi-courtyard-meet-card": mimiMeetCard,
+  "mimi-courtyard-magic-cards": mimiMagicCards,
   "mimi-courtyard-no-more-cards": mimiNoMoreCards,
 };
 
@@ -120,6 +122,8 @@ const pickedPictureId = ref<string | null>(null);
 const message = ref<string | null>(null);
 const parentListOpen = ref(false);
 const batchIndex = ref(0);
+const cardsSettled = ref(false);
+let settleTimer: ReturnType<typeof setTimeout> | undefined;
 
 const segmentText = computed<string>(() => {
   const segment = current.value?.segment;
@@ -265,7 +269,22 @@ function goTo(id: string) {
   currentId.value = id;
   batchIndex.value = 0;
   parentListOpen.value = false;
+  armCardSettle();
   speakSegment();
+}
+
+function armCardSettle() {
+  // Entering the pick scene: the characters are already at
+  // their new spots; the cards fly in after them and become
+  // tappable only once they settle (design revision 2026-12-23:
+  // do not crowd the move and the flight into one moment).
+  clearTimeout(settleTimer);
+  cardsSettled.value = current.value?.segment.type !== "choice";
+  if (!cardsSettled.value) {
+    settleTimer = setTimeout(() => {
+      cardsSettled.value = true;
+    }, 950);
+  }
 }
 
 function pick(optionId: string) {
@@ -321,9 +340,13 @@ function onFirstTap() {
 }
 onBeforeUnmount(() => {
   window.removeEventListener("pointerdown", onFirstTap);
+  clearTimeout(settleTimer);
 });
 
-onMounted(speakSegment);
+onMounted(() => {
+  armCardSettle();
+  speakSegment();
+});
 </script>
 
 <template>
@@ -373,6 +396,7 @@ onMounted(speakSegment);
           "
           type="button"
           class="layered-layer layered-card"
+          :disabled="!cardsSettled"
           :style="{
             left: `${layer.x}%`,
             top: `${layer.y}%`,
@@ -507,6 +531,27 @@ onMounted(speakSegment);
   height: 100%;
   width: auto;
   display: block;
+}
+
+.layered-card {
+  animation: layered-card-in 0.55s ease-out backwards;
+}
+
+.layered-card:disabled {
+  cursor: default;
+}
+
+@keyframes layered-card-in {
+  from {
+    opacity: 0;
+    margin-top: -6%;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0;
+    scale: 1;
+  }
 }
 
 .layered-picked {

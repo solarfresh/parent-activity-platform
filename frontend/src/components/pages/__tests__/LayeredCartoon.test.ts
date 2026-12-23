@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
 import type { ScriptData } from "@/interfaces/flow";
@@ -39,6 +39,14 @@ function script(start = "s1-mimi"): ScriptData {
             speaker: characterIds.rabbit,
             text: "好，別擔心，我們一張一張撿回來。",
             audio: "buzto-courtyard-lets-pick-up",
+            next: "s1-mimi-magic",
+          },
+          {
+            id: "s1-mimi-magic",
+            type: "line",
+            speaker: characterIds.cat,
+            text: "這些卡片有魔法喔！要先認識它、陪它過小考驗，它才肯回卡盒。",
+            audio: "mimi-courtyard-magic-cards",
             next: "s2-pick",
           },
         ],
@@ -60,8 +68,8 @@ function script(start = "s1-mimi"): ScriptData {
             id: "s2-pick",
             type: "choice",
             speaker: characterIds.cat,
-            prompt: "先撿哪一張？",
-            audio: "mimi-courtyard-pick-card",
+            prompt: "你想先認識哪一張？",
+            audio: "mimi-courtyard-meet-card",
             recordAs: "symbol",
             options: [
               { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s2-picked" },
@@ -103,7 +111,7 @@ describe("LayeredCartoon (US-069 S1)", () => {
 describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
   it("shows three tappable anchor cards, reshuffle and parent picker", () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
-    expect(wrapper.text()).toContain("先撿哪一張？");
+    expect(wrapper.text()).toContain("你想先認識哪一張？");
     expect(wrapper.findAll(".layered-card")).toHaveLength(3);
     expect(wrapper.text()).toContain("換一批");
     expect(wrapper.text()).toContain("家長指定");
@@ -111,6 +119,12 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
 
   it("picking a card zooms it to the centre as the next scene's start", async () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
+    await vi.waitFor(() => {
+      expect(
+        (wrapper.findAll(".layered-card")[1].element as HTMLButtonElement)
+          .disabled,
+      ).toBe(false);
+    });
     await wrapper.findAll(".layered-card")[1].trigger("click");
     const picked = wrapper.find(".layered-picked");
     expect(picked.exists()).toBe(true);
@@ -141,6 +155,9 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     expect(door!.element.tagName).toBe("BUTTON");
     const notYet = glyphs.find((g) => g.text() === "ㄆ");
     expect(notYet!.element.tagName).toBe("SPAN");
+    await vi.waitFor(() => {
+      expect((door!.element as HTMLButtonElement).disabled).toBe(false);
+    });
     await door!.trigger("click");
     expect(wrapper.find(".layered-picked").attributes("alt")).toBe("注音卡 ㄇ 門");
   });
