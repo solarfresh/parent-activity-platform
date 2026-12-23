@@ -4,6 +4,7 @@ import { useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
 import buztoAskFront from "@/assets/character/buzto/ask-front.webp";
+import buztoWalkAway from "@/assets/character/buzto/walk-away.webp";
 import mailboxBody from "@/assets/school/mailbox-body-open.webp";
 import mailboxBodyDoorOpen from "@/assets/school/mailbox-body-door-open.webp";
 import mailboxLid from "@/assets/school/mailbox-lid.webp";
@@ -59,11 +60,28 @@ const cardsLine =
 const selected = ref<number | null>(null);
 const questionLine = "要去找他嗎？";
 const currentLine = computed(() =>
-  selected.value !== null ? questionLine : isOpen.value ? cardsLine : arrivalLine,
+  departing.value ? "走吧，去找他！" : selected.value !== null ? questionLine : isOpen.value ? cardsLine : arrivalLine,
 );
+// S4 (T08-2, pose T06-4 walk-away): card flies to the backpack,
+// Buzto walks into the gate shrinking, then the player opens.
+const departing = ref(false);
 const buztoPose = computed(() =>
-  selected.value !== null ? buztoAskFront : buztoPointRight,
+  departing.value
+    ? buztoWalkAway
+    : selected.value !== null
+      ? buztoAskFront
+      : buztoPointRight,
 );
+function goFindHim() {
+  departing.value = true;
+  void speak({ kind: "tts", text: "走吧，去找他！" });
+  window.setTimeout(() => {
+    void router.push({
+      name: "player",
+      params: { id: previewCard.id },
+    });
+  }, 2600);
+}
 function onCard(n: number) {
   selected.value = n;
   void speak({ kind: "tts", text: previewCard.invitationText });
@@ -95,7 +113,7 @@ function backToMap() {
       :src="schoolGateBackground"
       alt="學校校門口"
     />
-    <img class="buzto" :src="buztoPose" alt="巴茲兔" />
+    <img class="buzto" :class="{ departing }" :src="buztoPose" alt="巴茲兔" />
     <SpeechBubble
       class="arrival-bubble"
       :class="{ 'bubble-open': isOpen }"
@@ -127,7 +145,7 @@ function backToMap() {
         <button type="button" class="choice-button" @click="putBack">
           放回去
         </button>
-        <button type="button" class="choice-button choice-go">
+        <button type="button" class="choice-button choice-go" @click="goFindHim">
           去找他
         </button>
       </div>
@@ -161,6 +179,7 @@ function backToMap() {
 }
 
 .buzto {
+  transition: left 2.4s ease-in, bottom 2.4s ease-in, height 2.4s ease-in;
   position: absolute;
   /* Anchor: bottom-center at 18% / 96% of the canvas (anchors.ts). */
   left: 18%;
@@ -169,6 +188,12 @@ function backToMap() {
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
+}
+
+.buzto.departing {
+  left: 50%;
+  bottom: 34%;
+  height: 26%;
 }
 
 .school-mailbox .arrival-bubble {
