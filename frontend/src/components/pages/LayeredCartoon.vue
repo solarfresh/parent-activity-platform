@@ -208,9 +208,9 @@ onMounted(speakCurrent);
 
 .layered-bubble {
   position: absolute;
-  left: 30%;
-  top: 10%;
-  max-width: 34%;
+  left: 33%;
+  top: 3%;
+  max-width: 30%;
 }
 
 .layered-stage :deep(.speech-bubble) {
