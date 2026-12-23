@@ -443,9 +443,12 @@ class LearningSituationApiTests(TestCase):
         response = self.get("/api/v1/vocabulary?kind=nope", self.raw_key)
         self.assertEqual(response.status_code, 400)
 
-    def test_vocabulary_still_requires_key_401(self):
-        self.assertEqual(self.get("/api/v1/vocabulary").status_code, 401)
-        self.assertEqual(self.get("/api/v1/vocabulary", "pap_wrong").status_code, 401)
+    def test_vocabulary_catalog_is_public(self):
+        # US-078 D06 supersedes the earlier key gate: the catalog
+        # serves published vocabulary only and is public, with or
+        # without a (wrong) family key.
+        self.assertEqual(self.get("/api/v1/vocabulary").status_code, 200)
+        self.assertEqual(self.get("/api/v1/vocabulary", "pap_wrong").status_code, 200)
 
     def test_unknown_situation_404(self):
         self.assertEqual(self.get("/api/v1/situations/nope").status_code, 404)
