@@ -102,8 +102,12 @@ function speakCurrent() {
   if (!item) return;
   lineDone.value = false;
   const url = item.segment.audio ? lineAudio[item.segment.audio] : undefined;
-  const done = (finished: boolean) => {
-    if (finished) lineDone.value = true;
+  // A blocked or failed line still unlocks advance: autoplay
+  // policies can refuse audio before any tap, and the child must
+  // never be stuck on a line they cannot hear (the bubble replays
+  // on tap).
+  const done = () => {
+    lineDone.value = true;
   };
   if (item.segment.audio && !url) {
     console.error(`未登記的台詞音檔：${item.segment.audio}`);
