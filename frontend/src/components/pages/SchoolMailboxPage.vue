@@ -75,7 +75,9 @@ const currentLine = computed(() =>
           ? "信箱裡的都看過了，我們去公告欄看看。"
           : batch.value === 2
             ? "信箱裡還有喔，換一批看看。"
-            : cardsLine
+            : returned
+              ? "回來了！還想找誰呢？"
+              : cardsLine
         : arrivalLine,
 );
 // S4 (T08-2, pose T06-4 walk-away): card flies to the backpack,
