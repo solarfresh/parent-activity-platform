@@ -57,6 +57,7 @@ const propPicture = computed(() =>
   background: transparent;
   cursor: pointer;
   aspect-ratio: 1347 / 1670;
+  container-type: inline-size;
 }
 
 .card-face {
@@ -74,7 +75,7 @@ const propPicture = computed(() =>
   right: 12%;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(0.8rem, 2.2cqw, 1.4rem);
+  font-size: 8cqw;
   line-height: 1.5;
   color: #5b3a22;
   text-align: center;
@@ -101,7 +102,7 @@ const propPicture = computed(() =>
   left: 8%;
   right: 8%;
   bottom: 2.5%;
-  font-size: 0.7rem;
+  font-size: 5cqw;
   color: #8a6a4f;
   text-align: center;
 }
