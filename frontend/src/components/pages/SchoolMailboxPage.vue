@@ -35,7 +35,7 @@ const previewCard: LearningSituationSummary = {
   formatVersion: "1",
   senderId: characterIds.cat,
   representativePropId: propIds.symbolCardBox,
-  invitationText: "我的卡片被風吹散了，來校門口幫我找一找，好嗎？",
+  invitationText: "卡片被風吹散了，幫我找一找！",
 };
 const isOpen = ref(false);
 
@@ -225,9 +225,9 @@ function backToMap() {
 }
 .scene-card {
   position: absolute;
-  /* Top row, half height (owner size check 2026-12-23). */
+  /* Top row (owner size check 2026-12-23): card slightly larger, text halved. */
   top: 5%;
-  height: 17%;
+  height: 22%;
   transform: translateX(-50%);
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
 }
