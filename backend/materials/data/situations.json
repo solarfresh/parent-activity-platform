@@ -2583,8 +2583,8 @@
         "id": "32123945-e527-5ff6-b5aa-a470087a3885",
         "pose": "ask-front",
         "x": 87,
-        "y": 73,
-        "height": 40
+        "y": 75.5,
+        "height": 35
        },
        {
         "kind": "picture",
