@@ -133,7 +133,7 @@ function backToMap() {
       <img class="mailbox-lid" :src="mailboxLid" alt="" />
       <span class="place-label">信箱</span>
     </button>
-    <template v-if="isOpen">
+    <template v-if="isOpen && !departing">
       <InvitationCard
         v-for="n in previewCount"
         :key="n"
@@ -198,6 +198,7 @@ function backToMap() {
   left: 50%;
   bottom: 34%;
   height: 26%;
+  z-index: 5;
 }
 
 .school-mailbox .arrival-bubble {
