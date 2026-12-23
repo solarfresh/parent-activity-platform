@@ -79,7 +79,7 @@ const departing = ref(false);
 const buztoPose = computed(() =>
   departing.value
     ? buztoWalkAway
-    : selected.value !== null
+    : selected.value !== null || batch.value >= 3
       ? buztoAskFront
       : buztoPointRight,
 );
@@ -146,20 +146,20 @@ function backToMap() {
     <img class="buzto" :class="{ departing }" :src="buztoPose" alt="巴茲兔" />
     <SpeechBubble
       class="arrival-bubble"
-      :class="{ 'bubble-open': isOpen }"
+      :class="{ 'bubble-open': isOpen && batch < 3, 'bubble-center': batch >= 3 }"
       :text="currentLine"
       speaker="巴茲兔"
       tail="left"
       @replay="speakLine"
     />
-    <button type="button" class="mailbox" :class="{ open: isOpen }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
+    <button type="button" class="mailbox" :class="{ open: isOpen && batch < 3 }" aria-label="信箱" :aria-expanded="isOpen" @click="onMailbox">
       <img class="mailbox-flag" :src="mailboxFlag" alt="" />
       <img :src="mailboxBody" alt="" />
       <img class="mailbox-door-open" :src="mailboxBodyDoorOpen" alt="" />
       <img class="mailbox-lid" :src="mailboxLid" alt="" />
       <span class="place-label">信箱</span>
     </button>
-    <template v-if="isOpen && !departing">
+    <template v-if="isOpen && !departing && batch < 3">
       <InvitationCard
         v-for="n in previewCount"
         :key="n"
@@ -254,6 +254,13 @@ function backToMap() {
 .school-mailbox .arrival-bubble.bubble-open {
   left: 2%;
   top: 6%;
+}
+
+/* End of browsing (S5): cards leave, mailbox closes, Buzto faces
+   the child, bubble centers to point at the board. */
+.school-mailbox .arrival-bubble.bubble-center {
+  left: 38%;
+  top: 18%;
 }
 
 .mailbox {
