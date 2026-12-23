@@ -90,6 +90,22 @@ function onCard(n: number) {
   selected.value = n;
   void speak({ kind: "tts", text: previewCard.invitationText });
 }
+// S5 (T09, pose stays T06-1): reshuffle up to three batches;
+// after the third the board is the only way. Board page (US-067)
+// not built yet, capsule waits for its route.
+const batch = ref(1);
+const mustUseBoard = computed(() => batch.value >= 3);
+function reshuffle() {
+  if (mustUseBoard.value) return;
+  batch.value += 1;
+  selected.value = null;
+  void speak({
+    kind: "tts",
+    text: mustUseBoard.value
+      ? "信箱裡的都看過了，我們去公告欄看看。"
+      : "信箱裡還有喔，換一批看看。",
+  });
+}
 function putBack() {
   selected.value = null;
   speakLine();
@@ -145,6 +161,16 @@ function backToMap() {
         :situation="previewCard"
         @select="onCard(n)"
       />
+      <div v-if="selected === null" class="batch-controls">
+        <button
+          v-if="!mustUseBoard"
+          type="button"
+          class="choice-button"
+          @click="reshuffle"
+        >
+          換一批
+        </button>
+      </div>
       <div v-if="selected !== null" class="choice-buttons">
         <button type="button" class="choice-button" @click="putBack">
           放回去
@@ -154,6 +180,9 @@ function backToMap() {
         </button>
       </div>
     </template>
+    <button type="button" class="board-capsule" :class="{ highlighted: mustUseBoard && isOpen }">
+      公告欄
+    </button>
     <button type="button" class="back-to-map" @click="backToMap">
       回地圖
     </button>
@@ -363,6 +392,37 @@ function backToMap() {
 .scene-card.card-dimmed {
   opacity: 0.45;
   height: 32%;
+}
+
+.batch-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.board-capsule {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.45rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.96);
+  color: #5b3a22;
+  font-family: var(--font-body);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(91, 58, 34, 0.25);
+  cursor: pointer;
+  z-index: 4;
+}
+
+.board-capsule:hover,
+.board-capsule:focus-visible,
+.board-capsule.highlighted {
+  background: #c65d3a;
+  color: #fff;
 }
 
 .choice-buttons {
