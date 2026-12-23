@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 import buztoPointRight from "@/assets/character/buzto/point-right.webp";
 import buztoAskFront from "@/assets/character/buzto/ask-front.webp";
@@ -21,6 +21,11 @@ import schoolGateBackground from "@/assets/school/school-gate-background.webp";
 // Buzto poses, invitation cards, and lines land in later steps,
 // aligned to the anchors in assets/school/anchors.ts.
 const router = useRouter();
+const route = useRoute();
+// S6 (T10, pose stays T06-1): returning from the player reopens
+// the mailbox with unchosen cards kept and the played slot
+// refilled by the draw session when wired.
+const returned = route.query.returned === "1";
 const { speak } = useSpeech();
 
 // Open/close toggle: lid flips out, flag lowers, cards spread.
@@ -40,7 +45,7 @@ const previewCard: LearningSituationSummary = {
   representativePropId: propIds.symbolCardBox,
   invitationText: "卡片被風吹散了，幫我找一找！",
 };
-const isOpen = ref(false);
+const isOpen = ref(returned);
 
 // S1 arrival line (T07-1, pose T06-1): bubble at Buzto's upper
 // right; tap replays. Computer TTS for now — pre-generated audio

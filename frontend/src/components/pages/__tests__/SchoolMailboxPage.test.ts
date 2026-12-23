@@ -7,6 +7,7 @@ import SchoolMailboxPage from "@/components/pages/SchoolMailboxPage.vue";
 const push = vi.fn();
 vi.mock("vue-router", () => ({
   useRouter: () => ({ push }),
+  useRoute: () => ({ query: {} }),
 }));
 
 describe("SchoolMailboxPage", () => {
