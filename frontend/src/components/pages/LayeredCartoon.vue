@@ -208,8 +208,8 @@ onMounted(speakCurrent);
 
 .layered-bubble {
   position: absolute;
-  left: 33%;
-  top: 3%;
+  left: 38%;
+  top: 1%;
   max-width: 30%;
 }
 
