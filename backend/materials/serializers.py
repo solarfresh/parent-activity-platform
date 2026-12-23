@@ -160,8 +160,11 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
 
     name = serializers.CharField(max_length=128, trim_whitespace=False)
     title = serializers.CharField(max_length=128, trim_whitespace=False)
+    # Card-face limits (US-066 D10/T12, owner scene trial
+    # 2026-12-23): goal is the card title (5), invitation fits
+    # three lines on the card (19). Over-limit writes fail loudly.
     learningGoal = serializers.CharField(
-        source="learning_goal", max_length=128, trim_whitespace=False,
+        source="learning_goal", max_length=5, trim_whitespace=False,
         required=False, allow_blank=True, default="")
     location = serializers.PrimaryKeyRelatedField(
         queryset=Location.objects.all())
@@ -180,7 +183,7 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
             kind=VocabularyItem.Kind.PROP),
         required=False, allow_null=True, default=None)
     invitationText = serializers.CharField(
-        source="invitation_text", max_length=256, trim_whitespace=False,
+        source="invitation_text", max_length=19, trim_whitespace=False,
         required=False, allow_blank=True, default="")
 
     class Meta:
