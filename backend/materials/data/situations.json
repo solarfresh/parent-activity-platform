@@ -2589,22 +2589,22 @@
        {
         "kind": "picture",
         "id": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
-        "x": 27,
-        "y": 38,
+        "x": 29,
+        "y": 42,
         "height": 40
        },
        {
         "kind": "picture",
         "id": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
         "x": 50,
-        "y": 38,
+        "y": 42,
         "height": 40
        },
        {
         "kind": "picture",
         "id": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
-        "x": 73,
-        "y": 38,
+        "x": 71,
+        "y": 42,
         "height": 40
        }
       ],

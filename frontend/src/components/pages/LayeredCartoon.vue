@@ -569,10 +569,12 @@ onMounted(() => {
 
 .layered-bubble--choice {
   left: 50%;
-  top: 1%;
+  top: 3%;
   /* Wide enough for the pick prompt on one line: at the base
      28% the prompt wrapped to two lines and the taller bubble
-     covered the middle card's top (owner play feedback). */
+     covered the middle card's top (owner play feedback). The
+     cards sit lower (tighter spread, y 42), so the bubble can
+     rest at 3% without floating to the very top. */
   max-width: 46%;
   transform: translateX(-50%) scale(0.85);
   transform-origin: top center;
