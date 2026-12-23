@@ -2352,15 +2352,15 @@
         "id": "32123945-e527-5ff6-b5aa-a470087a3885",
         "pose": "hold-box",
         "x": 66,
-        "y": 68,
-        "height": 58
+        "y": 66,
+        "height": 54
        },
        {
         "kind": "character",
         "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "pose": "point-right",
         "x": 22,
-        "y": 66,
+        "y": 67,
         "height": 52
        },
        {
