@@ -225,13 +225,14 @@ function backToMap() {
 }
 .scene-card {
   position: absolute;
-  /* Card anchors (anchors.ts): bottom-center 32/88, 50/90, 68/88. */
-  height: 34%;
+  /* Top row, half height (owner size check 2026-12-23). */
+  top: 5%;
+  height: 17%;
   transform: translateX(-50%);
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
 }
 
-.scene-card-1 { left: 32%; bottom: 12%; }
-.scene-card-2 { left: 50%; bottom: 10%; }
-.scene-card-3 { left: 68%; bottom: 12%; }
+.scene-card-1 { left: 32%; }
+.scene-card-2 { left: 50%; }
+.scene-card-3 { left: 68%; }
 </style>
