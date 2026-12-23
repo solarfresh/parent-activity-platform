@@ -103,11 +103,15 @@ function backToMap() {
 
 <style scoped>
 .school-mailbox {
-  position: relative;
-  width: 100%;
+  /* Fixed 16:9 stage, centered: on squarer screens (tablets) the
+     leftover space splits evenly above and below instead of all
+     collecting at the bottom. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(100%, calc(100dvh * 16 / 9));
   aspect-ratio: 16 / 9;
   max-height: 100dvh;
-  margin: 0 auto;
   overflow: hidden;
 }
 
