@@ -125,13 +125,14 @@ function backToMap() {
   filter: drop-shadow(0 6px 6px rgba(91, 58, 34, 0.25));
 }
 
-.arrival-bubble {
+.school-mailbox .arrival-bubble {
   position: absolute;
   left: 24%;
   top: 22%;
   max-width: 24%;
   transform: scale(0.8);
   transform-origin: bottom left;
+  color: #6b4a3a;
 }
 
 .mailbox {
