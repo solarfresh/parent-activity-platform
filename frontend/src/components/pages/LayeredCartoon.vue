@@ -1116,7 +1116,7 @@ onMounted(() => {
   font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
   font-weight: 900;
   color: #a5482d;
-  font-size: calc(min(100vw, 177.78dvh) * 0.115);
+  font-size: calc(min(100vw, 177.78dvh) * 0.16);
   line-height: 1;
 }
 
