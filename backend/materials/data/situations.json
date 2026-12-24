@@ -2615,6 +2615,16 @@
         "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
         "prompt": "你想先認識哪一張？",
         "audio": "mimi-courtyard-meet-card",
+        "leadIn": {
+         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+         "text": "看！三張卡在這裡。",
+         "audio": "buzto-courtyard-three-cards-here"
+        },
+        "reshuffleLine": {
+         "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+         "text": "好，看看另外三張！",
+         "audio": "mimi-courtyard-reshuffle-look"
+        },
         "recordAs": "symbol",
         "options": [
          {

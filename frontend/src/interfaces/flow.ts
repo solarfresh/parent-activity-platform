@@ -155,6 +155,17 @@ export interface ChoiceOptionSegmentData {
 /** A character asks; the child taps a picture option. The choice is
  *  recorded under `recordAs` so later segments can branch on it,
  *  recap it, or derive the finished product from it. */
+/** A side line attached to a choice segment: spoken by its own
+ *  speaker with its own recording, shown on the bubble while it
+ *  plays, without becoming a segment of its own (the option
+ *  cards it talks about belong to the choice segment). */
+export interface ChoiceSideLine {
+  speaker: SpeakerId;
+  text: string;
+  /** Pre-generated recording key; omitted means computer voice. */
+  audio?: string;
+}
+
 export interface ChoiceSegment extends SegmentBase {
   type: "choice";
   speaker: SpeakerId;
@@ -162,6 +173,15 @@ export interface ChoiceSegment extends SegmentBase {
   /** Pre-generated recording key for the prompt (layered player
    *  line audio registry); omitted means computer voice. */
   audio?: string;
+  /** Optional line played when the choice opens, after the
+   *  option cards settle and before the prompt; the cards stay
+   *  untappable until it finishes (US-069 S2 revision: Buzto
+   *  points out the three cards before Mimi asks). */
+  leadIn?: ChoiceSideLine;
+  /** Optional line played when 換一批 actually swaps to a next
+   *  batch. When no batch remains, the reshuffle keeps its own
+   *  no-more-cards message and this line is not played. */
+  reshuffleLine?: ChoiceSideLine;
   zhuyin?: string;
   /** Record key for the chosen option id, e.g. "want", "method". */
   recordAs: string;
