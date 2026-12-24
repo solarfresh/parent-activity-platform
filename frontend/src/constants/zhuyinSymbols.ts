@@ -184,8 +184,8 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-moose",
     seek: {
       word: "麋鹿",
-      hotspot: { x: 27, y: 38, w: 58, h: 49 },
-      reveal: { x: 57, y: 54 },
+      hotspot: { x: 17, y: 38, w: 58, h: 49 },
+      reveal: { x: 47, y: 54 },
       revealScaleX: 3.11,
       revealScaleY: 2.64,
       plainCardKey: "prop-zhuyin-card-moose-plain",
