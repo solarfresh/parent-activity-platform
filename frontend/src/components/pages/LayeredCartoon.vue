@@ -980,6 +980,14 @@ function goTo(id: string) {
     return;
   }
   disarmTapReplay();
+  // A segment change stops the old segment's voice at the
+  // boundary: a line left sounding until the next line happens
+  // to start is how two scenes' lines overlap (the pick scene's
+  // first line starts ~950ms after entry, so a cut-off S1 line
+  // could sound well into S2). The cancelled line resolves as
+  // failed; the generation guard in speakText keeps it from
+  // arming the replay recovery or advancing anything.
+  speech.cancel();
   currentId.value = id;
   dealBatches();
   batchIndex.value = 0;

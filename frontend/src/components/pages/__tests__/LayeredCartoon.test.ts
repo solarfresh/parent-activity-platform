@@ -17,6 +17,7 @@ const speakResolvers = vi.hoisted(
   () => [] as Array<(finished: boolean) => void>,
 );
 const speakCalls = vi.hoisted(() => [] as Array<true>);
+const cancelCalls = vi.hoisted(() => [] as Array<true>);
 vi.mock("@/composables/useSpeech", () => ({
   useSpeech: () => ({
     speak: () => {
@@ -24,6 +25,12 @@ vi.mock("@/composables/useSpeech", () => ({
       return new Promise<boolean>((resolve) => {
         speakResolvers.push(resolve);
       });
+    },
+    // The real cancel() settles the currently playing line as
+    // failed: the newest parked resolver.
+    cancel: () => {
+      cancelCalls.push(true);
+      speakResolvers.pop()?.(false);
     },
   }),
 }));
@@ -51,6 +58,7 @@ async function finishUntil(
 beforeEach(() => {
   speakResolvers.length = 0;
   speakCalls.length = 0;
+  cancelCalls.length = 0;
 });
 
 /** Fail the oldest parked line, as useSpeech's cancel() does when
@@ -424,5 +432,26 @@ describe("LayeredCartoon (US-069 S3 seek the symbol)", () => {
     await nextTick();
     expect(speakCalls.length).toBe(callsBefore + 1);
     expect(wrapper.text()).toContain("這是我最喜歡的杯子");
+  });
+
+  it("picking a card stops the prompt at the segment boundary", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: script("s2-pick") },
+    });
+    await passLeadIn(wrapper);
+    // The prompt is still parked (playing) when the child picks:
+    // the segment change must cancel it outright, not leave it
+    // sounding until the reaction line starts.
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await nextTick();
+    expect(cancelCalls.length).toBeGreaterThanOrEqual(1);
+    expect(wrapper.text()).toContain("這是我最喜歡的杯子");
+    // And the cancelled prompt must not arm the replay recovery:
+    // the first tap inside S3 starts no extra line.
+    const callsAtSeek = speakCalls.length;
+    window.dispatchEvent(new Event("pointerdown"));
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    expect(speakCalls.length).toBe(callsAtSeek);
   });
 });
