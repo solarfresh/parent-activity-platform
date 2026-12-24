@@ -122,6 +122,8 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
       word: "芽",
       hotspot: { x: 26, y: 30, w: 48, h: 34 },
       reveal: { x: 50, y: 40 },
+      revealScaleX: 1.3,
+      revealScaleY: 1.3,
       plainCardKey: "prop-zhuyin-card-sprout-plain",
       reactionText: "芽！是我種的小芽，它長大了！",
       reactionAudio: "mimi-courtyard-seek-sprout-reaction",
