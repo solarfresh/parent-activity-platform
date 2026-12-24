@@ -7,6 +7,9 @@ import anchorCup from "@/assets/zhuyin/anchor-cup.webp";
 import blankCard from "@/assets/zhuyin/blank-card.webp";
 import anchorDoor from "@/assets/zhuyin/anchor-door.webp";
 import anchorSprout from "@/assets/zhuyin/anchor-sprout.webp";
+import anchorCupPlain from "@/assets/zhuyin/anchor-cup-plain.webp";
+import anchorDoorPlain from "@/assets/zhuyin/anchor-door-plain.webp";
+import anchorSproutPlain from "@/assets/zhuyin/anchor-sprout-plain.webp";
 import { backgroundKeys as backgroundIds, characterKeys as characterIds, zhuyinCardKeys as zhuyinCardIds } from "@/constants/vocabularyKeys";
 
 /**
@@ -43,4 +46,13 @@ export const layerPictures: Record<string, { label: string; src: string }> = {
   [zhuyinCardIds.cup]: { label: "注音卡 ㄅ 杯子", src: anchorCup },
   [zhuyinCardIds.door]: { label: "注音卡 ㄇ 門", src: anchorDoor },
   [zhuyinCardIds.sprout]: { label: "注音卡 ㄚ 芽", src: anchorSprout },
+  // Corner-free variants of the same cards for S3 (US-069): the
+  // glyph card is the only symbol reference there, so the image
+  // card hides its corner index. Keys match the plainCardKey in
+  // each symbol's seek data (constants/zhuyinSymbols.ts); they are
+  // artwork variants of the same vocabulary items, not separate
+  // vocabulary, so they stay frontend-registry only.
+  "prop-zhuyin-card-cup-plain": { label: "注音卡 ㄅ 杯子（無角標）", src: anchorCupPlain },
+  "prop-zhuyin-card-door-plain": { label: "注音卡 ㄇ 門（無角標）", src: anchorDoorPlain },
+  "prop-zhuyin-card-sprout-plain": { label: "注音卡 ㄚ 芽（無角標）", src: anchorSproutPlain },
 };

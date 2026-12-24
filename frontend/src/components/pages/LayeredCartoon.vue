@@ -16,13 +16,31 @@ import type {
   ScriptData,
   ScriptScene,
   ScriptSegment,
+  SeekSegment,
 } from "@/interfaces/flow";
 import { characterKeys as characterIds } from "@/constants/vocabularyKeys";
 
 import buztoLetsPickUp from "@/assets/audio/buzto/courtyard-lets-pick-up.mp3";
+import buztoSeekCupReplay from "@/assets/audio/buzto/courtyard-seek-cup-tap-replay.mp3";
+import buztoSeekDoorReplay from "@/assets/audio/buzto/courtyard-seek-door-tap-replay.mp3";
+import buztoSeekSproutReplay from "@/assets/audio/buzto/courtyard-seek-sprout-tap-replay.mp3";
 import mimiNoMoreCards from "@/assets/audio/mimi/courtyard-no-more-cards.mp3";
 import mimiMagicCards from "@/assets/audio/mimi/courtyard-magic-cards.mp3";
 import mimiMeetCard from "@/assets/audio/mimi/courtyard-meet-card.mp3";
+import mimiSeekCupFound from "@/assets/audio/mimi/courtyard-seek-cup-found.mp3";
+import mimiSeekCupIntro from "@/assets/audio/mimi/courtyard-seek-cup-intro.mp3";
+import mimiSeekCupReaction from "@/assets/audio/mimi/courtyard-seek-cup-reaction.mp3";
+import mimiSeekDoorFound from "@/assets/audio/mimi/courtyard-seek-door-found.mp3";
+import mimiSeekDoorIntro from "@/assets/audio/mimi/courtyard-seek-door-intro.mp3";
+import mimiSeekDoorReaction from "@/assets/audio/mimi/courtyard-seek-door-reaction.mp3";
+import mimiSeekGlowHint from "@/assets/audio/mimi/courtyard-seek-glow-hint.mp3";
+import mimiSeekSproutFound from "@/assets/audio/mimi/courtyard-seek-sprout-found.mp3";
+import mimiSeekSproutIntro from "@/assets/audio/mimi/courtyard-seek-sprout-intro.mp3";
+import mimiSeekSproutReaction from "@/assets/audio/mimi/courtyard-seek-sprout-reaction.mp3";
+import mimiSeekTryAgain from "@/assets/audio/mimi/courtyard-seek-try-again.mp3";
+import mimiSymbolA from "@/assets/audio/mimi/zhuyin-symbol-a.mp3";
+import mimiSymbolB from "@/assets/audio/mimi/zhuyin-symbol-b.mp3";
+import mimiSymbolM from "@/assets/audio/mimi/zhuyin-symbol-m.mp3";
 import mimiWindScattered from "@/assets/audio/mimi/courtyard-wind-scattered.mp3";
 
 /**
@@ -53,6 +71,23 @@ const lineAudio: Record<string, string> = {
   "mimi-courtyard-meet-card": mimiMeetCard,
   "mimi-courtyard-magic-cards": mimiMagicCards,
   "mimi-courtyard-no-more-cards": mimiNoMoreCards,
+  "mimi-courtyard-seek-cup-reaction": mimiSeekCupReaction,
+  "mimi-courtyard-seek-cup-intro": mimiSeekCupIntro,
+  "mimi-courtyard-seek-cup-found": mimiSeekCupFound,
+  "buzto-courtyard-seek-cup-tap-replay": buztoSeekCupReplay,
+  "mimi-courtyard-seek-door-reaction": mimiSeekDoorReaction,
+  "mimi-courtyard-seek-door-intro": mimiSeekDoorIntro,
+  "mimi-courtyard-seek-door-found": mimiSeekDoorFound,
+  "buzto-courtyard-seek-door-tap-replay": buztoSeekDoorReplay,
+  "mimi-courtyard-seek-sprout-reaction": mimiSeekSproutReaction,
+  "mimi-courtyard-seek-sprout-intro": mimiSeekSproutIntro,
+  "mimi-courtyard-seek-sprout-found": mimiSeekSproutFound,
+  "buzto-courtyard-seek-sprout-tap-replay": buztoSeekSproutReplay,
+  "mimi-courtyard-seek-try-again": mimiSeekTryAgain,
+  "mimi-courtyard-seek-glow-hint": mimiSeekGlowHint,
+  "mimi-zhuyin-symbol-b": mimiSymbolB,
+  "mimi-zhuyin-symbol-m": mimiSymbolM,
+  "mimi-zhuyin-symbol-a": mimiSymbolA,
 };
 
 const speakerNames: Record<string, string> = {
@@ -132,9 +167,78 @@ const segmentText = computed<string>(() => {
   if (segment.type === "line" || segment.type === "ending") return segment.text;
   return "";
 });
-const bubbleText = computed(() => message.value ?? segmentText.value);
+
+/** Seek segment state (US-069 S3). The seek segment runs its own
+ *  line sequence — reaction, intro, wrong-tap feedback, found,
+ *  guide — so the bubble follows seekLine while it is active. */
+type SeekPhase =
+  | "reaction"
+  | "intro"
+  | "seeking"
+  | "feedback"
+  | "found"
+  | "guide"
+  | "done";
+interface SeekLine {
+  speakerId: string;
+  text: string;
+  audioKey?: string;
+}
+const seekPhase = ref<SeekPhase>("reaction");
+const seekLine = ref<SeekLine | null>(null);
+const seekWrongs = ref(0);
+const seekGlow = ref(false);
+const seekFound = ref(false);
+
+/** The symbol the child picked earlier, resolved through the
+ *  choice record the seek segment names. */
+const seekSymbol = computed(() => {
+  const segment = current.value?.segment;
+  if (!segment || segment.type !== "seek") return null;
+  const optionId = records.value[segment.fromRecord];
+  if (!optionId) return null;
+  for (const { segment: candidate } of located.value.values()) {
+    if (candidate.type !== "choice") continue;
+    const option = candidate.options.find((o) => o.id === optionId);
+    if (option) {
+      return (
+        zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(option.pictureId)) ??
+        null
+      );
+    }
+  }
+  return null;
+});
+
+/** A picked card without seek data or without its corner-free
+ *  artwork is a data error and fails loudly, naming the card —
+ *  there is no fallback card or hotspot (owner rule). */
+const seekError = computed<string | null>(() => {
+  const segment = current.value?.segment;
+  if (!segment || segment.type !== "seek") return null;
+  const symbol = seekSymbol.value;
+  if (!symbol) {
+    return `找不到先前選的符號（record "${segment.fromRecord}"）`;
+  }
+  if (!symbol.seek) {
+    return `符號 ${symbol.glyph} 還沒有 S3 尋找資料（熱區與錄音）`;
+  }
+  if (!layerPictures[symbol.seek.plainCardKey]) {
+    return `未登記的無角標卡圖：${symbol.seek.plainCardKey}`;
+  }
+  return null;
+});
+
+const bubbleText = computed(() => {
+  const segment = current.value?.segment;
+  if (segment?.type === "seek" && seekLine.value) return seekLine.value.text;
+  return message.value ?? segmentText.value;
+});
 const bubbleSpeaker = computed(() => {
   const segment = current.value?.segment;
+  if (segment?.type === "seek" && seekLine.value) {
+    return speakerNames[vocabularyKeyOrSelf(seekLine.value.speakerId)] ?? "";
+  }
   if (!segment || !("speaker" in segment)) return "";
   return speakerNames[vocabularyKeyOrSelf(segment.speaker)] ?? "";
 });
@@ -200,12 +304,163 @@ function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
     : layerPictures[vocabularyKeyOrSelf(layer.id)].src;
 }
 
+function fillSeekTemplate(template: string): string {
+  const symbol = seekSymbol.value;
+  if (!symbol?.seek) return template;
+  return template
+    .replaceAll("{glyph}", symbol.glyph)
+    .replaceAll("{word}", symbol.seek.word);
+}
+
+function playSeekLine(line: SeekLine, after?: () => void) {
+  seekLine.value = line;
+  lineDone.value = false;
+  const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
+  if (line.audioKey && !url) {
+    console.error(`未登記的台詞音檔：${line.audioKey}`);
+  }
+  void speech
+    .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
+    .then(() => {
+      lineDone.value = true;
+      after?.();
+    })
+    .catch(() => {
+      lineDone.value = true;
+      after?.();
+    });
+}
+
+function startSeek() {
+  const item = current.value;
+  if (!item || item.segment.type !== "seek" || seekError.value) return;
+  const segment = item.segment;
+  const symbol = seekSymbol.value!;
+  const seek = symbol.seek!;
+  seekPhase.value = "reaction";
+  seekWrongs.value = 0;
+  seekGlow.value = false;
+  seekFound.value = false;
+  playSeekLine(
+    {
+      speakerId: segment.speaker,
+      text: seek.reactionText,
+      audioKey: seek.reactionAudio,
+    },
+    () => {
+      seekPhase.value = "intro";
+      playSeekLine(
+        {
+          speakerId: segment.speaker,
+          text: fillSeekTemplate(segment.introTemplate),
+          audioKey: seek.introAudio,
+        },
+        () => {
+          seekPhase.value = "seeking";
+        },
+      );
+    },
+  );
+}
+
+function seekIntroLine(): SeekLine {
+  const segment = current.value!.segment as SeekSegment;
+  return {
+    speakerId: segment.speaker,
+    text: fillSeekTemplate(segment.introTemplate),
+    audioKey: seekSymbol.value!.seek!.introAudio,
+  };
+}
+
+function tapSeekWrong() {
+  const item = current.value;
+  if (!item || item.segment.type !== "seek" || seekPhase.value !== "seeking") {
+    return;
+  }
+  const segment = item.segment;
+  seekWrongs.value += 1;
+  seekPhase.value = "feedback";
+  if (seekWrongs.value === 1) {
+    playSeekLine(
+      {
+        speakerId: segment.speaker,
+        text: segment.wrongOnceText,
+        audioKey: segment.wrongOnceAudio,
+      },
+      () => {
+        seekLine.value = seekIntroLine();
+        seekPhase.value = "seeking";
+      },
+    );
+  } else {
+    seekGlow.value = true;
+    playSeekLine(
+      {
+        speakerId: segment.speaker,
+        text: segment.wrongTwiceText,
+        audioKey: segment.wrongTwiceAudio,
+      },
+      () => {
+        seekLine.value = seekIntroLine();
+        seekPhase.value = "seeking";
+      },
+    );
+  }
+}
+
+function tapSeekHotspot() {
+  const item = current.value;
+  if (!item || item.segment.type !== "seek" || seekPhase.value !== "seeking") {
+    return;
+  }
+  const segment = item.segment;
+  const seek = seekSymbol.value!.seek!;
+  seekFound.value = true;
+  seekPhase.value = "found";
+  playSeekLine(
+    {
+      speakerId: segment.speaker,
+      text: fillSeekTemplate(segment.foundTemplate),
+      audioKey: seek.foundAudio,
+    },
+    () => {
+      seekPhase.value = "guide";
+      playSeekLine(
+        {
+          speakerId: segment.guideSpeaker,
+          text: fillSeekTemplate(segment.guideTemplate),
+          audioKey: seek.guideAudio,
+        },
+        () => {
+          seekPhase.value = "done";
+        },
+      );
+    },
+  );
+}
+
+function replaySeekSymbol() {
+  const seek = seekSymbol.value?.seek;
+  if (!seek || !seekFound.value) return;
+  const url = lineAudio[seek.symbolAudio];
+  if (!url) {
+    console.error(`未登記的台詞音檔：${seek.symbolAudio}`);
+    return;
+  }
+  void speech.speak({ kind: "recording", url }).catch(() => {});
+}
+
 function speakSegment() {
   const item = current.value;
   if (!item) return;
   lineDone.value = false;
   message.value = null;
   const segment = item.segment;
+  if (segment.type === "seek") {
+    seekLine.value = null;
+    startSeek();
+    return;
+  }
   const text = segmentText.value;
   if (!text) {
     lineDone.value = true;
@@ -269,7 +524,25 @@ function goTo(id: string) {
   currentId.value = id;
   batchIndex.value = 0;
   parentListOpen.value = false;
+  seekLine.value = null;
   armCardSettle();
+  speakSegment();
+}
+
+/** Bubble tap replay: for a seek segment, replay only the line
+ *  currently on the bubble, never restart the whole sequence. */
+function replayCurrent() {
+  const segment = current.value?.segment;
+  if (segment?.type === "seek" && seekLine.value) {
+    const line = seekLine.value;
+    const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
+    void speech
+      .speak(
+        url ? { kind: "recording", url } : { kind: "tts", text: line.text },
+      )
+      .catch(() => {});
+    return;
+  }
   speakSegment();
 }
 
@@ -350,8 +623,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="layerError" class="layered-error">
-    <p>劇本載入失敗：{{ layerError }}</p>
+  <div v-if="layerError || seekError" class="layered-error">
+    <p>劇本載入失敗：{{ layerError ?? seekError }}</p>
     <button type="button" @click="emit('backToMap')">回地圖</button>
   </div>
   <div v-else-if="current" class="layered-stage">
@@ -432,15 +705,67 @@ onMounted(() => {
         />
       </template>
     </template>
+    <div
+      v-if="current.segment.type === 'seek' && seekSymbol?.seek && !seekError"
+      class="layered-seek"
+    >
+      <div class="seek-glyph-card" aria-hidden="true">
+        <span>{{ seekSymbol.glyph }}</span>
+      </div>
+      <div class="seek-image-card">
+        <img
+          :src="layerPictures[seekSymbol.seek.plainCardKey].src"
+          :alt="layerPictures[seekSymbol.seek.plainCardKey].label"
+        />
+        <button
+          type="button"
+          class="seek-card-tap"
+          aria-label="點卡片找符號"
+          @click="tapSeekWrong"
+        ></button>
+        <button
+          type="button"
+          class="seek-hotspot"
+          :class="{
+            'seek-hotspot--glow': seekGlow && !seekFound,
+            'seek-hotspot--found': seekFound,
+          }"
+          :style="{
+            left: `${seekSymbol.seek.hotspot.x}%`,
+            top: `${seekSymbol.seek.hotspot.y}%`,
+            width: `${seekSymbol.seek.hotspot.w}%`,
+            height: `${seekSymbol.seek.hotspot.h}%`,
+          }"
+          :aria-label="`符號藏在${seekSymbol.seek.word}的這裡`"
+          @click="tapSeekHotspot"
+        ></button>
+        <button
+          v-if="seekFound"
+          type="button"
+          class="seek-revealed-glyph"
+          :style="{
+            left: `${seekSymbol.seek.reveal.x}%`,
+            top: `${seekSymbol.seek.reveal.y}%`,
+          }"
+          aria-label="點符號再聽一次"
+          @click="replaySeekSymbol"
+        >
+          {{ seekSymbol.glyph }}
+        </button>
+      </div>
+    </div>
     <SpeechBubble
       v-if="bubbleText"
       class="layered-bubble"
-      :class="{ 'layered-bubble--choice': current.segment.type === 'choice' }"
+      :class="{
+        'layered-bubble--choice':
+          current.segment.type === 'choice' || current.segment.type === 'seek',
+      }"
       :text="bubbleText"
       :speaker="bubbleSpeaker"
       tail="left"
       :visible="true"
-      @replay="speakSegment"
+      @replay="replayCurrent"
     />
     <button type="button" class="layered-map capsule" @click="emit('backToMap')">
       回地圖
@@ -456,6 +781,18 @@ onMounted(() => {
         type="button"
         class="capsule"
         @click="goTo((current.segment as { next: string }).next)"
+      >
+        繼續
+      </button>
+    </div>
+    <div
+      v-if="current.segment.type === 'seek' && seekPhase === 'done'"
+      class="layered-end"
+    >
+      <button
+        type="button"
+        class="capsule"
+        @click="goTo((current.segment as SeekSegment).next as string)"
       >
         繼續
       </button>
@@ -620,6 +957,129 @@ onMounted(() => {
   bottom: 5%;
   display: flex;
   gap: 0.6rem;
+}
+
+/* S3 seek: glyph card and image card side by side, same height,
+   the pair is the scene's focus; characters stay at the edges
+   from the pick scene. Card boxes keep the artwork's 4:5 aspect
+   so hotspot percentages map onto the picture itself. */
+.layered-seek {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.seek-glyph-card,
+.seek-image-card {
+  position: absolute;
+  top: 46%;
+  height: 52%;
+  aspect-ratio: 4 / 5;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+.seek-image-card {
+  left: 62%;
+}
+
+.seek-glyph-card {
+  left: 31%;
+  background: #fdf6ec;
+  border: 3px solid #b4552d;
+  border-radius: 6% / 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(91, 58, 34, 0.25);
+}
+
+.seek-glyph-card span {
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
+  font-weight: 900;
+  color: #a5482d;
+  font-size: calc(min(100vw, 177.78dvh) * 0.115);
+  line-height: 1;
+}
+
+.seek-image-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.seek-card-tap,
+.seek-hotspot {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.seek-card-tap {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.seek-hotspot {
+  border-radius: 18%;
+}
+
+.seek-hotspot--glow {
+  box-shadow:
+    0 0 0 3px rgba(255, 190, 80, 0.9),
+    0 0 26px 12px rgba(255, 190, 80, 0.55);
+  animation: seek-glow-pulse 1.2s ease-in-out infinite;
+}
+
+.seek-hotspot--found {
+  background: rgba(255, 200, 90, 0.35);
+  box-shadow: 0 0 0 3px rgba(255, 190, 80, 0.9);
+}
+
+@keyframes seek-glow-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(255, 190, 80, 0.9),
+      0 0 18px 8px rgba(255, 190, 80, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px rgba(255, 190, 80, 0.9),
+      0 0 30px 14px rgba(255, 190, 80, 0.65);
+  }
+}
+
+.seek-revealed-glyph {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
+  font-weight: 900;
+  color: #a5482d;
+  font-size: calc(min(100vw, 177.78dvh) * 0.072);
+  line-height: 1;
+  text-shadow:
+    0 0 6px #fdf6ec,
+    0 0 14px #fdf6ec;
+  animation: seek-reveal 0.6s ease-out;
+}
+
+@keyframes seek-reveal {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 .layered-parent-list {

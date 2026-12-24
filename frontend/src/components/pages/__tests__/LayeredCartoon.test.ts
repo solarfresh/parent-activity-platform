@@ -1,10 +1,63 @@
 // @vitest-environment jsdom
 import { mount } from "@vue/test-utils";
-import { describe, expect, it, vi } from "vitest";
+import { nextTick } from "vue";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
 import type { ScriptData } from "@/interfaces/flow";
 import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
+
+/** Speech is faked with manually finished lines: jsdom recordings
+ *  fail instantly, which would cascade the S3 line sequence
+ *  (reaction -> intro -> feedback -> found -> guide) past every
+ *  intermediate bubble before a test can assert it. Each speak()
+ *  parks a resolver here; finishNextLine() completes the oldest
+ *  line so tests step the sequence one line at a time. */
+const speakResolvers = vi.hoisted(
+  () => [] as Array<(finished: boolean) => void>,
+);
+vi.mock("@/composables/useSpeech", () => ({
+  useSpeech: () => ({
+    speak: () =>
+      new Promise<boolean>((resolve) => {
+        speakResolvers.push(resolve);
+      }),
+  }),
+}));
+
+/** Finish parked lines until the bubble shows the expected text
+ *  (or the queue runs dry, which fails the assertion). Robust to
+ *  however many lines earlier segments parked: assertions should
+ *  key on what the child sees, not on speak() call counts. */
+async function finishUntil(
+  wrapper: { text: () => string },
+  text: string,
+) {
+  for (let i = 0; i < 12 && !wrapper.text().includes(text); i++) {
+    const resolve = speakResolvers.shift();
+    if (!resolve) break;
+    resolve(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+  expect(wrapper.text()).toContain(text);
+}
+
+// Each test starts with an empty queue: lines parked by earlier
+// tests' components must not absorb this test's finishes.
+beforeEach(() => {
+  speakResolvers.length = 0;
+});
+
+async function finishNextLine() {
+  const resolve = speakResolvers.shift();
+  expect(resolve).toBeDefined();
+  resolve!(true);
+  // A macrotask hop drains the speak().then(after) microtask chain
+  // that starts the next line; nextTick alone does not.
+  await new Promise((r) => setTimeout(r, 0));
+  await nextTick();
+}
 
 function script(start = "s1-mimi"): ScriptData {
   return {
@@ -72,13 +125,40 @@ function script(start = "s1-mimi"): ScriptData {
             audio: "mimi-courtyard-meet-card",
             recordAs: "symbol",
             options: [
-              { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s2-picked" },
-              { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s2-picked" },
-              { id: "sprout", pictureId: zhuyinCardIds.sprout, name: "芽", next: "s2-picked" },
+              { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
+              { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s3-seek" },
+              { id: "sprout", pictureId: zhuyinCardIds.sprout, name: "芽", next: "s3-seek" },
             ],
           },
+        ],
+      },
+      {
+        id: "courtyard-learn",
+        backgroundId: backgroundIds.courtyardTree,
+        stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+        characters: [characterIds.rabbit, characterIds.cat],
+        layers: [
+          { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 10, y: 72, height: 42 },
+          { kind: "character", id: characterIds.cat, pose: "ask-front", x: 89, y: 76, height: 34 },
+        ],
+        segments: [
           {
-            id: "s2-picked",
+            id: "s3-seek",
+            type: "seek",
+            speaker: characterIds.cat,
+            guideSpeaker: characterIds.rabbit,
+            fromRecord: "symbol",
+            introTemplate: "我跟你說喔，{glyph} 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+            foundTemplate: "找到啦！{glyph}，{word}的{glyph}！",
+            guideTemplate: "點一點 {glyph}，還可以再聽一次喔。",
+            wrongOnceText: "不是那裡，再找找看！",
+            wrongOnceAudio: "mimi-courtyard-seek-try-again",
+            wrongTwiceText: "它躲在亮亮的地方喔！",
+            wrongTwiceAudio: "mimi-courtyard-seek-glow-hint",
+            next: "s3-done",
+          },
+          {
+            id: "s3-done",
             type: "ending",
             speaker: characterIds.cat,
             text: "",
@@ -117,7 +197,7 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     expect(wrapper.text()).toContain("家長指定");
   });
 
-  it("picking a card zooms it to the centre as the next scene's start", async () => {
+  it("picking a card enters S3: glyph card beside the corner-free image card, Mimi reacts first", async () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
     await vi.waitFor(() => {
       expect(
@@ -126,11 +206,13 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
       ).toBe(false);
     });
     await wrapper.findAll(".layered-card")[1].trigger("click");
-    const picked = wrapper.find(".layered-picked");
-    expect(picked.exists()).toBe(true);
-    expect(picked.attributes("alt")).toBe("注音卡 ㄇ 門");
     expect(wrapper.findAll(".layered-card")).toHaveLength(0);
-    expect(wrapper.text()).toContain("重播");
+    expect(wrapper.find(".seek-glyph-card").text()).toBe("ㄇ");
+    expect(wrapper.find(".seek-image-card img").attributes("alt")).toBe(
+      "注音卡 ㄇ 門（無角標）",
+    );
+    expect(wrapper.text()).toContain("門！是我每天上學會經過的門！");
+    await finishUntil(wrapper, "ㄇ 就躲在這張卡裡面");
   });
 
   it("reshuffle with no next batch keeps the cards and shows Mimi's message", async () => {
@@ -159,6 +241,53 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
       expect((door!.element as HTMLButtonElement).disabled).toBe(false);
     });
     await door!.trigger("click");
-    expect(wrapper.find(".layered-picked").attributes("alt")).toBe("注音卡 ㄇ 門");
+    expect(wrapper.find(".seek-glyph-card").text()).toBe("ㄇ");
+  });
+});
+
+describe("LayeredCartoon (US-069 S3 seek the symbol)", () => {
+  async function enterSeek() {
+    const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
+    await vi.waitFor(() => {
+      expect(
+        (wrapper.findAll(".layered-card")[0].element as HTMLButtonElement)
+          .disabled,
+      ).toBe(false);
+    });
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await finishUntil(wrapper, "ㄅ 就躲在這張卡裡面");
+    await finishNextLine(); // the intro line; the child may tap now
+    return wrapper;
+  }
+
+  it("wrong taps: first gets the try-again line, second lights the hotspot with the hint", async () => {
+    const wrapper = await enterSeek();
+    await wrapper.find(".seek-card-tap").trigger("click");
+    expect(wrapper.text()).toContain("不是那裡，再找找看！");
+    expect(wrapper.find(".seek-hotspot").classes()).not.toContain(
+      "seek-hotspot--glow",
+    );
+    await finishNextLine(); // try-again line done; intro is back
+    expect(wrapper.text()).toContain("ㄅ 就躲在這張卡裡面");
+    await wrapper.find(".seek-card-tap").trigger("click");
+    expect(wrapper.text()).toContain("它躲在亮亮的地方喔！");
+    expect(wrapper.find(".seek-hotspot").classes()).toContain(
+      "seek-hotspot--glow",
+    );
+  });
+
+  it("tapping the hotspot reveals the glyph, then Buzto's guide line and continue", async () => {
+    const wrapper = await enterSeek();
+    await wrapper.find(".seek-hotspot").trigger("click");
+    expect(wrapper.find(".seek-revealed-glyph").text()).toBe("ㄅ");
+    expect(wrapper.text()).toContain("找到啦！ㄅ，杯子的ㄅ！");
+    await finishUntil(wrapper, "點一點 ㄅ，還可以再聽一次喔。");
+    await finishNextLine();
+    const cont = wrapper
+      .findAll("button")
+      .find((b) => b.text() === "繼續");
+    expect(cont).toBeDefined();
+    await cont!.trigger("click");
+    expect(wrapper.text()).toContain("重播");
   });
 });

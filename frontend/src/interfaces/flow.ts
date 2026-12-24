@@ -198,6 +198,35 @@ export interface PracticeSegment extends SegmentBase {
   next: NextTarget;
 }
 
+/** The child seeks the symbol hidden in the picked card's anchor
+ *  artwork (US-069 S3): a glyph card stands beside the enlarged
+ *  image card as the only symbol reference, and the child taps the
+ *  part of the artwork whose shape matches the glyph. The shared
+ *  sentence patterns live here as templates with {glyph} and
+ *  {word} placeholders; the per-symbol data (anchor word, hotspot,
+ *  reaction line, recordings) lives in constants/zhuyinSymbols.ts
+ *  because it belongs to the artwork, not to one script. Wrong
+ *  taps are feedback inside the segment (first tap: try-again
+ *  line; second: the hotspot glows and the hint line plays), never
+ *  branches in the data. */
+export interface SeekSegment extends SegmentBase {
+  type: "seek";
+  speaker: SpeakerId;
+  /** Speaker of the after-found guide line (Buzto, per design:
+   *  Mimi invites and seeks along; operating hints are Buzto's). */
+  guideSpeaker: SpeakerId;
+  /** Record key holding the choice option id picked earlier. */
+  fromRecord: string;
+  introTemplate: string;
+  foundTemplate: string;
+  guideTemplate: string;
+  wrongOnceText: string;
+  wrongOnceAudio?: string;
+  wrongTwiceText: string;
+  wrongTwiceAudio?: string;
+  next: NextTarget;
+}
+
 /** The child taps materials; the flow records each selection and
  *  only updates material state after the flight finishes
  *  (flight-done), matching the stage contract. */
@@ -232,6 +261,7 @@ export interface EndingSegment extends SegmentBase {
 export type ScriptSegment =
   | LineSegment
   | ChoiceSegment
+  | SeekSegment
   | PracticeSegment
   | MaterialSegment
   | ReactionSegment

@@ -2621,24 +2621,69 @@
           "id": "cup",
           "pictureId": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
           "name": "杯子",
-          "next": "s2-picked"
+          "next": "s3-seek"
          },
          {
           "id": "door",
           "pictureId": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
           "name": "門",
-          "next": "s2-picked"
+          "next": "s3-seek"
          },
          {
           "id": "sprout",
           "pictureId": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
           "name": "芽",
-          "next": "s2-picked"
+          "next": "s3-seek"
          }
         ]
+       }
+      ]
+     },
+     {
+      "id": "courtyard-learn",
+      "backgroundId": "eea283ca-f73e-464b-aba5-de833cdd687f",
+      "stageMode": "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+      "characters": [
+       "695fc148-450a-5b82-8196-79acaf99b8b9",
+       "32123945-e527-5ff6-b5aa-a470087a3885"
+      ],
+      "stepLabel": "學習",
+      "layers": [
+       {
+        "kind": "character",
+        "id": "695fc148-450a-5b82-8196-79acaf99b8b9",
+        "pose": "point-right",
+        "x": 10,
+        "y": 72,
+        "height": 42
        },
        {
-        "id": "s2-picked",
+        "kind": "character",
+        "id": "32123945-e527-5ff6-b5aa-a470087a3885",
+        "pose": "ask-front",
+        "x": 89,
+        "y": 76,
+        "height": 34
+       }
+      ],
+      "segments": [
+       {
+        "id": "s3-seek",
+        "type": "seek",
+        "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
+        "guideSpeaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+        "fromRecord": "symbol",
+        "introTemplate": "我跟你說喔，{glyph} 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+        "foundTemplate": "找到啦！{glyph}，{word}的{glyph}！",
+        "guideTemplate": "點一點 {glyph}，還可以再聽一次喔。",
+        "wrongOnceText": "不是那裡，再找找看！",
+        "wrongOnceAudio": "mimi-courtyard-seek-try-again",
+        "wrongTwiceText": "它躲在亮亮的地方喔！",
+        "wrongTwiceAudio": "mimi-courtyard-seek-glow-hint",
+        "next": "s3-done"
+       },
+       {
+        "id": "s3-done",
         "type": "ending",
         "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
         "text": ""
