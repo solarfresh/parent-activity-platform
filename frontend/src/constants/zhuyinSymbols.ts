@@ -283,7 +283,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-vacuum",
     seek: {
       word: "吸塵器",
-      hotspot: { x: 39, y: 31, w: 22, h: 44 },
+      hotspot: { x: 36, y: 31, w: 28, h: 44 },
       reveal: { x: 50, y: 42 },
       revealScaleY: 2.57,
       plainCardKey: "prop-zhuyin-card-vacuum-plain",
@@ -299,10 +299,10 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-cactus",
     seek: {
       word: "仙人掌",
-      hotspot: { x: 36, y: 40, w: 32, h: 27 },
+      hotspot: { x: 33, y: 40, w: 38, h: 36 },
       reveal: { x: 53, y: 49 },
-      revealScaleX: 1.44,
-      revealScaleY: 1.63,
+      revealScaleX: 1.72,
+      revealScaleY: 2.43,
       plainCardKey: "prop-zhuyin-card-cactus-plain",
       reactionText: "仙人掌！它住在沙漠，身上刺刺的！",
       reactionAudio: "mimi-courtyard-seek-cactus-reaction",
