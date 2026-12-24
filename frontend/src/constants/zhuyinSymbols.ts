@@ -65,8 +65,8 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     seek: {
       word: "杯子",
       hotspot: { x: 64, y: 36, w: 26, h: 34 },
-      reveal: { x: 77, y: 53 },
-      revealScaleY: 1.4,
+      reveal: { x: 77, y: 47 },
+      revealScaleY: 1.83,
       plainCardKey: "prop-zhuyin-card-cup-plain",
       reactionText: "哇！杯子！這是我最喜歡的杯子！",
       reactionAudio: "mimi-courtyard-seek-cup-reaction",
