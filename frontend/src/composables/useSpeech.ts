@@ -26,6 +26,19 @@ export function useSpeech({
   const muted = ref(false);
   let settle: ((finished: boolean) => void) | null = null;
   let muteTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The recording element currently sounding. cancel() must
+   *  pause it: settling the promise alone left the sound playing
+   *  into the next segment (an S1 line cut off at the continue
+   *  tap was heard again inside S2, local verification
+   *  2026-12-24). */
+  let currentAudio: HTMLAudioElement | null = null;
+
+  function stopCurrentAudio() {
+    if (currentAudio) {
+      currentAudio.pause();
+      currentAudio = null;
+    }
+  }
 
   function pickVoice(): SpeechSynthesisVoice | null {
     if (typeof speechSynthesis === "undefined") return null;
@@ -39,6 +52,7 @@ export function useSpeech({
 
   function cancel() {
     if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    stopCurrentAudio();
     clearTimeout(muteTimer);
     speaking.value = false;
     settle?.(false);
@@ -52,6 +66,7 @@ export function useSpeech({
     muted.value = !muted.value;
     if (muted.value && speaking.value) {
       if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+      stopCurrentAudio();
       clearTimeout(muteTimer);
       speaking.value = false;
       settle?.(true);
@@ -83,20 +98,27 @@ export function useSpeech({
       if (muted.value) return speakMuted("");
       cancel();
       const audio = new Audio(source.url);
+      currentAudio = audio;
       speaking.value = true;
       return new Promise<boolean>((resolve) => {
         settle = resolve;
+        const release = () => {
+          if (currentAudio === audio) currentAudio = null;
+        };
         audio.onended = () => {
+          release();
           speaking.value = false;
           settle = null;
           resolve(true);
         };
         audio.onerror = () => {
+          release();
           speaking.value = false;
           settle = null;
           resolve(false);
         };
         void audio.play().catch(() => {
+          release();
           speaking.value = false;
           settle = null;
           resolve(false);
