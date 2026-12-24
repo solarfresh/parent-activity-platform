@@ -87,7 +87,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
       word: "門",
       hotspot: { x: 23, y: 29, w: 54, h: 58 },
       reveal: { x: 50, y: 43 },
-      revealScaleX: 1.76,
+      revealScaleX: 3.16,
       revealScaleY: 3.58,
       plainCardKey: "prop-zhuyin-card-door-plain",
       reactionText: "門！是我每天上學會經過的門！",
