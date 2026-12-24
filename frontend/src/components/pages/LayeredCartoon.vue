@@ -694,7 +694,17 @@ function fillSeekTemplate(template: string): string {
     .replaceAll("{word}", symbol.seek.word);
 }
 
+/** Every line start bumps this. A line that ends as failed
+ *  because a NEWER line superseded it (useSpeech cancels the old
+ *  recording when a new one starts) must not act on its ending —
+ *  neither arm the tap-to-replay recovery nor advance a line
+ *  chain: the newer line owns the flow. Only a line that failed
+ *  while still current (autoplay refused it) arms the recovery,
+ *  and only a line that was not superseded advances its chain. */
+let lineGeneration = 0;
+
 function playSeekLine(line: SeekLine, after?: () => void) {
+  const generation = ++lineGeneration;
   seekLine.value = line;
   lineDone.value = false;
   const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
@@ -703,8 +713,9 @@ function playSeekLine(line: SeekLine, after?: () => void) {
   }
   void speech
     .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
-    .then(() => {
+    .then((finished) => {
       lineDone.value = true;
+      if (!finished && generation !== lineGeneration) return;
       after?.();
     })
     .catch(() => {
@@ -717,13 +728,21 @@ function playSeekLine(line: SeekLine, after?: () => void) {
  *  clears itself when it ends, then `after` runs. A failed line
  *  still advances, for the same reason as speakText. */
 function playTransientLine(line: SeekLine, after?: () => void) {
+  const generation = ++lineGeneration;
   transientLine.value = line;
   lineDone.value = false;
   const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
   if (line.audioKey && !url) {
     console.error(`未登記的台詞音檔：${line.audioKey}`);
   }
-  const done = () => {
+  const done = (finished: boolean) => {
+    if (!finished && generation !== lineGeneration) {
+      // Superseded by a newer line: leave the newer line's
+      // bubble alone and do not run this line's follow-up.
+      if (transientLine.value === line) transientLine.value = null;
+      lineDone.value = true;
+      return;
+    }
     transientLine.value = null;
     lineDone.value = true;
     after?.();
@@ -731,7 +750,7 @@ function playTransientLine(line: SeekLine, after?: () => void) {
   void speech
     .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
     .then(done)
-    .catch(done);
+    .catch(() => done(true));
 }
 
 /** The pick scene's cards have landed: a choice with a lead-in
@@ -919,10 +938,16 @@ function speakText(
   // never be stuck on a line they cannot hear (the bubble replays
   // on tap).
   const ownerId = currentId.value;
+  const generation = ++lineGeneration;
   const done = (finished: boolean) => {
     lineDone.value = true;
     if (!finished) {
-      armTapReplay(ownerId);
+      // Arm the tap-to-replay recovery only when this line is
+      // still the newest: a line cut off by the reshuffle line
+      // starting (or any newer line) was superseded, not
+      // blocked, and arming replayed the prompt on the child's
+      // next tap — the pick tap (local verification 2026-12-24).
+      if (generation === lineGeneration) armTapReplay(ownerId);
       return;
     }
     // Lines connect by themselves inside a scene: a finished line
@@ -1048,6 +1073,7 @@ function reshuffle() {
   // rule as the mailbox reshuffle running out (US-066/US-069).
   message.value = "沒有其他卡片了，從這幾張挑一張吧！";
   lineDone.value = false;
+  lineGeneration += 1;
   const url = lineAudio["mimi-courtyard-no-more-cards"];
   void speech
     .speak({ kind: "recording", url })

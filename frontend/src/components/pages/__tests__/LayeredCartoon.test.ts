@@ -396,4 +396,33 @@ describe("LayeredCartoon (US-069 S3 seek the symbol)", () => {
     expect(speakCalls.length).toBe(callsAtSeek);
     expect(wrapper.text()).toContain("這是我最喜歡的杯子");
   });
+
+  it("a prompt cut off by the reshuffle line does not replay on the pick tap", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: script("s2-pick") },
+    });
+    await passLeadIn(wrapper);
+    // The prompt is still speaking when the child hits reshuffle
+    // (the fixture pool has one batch, so the no-more-cards line
+    // plays): in the real speech layer that start cancels the
+    // prompt, which resolves as failed. A superseded line must
+    // not arm the tap-to-replay recovery.
+    const reshuffleButton = wrapper
+      .findAll("button")
+      .find((b) => b.text() === "換一批");
+    await reshuffleButton!.trigger("click");
+    await failNextLine();
+    await finishNextLine();
+    const callsBefore = speakCalls.length;
+    window.dispatchEvent(new Event("pointerdown"));
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    expect(speakCalls.length).toBe(callsBefore);
+    // Picking a card then starts S3 with exactly the reaction
+    // line — no prompt replay in between.
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await nextTick();
+    expect(speakCalls.length).toBe(callsBefore + 1);
+    expect(wrapper.text()).toContain("這是我最喜歡的杯子");
+  });
 });
