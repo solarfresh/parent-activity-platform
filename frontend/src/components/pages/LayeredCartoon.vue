@@ -10,6 +10,7 @@ import {
 import { useSpeech } from "@/composables/useSpeech";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import { zhuyinSymbolByCardKey, zhuyinSymbols } from "@/constants/zhuyinSymbols";
+import { preloadImageUrls } from "@/services/imagePreload";
 import { dealZhuyinBatches } from "@/services/zhuyinBatches";
 import type {
   ChoiceSegment,
@@ -1132,7 +1133,51 @@ onBeforeUnmount(() => {
   clearTimeout(settleTimer);
 });
 
+/** Every picture this script can show: scene backgrounds and
+ *  layers, plus — for a pick-a-symbol choice — every option's
+ *  card and the plain (corner-free) variant the seek segment
+ *  shows after a pick. Preloading them at mount means a
+ *  reshuffle swaps between cached pictures instead of waiting
+ *  on cold fetches batch by batch. */
+function scriptPictureUrls(): string[] {
+  const urls = new Set<string>();
+  const addPicture = (key: string) => {
+    const picture = layerPictures[key];
+    if (picture) urls.add(picture.src);
+  };
+  for (const scene of props.script.scenes) {
+    const background =
+      layerBackgrounds[vocabularyKeyOrSelf(scene.backgroundId)];
+    if (background) urls.add(background.src);
+    for (const layer of scene.layers ?? []) {
+      if (layer.kind === "character") {
+        const pose =
+          characterPosePictures[vocabularyKeyOrSelf(layer.id)]?.[
+            layer.pose ?? ""
+          ];
+        if (pose) urls.add(pose.src);
+      } else {
+        addPicture(vocabularyKeyOrSelf(layer.id));
+      }
+    }
+  }
+  for (const { segment } of located.value.values()) {
+    if (segment.type !== "choice") continue;
+    for (const option of segment.options) {
+      addPicture(vocabularyKeyOrSelf(option.pictureId));
+      const symbol = zhuyinSymbolByCardKey.get(
+        vocabularyKeyOrSelf(option.pictureId),
+      );
+      if (symbol?.seek) addPicture(symbol.seek.plainCardKey);
+    }
+  }
+  return [...urls];
+}
+
 onMounted(() => {
+  if (!layerError.value && !seekError.value) {
+    preloadImageUrls(scriptPictureUrls());
+  }
   armCardSettle();
   speakSegment();
 });
