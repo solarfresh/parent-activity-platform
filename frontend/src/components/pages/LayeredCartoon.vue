@@ -557,10 +557,11 @@ function speakText(
   // policies can refuse audio before any tap, and the child must
   // never be stuck on a line they cannot hear (the bubble replays
   // on tap).
+  const ownerId = currentId.value;
   const done = (finished: boolean) => {
     lineDone.value = true;
     if (!finished) {
-      armTapReplay();
+      armTapReplay(ownerId);
       return;
     }
     // Lines connect by themselves inside a scene: a finished line
@@ -592,6 +593,7 @@ function goTo(id: string) {
     console.error(`劇本跳到不存在的段落：${id}`);
     return;
   }
+  disarmTapReplay();
   currentId.value = id;
   batchIndex.value = 0;
   parentListOpen.value = false;
@@ -705,16 +707,29 @@ function parentPick(cardKey: string) {
 }
 
 /** Autoplay can refuse the line before the first tap; the first
- *  tap anywhere then plays the current line once. */
-let tapArmed = false;
-function armTapReplay() {
-  if (tapArmed) return;
-  tapArmed = true;
+ *  tap anywhere then plays the current line once. The arm belongs
+ *  to the segment whose line failed: a line cancelled by a fast
+ *  navigation (the child picked a card before the prompt finished)
+ *  also resolves as failed, and its arm must not survive into the
+ *  next segment — it would restart that segment from the top on
+ *  the child's next tap (the S3 opening lines replayed on the
+ *  first card tap, found in local verification 2026-12-24). */
+let tapArmedFor: string | null = null;
+function armTapReplay(ownerId: string) {
+  if (tapArmedFor !== null) return;
+  tapArmedFor = ownerId;
   window.addEventListener("pointerdown", onFirstTap, { once: true });
 }
+function disarmTapReplay() {
+  tapArmedFor = null;
+  window.removeEventListener("pointerdown", onFirstTap);
+}
 function onFirstTap() {
-  tapArmed = false;
-  speakSegment();
+  const armedFor = tapArmedFor;
+  tapArmedFor = null;
+  if (armedFor !== null && armedFor === currentId.value) {
+    speakSegment();
+  }
 }
 onBeforeUnmount(() => {
   window.removeEventListener("pointerdown", onFirstTap);

@@ -16,12 +16,15 @@ import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCata
 const speakResolvers = vi.hoisted(
   () => [] as Array<(finished: boolean) => void>,
 );
+const speakCalls = vi.hoisted(() => [] as Array<true>);
 vi.mock("@/composables/useSpeech", () => ({
   useSpeech: () => ({
-    speak: () =>
-      new Promise<boolean>((resolve) => {
+    speak: () => {
+      speakCalls.push(true);
+      return new Promise<boolean>((resolve) => {
         speakResolvers.push(resolve);
-      }),
+      });
+    },
   }),
 }));
 
@@ -47,7 +50,18 @@ async function finishUntil(
 // tests' components must not absorb this test's finishes.
 beforeEach(() => {
   speakResolvers.length = 0;
+  speakCalls.length = 0;
 });
+
+/** Fail the oldest parked line, as useSpeech's cancel() does when
+ *  a newer line cuts it off (and as an autoplay refusal does). */
+async function failNextLine() {
+  const resolve = speakResolvers.shift();
+  expect(resolve).toBeDefined();
+  resolve!(false);
+  await new Promise((r) => setTimeout(r, 0));
+  await nextTick();
+}
 
 /** The pick scene opens with Buzto's lead-in once the cards
  *  settle (~950ms): finish parked lines until this wrapper's
@@ -333,5 +347,37 @@ describe("LayeredCartoon (US-069 S3 seek the symbol)", () => {
     expect(cont).toBeDefined();
     await cont!.trigger("click");
     expect(wrapper.text()).toContain("重播");
+  });
+
+  it("a card picked before the prompt finished does not restart S3 on the next tap", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: script("s2-pick") },
+    });
+    await passLeadIn(wrapper);
+    // The prompt line is cut off (resolved as failed, as
+    // useSpeech's cancel() resolves it): the tap-to-replay
+    // recovery arms for the pick segment.
+    await failNextLine();
+    // Positive control: while still on the pick segment, the
+    // first tap replays its line.
+    const callsBefore = speakCalls.length;
+    window.dispatchEvent(new Event("pointerdown"));
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    expect(speakCalls.length).toBe(callsBefore + 1);
+    // The replayed prompt is cut off too, arming the recovery
+    // again — then the child picks a card and S3 begins.
+    await failNextLine();
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await nextTick();
+    expect(wrapper.text()).toContain("這是我最喜歡的杯子");
+    // The first tap inside S3 (on the image card) must not
+    // restart the seek segment's opening lines.
+    const callsAtSeek = speakCalls.length;
+    window.dispatchEvent(new Event("pointerdown"));
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    expect(speakCalls.length).toBe(callsAtSeek);
+    expect(wrapper.text()).toContain("這是我最喜歡的杯子");
   });
 });
