@@ -40,9 +40,13 @@ export interface ZhuyinSeekData {
   word: string;
   hotspot: { x: number; y: number; w: number; h: number };
   reveal: { x: number; y: number };
-  /** Optional vertical stretch for the revealed glyph, for
-   *  anchor parts that are taller than the glyph's natural
-   *  shape (the cup handle for ㄅ); 1 or omitted is natural. */
+  /** Optional stretch for the revealed glyph, for anchor parts
+   *  whose shape differs from the glyph's natural proportions
+   *  (the cup handle for ㄅ, the whole door outline for ㄇ);
+   *  1 or omitted is natural. Values are computed from the
+   *  font's ink box (see measure-zhuyin-glyph.py) so the ink,
+   *  not the em box, fills the hotspot. */
+  revealScaleX?: number;
   revealScaleY?: number;
   plainCardKey: string;
   reactionText: string;
@@ -82,7 +86,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     seek: {
       word: "門",
       hotspot: { x: 23, y: 29, w: 54, h: 58 },
-      reveal: { x: 50, y: 34 },
+      reveal: { x: 50, y: 43 },
+      revealScaleX: 1.76,
+      revealScaleY: 3.58,
       plainCardKey: "prop-zhuyin-card-door-plain",
       reactionText: "門！是我每天上學會經過的門！",
       reactionAudio: "mimi-courtyard-seek-door-reaction",

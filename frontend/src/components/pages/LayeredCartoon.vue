@@ -873,7 +873,7 @@ onMounted(() => {
           <span
             class="seek-revealed-glyph__inner"
             :style="{
-              transform: `scaleY(${seekSymbol.seek.revealScaleY ?? 1})`,
+              transform: `scale(${seekSymbol.seek.revealScaleX ?? 1}, ${seekSymbol.seek.revealScaleY ?? 1})`,
             }"
             >{{ seekSymbol.glyph }}</span
           >
