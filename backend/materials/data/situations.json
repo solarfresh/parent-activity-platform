@@ -659,6 +659,278 @@
    "name": "果汁",
    "status": "published",
    "data": {}
+  },
+  {
+   "id": "6f1734ed-a02a-4fef-abbd-14a63989dd8f",
+   "key": "prop-zhuyin-card-grandma",
+   "kind": "prop",
+   "name": "注音卡-婆婆",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "4af1a7c3-b561-4d39-842c-3d65d08c2f39",
+   "key": "prop-zhuyin-card-spilled-cup",
+   "kind": "prop",
+   "name": "注音卡-水杯",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "1449d268-affc-4b6a-8765-0e71b5cc7651",
+   "key": "prop-zhuyin-card-knife",
+   "kind": "prop",
+   "name": "注音卡-刀",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "b765a460-aca5-4108-8012-0d6228152a26",
+   "key": "prop-zhuyin-card-soccer",
+   "kind": "prop",
+   "name": "注音卡-足球",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "d99cbe51-ae18-4396-beac-8a465aec6529",
+   "key": "prop-zhuyin-card-bird",
+   "kind": "prop",
+   "name": "注音卡-鳥",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "3eb768b7-812b-4df4-9d92-f907e4c25a29",
+   "key": "prop-zhuyin-card-moose",
+   "kind": "prop",
+   "name": "注音卡-麋鹿",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "2c4646da-23d6-4272-a68c-1750eadb6d25",
+   "key": "prop-zhuyin-card-drum",
+   "kind": "prop",
+   "name": "注音卡-鼓",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "10a5d516-817d-48a3-b7fb-10977f540c4f",
+   "key": "prop-zhuyin-card-binoculars",
+   "kind": "prop",
+   "name": "注音卡-望遠鏡",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "86e8a021-a35d-492e-969c-4cbdd1e43431",
+   "key": "prop-zhuyin-card-bubble-tea",
+   "kind": "prop",
+   "name": "注音卡-珍珠奶茶",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "155249c3-241e-4a90-9d7c-2e63d9fb7c82",
+   "key": "prop-zhuyin-card-muscle",
+   "kind": "prop",
+   "name": "注音卡-肌肉",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "2c61ae04-1e15-40fb-8c3a-4ff787ea0135",
+   "key": "prop-zhuyin-card-penguin",
+   "kind": "prop",
+   "name": "注音卡-企鵝",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "ac676523-bfd6-4b27-8edf-9f86242b86b9",
+   "key": "prop-zhuyin-card-vacuum",
+   "kind": "prop",
+   "name": "注音卡-吸塵器",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "9bc63b2d-2913-41b7-bcdf-70f1ac687f17",
+   "key": "prop-zhuyin-card-cactus",
+   "kind": "prop",
+   "name": "注音卡-仙人掌",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "84d57870-bc9d-4bc3-905d-7d7a5456a2b0",
+   "key": "prop-zhuyin-card-singing",
+   "kind": "prop",
+   "name": "注音卡-唱歌",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "d73bf9c2-e831-41ff-a567-c52dd0c35595",
+   "key": "prop-zhuyin-card-snake",
+   "kind": "prop",
+   "name": "注音卡-蛇",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "035c35b3-1206-4353-a724-6ccc8e848f29",
+   "key": "prop-zhuyin-card-calendar",
+   "kind": "prop",
+   "name": "注音卡-日曆",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "3a0e8f69-9e89-45d0-96fb-0f7c2ef3451b",
+   "key": "prop-zhuyin-card-thumbs-up",
+   "kind": "prop",
+   "name": "注音卡-讚",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "dc340e41-4f95-4be1-a0ae-4efa87e3b274",
+   "key": "prop-zhuyin-card-strawberry",
+   "kind": "prop",
+   "name": "注音卡-草莓",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "846c9e10-bf4b-442f-8209-408c184ca288",
+   "key": "prop-zhuyin-card-umbrella",
+   "kind": "prop",
+   "name": "注音卡-傘",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "d2feb878-2be1-438e-9644-491591e7d5c9",
+   "key": "prop-zhuyin-card-nest",
+   "kind": "prop",
+   "name": "注音卡-鳥窩",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "3c12a9d4-dfff-4764-9626-7915ddf06e6a",
+   "key": "prop-zhuyin-card-goose",
+   "kind": "prop",
+   "name": "注音卡-鵝",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "c5d22ac4-1972-4f34-89ba-56a7eddde673",
+   "key": "prop-zhuyin-card-shoe",
+   "kind": "prop",
+   "name": "注音卡-鞋",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "101c2d1b-95b3-4baf-b035-68726b30c1e0",
+   "key": "prop-zhuyin-card-praying",
+   "kind": "prop",
+   "name": "注音卡-拜拜",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "a9e3c8c6-4df8-47df-8992-ad7c3dd738af",
+   "key": "prop-zhuyin-card-fishtail",
+   "kind": "prop",
+   "name": "注音卡-魚尾",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "06b91e7f-e5b4-4acb-8a80-ab6615ff0f65",
+   "key": "prop-zhuyin-card-waist",
+   "kind": "prop",
+   "name": "注音卡-插腰",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "1821355a-4267-44d4-97e6-bcbd249e93b6",
+   "key": "prop-zhuyin-card-hand",
+   "kind": "prop",
+   "name": "注音卡-手",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "fdbda181-8ee5-4c78-a952-4af293e16e17",
+   "key": "prop-zhuyin-card-helmet",
+   "kind": "prop",
+   "name": "注音卡-安全帽",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "afcbb12c-0b7a-4e40-96e2-c4d61e9d8fd7",
+   "key": "prop-zhuyin-card-stretch",
+   "kind": "prop",
+   "name": "注音卡-伸展",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "9e07e640-5818-49df-8286-635a57b18117",
+   "key": "prop-zhuyin-card-starfruit",
+   "kind": "prop",
+   "name": "注音卡-楊桃",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "b8489b5c-ec42-4a2f-b198-ab55a11c28e9",
+   "key": "prop-zhuyin-card-bee",
+   "kind": "prop",
+   "name": "注音卡-蜜蜂",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "10720f2b-ea7d-4117-b363-a80d3e2dff2b",
+   "key": "prop-zhuyin-card-ears",
+   "kind": "prop",
+   "name": "注音卡-耳朵",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "7f2f23a5-365d-460f-ad95-b0a0f098133e",
+   "key": "prop-zhuyin-card-toothbrush",
+   "kind": "prop",
+   "name": "注音卡-牙刷",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "f3a1ea88-c7e2-4318-b2c2-d8450f8eab98",
+   "key": "prop-zhuyin-card-turtle",
+   "kind": "prop",
+   "name": "注音卡-烏龜",
+   "status": "published",
+   "data": {}
+  },
+  {
+   "id": "634ecd39-723a-422b-b967-d564252d7101",
+   "key": "prop-zhuyin-card-fishbowl",
+   "kind": "prop",
+   "name": "注音卡-魚缸",
+   "status": "published",
+   "data": {}
   }
  ],
  "situations": [
@@ -2606,6 +2878,244 @@
         "x": 71,
         "y": 42,
         "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "6f1734ed-a02a-4fef-abbd-14a63989dd8f",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "4af1a7c3-b561-4d39-842c-3d65d08c2f39",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "1449d268-affc-4b6a-8765-0e71b5cc7651",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "b765a460-aca5-4108-8012-0d6228152a26",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "d99cbe51-ae18-4396-beac-8a465aec6529",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "3eb768b7-812b-4df4-9d92-f907e4c25a29",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "2c4646da-23d6-4272-a68c-1750eadb6d25",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "10a5d516-817d-48a3-b7fb-10977f540c4f",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "86e8a021-a35d-492e-969c-4cbdd1e43431",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "155249c3-241e-4a90-9d7c-2e63d9fb7c82",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "2c61ae04-1e15-40fb-8c3a-4ff787ea0135",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "ac676523-bfd6-4b27-8edf-9f86242b86b9",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "9bc63b2d-2913-41b7-bcdf-70f1ac687f17",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "84d57870-bc9d-4bc3-905d-7d7a5456a2b0",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "d73bf9c2-e831-41ff-a567-c52dd0c35595",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "035c35b3-1206-4353-a724-6ccc8e848f29",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "3a0e8f69-9e89-45d0-96fb-0f7c2ef3451b",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "dc340e41-4f95-4be1-a0ae-4efa87e3b274",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "846c9e10-bf4b-442f-8209-408c184ca288",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "d2feb878-2be1-438e-9644-491591e7d5c9",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "3c12a9d4-dfff-4764-9626-7915ddf06e6a",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "c5d22ac4-1972-4f34-89ba-56a7eddde673",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "101c2d1b-95b3-4baf-b035-68726b30c1e0",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "a9e3c8c6-4df8-47df-8992-ad7c3dd738af",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "06b91e7f-e5b4-4acb-8a80-ab6615ff0f65",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "1821355a-4267-44d4-97e6-bcbd249e93b6",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "fdbda181-8ee5-4c78-a952-4af293e16e17",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "afcbb12c-0b7a-4e40-96e2-c4d61e9d8fd7",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "9e07e640-5818-49df-8286-635a57b18117",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "b8489b5c-ec42-4a2f-b198-ab55a11c28e9",
+        "x": 29,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "10720f2b-ea7d-4117-b363-a80d3e2dff2b",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "7f2f23a5-365d-460f-ad95-b0a0f098133e",
+        "x": 50,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "f3a1ea88-c7e2-4318-b2c2-d8450f8eab98",
+        "x": 71,
+        "y": 42,
+        "height": 40
+       },
+       {
+        "kind": "picture",
+        "id": "634ecd39-723a-422b-b967-d564252d7101",
+        "x": 29,
+        "y": 42,
+        "height": 40
        }
       ],
       "segments": [
@@ -2634,15 +3144,219 @@
           "next": "s3-seek"
          },
          {
+          "id": "grandma",
+          "pictureId": "6f1734ed-a02a-4fef-abbd-14a63989dd8f",
+          "name": "婆婆",
+          "next": "s3-seek"
+         },
+         {
           "id": "door",
           "pictureId": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
           "name": "門",
           "next": "s3-seek"
          },
          {
+          "id": "spilled-cup",
+          "pictureId": "4af1a7c3-b561-4d39-842c-3d65d08c2f39",
+          "name": "水杯",
+          "next": "s3-seek"
+         },
+         {
+          "id": "knife",
+          "pictureId": "1449d268-affc-4b6a-8765-0e71b5cc7651",
+          "name": "刀",
+          "next": "s3-seek"
+         },
+         {
+          "id": "soccer",
+          "pictureId": "b765a460-aca5-4108-8012-0d6228152a26",
+          "name": "足球",
+          "next": "s3-seek"
+         },
+         {
+          "id": "bird",
+          "pictureId": "d99cbe51-ae18-4396-beac-8a465aec6529",
+          "name": "鳥",
+          "next": "s3-seek"
+         },
+         {
+          "id": "moose",
+          "pictureId": "3eb768b7-812b-4df4-9d92-f907e4c25a29",
+          "name": "麋鹿",
+          "next": "s3-seek"
+         },
+         {
+          "id": "drum",
+          "pictureId": "2c4646da-23d6-4272-a68c-1750eadb6d25",
+          "name": "鼓",
+          "next": "s3-seek"
+         },
+         {
+          "id": "binoculars",
+          "pictureId": "10a5d516-817d-48a3-b7fb-10977f540c4f",
+          "name": "望遠鏡",
+          "next": "s3-seek"
+         },
+         {
+          "id": "bubble-tea",
+          "pictureId": "86e8a021-a35d-492e-969c-4cbdd1e43431",
+          "name": "珍珠奶茶",
+          "next": "s3-seek"
+         },
+         {
+          "id": "muscle",
+          "pictureId": "155249c3-241e-4a90-9d7c-2e63d9fb7c82",
+          "name": "肌肉",
+          "next": "s3-seek"
+         },
+         {
+          "id": "penguin",
+          "pictureId": "2c61ae04-1e15-40fb-8c3a-4ff787ea0135",
+          "name": "企鵝",
+          "next": "s3-seek"
+         },
+         {
+          "id": "vacuum",
+          "pictureId": "ac676523-bfd6-4b27-8edf-9f86242b86b9",
+          "name": "吸塵器",
+          "next": "s3-seek"
+         },
+         {
+          "id": "cactus",
+          "pictureId": "9bc63b2d-2913-41b7-bcdf-70f1ac687f17",
+          "name": "仙人掌",
+          "next": "s3-seek"
+         },
+         {
+          "id": "singing",
+          "pictureId": "84d57870-bc9d-4bc3-905d-7d7a5456a2b0",
+          "name": "唱歌",
+          "next": "s3-seek"
+         },
+         {
+          "id": "snake",
+          "pictureId": "d73bf9c2-e831-41ff-a567-c52dd0c35595",
+          "name": "蛇",
+          "next": "s3-seek"
+         },
+         {
+          "id": "calendar",
+          "pictureId": "035c35b3-1206-4353-a724-6ccc8e848f29",
+          "name": "日曆",
+          "next": "s3-seek"
+         },
+         {
+          "id": "thumbs-up",
+          "pictureId": "3a0e8f69-9e89-45d0-96fb-0f7c2ef3451b",
+          "name": "讚",
+          "next": "s3-seek"
+         },
+         {
+          "id": "strawberry",
+          "pictureId": "dc340e41-4f95-4be1-a0ae-4efa87e3b274",
+          "name": "草莓",
+          "next": "s3-seek"
+         },
+         {
+          "id": "umbrella",
+          "pictureId": "846c9e10-bf4b-442f-8209-408c184ca288",
+          "name": "傘",
+          "next": "s3-seek"
+         },
+         {
           "id": "sprout",
           "pictureId": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
           "name": "芽",
+          "next": "s3-seek"
+         },
+         {
+          "id": "nest",
+          "pictureId": "d2feb878-2be1-438e-9644-491591e7d5c9",
+          "name": "鳥窩",
+          "next": "s3-seek"
+         },
+         {
+          "id": "goose",
+          "pictureId": "3c12a9d4-dfff-4764-9626-7915ddf06e6a",
+          "name": "鵝",
+          "next": "s3-seek"
+         },
+         {
+          "id": "shoe",
+          "pictureId": "c5d22ac4-1972-4f34-89ba-56a7eddde673",
+          "name": "鞋",
+          "next": "s3-seek"
+         },
+         {
+          "id": "praying",
+          "pictureId": "101c2d1b-95b3-4baf-b035-68726b30c1e0",
+          "name": "拜拜",
+          "next": "s3-seek"
+         },
+         {
+          "id": "fishtail",
+          "pictureId": "a9e3c8c6-4df8-47df-8992-ad7c3dd738af",
+          "name": "魚尾",
+          "next": "s3-seek"
+         },
+         {
+          "id": "waist",
+          "pictureId": "06b91e7f-e5b4-4acb-8a80-ab6615ff0f65",
+          "name": "插腰",
+          "next": "s3-seek"
+         },
+         {
+          "id": "hand",
+          "pictureId": "1821355a-4267-44d4-97e6-bcbd249e93b6",
+          "name": "手",
+          "next": "s3-seek"
+         },
+         {
+          "id": "helmet",
+          "pictureId": "fdbda181-8ee5-4c78-a952-4af293e16e17",
+          "name": "安全帽",
+          "next": "s3-seek"
+         },
+         {
+          "id": "stretch",
+          "pictureId": "afcbb12c-0b7a-4e40-96e2-c4d61e9d8fd7",
+          "name": "伸展",
+          "next": "s3-seek"
+         },
+         {
+          "id": "starfruit",
+          "pictureId": "9e07e640-5818-49df-8286-635a57b18117",
+          "name": "楊桃",
+          "next": "s3-seek"
+         },
+         {
+          "id": "bee",
+          "pictureId": "b8489b5c-ec42-4a2f-b198-ab55a11c28e9",
+          "name": "蜜蜂",
+          "next": "s3-seek"
+         },
+         {
+          "id": "ears",
+          "pictureId": "10720f2b-ea7d-4117-b363-a80d3e2dff2b",
+          "name": "耳朵",
+          "next": "s3-seek"
+         },
+         {
+          "id": "toothbrush",
+          "pictureId": "7f2f23a5-365d-460f-ad95-b0a0f098133e",
+          "name": "牙刷",
+          "next": "s3-seek"
+         },
+         {
+          "id": "turtle",
+          "pictureId": "f3a1ea88-c7e2-4318-b2c2-d8450f8eab98",
+          "name": "烏龜",
+          "next": "s3-seek"
+         },
+         {
+          "id": "fishbowl",
+          "pictureId": "634ecd39-723a-422b-b967-d564252d7101",
+          "name": "魚缸",
           "next": "s3-seek"
          }
         ]
