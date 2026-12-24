@@ -347,7 +347,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-calendar",
     seek: {
       word: "日曆",
-      hotspot: { x: 25, y: 43, w: 38, h: 33 },
+      hotspot: { x: 21, y: 32, w: 52, h: 52 },
       reveal: { x: 44, y: 52 },
       revealScaleX: 2.51,
       revealScaleY: 1.9,
