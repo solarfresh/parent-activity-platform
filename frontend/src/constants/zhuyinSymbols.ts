@@ -40,6 +40,10 @@ export interface ZhuyinSeekData {
   word: string;
   hotspot: { x: number; y: number; w: number; h: number };
   reveal: { x: number; y: number };
+  /** Optional vertical stretch for the revealed glyph, for
+   *  anchor parts that are taller than the glyph's natural
+   *  shape (the cup handle for ㄅ); 1 or omitted is natural. */
+  revealScaleY?: number;
   plainCardKey: string;
   reactionText: string;
   reactionAudio: string;
@@ -62,6 +66,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
       word: "杯子",
       hotspot: { x: 64, y: 36, w: 26, h: 34 },
       reveal: { x: 77, y: 53 },
+      revealScaleY: 1.3,
       plainCardKey: "prop-zhuyin-card-cup-plain",
       reactionText: "哇！杯子！這是我最喜歡的杯子！",
       reactionAudio: "mimi-courtyard-seek-cup-reaction",

@@ -855,7 +855,13 @@ onMounted(() => {
           aria-label="點符號再聽一次"
           @click="replaySeekSymbol"
         >
-          {{ seekSymbol.glyph }}
+          <span
+            class="seek-revealed-glyph__inner"
+            :style="{
+              transform: `scaleY(${seekSymbol.seek.revealScaleY ?? 1})`,
+            }"
+            >{{ seekSymbol.glyph }}</span
+          >
         </button>
       </div>
     </div>
@@ -1181,6 +1187,9 @@ onMounted(() => {
     0 0 6px #fdf6ec,
     0 0 14px #fdf6ec;
   animation: seek-reveal 0.6s ease-out;
+}
+.seek-revealed-glyph__inner {
+  display: inline-block;
 }
 
 @keyframes seek-reveal {
