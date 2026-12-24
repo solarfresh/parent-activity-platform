@@ -10,7 +10,10 @@ import {
 } from "@/components/organisms/scene/layerPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
+import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import type { ScriptData } from "@/interfaces/flow";
+import { planZhuyinBatches } from "@/services/zhuyinBatches";
+import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 
 /**
  * T04c: the script document uses the same camelCase naming set as
@@ -61,6 +64,38 @@ describe("seed script document shape (T04c)", () => {
     const kinds = new Set(seed.vocabulary.map((item) => item.kind));
     expect(kinds.has("stageMode")).toBe(true);
     expect(kinds.has("stage_mode")).toBe(false);
+  });
+
+  it("deals every pick-a-symbol batch onto distinct card slots", () => {
+    // Card layers carry a fixed x, so the seed must place each
+    // card at the slot its symbol deals into (29/50/71): when the
+    // pool grew from the 3 trial cards to 37, the door kept its
+    // trial slot (50, middle of ㄅㄇㄚ) while ㄆ dealt into the
+    // same slot of the new first batch (ㄅㄆㄇ) — two cards
+    // stacked exactly and only two showed.
+    const situation = seed.situations.find((s) =>
+      s.id.startsWith("519de1cb"),
+    )!;
+    const scene = situation.script.scenes.find(
+      (s) => s.id === "courtyard-pick",
+    )!;
+    const segment = scene.segments.find((s) => s.id === "s2-pick")!;
+    if (segment.type !== "choice") throw new Error("s2-pick not a choice");
+    const symbols = segment.options
+      .map((o) => zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(o.pictureId)))
+      .filter((s) => s !== undefined);
+    const layerX = new Map(
+      (scene.layers ?? []).map((layer) => [layer.id, layer.x]),
+    );
+    for (const batch of planZhuyinBatches(symbols)) {
+      const xs = batch.map((symbol) => {
+        const option = segment.options.find(
+          (o) => vocabularyKeyOrSelf(o.pictureId) === symbol.cardKey,
+        )!;
+        return layerX.get(option.pictureId);
+      });
+      expect(xs).toEqual([29, 50, 71].slice(0, batch.length));
+    }
   });
 
   it("every seed script passes the player's load-time validation", () => {
