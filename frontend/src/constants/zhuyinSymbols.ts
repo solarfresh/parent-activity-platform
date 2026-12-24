@@ -168,7 +168,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-bird",
     seek: {
       word: "鳥",
-      hotspot: { x: 5, y: 18, w: 71, h: 72 },
+      hotspot: { x: 12, y: 25, w: 57, h: 58 },
       reveal: { x: 40, y: 37 },
       revealScaleX: 4.23,
       revealScaleY: 4.1,
