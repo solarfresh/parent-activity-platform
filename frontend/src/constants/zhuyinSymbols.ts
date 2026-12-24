@@ -348,9 +348,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     seek: {
       word: "日曆",
       hotspot: { x: 21, y: 32, w: 52, h: 52 },
-      reveal: { x: 44, y: 52 },
-      revealScaleX: 2.51,
-      revealScaleY: 1.9,
+      reveal: { x: 47, y: 47 },
+      revealScaleX: 3.43,
+      revealScaleY: 2.99,
       plainCardKey: "prop-zhuyin-card-calendar-plain",
       reactionText: "日曆！上面記著我的生日！",
       reactionAudio: "mimi-courtyard-seek-calendar-reaction",
