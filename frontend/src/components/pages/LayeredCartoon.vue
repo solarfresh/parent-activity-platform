@@ -21,10 +21,12 @@ import type {
 import { characterKeys as characterIds } from "@/constants/vocabularyKeys";
 
 import buztoLetsPickUp from "@/assets/audio/buzto/courtyard-lets-pick-up.mp3";
+import buztoThreeCardsHere from "@/assets/audio/buzto/courtyard-three-cards-here.mp3";
 import buztoSeekCupReplay from "@/assets/audio/buzto/courtyard-seek-cup-tap-replay.mp3";
 import buztoSeekDoorReplay from "@/assets/audio/buzto/courtyard-seek-door-tap-replay.mp3";
 import buztoSeekSproutReplay from "@/assets/audio/buzto/courtyard-seek-sprout-tap-replay.mp3";
 import mimiNoMoreCards from "@/assets/audio/mimi/courtyard-no-more-cards.mp3";
+import mimiReshuffleLook from "@/assets/audio/mimi/courtyard-reshuffle-look.mp3";
 import mimiMagicCards from "@/assets/audio/mimi/courtyard-magic-cards.mp3";
 import mimiMeetCard from "@/assets/audio/mimi/courtyard-meet-card.mp3";
 import mimiSeekCupFound from "@/assets/audio/mimi/courtyard-seek-cup-found.mp3";
@@ -71,6 +73,8 @@ const lineAudio: Record<string, string> = {
   "mimi-courtyard-meet-card": mimiMeetCard,
   "mimi-courtyard-magic-cards": mimiMagicCards,
   "mimi-courtyard-no-more-cards": mimiNoMoreCards,
+  "buzto-courtyard-three-cards-here": buztoThreeCardsHere,
+  "mimi-courtyard-reshuffle-look": mimiReshuffleLook,
   "mimi-courtyard-seek-cup-reaction": mimiSeekCupReaction,
   "mimi-courtyard-seek-cup-intro": mimiSeekCupIntro,
   "mimi-courtyard-seek-cup-found": mimiSeekCupFound,
@@ -190,6 +194,15 @@ const seekWrongs = ref(0);
 const seekGlow = ref(false);
 const seekFound = ref(false);
 
+/** A choice segment's side line (lead-in or reshuffle line)
+ *  currently on the bubble; the option cards stay untappable
+ *  while one plays. leadInState tracks the lead-in across the
+ *  card-settle wait: "waiting" until the cards land, "playing"
+ *  while it speaks, "done" once the prompt takes over. */
+const transientLine = ref<SeekLine | null>(null);
+const leadInState = ref<"waiting" | "playing" | "done">("done");
+const reshuffleSpeaking = ref(false);
+
 /** The symbol the child picked earlier, resolved through the
  *  choice record the seek segment names. */
 const seekSymbol = computed(() => {
@@ -232,10 +245,18 @@ const seekError = computed<string | null>(() => {
 const bubbleText = computed(() => {
   const segment = current.value?.segment;
   if (segment?.type === "seek" && seekLine.value) return seekLine.value.text;
+  if (segment?.type === "choice" && transientLine.value) {
+    return transientLine.value.text;
+  }
   return message.value ?? segmentText.value;
 });
 const bubbleSpeaker = computed(() => {
   const segment = current.value?.segment;
+  if (segment?.type === "choice" && transientLine.value) {
+    return (
+      speakerNames[vocabularyKeyOrSelf(transientLine.value.speakerId)] ?? ""
+    );
+  }
   if (segment?.type === "seek" && seekLine.value) {
     return speakerNames[vocabularyKeyOrSelf(seekLine.value.speakerId)] ?? "";
   }
@@ -329,6 +350,47 @@ function playSeekLine(line: SeekLine, after?: () => void) {
       lineDone.value = true;
       after?.();
     });
+}
+
+/** Play a choice segment's side line on the bubble; the line
+ *  clears itself when it ends, then `after` runs. A failed line
+ *  still advances, for the same reason as speakText. */
+function playTransientLine(line: SeekLine, after?: () => void) {
+  transientLine.value = line;
+  lineDone.value = false;
+  const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
+  if (line.audioKey && !url) {
+    console.error(`未登記的台詞音檔：${line.audioKey}`);
+  }
+  const done = () => {
+    transientLine.value = null;
+    lineDone.value = true;
+    after?.();
+  };
+  void speech
+    .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
+    .then(done)
+    .catch(done);
+}
+
+/** The pick scene's cards have landed: a choice with a lead-in
+ *  plays it now, and the prompt (and tappable cards) follow only
+ *  once it finishes. */
+function onCardsSettled() {
+  const item = current.value;
+  if (!item || item.segment.type !== "choice" || !item.segment.leadIn) {
+    return;
+  }
+  if (leadInState.value !== "waiting") return;
+  leadInState.value = "playing";
+  const leadIn = item.segment.leadIn;
+  playTransientLine(
+    { speakerId: leadIn.speaker, text: leadIn.text, audioKey: leadIn.audio },
+    () => {
+      leadInState.value = "done";
+      speakSegment();
+    },
+  );
 }
 
 function startSeek() {
@@ -461,6 +523,15 @@ function speakSegment() {
     startSeek();
     return;
   }
+  if (
+    segment.type === "choice" &&
+    segment.leadIn &&
+    leadInState.value !== "done"
+  ) {
+    // The lead-in goes first (onCardsSettled plays it once the
+    // cards land); the prompt waits for it to finish.
+    return;
+  }
   const text = segmentText.value;
   if (!text) {
     lineDone.value = true;
@@ -525,6 +596,8 @@ function goTo(id: string) {
   batchIndex.value = 0;
   parentListOpen.value = false;
   seekLine.value = null;
+  transientLine.value = null;
+  reshuffleSpeaking.value = false;
   armCardSettle();
   speakSegment();
 }
@@ -533,6 +606,16 @@ function goTo(id: string) {
  *  currently on the bubble, never restart the whole sequence. */
 function replayCurrent() {
   const segment = current.value?.segment;
+  if (segment?.type === "choice" && transientLine.value) {
+    const line = transientLine.value;
+    const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
+    void speech
+      .speak(
+        url ? { kind: "recording", url } : { kind: "tts", text: line.text },
+      )
+      .catch(() => {});
+    return;
+  }
   if (segment?.type === "seek" && seekLine.value) {
     const line = seekLine.value;
     const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
@@ -552,10 +635,14 @@ function armCardSettle() {
   // tappable only once they settle (design revision 2026-12-23:
   // do not crowd the move and the flight into one moment).
   clearTimeout(settleTimer);
-  cardsSettled.value = current.value?.segment.type !== "choice";
+  const segment = current.value?.segment;
+  leadInState.value =
+    segment?.type === "choice" && segment.leadIn ? "waiting" : "done";
+  cardsSettled.value = segment?.type !== "choice";
   if (!cardsSettled.value) {
     settleTimer = setTimeout(() => {
       cardsSettled.value = true;
+      onCardsSettled();
     }, 950);
   }
 }
@@ -563,6 +650,7 @@ function armCardSettle() {
 function pick(optionId: string) {
   const item = current.value;
   if (!item || item.segment.type !== "choice") return;
+  if (transientLine.value) return;
   const option = item.segment.options.find((o) => o.id === optionId);
   if (!option) return;
   records.value = { ...records.value, [item.segment.recordAs]: option.id };
@@ -571,7 +659,24 @@ function pick(optionId: string) {
 }
 
 function reshuffle() {
+  if (reshuffleSpeaking.value) return;
   if (batchIndex.value < batches.value.length - 1) {
+    const segment = current.value?.segment;
+    if (segment?.type === "choice" && segment.reshuffleLine) {
+      // Mimi announces the swap before the new cards land; with
+      // no next batch this line stays silent and the reshuffle
+      // goes straight to its no-more-cards message below.
+      reshuffleSpeaking.value = true;
+      const line = segment.reshuffleLine;
+      playTransientLine(
+        { speakerId: line.speaker, text: line.text, audioKey: line.audio },
+        () => {
+          batchIndex.value += 1;
+          reshuffleSpeaking.value = false;
+        },
+      );
+      return;
+    }
     batchIndex.value += 1;
     return;
   }
@@ -669,7 +774,7 @@ onMounted(() => {
           "
           type="button"
           class="layered-layer layered-card"
-          :disabled="!cardsSettled"
+          :disabled="!cardsSettled || !!transientLine"
           :style="{
             left: `${layer.x}%`,
             top: `${layer.y}%`,
@@ -771,7 +876,14 @@ onMounted(() => {
       回地圖
     </button>
     <div v-if="current.segment.type === 'choice'" class="layered-pick-bar">
-      <button type="button" class="capsule" @click="reshuffle">換一批</button>
+      <button
+        type="button"
+        class="capsule"
+        :disabled="reshuffleSpeaking"
+        @click="reshuffle"
+      >
+        換一批
+      </button>
       <button type="button" class="capsule" @click="parentListOpen = true">
         家長指定
       </button>

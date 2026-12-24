@@ -49,6 +49,33 @@ beforeEach(() => {
   speakResolvers.length = 0;
 });
 
+/** The pick scene opens with Buzto's lead-in once the cards
+ *  settle (~950ms): finish parked lines until this wrapper's
+ *  cards unlock (Mimi's prompt has taken over). Draining by this
+ *  wrapper's state, not by speak counts, keeps it robust when an
+ *  earlier test's still-mounted component parks a late line into
+ *  the shared queue. */
+async function passLeadIn(wrapper: {
+  findAll: (s: string) => Array<{ element: Element }>;
+}) {
+  const firstCard = () =>
+    wrapper.findAll(".layered-card")[0]?.element as
+      | HTMLButtonElement
+      | undefined;
+  for (let i = 0; i < 24; i++) {
+    if (firstCard() && !firstCard()!.disabled) return;
+    const resolve = speakResolvers.shift();
+    if (resolve) {
+      resolve(true);
+      await new Promise((r) => setTimeout(r, 0));
+    } else {
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    await nextTick();
+  }
+  expect(firstCard()?.disabled).toBe(false);
+}
+
 async function finishNextLine() {
   const resolve = speakResolvers.shift();
   expect(resolve).toBeDefined();
@@ -123,6 +150,16 @@ function script(start = "s1-mimi"): ScriptData {
             speaker: characterIds.cat,
             prompt: "你想先認識哪一張？",
             audio: "mimi-courtyard-meet-card",
+            leadIn: {
+              speaker: characterIds.rabbit,
+              text: "看！三張卡在這裡。",
+              audio: "buzto-courtyard-three-cards-here",
+            },
+            reshuffleLine: {
+              speaker: characterIds.cat,
+              text: "好，看看另外三張！",
+              audio: "mimi-courtyard-reshuffle-look",
+            },
             recordAs: "symbol",
             options: [
               { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
@@ -197,14 +234,23 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     expect(wrapper.text()).toContain("家長指定");
   });
 
-  it("picking a card enters S3: glyph card beside the corner-free image card, Mimi reacts first", async () => {
+  it("lead-in: Buzto speaks after the cards settle, cards unlock for Mimi's prompt", async () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
     await vi.waitFor(() => {
-      expect(
-        (wrapper.findAll(".layered-card")[1].element as HTMLButtonElement)
-          .disabled,
-      ).toBe(false);
+      expect(wrapper.text()).toContain("看！三張卡在這裡。");
     });
+    expect(wrapper.text()).toContain("巴茲兔");
+    expect(
+      (wrapper.findAll(".layered-card")[0].element as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+    await passLeadIn(wrapper);
+    expect(wrapper.text()).toContain("你想先認識哪一張？");
+  });
+
+  it("picking a card enters S3: glyph card beside the corner-free image card, Mimi reacts first", async () => {
+    const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
+    await passLeadIn(wrapper);
     await wrapper.findAll(".layered-card")[1].trigger("click");
     expect(wrapper.findAll(".layered-card")).toHaveLength(0);
     expect(wrapper.find(".seek-glyph-card").text()).toBe("ㄇ");
@@ -222,11 +268,14 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
       .find((b) => b.text() === "換一批");
     await reshuffle!.trigger("click");
     expect(wrapper.text()).toContain("沒有其他卡片了，從這幾張挑一張吧！");
+    // No next batch: the reshuffle line stays silent.
+    expect(wrapper.text()).not.toContain("好，看看另外三張！");
     expect(wrapper.findAll(".layered-card")).toHaveLength(3);
   });
 
   it("parent picker lists all 37 glyphs and picks through the same choice", async () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
+    await passLeadIn(wrapper);
     const open = wrapper
       .findAll("button")
       .find((b) => b.text() === "家長指定");
@@ -248,12 +297,7 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
 describe("LayeredCartoon (US-069 S3 seek the symbol)", () => {
   async function enterSeek() {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
-    await vi.waitFor(() => {
-      expect(
-        (wrapper.findAll(".layered-card")[0].element as HTMLButtonElement)
-          .disabled,
-      ).toBe(false);
-    });
+    await passLeadIn(wrapper);
     await wrapper.findAll(".layered-card")[0].trigger("click");
     await finishUntil(wrapper, "ㄅ 就躲在這張卡裡面");
     await finishNextLine(); // the intro line; the child may tap now
