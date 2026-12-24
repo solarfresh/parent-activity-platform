@@ -10,7 +10,7 @@ import {
 import { useSpeech } from "@/composables/useSpeech";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import { zhuyinSymbolByCardKey, zhuyinSymbols } from "@/constants/zhuyinSymbols";
-import { planZhuyinBatches } from "@/services/zhuyinBatches";
+import { dealZhuyinBatches } from "@/services/zhuyinBatches";
 import type {
   ChoiceSegment,
   ScriptData,
@@ -614,21 +614,42 @@ const optionLayers = computed(() => {
   );
 });
 
-const batches = computed(() => {
+/** Batches are dealt when the choice segment is entered, not
+ *  derived: D06 deals a random three each visit, so the deal is
+ *  state, reshuffled on every entry (goTo and mount both call
+ *  dealBatches). The reshuffle button then walks the dealt
+ *  batches in order until they run out. */
+const dealtBatches = ref<ChoiceSegment["options"][]>([]);
+const dealtSegmentId = ref<string | null>(null);
+
+function dealBatches() {
   const item = current.value;
-  if (!item || item.segment.type !== "choice") return [];
+  if (!item || item.segment.type !== "choice") return;
   const optionByCardKey = new Map(
     item.segment.options.map((o) => [vocabularyKeyOrSelf(o.pictureId), o]),
   );
   const symbols = item.segment.options
     .map((o) => zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(o.pictureId)))
     .filter((symbol) => symbol !== undefined);
-  return planZhuyinBatches(symbols).map((batch) =>
+  dealtBatches.value = dealZhuyinBatches(symbols).map((batch) =>
     batch
       .map((symbol) => optionByCardKey.get(symbol.cardKey!))
       .filter((option) => option !== undefined),
   );
+  dealtSegmentId.value = item.segment.id;
+  batchIndex.value = 0;
+}
+
+const batches = computed(() => {
+  const item = current.value;
+  if (!item || item.segment.type !== "choice") return [];
+  return dealtSegmentId.value === item.segment.id ? dealtBatches.value : [];
 });
+
+// A script that starts on the choice segment deals during setup,
+// so the first render already shows the batch; later entries
+// deal through goTo.
+dealBatches();
 
 /** Every option picture id in the script's choice segments, so
  *  the picked ending can hide the unpicked cards. */
@@ -935,6 +956,7 @@ function goTo(id: string) {
   }
   disarmTapReplay();
   currentId.value = id;
+  dealBatches();
   batchIndex.value = 0;
   parentListOpen.value = false;
   seekLine.value = null;
@@ -1131,7 +1153,7 @@ onMounted(() => {
           class="layered-layer layered-card"
           :disabled="!cardsSettled || !!transientLine"
           :style="{
-            left: `${layer.x}%`,
+            left: `${[29, 50, 71][visibleOptions.findIndex((o) => o.pictureId === layer.id)] ?? layer.x}%`,
             top: `${layer.y}%`,
             height: `${layer.height}%`,
             transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,

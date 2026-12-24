@@ -248,6 +248,22 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     expect(wrapper.text()).toContain("家長指定");
   });
 
+  it("positions the dealt batch by slot, not by the layers' own x", () => {
+    // Regression: card layers carry a fixed x in the script, but
+    // the deal is random (D06) — a card's slot changes per visit.
+    // When the pool grew to 37, the door kept its trial x (50)
+    // and stacked exactly under the grandma card dealt into the
+    // same slot, so only two cards showed. The fixture's layers
+    // deliberately use non-slot x values (32/50/68); the rendered
+    // batch must still land on the three slots.
+    const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
+    const lefts = wrapper
+      .findAll(".layered-card")
+      .map((card) => (card.element as HTMLElement).style.left)
+      .sort();
+    expect(lefts).toEqual(["29%", "50%", "71%"]);
+  });
+
   it("lead-in: Buzto speaks after the cards settle, cards unlock for Mimi's prompt", async () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
     await vi.waitFor(() => {
