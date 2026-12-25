@@ -1,1 +1,370 @@
-Ly8gQHZpdGVzdC1lbnZpcm9ubWVudCBqc2RvbQppbXBvcnQgeyBtb3VudCB9IGZyb20gIkB2dWUvdGVzdC11dGlscyI7CmltcG9ydCB7IGRlZmluZUNvbXBvbmVudCwgbmV4dFRpY2sgfSBmcm9tICJ2dWUiOwppbXBvcnQgeyBkZXNjcmliZSwgZXhwZWN0LCBpdCwgdmkgfSBmcm9tICJ2aXRlc3QiOwoKaW1wb3J0IExheWVyZWRDYXJ0b29uIGZyb20gIkAvY29tcG9uZW50cy9wYWdlcy9MYXllcmVkQ2FydG9vbi52dWUiOwppbXBvcnQgewogIHVzZUNob2ljZVNlZ21lbnQsCiAgdHlwZSBDaG9pY2VTZWdtZW50SG9zdCwKfSBmcm9tICJAL2NvbXBvc2FibGVzL2NhcnRvb24vdXNlQ2hvaWNlU2VnbWVudCI7CmltcG9ydCB7CiAgdXNlU2Vla1NlZ21lbnQsCiAgdHlwZSBTZWVrU2VnbWVudEhvc3QsCn0gZnJvbSAiQC9jb21wb3NhYmxlcy9jYXJ0b29uL3VzZVNlZWtTZWdtZW50IjsKaW1wb3J0IHsgemh1eWluU3ltYm9sQnlDYXJkS2V5IH0gZnJvbSAiQC9jb25zdGFudHMvemh1eWluU3ltYm9scyI7CmltcG9ydCB7CiAgTEFZRVJFRF9QTEFZRVJfU0VHTUVOVF9UWVBFUywKICBTRUdNRU5UX1RZUEVTLAogIHR5cGUgQ2hvaWNlU2VnbWVudCwKICB0eXBlIFNjcmlwdERhdGEsCiAgdHlwZSBTZWVrU2VnbWVudCwKfSBmcm9tICJAL2ludGVyZmFjZXMvZmxvdyI7CmltcG9ydCB7CiAgYmFja2dyb3VuZElkcywKICBjaGFyYWN0ZXJJZHMsCiAgemh1eWluQ2FyZElkcywKfSBmcm9tICJAL19fdGVzdHNfXy9zZWVkQ2F0YWxvZyI7CgovKiogVGhyZWUtaG9vayBjb250cmFjdCB0ZXN0cyAoVVMtMDgwIFQwN2EpOiBhIHNlZ21lbnQgbW9kdWxlCiAqICBtZWV0cyB0aGUgcGxheWVyIGNvcmUgb25seSBhdCBlbnRlciAodGhlIGNvcmUgaGFuZHMgaXQgdGhlCiAqICBzZWdtZW50KSwgdGhlIGVuZCBub3RpY2UgKHRoZSBjb3JlIHdyaXRlcyByZWNvcmRzIGFuZAogKiAgYWR2YW5jZXMpIGFuZCBsZWF2ZSAodGhlIG1vZHVsZSBjbGVhbnMgdXAgaXRzIGluLXByb2dyZXNzCiAqICBzdGF0ZSkuIFRoZXNlIHRlc3RzIHBpbiB0aGF0IHNoYXBlIGZvciBjaG9pY2UgYW5kIHNlZWsg4oCUCiAqICB0aGUgc2hhcGUgVVMtMDkwJ3MgcmVhY3Rpb24gbW9kdWxlIHdpbGwgY29weS4gKi8KCmRlc2NyaWJlKCJzZWdtZW50LXR5cGUgY2hlY2tsaXN0IChmbG93LnRzKSIsICgpID0+IHsKICBpdCgibGlzdHMgZXZlcnkgc2VnbWVudCB0eXBlIGV4YWN0bHkgb25jZSIsICgpID0+IHsKICAgIGV4cGVjdChbLi4uU0VHTUVOVF9UWVBFU10uc29ydCgpKS50b0VxdWFsKFsKICAgICAgImNob2ljZSIsCiAgICAgICJlbmRpbmciLAogICAgICAibGluZSIsCiAgICAgICJtYXRlcmlhbCIsCiAgICAgICJwcmFjdGljZSIsCiAgICAgICJyZWFjdGlvbiIsCiAgICAgICJzZWVrIiwKICAgIF0pOwogIH0pOwoKICBpdCgidGhlIGxheWVyZWQgcGxheWVyJ3MgaW1wbGVtZW50ZWQgdHlwZXMgYXJlIGEgc3Vic2V0IiwgKCkgPT4gewogICAgZXhwZWN0KFsuLi5MQVlFUkVEX1BMQVlFUl9TRUdNRU5UX1RZUEVTXS5zb3J0KCkpLnRvRXF1YWwoWwogICAgICAiY2hvaWNlIiwKICAgICAgImVuZGluZyIsCiAgICAgICJsaW5lIiwKICAgICAgInNlZWsiLAogICAgXSk7CiAgICBmb3IgKGNvbnN0IHR5cGUgb2YgTEFZRVJFRF9QTEFZRVJfU0VHTUVOVF9UWVBFUykgewogICAgICBleHBlY3QoU0VHTUVOVF9UWVBFUykudG9Db250YWluKHR5cGUpOwogICAgfQogIH0pOwp9KTsKCmNvbnN0IGNob2ljZVNlZ21lbnQ6IENob2ljZVNlZ21lbnQgPSB7CiAgaWQ6ICJzMi1waWNrIiwKICB0eXBlOiAiY2hvaWNlIiwKICBzcGVha2VyOiBjaGFyYWN0ZXJJZHMuY2F0LAogIHByb21wdDogIuS9oOaDs+WFiOiqjeitmOWTquS4gOW8te+8nyIsCiAgcmVjb3JkQXM6ICJzeW1ib2wiLAogIGV4aGF1c3RlZExpbmU6IHsKICAgIHNwZWFrZXI6IGNoYXJhY3Rlcklkcy5jYXQsCiAgICB0ZXh0OiAi5rKS5pyJ5YW25LuW5Y2h54mH5LqG77yM5b6e6YCZ5bm+5by15oyR5LiA5by15ZCn77yBIiwKICB9LAogIG9wdGlvbnM6IFsKICAgIHsgaWQ6ICJjdXAiLCBwaWN0dXJlSWQ6IHpodXlpbkNhcmRJZHMuY3VwLCBuYW1lOiAi5p2v5a2QIiwgbmV4dDogInMzLXNlZWsiIH0sCiAgICB7IGlkOiAiZG9vciIsIHBpY3R1cmVJZDogemh1eWluQ2FyZElkcy5kb29yLCBuYW1lOiAi6ZaAIiwgbmV4dDogInMzLXNlZWsiIH0sCiAgICB7CiAgICAgIGlkOiAic3Byb3V0IiwKICAgICAgcGljdHVyZUlkOiB6aHV5aW5DYXJkSWRzLnNwcm91dCwKICAgICAgbmFtZTogIuiKvSIsCiAgICAgIG5leHQ6ICJzMy1zZWVrIiwKICAgIH0sCiAgXSwKfTsKCmZ1bmN0aW9uIG1vdW50Q29tcG9zYWJsZTxUPihzZXR1cEZuOiAoKSA9PiBUKTogVCB7CiAgbGV0IGFwaSE6IFQ7CiAgY29uc3QgSGFybmVzcyA9IGRlZmluZUNvbXBvbmVudCh7CiAgICBzZXR1cCgpIHsKICAgICAgYXBpID0gc2V0dXBGbigpOwogICAgICByZXR1cm4gKCkgPT4gbnVsbDsKICAgIH0sCiAgfSk7CiAgbW91bnQoSGFybmVzcyk7CiAgcmV0dXJuIGFwaTsKfQoKZGVzY3JpYmUoImNob2ljZSBtb2R1bGUgY29udHJhY3QiLCAoKSA9PiB7CiAgZnVuY3Rpb24gY2hvaWNlSG9zdChlbmRTZWdtZW50OiBDaG9pY2VTZWdtZW50SG9zdFsiZW5kU2VnbWVudCJdKSB7CiAgICByZXR1cm4gewogICAgICBjdXJyZW50OiAoKSA9PiAoewogICAgICAgIHNjZW5lOiB7CiAgICAgICAgICBpZDogImNvdXJ0eWFyZC1waWNrIiwKICAgICAgICAgIGJhY2tncm91bmRJZDogYmFja2dyb3VuZElkcy5jb3VydHlhcmRUcmVlLAogICAgICAgICAgc3RhZ2VNb2RlOiAiNmM0Yjg5MzAtNzc0Ni01YjUwLTkxZDktZDQ3MmY3ZmMyN2NjIiwKICAgICAgICAgIGNoYXJhY3RlcnM6IFtdLAogICAgICAgICAgc2VnbWVudHM6IFtjaG9pY2VTZWdtZW50XSwKICAgICAgICB9LAogICAgICAgIHNlZ21lbnQ6IGNob2ljZVNlZ21lbnQsCiAgICAgIH0pLAogICAgICBwbGF5U2lkZUxpbmU6ICgpID0+IHt9LAogICAgICBzcGVha1Byb21wdDogKCkgPT4ge30sCiAgICAgIGVuZFNlZ21lbnQsCiAgICAgIHNpZGVMaW5lQWN0aXZlOiAoKSA9PiBmYWxzZSwKICAgIH0gc2F0aXNmaWVzIENob2ljZVNlZ21lbnRIb3N0OwogIH0KCiAgaXQoImEgcGljayBlbmRzIHRocm91Z2ggdGhlIG5vdGljZTogcmVjb3JkIGFuZCBuZXh0IGdvIHRvIHRoZSBjb3JlIiwgKCkgPT4gewogICAgY29uc3QgZW5kU2VnbWVudCA9IHZpLmZuKCk7CiAgICBjb25zdCBjaG9pY2UgPSBtb3VudENvbXBvc2FibGUoKCkgPT4gdXNlQ2hvaWNlU2VnbWVudChjaG9pY2VIb3N0KGVuZFNlZ21lbnQpKSk7CiAgICBjaG9pY2UuZW50ZXIoKTsKICAgIGNob2ljZS5waWNrKCJjdXAiKTsKICAgIGV4cGVjdChlbmRTZWdtZW50KS50b0hhdmVCZWVuQ2FsbGVkVGltZXMoMSk7CiAgICBleHBlY3QoZW5kU2VnbWVudCkudG9IYXZlQmVlbkNhbGxlZFdpdGgoewogICAgICByZWNvcmRBczogInN5bWJvbCIsCiAgICAgIG9wdGlvbklkOiAiY3VwIiwKICAgICAgbmV4dDogInMzLXNlZWsiLAogICAgfSk7CiAgfSk7CgogIGl0KCJsZWF2ZSBjYW5jZWxzIHRoZSBwZW5kaW5nIGNhcmQgc2V0dGxlIiwgKCkgPT4gewogICAgdmkudXNlRmFrZVRpbWVycygpOwogICAgdHJ5IHsKICAgICAgY29uc3QgY2hvaWNlID0gbW91bnRDb21wb3NhYmxlKCgpID0+CiAgICAgICAgdXNlQ2hvaWNlU2VnbWVudChjaG9pY2VIb3N0KHZpLmZuKCkpKSwKICAgICAgKTsKICAgICAgY2hvaWNlLmVudGVyKCk7CiAgICAgIGV4cGVjdChjaG9pY2UuY2FyZHNTZXR0bGVkLnZhbHVlKS50b0JlKGZhbHNlKTsKICAgICAgY2hvaWNlLmxlYXZlKCk7CiAgICAgIHZpLmFkdmFuY2VUaW1lcnNCeVRpbWUoQ0hPSUNFX1NFVFRMRV9NUyArIDUwMCk7CiAgICAgIGV4cGVjdChjaG9pY2UuY2FyZHNTZXR0bGVkLnZhbHVlKS50b0JlKGZhbHNlKTsKICAgIH0gZmluYWxseSB7CiAgICAgIHZpLnVzZVJlYWxUaW1lcnMoKTsKICAgIH0KICB9KTsKfSk7Cgpjb25zdCBDSE9JQ0VfU0VUVExFX01TID0gOTUwOwoKY29uc3Qgc2Vla1NlZ21lbnQ6IFNlZWtTZWdtZW50ID0gewogIGlkOiAiczMtc2VlayIsCiAgdHlwZTogInNlZWsiLAogIHNwZWFrZXI6IGNoYXJhY3Rlcklkcy5jYXQsCiAgZ3VpZGVTcGVha2VyOiBjaGFyYWN0ZXJJZHMucmFiYml0LAogIGZyb21SZWNvcmQ6ICJzeW1ib2wiLAogIGludHJvVGVtcGxhdGU6ICLmiJHot5/kvaDoqqrllpTvvIx7Z2x5cGh9IOWwsei6suWcqOmAmeW8teWNoeijoemdouOAguS9oOaJvuW+l+WIsOWug+i6suWcqOWTquijoeWXju+8nyIsCiAgZm91bmRUZW1wbGF0ZTogIuaJvuWIsOWVpu+8gXtnbHlwaH3vvIx7d29yZH3nmoR7Z2x5cGh977yBIiwKICBndWlkZVRlbXBsYXRlOiAi6bue5LiA6bueIHtnbHlwaH3vvIzpgoTlj6/ku6Xlho3ogb3kuIDmrKHllpTjgIIiLAogIHdyb25nT25jZVRleHQ6ICLkuI3mmK/pgqPoo6HvvIzlho3mib7mib7nnIvvvIEiLAogIHdyb25nT25jZUF1ZGlvOiAibWltaS1jb3VydHlhcmQtc2Vlay10cnktYWdhaW4iLAogIHdyb25nVHdpY2VUZXh0OiAi5a6D6Lqy5Zyo5Lqu5Lqu55qE5Zyw5pa55ZaU77yBIiwKICB3cm9uZ1R3aWNlQXVkaW86ICJtaW1pLWNvdXJ0eWFyZC1zZWVrLWdsb3ctaGludCIsCiAgZmVlZGJhY2tTdHJhdGVneTogInByYWN0aWNlLWxhZGRlciIsCiAgc3dhcExpbmU6IHsKICAgIHNwZWFrZXI6IGNoYXJhY3Rlcklkcy5yYWJiaXQsCiAgICB0ZXh0OiAi5aW977yM6YCZ5by15YWI5pS+6JGX77yM5oiR5YCR5Zue5Y676YG45Y2h54mH44CCIiwKICAgIGF1ZGlvOiAiYnV6dG8tY291cnR5YXJkLXN3YXAtY2FyZCIsCiAgfSwKICBuZXh0OiAiczMtZG9uZSIsCn07CgpkZXNjcmliZSgic2VlayBtb2R1bGUgY29udHJhY3QiLCAoKSA9PiB7CiAgaXQoInN3YXAgZW5kcyB0aHJvdWdoIHRoZSBub3RpY2UsIG5hbWluZyB0aGUgcmVjb3JkIHRvIGNsZWFyOyBsZWF2ZSBkcm9wcyB0aGUgYnViYmxlIGxpbmUiLCAoKSA9PiB7CiAgICBjb25zdCBlbmRTZWdtZW50ID0gdmkuZm4oKTsKICAgIGNvbnN0IGFmdGVyczogQXJyYXk8KCgpID0+IHZvaWQpIHwgdW5kZWZpbmVkPiA9IFtdOwogICAgY29uc3QgaG9zdCA9IHsKICAgICAgY3VycmVudDogKCkgPT4gKHsKICAgICAgICBzY2VuZTogewogICAgICAgICAgaWQ6ICJjb3VydHlhcmQtbGVhcm4iLAogICAgICAgICAgYmFja2dyb3VuZElkOiBiYWNrZ3JvdW5kSWRzLmNvdXJ0eWFyZFRyZWUsCiAgICAgICAgICBzdGFnZU1vZGU6ICI2YzRiODkzMC03NzQ2LTViNTAtOTFkOS1kNDcyZjdmYzI3Y2MiLAogICAgICAgICAgY2hhcmFjdGVyczogW10sCiAgICAgICAgICBzZWdtZW50czogW3NlZWtTZWdtZW50XSwKICAgICAgICB9LAogICAgICAgIHNlZ21lbnQ6IHNlZWtTZWdtZW50LAogICAgICB9KSwKICAgICAgcGxheUxpbmU6IChfbGluZTogdW5rbm93biwgYWZ0ZXI/OiAoKSA9PiB2b2lkKSA9PiB7CiAgICAgICAgYWZ0ZXJzLnB1c2goYWZ0ZXIpOwogICAgICB9LAogICAgICBwbGF5UmVjb3JkaW5nOiAoKSA9PiB7fSwKICAgICAgcmVjb3JkczogKCkgPT4gKHsgc3ltYm9sOiAiY3VwIiB9KSwKICAgICAgc3ltYm9sRm9yT3B0aW9uOiAob3B0aW9uSWQ6IHN0cmluZykgPT4KICAgICAgICBvcHRpb25JZCA9PT0gImN1cCIKICAgICAgICAgID8gKHpodXlpblN5bWJvbEJ5Q2FyZEtleS5nZXQoInByb3Atemh1eWluLWNhcmQtY3VwIikgPz8gbnVsbCkKICAgICAgICAgIDogbnVsbCwKICAgICAgcGljdHVyZVJlZ2lzdGVyZWQ6ICgpID0+IHRydWUsCiAgICAgIGNob2ljZVNlZ21lbnRJZEZvclJlY29yZDogKCkgPT4gInMyLXBpY2siLAogICAgICBlbmRTZWdtZW50LAogICAgfSBzYXRpc2ZpZXMgU2Vla1NlZ21lbnRIb3N0OwogICAgY29uc3Qgc2VlayA9IG1vdW50Q29tcG9zYWJsZSgoKSA9PiB1c2VTZWVrU2VnbWVudChob3N0KSk7CgogICAgc2Vlay5lbnRlcigpOwogICAgYWZ0ZXJzLnNoaWZ0KCk/LigpOyAvLyByZWFjdGlvbiBmaW5pc2hlZCAtPiBpbnRybwogICAgYWZ0ZXJzLnNoaWZ0KCk/LigpOyAvLyBpbnRybyBmaW5pc2hlZCAtPiBzZWVraW5nCiAgICBleHBlY3Qoc2Vlay5waGFzZS52YWx1ZSkudG9CZSgic2Vla2luZyIpOwoKICAgIC8vIExlYXZlIGhvb2s6IHRoZSBsaW5lIG9uIHRoZSBidWJibGUgaXMgZHJvcHBlZC4KICAgIGV4cGVjdChzZWVrLmxpbmUudmFsdWUpLm5vdC50b0JlTnVsbCgpOwogICAgc2Vlay5sZWF2ZSgpOwogICAgZXhwZWN0KHNlZWsubGluZS52YWx1ZSkudG9CZU51bGwoKTsKCiAgICAvLyBSZS1lbnRlciBhbmQgcnVuIHRvIGRvbmUsIHRoZW4gc3dhcC4KICAgIHNlZWsuZW50ZXIoKTsKICAgIGFmdGVycy5zaGlmdCgpPy4oKTsKICAgIGFmdGVycy5zaGlmdCgpPy4oKTsKICAgIHNlZWsudGFwSG90c3BvdCgpOwogICAgYWZ0ZXJzLnNoaWZ0KCk/LigpOyAvLyBmb3VuZCBmaW5pc2hlZCAtPiBndWlkZQogICAgYWZ0ZXJzLnNoaWZ0KCk/LigpOyAvLyBndWlkZSBmaW5pc2hlZCAtPiBkb25lCiAgICBleHBlY3Qoc2Vlay5waGFzZS52YWx1ZSkudG9CZSgiZG9uZSIpOwogICAgc2Vlay5zd2FwQ2FyZCgpOwogICAgYWZ0ZXJzLnNoaWZ0KCk/LigpOyAvLyBzd2FwIGxpbmUgZmluaXNoZWQgLT4gZW5kIG5vdGljZQogICAgZXhwZWN0KGVuZFNlZ21lbnQpLnRvSGF2ZUJlZW5DYWxsZWRUaW1lcygxKTsKICAgIGV4cGVjdChlbmRTZWdtZW50KS50b0hhdmVCZWVuQ2FsbGVkV2l0aCh7CiAgICAgIG5leHQ6ICJzMi1waWNrIiwKICAgICAgY2xlYXJSZWNvcmRLZXk6ICJzeW1ib2wiLAogICAgfSk7CiAgfSk7Cn0pOwoKLy8gLS0tIEVuZC10by1lbmQgdGhyb3VnaCB0aGUgcmVhbCBwbGF5ZXIgKHNwZWVjaCBwYXJrZWQpIC0tLQoKY29uc3Qgc3BlYWtSZXNvbHZlcnMgPSB2aS5ob2lzdGVkKAogICgpID0+IFtdIGFzIEFycmF5PChmaW5pc2hlZDogYm9vbGVhbikgPT4gdm9pZD4sCik7CnZpLm1vY2soIkAvY29tcG9zYWJsZXMvdXNlU3BlZWNoIiwgKCkgPT4gKHsKICB1c2VTcGVlY2g6ICgpID0+ICh7CiAgICBzcGVhazogKCkgPT4KICAgICAgbmV3IFByb21pc2U8Ym9vbGVhbj4oKHJlc29sdmUpID0+IHsKICAgICAgICBzcGVha1Jlc29sdmVycy5wdXNoKHJlc29sdmUpOwogICAgICB9KSwKICAgIGNhbmNlbDogKCkgPT4gewogICAgICBzcGVha1Jlc29sdmVycy5wb3AoKT8uKGZhbHNlKTsKICAgIH0sCiAgfSksCn0pKTsKCmFzeW5jIGZ1bmN0aW9uIGZpbmlzaFVudGlsKAogIHdyYXBwZXI6IHsgdGV4dDogKCkgPT4gc3RyaW5nIH0sCiAgdGV4dDogc3RyaW5nLAopIHsKICBmb3IgKGxldCBpID0gMDsgaSA8IDEyICYmICF3cmFwcGVyLnRleHQoKS5pbmNsdWRlcyh0ZXh0KTsgaSsrKSB7CiAgICBjb25zdCByZXNvbHZlID0gc3BlYWtSZXNvbHZlcnMuc2hpZnQoKTsKICAgIGlmICghcmVzb2x2ZSkgYnJlYWs7CiAgICByZXNvbHZlKHRydWUpOwogICAgYXdhaXQgbmV3IFByb21pc2UoKHIpID0+IHNldFRpbWVvdXQociwgMCkpOwogICAgYXdhaXQgbmV4dFRpY2soKTsKICB9CiAgZXhwZWN0KHdyYXBwZXIudGV4dCgpKS50b0NvbnRhaW4odGV4dCk7Cn0KCmFzeW5jIGZ1bmN0aW9uIHBhc3NMZWFkSW4od3JhcHBlcjogewogIGZpbmRBbGw6IChzOiBzdHJpbmcpID0+IEFycmF5PHsgZWxlbWVudDogRWxlbWVudCB9PjsKfSkgewogIGNvbnN0IGZpcnN0Q2FyZCA9ICgpID0+CiAgICB3cmFwcGVyLmZpbmRBbGwoIi5sYXllcmVkLWNhcmQiKVswXT8uZWxlbWVudCBhcwogICAgICB8IEhUTUxCdXR0b25FbGVtZW50CiAgICAgIHwgdW5kZWZpbmVkOwogIGZvciAobGV0IGkgPSAwOyBpIDwgMjQ7IGkrKykgewogICAgaWYgKGZpcnN0Q2FyZCgpICYmICFmaXJzdENhcmQoKSEuZGlzYWJsZWQpIHJldHVybjsKICAgIGNvbnN0IHJlc29sdmUgPSBzcGVha1Jlc29sdmVycy5zaGlmdCgpOwogICAgaWYgKHJlc29sdmUpIHsKICAgICAgcmVzb2x2ZSh0cnVlKTsKICAgICAgYXdhaXQgbmV3IFByb21pc2UoKHIpID0+IHNldFRpbWVvdXQociwgMCkpOwogICAgfSBlbHNlIHsKICAgICAgYXdhaXQgbmV3IFByb21pc2UoKHIpID0+IHNldFRpbWVvdXQociwgNTApKTsKICAgIH0KICAgIGF3YWl0IG5leHRUaWNrKCk7CiAgfQogIGV4cGVjdChmaXJzdENhcmQoKT8uZGlzYWJsZWQpLnRvQmUoZmFsc2UpOwp9CgpmdW5jdGlvbiBzY3JpcHQoKTogU2NyaXB0RGF0YSB7CiAgcmV0dXJuIHsKICAgIGlkOiAiNTE5ZGUxY2ItZjUzNS00ZTcwLTg4NTgtZjdlZWNiZGM1NWY2IiwKICAgIHRpdGxlOiAi5aSn5qi55LiL6IG96Z+z5om+5Y2hIiwKICAgIHByZXNlbnRhdGlvbjogImxheWVyZWQiLAogICAgc3RhcnQ6ICJzMi1waWNrIiwKICAgIHdvcmRzOiB7fSwKICAgIHNjZW5lczogWwogICAgICB7CiAgICAgICAgaWQ6ICJjb3VydHlhcmQtcGljayIsCiAgICAgICAgYmFja2dyb3VuZElkOiBiYWNrZ3JvdW5kSWRzLmNvdXJ0eWFyZFRyZWUsCiAgICAgICAgc3RhZ2VNb2RlOiAiNmM0Yjg5MzAtNzc0Ni01YjUwLTkxZDktZDQ3MmY3ZmMyN2NjIiwKICAgICAgICBjaGFyYWN0ZXJzOiBbY2hhcmFjdGVySWRzLnJhYmJpdCwgY2hhcmFjdGVySWRzLmNhdF0sCiAgICAgICAgbGF5ZXJzOiBbCiAgICAgICAgICB7IGtpbmQ6ICJjaGFyYWN0ZXIiLCBpZDogY2hhcmFjdGVySWRzLnJhYmJpdCwgcG9zZTogInBvaW50LXJpZ2h0IiwgeDogMTMsIHk6IDcxLCBoZWlnaHQ6IDQ0IH0sCiAgICAgICAgICB7IGtpbmQ6ICJjaGFyYWN0ZXIiLCBpZDogY2hhcmFjdGVySWRzLmNhdCwgcG9zZTogImFzay1mcm9udCIsIHg6IDg3LCB5OiA3MywgaGVpZ2h0OiA0MCB9LAogICAgICAgICAgeyBraW5kOiAicGljdHVyZSIsIGlkOiB6aHV5aW5DYXJkSWRzLmN1cCwgeDogMzIsIHk6IDQ0LCBoZWlnaHQ6IDQyIH0sCiAgICAgICAgICB7IGtpbmQ6ICJwaWN0dXJlIiwgaWQ6IHpodXlpbkNhcmRJZHMuZG9vciwgeDogNTAsIHk6IDQ0LCBoZWlnaHQ6IDQyIH0sCiAgICAgICAgICB7IGtpbmQ6ICJwaWN0dXJlIiwgaWQ6IHpodXlpbkNhcmRJZHMuc3Byb3V0LCB4OiA2OCwgeTogNDQsIGhlaWdodDogNDIgfSwKICAgICAgICBdLAogICAgICAgIHNlZ21lbnRzOiBbY2hvaWNlU2VnbWVudF0sCiAgICAgIH0sCiAgICAgIHsKICAgICAgICBpZDogImNvdXJ0eWFyZC1sZWFybiIsCiAgICAgICAgYmFja2dyb3VuZElkOiBiYWNrZ3JvdW5kSWRzLmNvdXJ0eWFyZFRyZWUsCiAgICAgICAgc3RhZ2VNb2RlOiAiNmM0Yjg5MzAtNzc0Ni01YjUwLTkxZDktZDQ3MmY3ZmMyN2NjIiwKICAgICAgICBjaGFyYWN0ZXJzOiBbY2hhcmFjdGVySWRzLnJhYmJpdCwgY2hhcmFjdGVySWRzLmNhdF0sCiAgICAgICAgbGF5ZXJzOiBbCiAgICAgICAgICB7IGtpbmQ6ICJjaGFyYWN0ZXIiLCBpZDogY2hhcmFjdGVySWRzLnJhYmJpdCwgcG9zZTogInBvaW50LXJpZ2h0IiwgeDogMTAsIHk6IDcyLCBoZWlnaHQ6IDQyIH0sCiAgICAgICAgICB7IGtpbmQ6ICJjaGFyYWN0ZXIiLCBpZDogY2hhcmFjdGVySWRzLmNhdCwgcG9zZTogImFzay1mcm9udCIsIHg6IDg5LCB5OiA3NiwgaGVpZ2h0OiAzNCB9LAogICAgICAgIF0sCiAgICAgICAgc2VnbWVudHM6IFsKICAgICAgICAgIHNlZWtTZWdtZW50LAogICAgICAgICAgewogICAgICAgICAgICBpZDogInMzLWRvbmUiLAogICAgICAgICAgICB0eXBlOiAiZW5kaW5nIiwKICAgICAgICAgICAgc3BlYWtlcjogY2hhcmFjdGVySWRzLmNhdCwKICAgICAgICAgICAgdGV4dDogIiIsCiAgICAgICAgICB9LAogICAgICAgIF0sCiAgICAgIH0sCiAgICBdLAogIH07Cn0KCmRlc2NyaWJlKCJ0aHJlZSBob29rcyB0aHJvdWdoIHRoZSBwbGF5ZXIiLCAoKSA9PiB7CiAgaXQoInBpY2sgZW5kcyB0aHJvdWdoIHRoZSBjb3JlOiB0aGUgcmVjb3JkIGlzIHdyaXR0ZW4gYW5kIHNlZWsgcmVzb2x2ZXMgdGhlIHBpY2tlZCBzeW1ib2wiLCBhc3luYyAoKSA9PiB7CiAgICBzcGVha1Jlc29sdmVycy5sZW5ndGggPSAwOwogICAgY29uc3Qgd3JhcHBlciA9IG1vdW50KExheWVyZWRDYXJ0b29uLCB7IHByb3BzOiB7IHNjcmlwdDogc2NyaXB0KCkgfSB9KTsKICAgIGF3YWl0IHBhc3NMZWFkSW4od3JhcHBlcik7CiAgICBhd2FpdCB3cmFwcGVyLmZpbmRBbGwoIi5sYXllcmVkLWNhcmQiKVswXS50cmlnZ2VyKCJjbGljayIpOwogICAgLy8gVGhlIHNlZWsgc2VnbWVudCBvbmx5IHJlc29sdmVzIGl0cyBzeW1ib2wgd2hlbiB0aGUgY29yZQogICAgLy8gd3JvdGUgdGhlIHBpY2sgcmVjb3JkIG9uIHRoZSBlbmQgbm90aWNlLgogICAgYXdhaXQgZmluaXNoVW50aWwod3JhcHBlciwgIuWwsei6suWcqOmAmeW8teWNoeijoemdoiIpOwogIH0pOwoKICBpdCgic3dhcCBlbmRzIHRocm91Z2ggdGhlIGNvcmU6IGJhY2sgb24gdGhlIHBpY2sgc2VnbWVudCB3aXRoIGEgZnJlc2ggcHJvbXB0IiwgYXN5bmMgKCkgPT4gewogICAgc3BlYWtSZXNvbHZlcnMubGVuZ3RoID0gMDsKICAgIGNvbnN0IHdyYXBwZXIgPSBtb3VudChMYXllcmVkQ2FydG9vbiwgeyBwcm9wczogeyBzY3JpcHQ6IHNjcmlwdCgpIH0gfSk7CiAgICBhd2FpdCBwYXNzTGVhZEluKHdyYXBwZXIpOwogICAgYXdhaXQgd3JhcHBlci5maW5kQWxsKCIubGF5ZXJlZC1jYXJkIilbMF0udHJpZ2dlcigiY2xpY2siKTsKICAgIGF3YWl0IGZpbmlzaFVudGlsKHdyYXBwZXIsICLlsLHourLlnKjpgJnlvLXljaHoo6HpnaIiKTsKICAgIC8vIEZpbmlzaCB0aGUgaW50cm8gbGluZSBzbyB0aGUgc2VlayBwaGFzZSBvcGVucyBmb3IgdGFwcy4KICAgIGNvbnN0IGludHJvRG9uZSA9IHNwZWFrUmVzb2x2ZXJzLnNoaWZ0KCk7CiAgICBpbnRyb0RvbmU/Lih0cnVlKTsKICAgIGF3YWl0IG5ldyBQcm9taXNlKChyKSA9PiBzZXRUaW1lb3V0KHIsIDApKTsKICAgIGF3YWl0IG5leHRUaWNrKCk7CiAgICBhd2FpdCB3cmFwcGVyLmZpbmQoIi5zZWVrLWhvdHNwb3QiKS50cmlnZ2VyKCJjbGljayIpOwogICAgYXdhaXQgZmluaXNoVW50aWwod3JhcHBlciwgIumChOWPr+S7peWGjeiBveS4gOasoeWWlCIpOwogICAgLy8gR3VpZGUgbGluZSBmaW5pc2hpbmcgbGFuZHMgdGhlIGRvbmUgcGhhc2UgYW5kIGl0cyBidXR0b25zLgogICAgY29uc3QgcmVzb2x2ZSA9IHNwZWFrUmVzb2x2ZXJzLnNoaWZ0KCk7CiAgICByZXNvbHZlPy4odHJ1ZSk7CiAgICBhd2FpdCBuZXcgUHJvbWlzZSgocikgPT4gc2V0VGltZW91dChyLCAwKSk7CiAgICBhd2FpdCBuZXh0VGljaygpOwogICAgY29uc3Qgc3dhcCA9IHdyYXBwZXIKICAgICAgLmZpbmRBbGwoImJ1dHRvbiIpCiAgICAgIC5maW5kKChiKSA9PiBiLnRleHQoKS5pbmNsdWRlcygi5o+b5LiA5by15Y2hIikpOwogICAgZXhwZWN0KHN3YXApLnRvQmVEZWZpbmVkKCk7CiAgICBhd2FpdCBzd2FwIS50cmlnZ2VyKCJjbGljayIpOwogICAgYXdhaXQgZmluaXNoVW50aWwod3JhcHBlciwgIuaIkeWAkeWbnuWOu+mBuOWNoeeJhyIpOwogICAgLy8gVGhlIHN3YXAgbGluZSBmaW5pc2hpbmcgZmlyZXMgdGhlIGVuZCBub3RpY2U6IHRoZSBjb3JlCiAgICAvLyBjbGVhcnMgdGhlIHJlY29yZCBhbmQgcmV0dXJucyB0byB0aGUgcGljayBzZWdtZW50LgogICAgY29uc3QgYmFjayA9IHNwZWFrUmVzb2x2ZXJzLnNoaWZ0KCk7CiAgICBiYWNrPy4odHJ1ZSk7CiAgICBhd2FpdCBuZXcgUHJvbWlzZSgocikgPT4gc2V0VGltZW91dChyLCAwKSk7CiAgICBhd2FpdCBuZXh0VGljaygpOwogICAgYXdhaXQgcGFzc0xlYWRJbih3cmFwcGVyKTsKICAgIGV4cGVjdCh3cmFwcGVyLnRleHQoKSkudG9Db250YWluKCLkvaDmg7PlhYjoqo3orZjlk6rkuIDlvLXvvJ8iKTsKICAgIGV4cGVjdCh3cmFwcGVyLmZpbmRBbGwoIi5sYXllcmVkLWNhcmQiKSkudG9IYXZlTGVuZ3RoKDMpOwogIH0pOwp9KTsK
+// @vitest-environment jsdom
+import { mount } from "@vue/test-utils";
+import { defineComponent, nextTick } from "vue";
+import { describe, expect, it, vi } from "vitest";
+
+import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
+import {
+  useChoiceSegment,
+  type ChoiceSegmentHost,
+} from "@/composables/cartoon/useChoiceSegment";
+import {
+  useSeekSegment,
+  type SeekSegmentHost,
+} from "@/composables/cartoon/useSeekSegment";
+import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
+import {
+  LAYERED_PLAYER_SEGMENT_TYPES,
+  SEGMENT_TYPES,
+  type ChoiceSegment,
+  type ScriptData,
+  type SeekSegment,
+} from "@/interfaces/flow";
+import {
+  backgroundIds,
+  characterIds,
+  zhuyinCardIds,
+} from "@/__tests__/seedCatalog";
+
+/** Three-hook contract tests (US-080 T07a): a segment module
+ *  meets the player core only at enter (the core hands it the
+ *  segment), the end notice (the core writes records and
+ *  advances) and leave (the module cleans up its in-progress
+ *  state). These tests pin that shape for choice and seek —
+ *  the shape US-090's reaction module will copy. */
+
+describe("segment-type checklist (flow.ts)", () => {
+  it("lists every segment type exactly once", () => {
+    expect([...SEGMENT_TYPES].sort()).toEqual([
+      "choice",
+      "ending",
+      "line",
+      "material",
+      "practice",
+      "reaction",
+      "seek",
+    ]);
+  });
+
+  it("the layered player's implemented types are a subset", () => {
+    expect([...LAYERED_PLAYER_SEGMENT_TYPES].sort()).toEqual([
+      "choice",
+      "ending",
+      "line",
+      "seek",
+    ]);
+    for (const type of LAYERED_PLAYER_SEGMENT_TYPES) {
+      expect(SEGMENT_TYPES).toContain(type);
+    }
+  });
+});
+
+const choiceSegment: ChoiceSegment = {
+  id: "s2-pick",
+  type: "choice",
+  speaker: characterIds.cat,
+  prompt: "你想先認識哪一張？",
+  recordAs: "symbol",
+  exhaustedLine: {
+    speaker: characterIds.cat,
+    text: "沒有其他卡片了，從這幾張挑一張吧！",
+  },
+  options: [
+    { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
+    { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s3-seek" },
+    {
+      id: "sprout",
+      pictureId: zhuyinCardIds.sprout,
+      name: "芽",
+      next: "s3-seek",
+    },
+  ],
+};
+
+function mountComposable<T>(setupFn: () => T): T {
+  let api!: T;
+  const Harness = defineComponent({
+    setup() {
+      api = setupFn();
+      return () => null;
+    },
+  });
+  mount(Harness);
+  return api;
+}
+
+describe("choice module contract", () => {
+  function choiceHost(endSegment: ChoiceSegmentHost["endSegment"]) {
+    return {
+      current: () => ({
+        scene: {
+          id: "courtyard-pick",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [],
+          segments: [choiceSegment],
+        },
+        segment: choiceSegment,
+      }),
+      playSideLine: () => {},
+      speakPrompt: () => {},
+      endSegment,
+      sideLineActive: () => false,
+    } satisfies ChoiceSegmentHost;
+  }
+
+  it("a pick ends through the notice: record and next go to the core", () => {
+    const endSegment = vi.fn();
+    const choice = mountComposable(() => useChoiceSegment(choiceHost(endSegment)));
+    choice.enter();
+    choice.pick("cup");
+    expect(endSegment).toHaveBeenCalledTimes(1);
+    expect(endSegment).toHaveBeenCalledWith({
+      recordAs: "symbol",
+      optionId: "cup",
+      next: "s3-seek",
+    });
+  });
+
+  it("leave cancels the pending card settle", () => {
+    vi.useFakeTimers();
+    try {
+      const choice = mountComposable(() =>
+        useChoiceSegment(choiceHost(vi.fn())),
+      );
+      choice.enter();
+      expect(choice.cardsSettled.value).toBe(false);
+      choice.leave();
+      vi.advanceTimersByTime(CHOICE_SETTLE_MS + 500);
+      expect(choice.cardsSettled.value).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+const CHOICE_SETTLE_MS = 950;
+
+const seekSegment: SeekSegment = {
+  id: "s3-seek",
+  type: "seek",
+  speaker: characterIds.cat,
+  guideSpeaker: characterIds.rabbit,
+  fromRecord: "symbol",
+  introTemplate: "我跟你說喔，{glyph} 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+  foundTemplate: "找到啦！{glyph}，{word}的{glyph}！",
+  guideTemplate: "點一點 {glyph}，還可以再聽一次喔。",
+  wrongOnceText: "不是那裡，再找找看！",
+  wrongOnceAudio: "mimi-courtyard-seek-try-again",
+  wrongTwiceText: "它躲在亮亮的地方喔！",
+  wrongTwiceAudio: "mimi-courtyard-seek-glow-hint",
+  feedbackStrategy: "practice-ladder",
+  swapLine: {
+    speaker: characterIds.rabbit,
+    text: "好，這張先放著，我們回去選卡片。",
+    audio: "buzto-courtyard-swap-card",
+  },
+  next: "s3-done",
+};
+
+describe("seek module contract", () => {
+  it("swap ends through the notice, naming the record to clear; leave drops the bubble line", () => {
+    const endSegment = vi.fn();
+    const afters: Array<(() => void) | undefined> = [];
+    const host = {
+      current: () => ({
+        scene: {
+          id: "courtyard-learn",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [],
+          segments: [seekSegment],
+        },
+        segment: seekSegment,
+      }),
+      playLine: (_line: unknown, after?: () => void) => {
+        afters.push(after);
+      },
+      playRecording: () => {},
+      records: () => ({ symbol: "cup" }),
+      symbolForOption: (optionId: string) =>
+        optionId === "cup"
+          ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
+          : null,
+      pictureRegistered: () => true,
+      choiceSegmentIdForRecord: () => "s2-pick",
+      endSegment,
+    } satisfies SeekSegmentHost;
+    const seek = mountComposable(() => useSeekSegment(host));
+
+    seek.enter();
+    afters.shift()?.(); // reaction finished -> intro
+    afters.shift()?.(); // intro finished -> seeking
+    expect(seek.phase.value).toBe("seeking");
+
+    // Leave hook: the line on the bubble is dropped.
+    expect(seek.line.value).not.toBeNull();
+    seek.leave();
+    expect(seek.line.value).toBeNull();
+
+    // Re-enter and run to done, then swap.
+    seek.enter();
+    afters.shift()?.();
+    afters.shift()?.();
+    seek.tapHotspot();
+    afters.shift()?.(); // found finished -> guide
+    afters.shift()?.(); // guide finished -> done
+    expect(seek.phase.value).toBe("done");
+    seek.swapCard();
+    afters.shift()?.(); // swap line finished -> end notice
+    expect(endSegment).toHaveBeenCalledTimes(1);
+    expect(endSegment).toHaveBeenCalledWith({
+      next: "s2-pick",
+      clearRecordKey: "symbol",
+    });
+  });
+});
+
+// --- End-to-end through the real player (speech parked) ---
+
+const speakResolvers = vi.hoisted(
+  () => [] as Array<(finished: boolean) => void>,
+);
+vi.mock("@/composables/useSpeech", () => ({
+  useSpeech: () => ({
+    speak: () =>
+      new Promise<boolean>((resolve) => {
+        speakResolvers.push(resolve);
+      }),
+    cancel: () => {
+      speakResolvers.pop()?.(false);
+    },
+  }),
+}));
+
+async function finishUntil(
+  wrapper: { text: () => string },
+  text: string,
+) {
+  for (let i = 0; i < 12 && !wrapper.text().includes(text); i++) {
+    const resolve = speakResolvers.shift();
+    if (!resolve) break;
+    resolve(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+  expect(wrapper.text()).toContain(text);
+}
+
+async function passLeadIn(wrapper: {
+  findAll: (s: string) => Array<{ element: Element }>;
+}) {
+  const firstCard = () =>
+    wrapper.findAll(".layered-card")[0]?.element as
+      | HTMLButtonElement
+      | undefined;
+  for (let i = 0; i < 24; i++) {
+    if (firstCard() && !firstCard()!.disabled) return;
+    const resolve = speakResolvers.shift();
+    if (resolve) {
+      resolve(true);
+      await new Promise((r) => setTimeout(r, 0));
+    } else {
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    await nextTick();
+  }
+  expect(firstCard()?.disabled).toBe(false);
+}
+
+function script(): ScriptData {
+  return {
+    id: "519de1cb-f535-4e70-8858-f7eecbdc55f6",
+    title: "大樹下聽音找卡",
+    presentation: "layered",
+    start: "s2-pick",
+    words: {},
+    scenes: [
+      {
+        id: "courtyard-pick",
+        backgroundId: backgroundIds.courtyardTree,
+        stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+        characters: [characterIds.rabbit, characterIds.cat],
+        layers: [
+          { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 13, y: 71, height: 44 },
+          { kind: "character", id: characterIds.cat, pose: "ask-front", x: 87, y: 73, height: 40 },
+          { kind: "picture", id: zhuyinCardIds.cup, x: 32, y: 44, height: 42 },
+          { kind: "picture", id: zhuyinCardIds.door, x: 50, y: 44, height: 42 },
+          { kind: "picture", id: zhuyinCardIds.sprout, x: 68, y: 44, height: 42 },
+        ],
+        segments: [choiceSegment],
+      },
+      {
+        id: "courtyard-learn",
+        backgroundId: backgroundIds.courtyardTree,
+        stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+        characters: [characterIds.rabbit, characterIds.cat],
+        layers: [
+          { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 10, y: 72, height: 42 },
+          { kind: "character", id: characterIds.cat, pose: "ask-front", x: 89, y: 76, height: 34 },
+        ],
+        segments: [
+          seekSegment,
+          {
+            id: "s3-done",
+            type: "ending",
+            speaker: characterIds.cat,
+            text: "",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+describe("three hooks through the player", () => {
+  it("pick ends through the core: the record is written and seek resolves the picked symbol", async () => {
+    speakResolvers.length = 0;
+    const wrapper = mount(LayeredCartoon, { props: { script: script() } });
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    // The seek segment only resolves its symbol when the core
+    // wrote the pick record on the end notice.
+    await finishUntil(wrapper, "就躲在這張卡裡面");
+  });
+
+  it("swap ends through the core: back on the pick segment with a fresh prompt", async () => {
+    speakResolvers.length = 0;
+    const wrapper = mount(LayeredCartoon, { props: { script: script() } });
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await finishUntil(wrapper, "就躲在這張卡裡面");
+    // Finish the intro line so the seek phase opens for taps.
+    const introDone = speakResolvers.shift();
+    introDone?.(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    await wrapper.find(".seek-hotspot").trigger("click");
+    await finishUntil(wrapper, "還可以再聽一次喔");
+    // Guide line finishing lands the done phase and its buttons.
+    const resolve = speakResolvers.shift();
+    resolve?.(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    const swap = wrapper
+      .findAll("button")
+      .find((b) => b.text().includes("換一張卡"));
+    expect(swap).toBeDefined();
+    await swap!.trigger("click");
+    await finishUntil(wrapper, "我們回去選卡片");
+    // The swap line finishing fires the end notice: the core
+    // clears the record and returns to the pick segment.
+    const back = speakResolvers.shift();
+    back?.(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    await passLeadIn(wrapper);
+    expect(wrapper.text()).toContain("你想先認識哪一張？");
+    expect(wrapper.findAll(".layered-card")).toHaveLength(3);
+  });
+});

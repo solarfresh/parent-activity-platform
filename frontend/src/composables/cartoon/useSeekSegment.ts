@@ -1,1 +1,320 @@
-aW1wb3J0IHsgY29tcHV0ZWQsIHJlZiB9IGZyb20gInZ1ZSI7CgppbXBvcnQgeyBzZWVrRmVlZGJhY2tTdHJhdGVnaWVzIH0gZnJvbSAiQC9jb21wb3NhYmxlcy9jYXJ0b29uL3N0cmF0ZWd5UmVnaXN0cnkiOwppbXBvcnQgdHlwZSB7IFpodXlpblN5bWJvbCB9IGZyb20gIkAvY29uc3RhbnRzL3podXlpblN5bWJvbHMiOwppbXBvcnQgdHlwZSB7CiAgU2NyaXB0U2NlbmUsCiAgU2NyaXB0U2VnbWVudCwKICBTZWVrU2VnbWVudCwKfSBmcm9tICJAL2ludGVyZmFjZXMvZmxvdyI7CgovKiogU2VlayBtb2R1bGUgY29uc3RhbnRzIChVUy0wODAgVDA1KTogdGhlIHNlZWsgc2VnbWVudCdzIG93bgogKiAgbGF5b3V0IHZhbHVlcyBsaXZlIHdpdGggdGhlIG1vZHVsZS4gVGhlIGNhcmQgcGFpcidzIHBvc2l0aW9uCiAqICBhbmQgdGhlIGdseXBoIHNpemVzIGFyZSByZWFkIGJ5IFNlZWtTZWdtZW50VmlldyBmcm9tIGhlcmUsIHNvCiAqICB0aGUgbnVtYmVycyBoYXZlIG9uZSBob21lLiAqLwpleHBvcnQgY29uc3QgU0VFS19DT05TVEFOVFMgPSB7CiAgLyoqIENhcmQgcGFpciBjZW50cmUgaGVpZ2h0LCBwZXJjZW50IG9mIHRoZSBzdGFnZS4gKi8KICBjYXJkVG9wUGN0OiA0NiwKICAvKiogQ2FyZCBoZWlnaHQsIHBlcmNlbnQgb2YgdGhlIHN0YWdlOyB0aGUgYm94ZXMga2VlcCB0aGUKICAgKiAgYXJ0d29yaydzIDQ6NSBhc3BlY3Qgc28gaG90c3BvdCBwZXJjZW50YWdlcyBtYXAgb250byB0aGUKICAgKiAgcGljdHVyZSBpdHNlbGYuICovCiAgY2FyZEhlaWdodFBjdDogNTIsCiAgLyoqIEdseXBoIGNhcmQgY2VudHJlLCBwZXJjZW50IG9mIHN0YWdlIHdpZHRoLiAqLwogIGdseXBoQ2FyZExlZnRQY3Q6IDMxLAogIC8qKiBJbWFnZSBjYXJkIGNlbnRyZSwgcGVyY2VudCBvZiBzdGFnZSB3aWR0aC4gKi8KICBpbWFnZUNhcmRMZWZ0UGN0OiA2MiwKICAvKiogR2x5cGggc2l6ZSBvbiB0aGUgZ2x5cGggY2FyZCwgYXMgYSByYXRpbyBvZiBzdGFnZSB3aWR0aC4gKi8KICBnbHlwaEZvbnRSYXRpbzogMC4xNiwKICAvKiogRmxvYXRlZCBnbHlwaCBzaXplIGFmdGVyIGEgZmluZCwgcmF0aW8gb2Ygc3RhZ2Ugd2lkdGguICovCiAgcmV2ZWFsZWRHbHlwaEZvbnRSYXRpbzogMC4wNzIsCn0gYXMgY29uc3Q7CgovKiogQSBsaW5lIHRoZSBzZWVrIG1vZHVsZSBhc2tzIHRoZSBwbGF5ZXIgY29yZSB0byBwbGF5IG9uIHRoZQogKiAgYnViYmxlLiBQbGF5YmFjayBpdHNlbGYg4oCUIHNwZWVjaCwgdGhlIGxpbmUtZ2VuZXJhdGlvbiBndWFyZCDigJQKICogIHN0YXlzIHdpdGggdGhlIGNvcmUncyBwbGF5YmFjayBoZWFkIChVUy0wODAgVDA0IHByZWNlZGVudCk7CiAqICB1bmxpa2UgYSBjaG9pY2Ugc2lkZSBsaW5lLCBhIHNlZWsgbGluZSBzdGF5cyBvbiB0aGUgYnViYmxlCiAqICB1bnRpbCB0aGUgbW9kdWxlIHJlcGxhY2VzIGl0LiAqLwpleHBvcnQgaW50ZXJmYWNlIFNlZWtQbGF5YmFja0xpbmUgewogIHNwZWFrZXJJZDogc3RyaW5nOwogIHRleHQ6IHN0cmluZzsKICBhdWRpb0tleT86IHN0cmluZzsKfQoKaW50ZXJmYWNlIExvY2F0ZWRMaWtlIHsKICBzY2VuZTogU2NyaXB0U2NlbmU7CiAgc2VnbWVudDogU2NyaXB0U2VnbWVudDsKfQoKLyoqIFdoYXQgdGhlIHBsYXllciBjb3JlIGxlbmRzIHRoZSBzZWVrIG1vZHVsZS4gVGhlIG1vZHVsZQogKiAgbWVldHMgdGhlIGNvcmUgb25seSBhdCB0aGUgbWFudWFsJ3MgdGhyZWUgaG9va3MgKFVTLTA4MAogKiAgVDA3YSk6IGVudGVyKCkgd2hlbiB0aGUgY29yZSBoYW5kcyBpdCB0aGUgc2VnbWVudCwgdGhlCiAqICBlbmRTZWdtZW50IG5vdGljZSB3aGVuIGl0IGZpbmlzaGVzLCBhbmQgbGVhdmUoKSB3aGVuIHRoZQogKiAgY29yZSB0YWtlcyB0aGUgc2VnbWVudCBhd2F5LiBJbnNpZGUgdGhvc2UgaG9va3MgdGhlIG1vZHVsZQogKiAgb3ducyB0aGUgc2VlayBzZWdtZW50J3Mgc3RhdGUgYW5kIGhhbmRsZXJzOyByZWNvcmRzIGFuZAogKiAgYWR2YW5jZW1lbnQgYmVsb25nIHRvIHRoZSBjb3JlIOKAlCB0aGUgbW9kdWxlIG5ldmVyIG5hdmlnYXRlcywKICogIHdyaXRlcyByZWNvcmRzIG9yIHRvdWNoZXMgYW5vdGhlciBtb2R1bGUgaXRzZWxmLiAqLwpleHBvcnQgaW50ZXJmYWNlIFNlZWtTZWdtZW50SG9zdCB7CiAgY3VycmVudDogKCkgPT4gTG9jYXRlZExpa2UgfCBudWxsOwogIHBsYXlMaW5lOiAobGluZTogU2Vla1BsYXliYWNrTGluZSwgYWZ0ZXI/OiAoKSA9PiB2b2lkKSA9PiB2b2lkOwogIC8qKiBSZXBsYXkgYSBzdGFuZGFsb25lIHJlY29yZGluZyBieSBpdHMgYXVkaW8ga2V5ICh0aGUKICAgKiAgcmV2ZWFsZWQgZ2x5cGggcmVwbGF5cyB0aGUgc3ltYm9sJ3Mgb3duIHNvdW5kKS4gKi8KICBwbGF5UmVjb3JkaW5nOiAoYXVkaW9LZXk6IHN0cmluZykgPT4gdm9pZDsKICByZWNvcmRzOiAoKSA9PiBSZWNvcmQ8c3RyaW5nLCBzdHJpbmc+OwogIC8qKiBUaGUgemh1eWluIHN5bWJvbCBhbiBlYXJsaWVyIGNob2ljZSBvcHRpb24gc3RhbmRzIGZvciwgb3IKICAgKiAgbnVsbCB3aGVuIHRoZSBvcHRpb24gbmFtZXMgbm8gc3ltYm9sIGNhcmQuICovCiAgc3ltYm9sRm9yT3B0aW9uOiAob3B0aW9uSWQ6IHN0cmluZykgPT4gWmh1eWluU3ltYm9sIHwgbnVsbDsKICBwaWN0dXJlUmVnaXN0ZXJlZDogKGtleTogc3RyaW5nKSA9PiBib29sZWFuOwogIC8qKiBUaGUgaWQgb2YgdGhlIGNob2ljZSBzZWdtZW50IHRoYXQgcmVjb3JkZWQgdW5kZXIgdGhpcyBrZXksCiAgICogIG9yIG51bGwgd2hlbiBubyBjaG9pY2Ugc2VnbWVudCBkaWQgKGEgZGF0YSBlcnJvcikuIEEgcHVyZQogICAqICBsb29rdXA6IHRoZSBzd2FwLWNhcmQgZmxvdyB2YWxpZGF0ZXMgaXRzIHRhcmdldCBiZWZvcmUKICAgKiAgcGxheWluZyBpdHMgbGluZTsgdGhlIG1vdmUgaXRzZWxmIGdvZXMgdGhyb3VnaCB0aGUgZW5kCiAgICogIG5vdGljZS4gKi8KICBjaG9pY2VTZWdtZW50SWRGb3JSZWNvcmQ6IChyZWNvcmRBczogc3RyaW5nKSA9PiBzdHJpbmcgfCBudWxsOwogIC8qKiBUaGUgZW5kIG5vdGljZTogdGhpcyBzZWdtZW50IGlzIG92ZXIuIFRoZSBjb3JlIGNsZWFycwogICAqICB0aGUgbmFtZWQgcmVjb3JkIChhbmQgdGhlIHBpY2sgc3RhdGUgYmVoaW5kIGl0KSB3aGVuCiAgICogIGNsZWFyUmVjb3JkS2V5IGlzIGdpdmVuLCB0aGVuIGFkdmFuY2VzIHRvIG5leHQuICovCiAgZW5kU2VnbWVudDogKGVuZDogeyBuZXh0OiBzdHJpbmc7IGNsZWFyUmVjb3JkS2V5Pzogc3RyaW5nIH0pID0+IHZvaWQ7Cn0KCi8qKiBTZWVrIHNlZ21lbnQgcGhhc2VzIChVUy0wNjkgUzMpLiBUaGUgc2VlayBzZWdtZW50IHJ1bnMgaXRzCiAqICBvd24gbGluZSBzZXF1ZW5jZSDigJQgcmVhY3Rpb24sIGludHJvLCB3cm9uZy10YXAgZmVlZGJhY2ssCiAqICBmb3VuZCwgZ3VpZGUg4oCUIHNvIHRoZSBidWJibGUgZm9sbG93cyB0aGUgbW9kdWxlJ3MgbGluZSB3aGlsZQogKiAgaXQgaXMgYWN0aXZlLiAqLwpleHBvcnQgdHlwZSBTZWVrUGhhc2UgPQogIHwgInJlYWN0aW9uIgogIHwgImludHJvIgogIHwgInNlZWtpbmciCiAgfCAiZmVlZGJhY2siCiAgfCAiZm91bmQiCiAgfCAiZ3VpZGUiCiAgfCAiZG9uZSI7CgpleHBvcnQgZnVuY3Rpb24gdXNlU2Vla1NlZ21lbnQoaG9zdDogU2Vla1NlZ21lbnRIb3N0KSB7CiAgY29uc3QgcGhhc2UgPSByZWY8U2Vla1BoYXNlPigicmVhY3Rpb24iKTsKICBjb25zdCBsaW5lID0gcmVmPFNlZWtQbGF5YmFja0xpbmUgfCBudWxsPihudWxsKTsKICBjb25zdCB3cm9uZ3MgPSByZWYoMCk7CiAgY29uc3QgZ2xvdyA9IHJlZihmYWxzZSk7CiAgY29uc3QgZm91bmQgPSByZWYoZmFsc2UpOwogIC8qKiBUaGUgc3dhcC1jYXJkIGxpbmUgaXMgcGxheWluZzsgYm90aCBlbmQtc3RhdGUgYnV0dG9ucyBzdGF5CiAgICogIGRpc2FibGVkIHVudGlsIHRoZSBzd2FwIGxhbmRzIGJhY2sgb24gdGhlIHBpY2sgc2VnbWVudC4gKi8KICBjb25zdCBzd2FwU3BlYWtpbmcgPSByZWYoZmFsc2UpOwoKICBmdW5jdGlvbiBjdXJyZW50U2Vla1NlZ21lbnQoKTogU2Vla1NlZ21lbnQgfCBudWxsIHsKICAgIGNvbnN0IHNlZ21lbnQgPSBob3N0LmN1cnJlbnQoKT8uc2VnbWVudDsKICAgIHJldHVybiBzZWdtZW50Py50eXBlID09PSAic2VlayIgPyBzZWdtZW50IDogbnVsbDsKICB9CgogIC8qKiBUaGUgc3ltYm9sIHRoZSBjaGlsZCBwaWNrZWQgZWFybGllciwgcmVzb2x2ZWQgdGhyb3VnaCB0aGUKICAgKiAgY2hvaWNlIHJlY29yZCB0aGUgc2VlayBzZWdtZW50IG5hbWVzLiAqLwogIGNvbnN0IHN5bWJvbCA9IGNvbXB1dGVkPFpodXlpblN5bWJvbCB8IG51bGw+KCgpID0+IHsKICAgIGNvbnN0IHNlZ21lbnQgPSBjdXJyZW50U2Vla1NlZ21lbnQoKTsKICAgIGlmICghc2VnbWVudCkgcmV0dXJuIG51bGw7CiAgICBjb25zdCBvcHRpb25JZCA9IGhvc3QucmVjb3JkcygpW3NlZ21lbnQuZnJvbVJlY29yZF07CiAgICBpZiAoIW9wdGlvbklkKSByZXR1cm4gbnVsbDsKICAgIHJldHVybiBob3N0LnN5bWJvbEZvck9wdGlvbihvcHRpb25JZCk7CiAgfSk7CgogIC8qKiBBIHBpY2tlZCBjYXJkIHdpdGhvdXQgc2VlayBkYXRhIG9yIHdpdGhvdXQgaXRzIGNvcm5lci1mcmVlCiAgICogIGFydHdvcmsgaXMgYSBkYXRhIGVycm9yIGFuZCBmYWlscyBsb3VkbHksIG5hbWluZyB0aGUgY2FyZCDigJQKICAgKiAgdGhlcmUgaXMgbm8gZmFsbGJhY2sgY2FyZCBvciBob3RzcG90IChvd25lciBydWxlKS4gKi8KICBjb25zdCBlcnJvciA9IGNvbXB1dGVkPHN0cmluZyB8IG51bGw+KCgpID0+IHsKICAgIGNvbnN0IHNlZ21lbnQgPSBjdXJyZW50U2Vla1NlZ21lbnQoKTsKICAgIGlmICghc2VnbWVudCkgcmV0dXJuIG51bGw7CiAgICBjb25zdCBwaWNrZWQgPSBzeW1ib2wudmFsdWU7CiAgICBpZiAoIXBpY2tlZCkgewogICAgICByZXR1cm4gYOaJvuS4jeWIsOWFiOWJjemBuOeahOespuiZn++8iHJlY29yZCAiJHtzZWdtZW50LmZyb21SZWNvcmR9Iu+8iWA7CiAgICB9CiAgICBpZiAoIXBpY2tlZC5zZWVrKSB7CiAgICAgIHJldHVybiBg56ym6JmfICR7cGlja2VkLmdseXBofSDpgoTmspLmnIkgUzMg5bCL5om+6LOH5paZ77yI54ax5Y2A6IiH6YyE6Z+z77yJYDsKICAgIH0KICAgIGlmICghaG9zdC5waWN0dXJlUmVnaXN0ZXJlZChwaWNrZWQuc2Vlay5wbGFpbkNhcmRLZXkpKSB7CiAgICAgIHJldHVybiBg5pyq55m76KiY55qE54Sh6KeS5qiZ5Y2h5ZyW77yaJHtwaWNrZWQuc2Vlay5wbGFpbkNhcmRLZXl9YDsKICAgIH0KICAgIGlmICghc2VnbWVudC5mZWVkYmFja1N0cmF0ZWd5KSB7CiAgICAgIHJldHVybiBgc2VlayDmrrXokL0gJHtzZWdtZW50LmlkfSDmnKrluLbpu57pjK/lm57ppYvnrZbnlaXvvIhmZWVkYmFja1N0cmF0ZWd577yJYDsKICAgIH0KICAgIGlmICghc2Vla0ZlZWRiYWNrU3RyYXRlZ2llc1tzZWdtZW50LmZlZWRiYWNrU3RyYXRlZ3ldKSB7CiAgICAgIHJldHVybiBg5pyq55+l55qE6bue6Yyv5Zue6aWL562W55Wl77yaJHtzZWdtZW50LmZlZWRiYWNrU3RyYXRlZ3l9YDsKICAgIH0KICAgIHJldHVybiBudWxsOwogIH0pOwoKICBmdW5jdGlvbiBmaWxsVGVtcGxhdGUodGVtcGxhdGU6IHN0cmluZyk6IHN0cmluZyB7CiAgICBjb25zdCBwaWNrZWQgPSBzeW1ib2wudmFsdWU7CiAgICBpZiAoIXBpY2tlZD8uc2VlaykgcmV0dXJuIHRlbXBsYXRlOwogICAgcmV0dXJuIHRlbXBsYXRlCiAgICAgIC5yZXBsYWNlQWxsKCJ7Z2x5cGh9IiwgcGlja2VkLmdseXBoKQogICAgICAucmVwbGFjZUFsbCgie3dvcmR9IiwgcGlja2VkLnNlZWsud29yZCk7CiAgfQoKICBmdW5jdGlvbiBwbGF5KG5leHRMaW5lOiBTZWVrUGxheWJhY2tMaW5lLCBhZnRlcj86ICgpID0+IHZvaWQpIHsKICAgIGxpbmUudmFsdWUgPSBuZXh0TGluZTsKICAgIGhvc3QucGxheUxpbmUobmV4dExpbmUsIGFmdGVyKTsKICB9CgogIGZ1bmN0aW9uIGVudGVyKCkgewogICAgY29uc3Qgc2VnbWVudCA9IGN1cnJlbnRTZWVrU2VnbWVudCgpOwogICAgaWYgKCFzZWdtZW50IHx8IGVycm9yLnZhbHVlKSByZXR1cm47CiAgICBjb25zdCBzZWVrID0gc3ltYm9sLnZhbHVlIS5zZWVrITsKICAgIHBoYXNlLnZhbHVlID0gInJlYWN0aW9uIjsKICAgIHdyb25ncy52YWx1ZSA9IDA7CiAgICBnbG93LnZhbHVlID0gZmFsc2U7CiAgICBmb3VuZC52YWx1ZSA9IGZhbHNlOwogICAgcGxheSgKICAgICAgewogICAgICAgIHNwZWFrZXJJZDogc2VnbWVudC5zcGVha2VyLAogICAgICAgIHRleHQ6IHNlZWsucmVhY3Rpb25UZXh0LAogICAgICAgIGF1ZGlvS2V5OiBzZWVrLnJlYWN0aW9uQXVkaW8sCiAgICAgIH0sCiAgICAgICgpID0+IHsKICAgICAgICBwaGFzZS52YWx1ZSA9ICJpbnRybyI7CiAgICAgICAgcGxheSgKICAgICAgICAgIHsKICAgICAgICAgICAgc3BlYWtlcklkOiBzZWdtZW50LnNwZWFrZXIsCiAgICAgICAgICAgIHRleHQ6IGZpbGxUZW1wbGF0ZShzZWdtZW50LmludHJvVGVtcGxhdGUpLAogICAgICAgICAgICBhdWRpb0tleTogc2Vlay5pbnRyb0F1ZGlvLAogICAgICAgICAgfSwKICAgICAgICAgICgpID0+IHsKICAgICAgICAgICAgcGhhc2UudmFsdWUgPSAic2Vla2luZyI7CiAgICAgICAgICB9LAogICAgICAgICk7CiAgICAgIH0sCiAgICApOwogIH0KCiAgZnVuY3Rpb24gaW50cm9MaW5lKCk6IFNlZWtQbGF5YmFja0xpbmUgewogICAgY29uc3Qgc2VnbWVudCA9IGN1cnJlbnRTZWVrU2VnbWVudCgpITsKICAgIHJldHVybiB7CiAgICAgIHNwZWFrZXJJZDogc2VnbWVudC5zcGVha2VyLAogICAgICB0ZXh0OiBmaWxsVGVtcGxhdGUoc2VnbWVudC5pbnRyb1RlbXBsYXRlKSwKICAgICAgYXVkaW9LZXk6IHN5bWJvbC52YWx1ZSEuc2VlayEuaW50cm9BdWRpbywKICAgIH07CiAgfQoKICBmdW5jdGlvbiB0YXBXcm9uZygpIHsKICAgIGNvbnN0IHNlZ21lbnQgPSBjdXJyZW50U2Vla1NlZ21lbnQoKTsKICAgIGlmICghc2VnbWVudCB8fCBwaGFzZS52YWx1ZSAhPT0gInNlZWtpbmciKSByZXR1cm47CiAgICBjb25zdCBzdHJhdGVneSA9IHNlZWtGZWVkYmFja1N0cmF0ZWdpZXNbc2VnbWVudC5mZWVkYmFja1N0cmF0ZWd5XTsKICAgIC8vIEFuIHVua25vd24gb3IgbWlzc2luZyBzdHJhdGVneSBuYW1lIGlzIGEgbG9hZCBlcnJvciAoc2VlCiAgICAvLyB0aGUgZXJyb3IgY29tcHV0ZWQgYWJvdmUpIGFuZCB0aGUgc2VnbWVudCBuZXZlciBlbnRlcnM7CiAgICAvLyB0aGlzIGd1YXJkIG9ubHkga2VlcHMgdGhlIGhhbmRsZXIgdG90YWwuCiAgICBpZiAoIXN0cmF0ZWd5KSByZXR1cm47CiAgICB3cm9uZ3MudmFsdWUgKz0gMTsKICAgIHBoYXNlLnZhbHVlID0gImZlZWRiYWNrIjsKICAgIGNvbnN0IGRlY2lzaW9uID0gc3RyYXRlZ3kod3JvbmdzLnZhbHVlLCBzZWdtZW50KTsKICAgIGlmIChkZWNpc2lvbi5nbG93KSBnbG93LnZhbHVlID0gdHJ1ZTsKICAgIHBsYXkoCiAgICAgIHsKICAgICAgICBzcGVha2VySWQ6IHNlZ21lbnQuc3BlYWtlciwKICAgICAgICB0ZXh0OiBkZWNpc2lvbi50ZXh0LAogICAgICAgIGF1ZGlvS2V5OiBkZWNpc2lvbi5hdWRpb0tleSwKICAgICAgfSwKICAgICAgKCkgPT4gewogICAgICAgIGxpbmUudmFsdWUgPSBpbnRyb0xpbmUoKTsKICAgICAgICBwaGFzZS52YWx1ZSA9ICJzZWVraW5nIjsKICAgICAgfSwKICAgICk7CiAgfQoKICBmdW5jdGlvbiB0YXBIb3RzcG90KCkgewogICAgY29uc3Qgc2VnbWVudCA9IGN1cnJlbnRTZWVrU2VnbWVudCgpOwogICAgaWYgKCFzZWdtZW50IHx8IHBoYXNlLnZhbHVlICE9PSAic2Vla2luZyIpIHJldHVybjsKICAgIGNvbnN0IHNlZWsgPSBzeW1ib2wudmFsdWUhLnNlZWshOwogICAgZm91bmQudmFsdWUgPSB0cnVlOwogICAgcGhhc2UudmFsdWUgPSAiZm91bmQiOwogICAgcGxheSgKICAgICAgewogICAgICAgIHNwZWFrZXJJZDogc2VnbWVudC5zcGVha2VyLAogICAgICAgIHRleHQ6IGZpbGxUZW1wbGF0ZShzZWdtZW50LmZvdW5kVGVtcGxhdGUpLAogICAgICAgIGF1ZGlvS2V5OiBzZWVrLmZvdW5kQXVkaW8sCiAgICAgIH0sCiAgICAgICgpID0+IHsKICAgICAgICBwaGFzZS52YWx1ZSA9ICJndWlkZSI7CiAgICAgICAgcGxheSgKICAgICAgICAgIHsKICAgICAgICAgICAgc3BlYWtlcklkOiBzZWdtZW50Lmd1aWRlU3BlYWtlciwKICAgICAgICAgICAgdGV4dDogZmlsbFRlbXBsYXRlKHNlZ21lbnQuZ3VpZGVUZW1wbGF0ZSksCiAgICAgICAgICAgIGF1ZGlvS2V5OiBzZWVrLmd1aWRlQXVkaW8sCiAgICAgICAgICB9LAogICAgICAgICAgKCkgPT4gewogICAgICAgICAgICBwaGFzZS52YWx1ZSA9ICJkb25lIjsKICAgICAgICAgIH0sCiAgICAgICAgKTsKICAgICAgfSwKICAgICk7CiAgfQoKICBmdW5jdGlvbiByZXBsYXlTeW1ib2woKSB7CiAgICBjb25zdCBzZWVrID0gc3ltYm9sLnZhbHVlPy5zZWVrOwogICAgaWYgKCFzZWVrIHx8ICFmb3VuZC52YWx1ZSkgcmV0dXJuOwogICAgaG9zdC5wbGF5UmVjb3JkaW5nKHNlZWsuc3ltYm9sQXVkaW8pOwogIH0KCiAgLyoqIFBhcmVudCBhY3Rpb24gaW4gdGhlIHNlZWsgZG9uZSBzdGF0ZSAoVVMtMDgzLCBkZXNpZ24KICAgKiAgMjAyNi0xMi0yNSk6IHB1dCB0aGUgbGVhcm5lZCBjYXJkIGJhY2sgYW5kIHBpY2sgYSBuZXcgb25lLgogICAqICBUaGUgc2VlayBzZWdtZW50J3Mgc3dhcExpbmUgcGxheXMgZmlyc3QgKEJ1enRvIG5hcnJhdGVzIHRoZQogICAqICBzd2FwKSwgdGhlbiB0aGUgZmxvdyByZXR1cm5zIHRvIHRoZSBjaG9pY2Ugc2VnbWVudCB0aGF0CiAgICogIHJlY29yZGVkIGZyb21SZWNvcmQg4oCUIG5hdmlnYXRpb24gcmUtZGVhbHMgaXRzIGJhdGNoZXMsIHNvCiAgICogIHRoZSBkcm9wcGVkIGNhcmQgaXMgbmVpdGhlciBleGNsdWRlZCBub3IgZ3VhcmFudGVlZCwgYW5kCiAgICogIHRoZSBwaWNrIHJlY29yZCBpcyBjbGVhcmVkIGZpcnN0OiB0aGUgY2FyZCBrZWVwcyBubwogICAqICBwcm9ncmVzcyBhbmQgYSByZS1waWNrIHN0YXJ0cyBpdHMgc2VlayBmcm9tIHRoZSB0b3AuIEEgc2VlawogICAqICBzZWdtZW50IHdpdGhvdXQgYSBzd2FwTGluZSBoYXMgbm8gYnV0dG9uLCBhbmQgYSBmcm9tUmVjb3JkCiAgICogIG5vIGNob2ljZSBzZWdtZW50IHJlY29yZGVkIGlzIGEgZGF0YSBlcnJvciwgcmVwb3J0ZWQKICAgKiAgbG91ZGx5LiAqLwogIGZ1bmN0aW9uIHN3YXBDYXJkKCkgewogICAgY29uc3Qgc2VnbWVudCA9IGN1cnJlbnRTZWVrU2VnbWVudCgpOwogICAgaWYgKCFzZWdtZW50KSByZXR1cm47CiAgICBpZiAocGhhc2UudmFsdWUgIT09ICJkb25lIiB8fCBzd2FwU3BlYWtpbmcudmFsdWUpIHJldHVybjsKICAgIGNvbnN0IHN3YXBMaW5lID0gc2VnbWVudC5zd2FwTGluZTsKICAgIGlmICghc3dhcExpbmUpIHJldHVybjsKICAgIGNvbnN0IHRhcmdldElkID0gaG9zdC5jaG9pY2VTZWdtZW50SWRGb3JSZWNvcmQoc2VnbWVudC5mcm9tUmVjb3JkKTsKICAgIGlmICghdGFyZ2V0SWQpIHsKICAgICAgY29uc29sZS5lcnJvcigKICAgICAgICBg5om+5LiN5Yiw6KiY6YyE44CMJHtzZWdtZW50LmZyb21SZWNvcmR944CN55qE6YG45Y2h5q616JC977yM54Sh5rOV5o+b5LiA5by15Y2hYCwKICAgICAgKTsKICAgICAgcmV0dXJuOwogICAgfQogICAgc3dhcFNwZWFraW5nLnZhbHVlID0gdHJ1ZTsKICAgIHBsYXkoCiAgICAgIHsKICAgICAgICBzcGVha2VySWQ6IHN3YXBMaW5lLnNwZWFrZXIsCiAgICAgICAgdGV4dDogc3dhcExpbmUudGV4dCwKICAgICAgICBhdWRpb0tleTogc3dhcExpbmUuYXVkaW8sCiAgICAgIH0sCiAgICAgICgpID0+IHsKICAgICAgICBzd2FwU3BlYWtpbmcudmFsdWUgPSBmYWxzZTsKICAgICAgICBob3N0LmVuZFNlZ21lbnQoewogICAgICAgICAgbmV4dDogdGFyZ2V0SWQsCiAgICAgICAgICBjbGVhclJlY29yZEtleTogc2VnbWVudC5mcm9tUmVjb3JkLAogICAgICAgIH0pOwogICAgICB9LAogICAgKTsKICB9CgogIC8qKiBMZWF2ZSBob29rICh0aGUgY29yZSBjYWxscyB0aGlzIG9uIGV2ZXJ5IHNlZ21lbnQgY2hhbmdlCiAgICogIGF3YXkgZnJvbSBhIHNlZWsgc2VnbWVudCk6IGRyb3Agd2hhdCBvbmx5IGJlbG9uZ3MgdG8gdGhlCiAgICogIHNlZ21lbnQgaW4gcHJvZ3Jlc3Mg4oCUIHRoZSBsaW5lIG9uIHRoZSBidWJibGUgYW5kIGEKICAgKiAgc3dhcCBzdGlsbCBtYXJrZWQgYXMgc3BlYWtpbmcuIEVudGVyaW5nIHRoZSBzZWVrIHNlZ21lbnQKICAgKiAgcmVwbGF5cyB0aGUgc2VxdWVuY2UgZnJvbSB0aGUgdG9wIHRocm91Z2ggZW50ZXIoKS4gKi8KICBmdW5jdGlvbiBsZWF2ZSgpIHsKICAgIGxpbmUudmFsdWUgPSBudWxsOwogICAgc3dhcFNwZWFraW5nLnZhbHVlID0gZmFsc2U7CiAgfQoKICByZXR1cm4gewogICAgcGhhc2UsCiAgICBsaW5lLAogICAgd3JvbmdzLAogICAgZ2xvdywKICAgIGZvdW5kLAogICAgc3dhcFNwZWFraW5nLAogICAgc3ltYm9sLAogICAgZXJyb3IsCiAgICBlbnRlciwKICAgIGxlYXZlLAogICAgdGFwV3JvbmcsCiAgICB0YXBIb3RzcG90LAogICAgcmVwbGF5U3ltYm9sLAogICAgc3dhcENhcmQsCiAgfTsKfQo=
+import { computed, ref } from "vue";
+
+import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
+import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
+import type {
+  ScriptScene,
+  ScriptSegment,
+  SeekSegment,
+} from "@/interfaces/flow";
+
+/** Seek module constants (US-080 T05): the seek segment's own
+ *  layout values live with the module. The card pair's position
+ *  and the glyph sizes are read by SeekSegmentView from here, so
+ *  the numbers have one home. */
+export const SEEK_CONSTANTS = {
+  /** Card pair centre height, percent of the stage. */
+  cardTopPct: 46,
+  /** Card height, percent of the stage; the boxes keep the
+   *  artwork's 4:5 aspect so hotspot percentages map onto the
+   *  picture itself. */
+  cardHeightPct: 52,
+  /** Glyph card centre, percent of stage width. */
+  glyphCardLeftPct: 31,
+  /** Image card centre, percent of stage width. */
+  imageCardLeftPct: 62,
+  /** Glyph size on the glyph card, as a ratio of stage width. */
+  glyphFontRatio: 0.16,
+  /** Floated glyph size after a find, ratio of stage width. */
+  revealedGlyphFontRatio: 0.072,
+} as const;
+
+/** A line the seek module asks the player core to play on the
+ *  bubble. Playback itself — speech, the line-generation guard —
+ *  stays with the core's playback head (US-080 T04 precedent);
+ *  unlike a choice side line, a seek line stays on the bubble
+ *  until the module replaces it. */
+export interface SeekPlaybackLine {
+  speakerId: string;
+  text: string;
+  audioKey?: string;
+}
+
+interface LocatedLike {
+  scene: ScriptScene;
+  segment: ScriptSegment;
+}
+
+/** What the player core lends the seek module. The module
+ *  meets the core only at the manual's three hooks (US-080
+ *  T07a): enter() when the core hands it the segment, the
+ *  endSegment notice when it finishes, and leave() when the
+ *  core takes the segment away. Inside those hooks the module
+ *  owns the seek segment's state and handlers; records and
+ *  advancement belong to the core — the module never navigates,
+ *  writes records or touches another module itself. */
+export interface SeekSegmentHost {
+  current: () => LocatedLike | null;
+  playLine: (line: SeekPlaybackLine, after?: () => void) => void;
+  /** Replay a standalone recording by its audio key (the
+   *  revealed glyph replays the symbol's own sound). */
+  playRecording: (audioKey: string) => void;
+  records: () => Record<string, string>;
+  /** The zhuyin symbol an earlier choice option stands for, or
+   *  null when the option names no symbol card. */
+  symbolForOption: (optionId: string) => ZhuyinSymbol | null;
+  pictureRegistered: (key: string) => boolean;
+  /** The id of the choice segment that recorded under this key,
+   *  or null when no choice segment did (a data error). A pure
+   *  lookup: the swap-card flow validates its target before
+   *  playing its line; the move itself goes through the end
+   *  notice. */
+  choiceSegmentIdForRecord: (recordAs: string) => string | null;
+  /** The end notice: this segment is over. The core clears
+   *  the named record (and the pick state behind it) when
+   *  clearRecordKey is given, then advances to next. */
+  endSegment: (end: { next: string; clearRecordKey?: string }) => void;
+}
+
+/** Seek segment phases (US-069 S3). The seek segment runs its
+ *  own line sequence — reaction, intro, wrong-tap feedback,
+ *  found, guide — so the bubble follows the module's line while
+ *  it is active. */
+export type SeekPhase =
+  | "reaction"
+  | "intro"
+  | "seeking"
+  | "feedback"
+  | "found"
+  | "guide"
+  | "done";
+
+export function useSeekSegment(host: SeekSegmentHost) {
+  const phase = ref<SeekPhase>("reaction");
+  const line = ref<SeekPlaybackLine | null>(null);
+  const wrongs = ref(0);
+  const glow = ref(false);
+  const found = ref(false);
+  /** The swap-card line is playing; both end-state buttons stay
+   *  disabled until the swap lands back on the pick segment. */
+  const swapSpeaking = ref(false);
+
+  function currentSeekSegment(): SeekSegment | null {
+    const segment = host.current()?.segment;
+    return segment?.type === "seek" ? segment : null;
+  }
+
+  /** The symbol the child picked earlier, resolved through the
+   *  choice record the seek segment names. */
+  const symbol = computed<ZhuyinSymbol | null>(() => {
+    const segment = currentSeekSegment();
+    if (!segment) return null;
+    const optionId = host.records()[segment.fromRecord];
+    if (!optionId) return null;
+    return host.symbolForOption(optionId);
+  });
+
+  /** A picked card without seek data or without its corner-free
+   *  artwork is a data error and fails loudly, naming the card —
+   *  there is no fallback card or hotspot (owner rule). */
+  const error = computed<string | null>(() => {
+    const segment = currentSeekSegment();
+    if (!segment) return null;
+    const picked = symbol.value;
+    if (!picked) {
+      return `找不到先前選的符號（record "${segment.fromRecord}"）`;
+    }
+    if (!picked.seek) {
+      return `符號 ${picked.glyph} 還沒有 S3 尋找資料（熱區與錄音）`;
+    }
+    if (!host.pictureRegistered(picked.seek.plainCardKey)) {
+      return `未登記的無角標卡圖：${picked.seek.plainCardKey}`;
+    }
+    if (!segment.feedbackStrategy) {
+      return `seek 段落 ${segment.id} 未帶點錯回饋策略（feedbackStrategy）`;
+    }
+    if (!seekFeedbackStrategies[segment.feedbackStrategy]) {
+      return `未知的點錯回饋策略：${segment.feedbackStrategy}`;
+    }
+    return null;
+  });
+
+  function fillTemplate(template: string): string {
+    const picked = symbol.value;
+    if (!picked?.seek) return template;
+    return template
+      .replaceAll("{glyph}", picked.glyph)
+      .replaceAll("{word}", picked.seek.word);
+  }
+
+  function play(nextLine: SeekPlaybackLine, after?: () => void) {
+    line.value = nextLine;
+    host.playLine(nextLine, after);
+  }
+
+  function enter() {
+    const segment = currentSeekSegment();
+    if (!segment || error.value) return;
+    const seek = symbol.value!.seek!;
+    phase.value = "reaction";
+    wrongs.value = 0;
+    glow.value = false;
+    found.value = false;
+    play(
+      {
+        speakerId: segment.speaker,
+        text: seek.reactionText,
+        audioKey: seek.reactionAudio,
+      },
+      () => {
+        phase.value = "intro";
+        play(
+          {
+            speakerId: segment.speaker,
+            text: fillTemplate(segment.introTemplate),
+            audioKey: seek.introAudio,
+          },
+          () => {
+            phase.value = "seeking";
+          },
+        );
+      },
+    );
+  }
+
+  function introLine(): SeekPlaybackLine {
+    const segment = currentSeekSegment()!;
+    return {
+      speakerId: segment.speaker,
+      text: fillTemplate(segment.introTemplate),
+      audioKey: symbol.value!.seek!.introAudio,
+    };
+  }
+
+  function tapWrong() {
+    const segment = currentSeekSegment();
+    if (!segment || phase.value !== "seeking") return;
+    const strategy = seekFeedbackStrategies[segment.feedbackStrategy];
+    // An unknown or missing strategy name is a load error (see
+    // the error computed above) and the segment never enters;
+    // this guard only keeps the handler total.
+    if (!strategy) return;
+    wrongs.value += 1;
+    phase.value = "feedback";
+    const decision = strategy(wrongs.value, segment);
+    if (decision.glow) glow.value = true;
+    play(
+      {
+        speakerId: segment.speaker,
+        text: decision.text,
+        audioKey: decision.audioKey,
+      },
+      () => {
+        line.value = introLine();
+        phase.value = "seeking";
+      },
+    );
+  }
+
+  function tapHotspot() {
+    const segment = currentSeekSegment();
+    if (!segment || phase.value !== "seeking") return;
+    const seek = symbol.value!.seek!;
+    found.value = true;
+    phase.value = "found";
+    play(
+      {
+        speakerId: segment.speaker,
+        text: fillTemplate(segment.foundTemplate),
+        audioKey: seek.foundAudio,
+      },
+      () => {
+        phase.value = "guide";
+        play(
+          {
+            speakerId: segment.guideSpeaker,
+            text: fillTemplate(segment.guideTemplate),
+            audioKey: seek.guideAudio,
+          },
+          () => {
+            phase.value = "done";
+          },
+        );
+      },
+    );
+  }
+
+  function replaySymbol() {
+    const seek = symbol.value?.seek;
+    if (!seek || !found.value) return;
+    host.playRecording(seek.symbolAudio);
+  }
+
+  /** Parent action in the seek done state (US-083, design
+   *  2026-12-25): put the learned card back and pick a new one.
+   *  The seek segment's swapLine plays first (Buzto narrates the
+   *  swap), then the flow returns to the choice segment that
+   *  recorded fromRecord — navigation re-deals its batches, so
+   *  the dropped card is neither excluded nor guaranteed, and
+   *  the pick record is cleared first: the card keeps no
+   *  progress and a re-pick starts its seek from the top. A seek
+   *  segment without a swapLine has no button, and a fromRecord
+   *  no choice segment recorded is a data error, reported
+   *  loudly. */
+  function swapCard() {
+    const segment = currentSeekSegment();
+    if (!segment) return;
+    if (phase.value !== "done" || swapSpeaking.value) return;
+    const swapLine = segment.swapLine;
+    if (!swapLine) return;
+    const targetId = host.choiceSegmentIdForRecord(segment.fromRecord);
+    if (!targetId) {
+      console.error(
+        `找不到記錄「${segment.fromRecord}」的選卡段落，無法換一張卡`,
+      );
+      return;
+    }
+    swapSpeaking.value = true;
+    play(
+      {
+        speakerId: swapLine.speaker,
+        text: swapLine.text,
+        audioKey: swapLine.audio,
+      },
+      () => {
+        swapSpeaking.value = false;
+        host.endSegment({
+          next: targetId,
+          clearRecordKey: segment.fromRecord,
+        });
+      },
+    );
+  }
+
+  /** Leave hook (the core calls this on every segment change
+   *  away from a seek segment): drop what only belongs to the
+   *  segment in progress — the line on the bubble and a
+   *  swap still marked as speaking. Entering the seek segment
+   *  replays the sequence from the top through enter(). */
+  function leave() {
+    line.value = null;
+    swapSpeaking.value = false;
+  }
+
+  return {
+    phase,
+    line,
+    wrongs,
+    glow,
+    found,
+    swapSpeaking,
+    symbol,
+    error,
+    enter,
+    leave,
+    tapWrong,
+    tapHotspot,
+    replaySymbol,
+    swapCard,
+  };
+}
