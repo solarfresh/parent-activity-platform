@@ -191,6 +191,11 @@ function script(start = "s1-mimi"): ScriptData {
               text: "好，看看另外三張！",
               audio: "mimi-courtyard-reshuffle-look",
             },
+            exhaustedLine: {
+              speaker: characterIds.cat,
+              text: "沒有其他卡片了，從這幾張挑一張吧！",
+              audio: "mimi-courtyard-no-more-cards",
+            },
             recordAs: "symbol",
             options: [
               { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
@@ -454,5 +459,52 @@ describe("LayeredCartoon characterization: load validation (US-080 T02)", () => 
     } finally {
       errorSpy.mockRestore();
     }
+  });
+});
+
+describe("LayeredCartoon: the reshuffle-exhausted line lives in the data (US-080 T04)", () => {
+  it("a choice segment without an exhaustedLine fails the load, naming the segment", () => {
+    const s = sixOptionScript();
+    const segment = s.scenes[1].segments[0];
+    if (segment.type !== "choice") throw new Error("fixture: not a choice");
+    delete segment.exhaustedLine;
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    expect(wrapper.text()).toContain(
+      "選卡段落缺換批用完台詞（exhaustedLine）：s2-pick",
+    );
+  });
+
+  it("running out of batches plays the segment's own exhaustedLine", async () => {
+    const s = sixOptionScript();
+    const segment = s.scenes[1].segments[0];
+    if (segment.type !== "choice") throw new Error("fixture: not a choice");
+    // A text that exists nowhere in the player: seeing it on
+    // the bubble proves the line came from the script data.
+    segment.exhaustedLine = {
+      speaker: characterIds.cat,
+      text: "示範用：卡片都看完了，從這幾張挑一張吧！",
+    };
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    await passLeadIn(wrapper);
+    const firstBatch = dealtGlyphs(wrapper);
+    const reshuffleButton = () =>
+      wrapper.findAll("button").find((b) => b.text() === "換一批");
+    await reshuffleButton()!.trigger("click");
+    // The reshuffle line plays first; finish lines until the
+    // second batch lands.
+    for (let i = 0; i < 6; i++) {
+      if (dealtGlyphs(wrapper).join() !== firstBatch.join()) break;
+      await finishNextLine();
+      await nextTick();
+    }
+    expect(dealtGlyphs(wrapper)).not.toEqual(firstBatch);
+    await reshuffleButton()!.trigger("click");
+    await nextTick();
+    expect(wrapper.text()).toContain("示範用：卡片都看完了");
+    // The line is a side line: once it finishes, the bubble
+    // returns to the prompt.
+    await finishNextLine();
+    expect(wrapper.text()).toContain("你想先認識哪一張？");
+    expect(wrapper.text()).not.toContain("示範用：卡片都看完了");
   });
 });
