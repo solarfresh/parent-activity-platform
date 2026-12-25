@@ -1,0 +1,367 @@
+// @vitest-environment jsdom
+import { mount } from "@vue/test-utils";
+import { defineComponent, nextTick } from "vue";
+import { describe, expect, it, vi } from "vitest";
+
+import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
+import {
+  useChoiceSegment,
+  type ChoiceSegmentHost,
+} from "@/composables/cartoon/useChoiceSegment";
+import {
+  useSeekSegment,
+  type SeekSegmentHost,
+} from "@/composables/cartoon/useSeekSegment";
+import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
+import {
+  LAYERED_PLAYER_SEGMENT_TYPES,
+  SEGMENT_TYPES,
+  type ChoiceSegment,
+  type ScriptData,
+  type SeekSegment,
+} from "@/interfaces/flow";
+import {
+  backgroundIds,
+  characterIds,
+  zhuyinCardIds,
+} from "@/__tests__/seedCatalog";
+
+/** Three-hook contract tests (US-080 T07a): a segment module
+ *  meets the player core only at enter (the core hands it the
+ *  segment), the end notice (the core writes records and
+ *  advances) and leave (the module cleans up its in-progress
+ *  state). These tests pin that shape for choice and seek —
+ *  the shape US-090's reaction module will copy. */
+
+describe("segment-type checklist (flow.ts)", () => {
+  it("lists every segment type exactly once", () => {
+    expect([...SEGMENT_TYPES].sort()).toEqual([
+      "choice",
+      "ending",
+      "line",
+      "material",
+      "practice",
+      "reaction",
+      "seek",
+    ]);
+  });
+
+  it("the layered player's implemented types are a subset", () => {
+    expect([...LAYERED_PLAYER_SEGMENT_TYPES].sort()).toEqual([
+      "choice",
+      "ending",
+      "line",
+      "seek",
+    ]);
+    for (const type of LAYERED_PLAYER_SEGMENT_TYPES) {
+      expect(SEGMENT_TYPES).toContain(type);
+    }
+  });
+});
+
+const choiceSegment: ChoiceSegment = {
+  id: "s2-pick",
+  type: "choice",
+  speaker: characterIds.cat,
+  prompt: "你想先認識哪一張？",
+  recordAs: "symbol",
+  exhaustedLine: {
+    speaker: characterIds.cat,
+    text: "沒有其他卡片了，從這幾張挑一張吧！",
+  },
+  options: [
+    { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
+    { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s3-seek" },
+    {
+      id: "sprout",
+      pictureId: zhuyinCardIds.sprout,
+      name: "芽",
+      next: "s3-seek",
+    },
+  ],
+};
+
+function mountComposable<T>(setupFn: () => T): T {
+  let api!: T;
+  const Harness = defineComponent({
+    setup() {
+      api = setupFn();
+      return () => null;
+    },
+  });
+  mount(Harness);
+  return api;
+}
+
+describe("choice module contract", () => {
+  function choiceHost(endSegment: ChoiceSegmentHost["endSegment"]) {
+    return {
+      current: () => ({
+        scene: {
+          id: "courtyard-pick",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [],
+          segments: [choiceSegment],
+        },
+        segment: choiceSegment,
+      }),
+      playSideLine: () => {},
+      speakPrompt: () => {},
+      endSegment,
+      sideLineActive: () => false,
+    } satisfies ChoiceSegmentHost;
+  }
+
+  it("a pick ends through the notice: it carries facts only, never a destination", () => {
+    const endSegment = vi.fn();
+    const choice = mountComposable(() => useChoiceSegment(choiceHost(endSegment)));
+    choice.enter();
+    choice.pick("cup");
+    expect(endSegment).toHaveBeenCalledTimes(1);
+    expect(endSegment).toHaveBeenCalledWith({
+      recordAs: "symbol",
+      optionId: "cup",
+    });
+  });
+
+  it("leave cancels the pending card settle", () => {
+    vi.useFakeTimers();
+    try {
+      const choice = mountComposable(() =>
+        useChoiceSegment(choiceHost(vi.fn())),
+      );
+      choice.enter();
+      expect(choice.cardsSettled.value).toBe(false);
+      choice.leave();
+      vi.advanceTimersByTime(CHOICE_SETTLE_MS + 500);
+      expect(choice.cardsSettled.value).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+const CHOICE_SETTLE_MS = 950;
+
+const seekSegment: SeekSegment = {
+  id: "s3-seek",
+  type: "seek",
+  speaker: characterIds.cat,
+  guideSpeaker: characterIds.rabbit,
+  fromRecord: "symbol",
+  introTemplate: "我跟你說喔，{glyph} 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+  foundTemplate: "找到啦！{glyph}，{word}的{glyph}！",
+  guideTemplate: "點一點 {glyph}，還可以再聽一次喔。",
+  wrongOnceText: "不是那裡，再找找看！",
+  wrongOnceAudio: "mimi-courtyard-seek-try-again",
+  wrongTwiceText: "它躲在亮亮的地方喔！",
+  wrongTwiceAudio: "mimi-courtyard-seek-glow-hint",
+  feedbackStrategy: "practice-ladder",
+  swapLine: {
+    speaker: characterIds.rabbit,
+    text: "好，這張先放著，我們回去選卡片。",
+    audio: "buzto-courtyard-swap-card",
+  },
+  next: "s3-done",
+};
+
+describe("seek module contract", () => {
+  it("swap ends through the notice, naming the record to clear; leave drops the bubble line", () => {
+    const endSegment = vi.fn();
+    const afters: Array<(() => void) | undefined> = [];
+    const host = {
+      current: () => ({
+        scene: {
+          id: "courtyard-learn",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [],
+          segments: [seekSegment],
+        },
+        segment: seekSegment,
+      }),
+      playLine: (_line: unknown, after?: () => void) => {
+        afters.push(after);
+      },
+      playRecording: () => {},
+      records: () => ({ symbol: "cup" }),
+      symbolForOption: (optionId: string) =>
+        optionId === "cup"
+          ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
+          : null,
+      pictureRegistered: () => true,
+      endSegment,
+    } satisfies SeekSegmentHost;
+    const seek = mountComposable(() => useSeekSegment(host));
+
+    seek.enter();
+    afters.shift()?.(); // reaction finished -> intro
+    afters.shift()?.(); // intro finished -> seeking
+    expect(seek.phase.value).toBe("seeking");
+
+    // Leave hook: the line on the bubble is dropped.
+    expect(seek.line.value).not.toBeNull();
+    seek.leave();
+    expect(seek.line.value).toBeNull();
+
+    // Re-enter and run to done, then swap.
+    seek.enter();
+    afters.shift()?.();
+    afters.shift()?.();
+    seek.tapHotspot();
+    afters.shift()?.(); // found finished -> guide
+    afters.shift()?.(); // guide finished -> done
+    expect(seek.phase.value).toBe("done");
+    seek.swapCard();
+    afters.shift()?.(); // swap line finished -> end notice
+    expect(endSegment).toHaveBeenCalledTimes(1);
+    expect(endSegment).toHaveBeenCalledWith({
+      clearRecordKey: "symbol",
+    });
+  });
+});
+
+// --- End-to-end through the real player (speech parked) ---
+
+const speakResolvers = vi.hoisted(
+  () => [] as Array<(finished: boolean) => void>,
+);
+vi.mock("@/composables/useSpeech", () => ({
+  useSpeech: () => ({
+    speak: () =>
+      new Promise<boolean>((resolve) => {
+        speakResolvers.push(resolve);
+      }),
+    cancel: () => {
+      speakResolvers.pop()?.(false);
+    },
+  }),
+}));
+
+async function finishUntil(
+  wrapper: { text: () => string },
+  text: string,
+) {
+  for (let i = 0; i < 12 && !wrapper.text().includes(text); i++) {
+    const resolve = speakResolvers.shift();
+    if (!resolve) break;
+    resolve(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+  }
+  expect(wrapper.text()).toContain(text);
+}
+
+async function passLeadIn(wrapper: {
+  findAll: (s: string) => Array<{ element: Element }>;
+}) {
+  const firstCard = () =>
+    wrapper.findAll(".layered-card")[0]?.element as
+      | HTMLButtonElement
+      | undefined;
+  for (let i = 0; i < 24; i++) {
+    if (firstCard() && !firstCard()!.disabled) return;
+    const resolve = speakResolvers.shift();
+    if (resolve) {
+      resolve(true);
+      await new Promise((r) => setTimeout(r, 0));
+    } else {
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    await nextTick();
+  }
+  expect(firstCard()?.disabled).toBe(false);
+}
+
+function script(): ScriptData {
+  return {
+    id: "519de1cb-f535-4e70-8858-f7eecbdc55f6",
+    title: "大樹下聽音找卡",
+    presentation: "layered",
+    start: "s2-pick",
+    words: {},
+    scenes: [
+      {
+        id: "courtyard-pick",
+        backgroundId: backgroundIds.courtyardTree,
+        stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+        characters: [characterIds.rabbit, characterIds.cat],
+        layers: [
+          { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 13, y: 71, height: 44 },
+          { kind: "character", id: characterIds.cat, pose: "ask-front", x: 87, y: 73, height: 40 },
+          { kind: "picture", id: zhuyinCardIds.cup, x: 32, y: 44, height: 42 },
+          { kind: "picture", id: zhuyinCardIds.door, x: 50, y: 44, height: 42 },
+          { kind: "picture", id: zhuyinCardIds.sprout, x: 68, y: 44, height: 42 },
+        ],
+        segments: [choiceSegment],
+      },
+      {
+        id: "courtyard-learn",
+        backgroundId: backgroundIds.courtyardTree,
+        stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+        characters: [characterIds.rabbit, characterIds.cat],
+        layers: [
+          { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 10, y: 72, height: 42 },
+          { kind: "character", id: characterIds.cat, pose: "ask-front", x: 89, y: 76, height: 34 },
+        ],
+        segments: [
+          seekSegment,
+          {
+            id: "s3-done",
+            type: "ending",
+            speaker: characterIds.cat,
+            text: "",
+          },
+        ],
+      },
+    ],
+  };
+}
+
+describe("three hooks through the player", () => {
+  it("pick ends through the core: the record is written and seek resolves the picked symbol", async () => {
+    speakResolvers.length = 0;
+    const wrapper = mount(LayeredCartoon, { props: { script: script() } });
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    // The seek segment only resolves its symbol when the core
+    // wrote the pick record on the end notice.
+    await finishUntil(wrapper, "就躲在這張卡裡面");
+  });
+
+  it("swap ends through the core: back on the pick segment with a fresh prompt", async () => {
+    speakResolvers.length = 0;
+    const wrapper = mount(LayeredCartoon, { props: { script: script() } });
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await finishUntil(wrapper, "就躲在這張卡裡面");
+    // Finish the intro line so the seek phase opens for taps.
+    const introDone = speakResolvers.shift();
+    introDone?.(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    await wrapper.find(".seek-hotspot").trigger("click");
+    await finishUntil(wrapper, "還可以再聽一次喔");
+    // Guide line finishing lands the done phase and its buttons.
+    const resolve = speakResolvers.shift();
+    resolve?.(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    const swap = wrapper
+      .findAll("button")
+      .find((b) => b.text().includes("換一張卡"));
+    expect(swap).toBeDefined();
+    await swap!.trigger("click");
+    await finishUntil(wrapper, "我們回去選卡片");
+    // The swap line finishing fires the end notice: the core
+    // clears the record and returns to the pick segment.
+    const back = speakResolvers.shift();
+    back?.(true);
+    await new Promise((r) => setTimeout(r, 0));
+    await nextTick();
+    await passLeadIn(wrapper);
+    expect(wrapper.text()).toContain("你想先認識哪一張？");
+    expect(wrapper.findAll(".layered-card")).toHaveLength(3);
+  });
+});

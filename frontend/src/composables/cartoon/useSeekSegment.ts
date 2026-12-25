@@ -45,13 +45,14 @@ interface LocatedLike {
   segment: ScriptSegment;
 }
 
-/** What the player core lends the seek module (US-080 T05,
- *  approach A: every service the segment needs is opened on the
- *  host, per module, following the manual's three-hook contract
- *  direction — full alignment lands in T07): the module owns the
- *  seek segment's state and handlers and never advances the flow
- *  itself — navigation, records and line playback go through the
- *  host. */
+/** What the player core lends the seek module. The module
+ *  meets the core only at the manual's three hooks (US-080
+ *  T07a): enter() when the core hands it the segment, the
+ *  endSegment notice when it finishes, and leave() when the
+ *  core takes the segment away. Inside those hooks the module
+ *  owns the seek segment's state and handlers; records and
+ *  advancement belong to the core — the module never navigates,
+ *  writes records or touches another module itself. */
 export interface SeekSegmentHost {
   current: () => LocatedLike | null;
   playLine: (line: SeekPlaybackLine, after?: () => void) => void;
@@ -63,15 +64,12 @@ export interface SeekSegmentHost {
    *  null when the option names no symbol card. */
   symbolForOption: (optionId: string) => ZhuyinSymbol | null;
   pictureRegistered: (key: string) => boolean;
-  clearRecord: (recordKey: string) => void;
-  /** The id of the choice segment that recorded under this key,
-   *  or null when no choice segment did (a data error). */
-  choiceSegmentIdForRecord: (recordAs: string) => string | null;
-  /** Clear the choice module's pick state (the swap-card flow
-   *  returns to a fresh pick). The seek module never touches the
-   *  choice module directly; the core mediates. */
-  clearPick: () => void;
-  navigate: (segmentId: string) => void;
+  /** The end notice carries facts only — the swap happened,
+   *  and this is the record it puts back. Where the flow goes
+   *  is the core's business: it clears the record and returns
+   *  to the segment that recorded it, resolved from the
+   *  segment data by the core. */
+  endSegment: (end: { clearRecordKey: string }) => void;
 }
 
 /** Seek segment phases (US-069 S3). The seek segment runs its
@@ -251,27 +249,19 @@ export function useSeekSegment(host: SeekSegmentHost) {
   /** Parent action in the seek done state (US-083, design
    *  2026-12-25): put the learned card back and pick a new one.
    *  The seek segment's swapLine plays first (Buzto narrates the
-   *  swap), then the flow returns to the choice segment that
-   *  recorded fromRecord — navigation re-deals its batches, so
-   *  the dropped card is neither excluded nor guaranteed, and
-   *  the pick record is cleared first: the card keeps no
-   *  progress and a re-pick starts its seek from the top. A seek
-   *  segment without a swapLine has no button, and a fromRecord
-   *  no choice segment recorded is a data error, reported
-   *  loudly. */
+   *  swap), then the module sends its end notice naming the
+   *  record to clear; the core clears it and returns the flow
+   *  to the choice segment that recorded it — re-entering
+   *  re-deals its batches, so the dropped card is neither
+   *  excluded nor guaranteed, and the card keeps no progress:
+   *  a re-pick starts its seek from the top. A seek segment
+   *  without a swapLine has no button. */
   function swapCard() {
     const segment = currentSeekSegment();
     if (!segment) return;
     if (phase.value !== "done" || swapSpeaking.value) return;
     const swapLine = segment.swapLine;
     if (!swapLine) return;
-    const targetId = host.choiceSegmentIdForRecord(segment.fromRecord);
-    if (!targetId) {
-      console.error(
-        `找不到記錄「${segment.fromRecord}」的選卡段落，無法換一張卡`,
-      );
-      return;
-    }
     swapSpeaking.value = true;
     play(
       {
@@ -281,18 +271,19 @@ export function useSeekSegment(host: SeekSegmentHost) {
       },
       () => {
         swapSpeaking.value = false;
-        host.clearRecord(segment.fromRecord);
-        host.clearPick();
-        host.navigate(targetId);
+        host.endSegment({ clearRecordKey: segment.fromRecord });
       },
     );
   }
 
-  /** Drop the line on the bubble (a segment change clears it;
-   *  entering the seek segment replays the sequence from the
-   *  top through enter()). */
-  function clearLine() {
+  /** Leave hook (the core calls this on every segment change
+   *  away from a seek segment): drop what only belongs to the
+   *  segment in progress — the line on the bubble and a
+   *  swap still marked as speaking. Entering the seek segment
+   *  replays the sequence from the top through enter(). */
+  function leave() {
     line.value = null;
+    swapSpeaking.value = false;
   }
 
   return {
@@ -305,10 +296,10 @@ export function useSeekSegment(host: SeekSegmentHost) {
     symbol,
     error,
     enter,
+    leave,
     tapWrong,
     tapHotspot,
     replaySymbol,
     swapCard,
-    clearLine,
   };
 }

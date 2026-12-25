@@ -40,18 +40,27 @@ interface LocatedLike {
   segment: ScriptSegment;
 }
 
-/** What the player core lends the choice module (US-080 T01
- *  handler interface): the module owns the choice segment's
- *  state and handlers and never advances the flow itself —
- *  navigation, records and line playback go through the host. */
+/** What the player core lends the choice module. The module
+ *  meets the core only at the manual's three hooks (US-080
+ *  T07a): enter() when the core hands it the segment, the
+ *  endSegment notice when it finishes, and leave() when the
+ *  core takes the segment away. Inside those hooks the module
+ *  owns the choice segment's state and handlers; records and
+ *  advancement belong to the core and are only ever requested
+ *  through the end notice — the module never navigates or
+ *  writes records itself. */
 export interface ChoiceSegmentHost {
   current: () => LocatedLike | null;
   playSideLine: (line: ChoicePlaybackLine, after?: () => void) => void;
   /** Speak the current segment's prompt; the module calls
    *  this once a lead-in finishes. */
   speakPrompt: () => void;
-  recordPick: (recordAs: string, optionId: string) => void;
-  navigate: (segmentId: string) => void;
+  /** The end notice carries facts only — which option was
+   *  picked, under which record key. Where the flow goes next
+   *  is the core's business: it reads the continuation from
+   *  the segment data itself (a plain next advances; a branch
+   *  rule is evaluated by the core, US-089). */
+  endSegment: (end: { recordAs: string; optionId: string }) => void;
   /** Whether a side line is currently on the bubble; option
    *  cards stay untappable while one plays. */
   sideLineActive: () => boolean;
@@ -71,7 +80,6 @@ export function choiceLoadError(segment: ChoiceSegment): string | null {
 }
 
 export function useChoiceSegment(host: ChoiceSegmentHost) {
-  const pickedPictureId = ref<string | null>(null);
   const parentListOpen = ref(false);
   const batchIndex = ref(0);
   const cardsSettled = ref(false);
@@ -196,9 +204,22 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     if (host.sideLineActive()) return;
     const option = item.segment.options.find((o) => o.id === optionId);
     if (!option) return;
-    host.recordPick(item.segment.recordAs, option.id);
-    pickedPictureId.value = option.pictureId;
-    if (typeof option.next === "string") host.navigate(option.next);
+    host.endSegment({
+      recordAs: item.segment.recordAs,
+      optionId: option.id,
+    });
+  }
+
+  /** Leave hook (the core calls this on every segment change
+   *  away from a choice segment): drop what only belongs to
+   *  the segment in progress — the pending card-settle timer
+   *  and a reshuffle line still marked as speaking. The module
+   *  holds no pick state: the pick lives in the core's records
+   *  alone, and anything that presents it derives it from
+   *  there. */
+  function leave() {
+    clearTimeout(settleTimer);
+    reshuffleSpeaking.value = false;
   }
 
   function reshuffle() {
@@ -254,18 +275,11 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     if (option) pick(option.id);
   }
 
-  /** Forget the current pick (the seek segment's swap-card
-   *  puts the learned card back before returning here). */
-  function clearPick() {
-    pickedPictureId.value = null;
-  }
-
   onBeforeUnmount(() => {
     clearTimeout(settleTimer);
   });
 
   return {
-    pickedPictureId,
     parentListOpen,
     batchIndex,
     cardsSettled,
@@ -278,9 +292,9 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     dealForCurrent,
     armSettle,
     enter,
+    leave,
     pick,
     reshuffle,
     parentPick,
-    clearPick,
   };
 }

@@ -308,6 +308,32 @@ export type ScriptSegment =
   | ReactionSegment
   | EndingSegment;
 
+/** Segment-type checklist (US-080 T07a): the single list the
+ *  definition above, the load checks and the players' handlers
+ *  are checked against. The layered player implements line,
+ *  choice, seek and ending; practice, material and reaction
+ *  are defined here and handled by the first-generation player
+ *  only — their layered-player modules are US-092, US-091 and
+ *  US-090. A script segment whose type has no handler in the
+ *  playing player is a load-time concern (US-085), not a
+ *  silent stop. */
+export const SEGMENT_TYPES = [
+  "line",
+  "choice",
+  "seek",
+  "practice",
+  "material",
+  "reaction",
+  "ending",
+] as const satisfies readonly ScriptSegment["type"][];
+
+export const LAYERED_PLAYER_SEGMENT_TYPES = [
+  "line",
+  "choice",
+  "seek",
+  "ending",
+] as const satisfies readonly ScriptSegment["type"][];
+
 /** One scene: the persistent stage setting plus its segments.
  *  Entering a scene sets the stage once; segments inside only
  *  carry what changes. */
