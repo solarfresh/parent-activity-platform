@@ -22,6 +22,7 @@ import type {
 import { characterKeys as characterIds } from "@/constants/vocabularyKeys";
 
 import buztoLetsPickUp from "@/assets/audio/buzto/courtyard-lets-pick-up.mp3";
+import buztoSwapCard from "@/assets/audio/buzto/courtyard-swap-card.mp3";
 import buztoThreeCardsHere from "@/assets/audio/buzto/courtyard-three-cards-here.mp3";
 import buztoSeekCupReplay from "@/assets/audio/buzto/courtyard-seek-cup-tap-replay.mp3";
 import buztoSeekDoorReplay from "@/assets/audio/buzto/courtyard-seek-door-tap-replay.mp3";
@@ -245,6 +246,7 @@ const lineAudio: Record<string, string> = {
   "mimi-courtyard-magic-cards": mimiMagicCards,
   "mimi-courtyard-no-more-cards": mimiNoMoreCards,
   "buzto-courtyard-three-cards-here": buztoThreeCardsHere,
+  "buzto-courtyard-swap-card": buztoSwapCard,
   "mimi-courtyard-reshuffle-look": mimiReshuffleLook,
   "mimi-courtyard-seek-cup-reaction": mimiSeekCupReaction,
   "mimi-courtyard-seek-cup-intro": mimiSeekCupIntro,
@@ -534,6 +536,9 @@ const seekLine = ref<SeekLine | null>(null);
 const seekWrongs = ref(0);
 const seekGlow = ref(false);
 const seekFound = ref(false);
+/** The swap-card line is playing; both end-state buttons stay
+ *  disabled until the swap lands back on the pick segment. */
+const swapSpeaking = ref(false);
 
 /** A choice segment's side line (lead-in or reshuffle line)
  *  currently on the bubble; the option cards stay untappable
@@ -891,6 +896,47 @@ function replaySeekSymbol() {
     return;
   }
   void speech.speak({ kind: "recording", url }).catch(() => {});
+}
+
+/** Parent action in the seek done state (US-083, design
+ *  2026-12-25): put the learned card back and pick a new one.
+ *  The seek segment's swapLine plays first (Buzto narrates the
+ *  swap), then the flow returns to the choice segment that
+ *  recorded fromRecord — goTo re-deals its batches, so the
+ *  dropped card is neither excluded nor guaranteed, and the
+ *  pick record is cleared first: the card keeps no progress
+ *  and a re-pick starts its seek from the top. A seek segment
+ *  without a swapLine has no button, and a fromRecord no choice
+ *  segment recorded is a data error, reported loudly. */
+function swapCard() {
+  const item = current.value;
+  if (!item || item.segment.type !== "seek") return;
+  if (seekPhase.value !== "done" || swapSpeaking.value) return;
+  const segment = item.segment;
+  const line = segment.swapLine;
+  if (!line) return;
+  const target = [...located.value.values()].find(
+    ({ segment: candidate }) =>
+      candidate.type === "choice" && candidate.recordAs === segment.fromRecord,
+  );
+  if (!target) {
+    console.error(
+      `找不到記錄「${segment.fromRecord}」的選卡段落，無法換一張卡`,
+    );
+    return;
+  }
+  swapSpeaking.value = true;
+  playSeekLine(
+    { speakerId: line.speaker, text: line.text, audioKey: line.audio },
+    () => {
+      swapSpeaking.value = false;
+      const rest = { ...records.value };
+      delete rest[segment.fromRecord];
+      records.value = rest;
+      pickedPictureId.value = null;
+      goTo(target.segment.id);
+    },
+  );
 }
 
 function speakSegment() {
@@ -1360,12 +1406,30 @@ onMounted(() => {
       </button>
     </div>
     <div
+      v-if="
+        current.segment.type === 'seek' &&
+        seekPhase === 'done' &&
+        (current.segment as SeekSegment).swapLine
+      "
+      class="layered-parent-bar"
+    >
+      <button
+        type="button"
+        class="capsule"
+        :disabled="swapSpeaking"
+        @click="swapCard"
+      >
+        換一張卡
+      </button>
+    </div>
+    <div
       v-if="current.segment.type === 'seek' && seekPhase === 'done'"
       class="layered-end"
     >
       <button
         type="button"
         class="capsule"
+        :disabled="swapSpeaking"
         @click="goTo((current.segment as SeekSegment).next as string)"
       >
         繼續
@@ -1529,6 +1593,16 @@ onMounted(() => {
   position: absolute;
   right: 4%;
   bottom: 5%;
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Parent control area (US-083): top-right under the map button,
+   away from the child's bottom-right end-state buttons. */
+.layered-parent-bar {
+  position: absolute;
+  right: 2%;
+  top: 10%;
   display: flex;
   gap: 0.6rem;
 }
