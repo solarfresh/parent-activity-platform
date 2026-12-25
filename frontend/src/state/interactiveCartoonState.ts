@@ -71,6 +71,11 @@ export function bubbleText(
     case "material":
     case "practice":
       return fillRecord(segment.prompt, records, labels);
+    case "seek":
+      // Seek segments play only in the layered player, which runs
+      // its own line sequence and bubble; the component player
+      // never renders one.
+      return "";
   }
 }
 
