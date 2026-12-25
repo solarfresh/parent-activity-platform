@@ -251,6 +251,15 @@ export interface SeekSegment extends SegmentBase {
   wrongOnceAudio?: string;
   wrongTwiceText: string;
   wrongTwiceAudio?: string;
+  /** Named wrong-tap feedback strategy, resolved through the
+   *  strategy registry (US-082 item 1, US-080 T06): the data
+   *  names the behaviour shape, the registry holds the
+   *  implementation. A missing or unknown name is a load error
+   *  — there is no default strategy. */
+  feedbackStrategy: string;
+  /** Parameters for the named strategy, when it takes any; the
+   *  first batch of strategies takes none. */
+  feedbackStrategyParams?: Record<string, string | number>;
   /** Optional parent action in the seek done state (US-083):
    *  a "swap this card" button that plays this line, then
    *  returns to the choice segment that recorded fromRecord so

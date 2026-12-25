@@ -228,6 +228,7 @@ function script(start = "s1-mimi"): ScriptData {
             wrongOnceAudio: "mimi-courtyard-seek-try-again",
             wrongTwiceText: "它躲在亮亮的地方喔！",
             wrongTwiceAudio: "mimi-courtyard-seek-glow-hint",
+            feedbackStrategy: "practice-ladder",
             next: "s3-done",
           },
           {

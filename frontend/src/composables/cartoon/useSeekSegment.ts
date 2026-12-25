@@ -1,5 +1,6 @@
 import { computed, ref } from "vue";
 
+import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
 import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
 import type {
   ScriptScene,
@@ -127,6 +128,12 @@ export function useSeekSegment(host: SeekSegmentHost) {
     if (!host.pictureRegistered(picked.seek.plainCardKey)) {
       return `未登記的無角標卡圖：${picked.seek.plainCardKey}`;
     }
+    if (!segment.feedbackStrategy) {
+      return `seek 段落 ${segment.id} 未帶點錯回饋策略（feedbackStrategy）`;
+    }
+    if (!seekFeedbackStrategies[segment.feedbackStrategy]) {
+      return `未知的點錯回饋策略：${segment.feedbackStrategy}`;
+    }
     return null;
   });
 
@@ -185,34 +192,26 @@ export function useSeekSegment(host: SeekSegmentHost) {
   function tapWrong() {
     const segment = currentSeekSegment();
     if (!segment || phase.value !== "seeking") return;
+    const strategy = seekFeedbackStrategies[segment.feedbackStrategy];
+    // An unknown or missing strategy name is a load error (see
+    // the error computed above) and the segment never enters;
+    // this guard only keeps the handler total.
+    if (!strategy) return;
     wrongs.value += 1;
     phase.value = "feedback";
-    if (wrongs.value === 1) {
-      play(
-        {
-          speakerId: segment.speaker,
-          text: segment.wrongOnceText,
-          audioKey: segment.wrongOnceAudio,
-        },
-        () => {
-          line.value = introLine();
-          phase.value = "seeking";
-        },
-      );
-    } else {
-      glow.value = true;
-      play(
-        {
-          speakerId: segment.speaker,
-          text: segment.wrongTwiceText,
-          audioKey: segment.wrongTwiceAudio,
-        },
-        () => {
-          line.value = introLine();
-          phase.value = "seeking";
-        },
-      );
-    }
+    const decision = strategy(wrongs.value, segment);
+    if (decision.glow) glow.value = true;
+    play(
+      {
+        speakerId: segment.speaker,
+        text: decision.text,
+        audioKey: decision.audioKey,
+      },
+      () => {
+        line.value = introLine();
+        phase.value = "seeking";
+      },
+    );
   }
 
   function tapHotspot() {
