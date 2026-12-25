@@ -244,6 +244,11 @@ export interface SeekSegment extends SegmentBase {
   wrongOnceAudio?: string;
   wrongTwiceText: string;
   wrongTwiceAudio?: string;
+  /** Optional parent action in the seek done state (US-083):
+   *  a "swap this card" button that plays this line, then
+   *  returns to the choice segment that recorded fromRecord so
+   *  a new card can be picked. Omitted means no swap button. */
+  swapLine?: ChoiceSideLine;
   next: NextTarget;
 }
 
