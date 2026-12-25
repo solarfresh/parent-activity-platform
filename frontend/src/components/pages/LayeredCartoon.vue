@@ -8,11 +8,16 @@ import {
   layerPictures,
 } from "@/components/organisms/scene/layerPictures";
 import { useSpeech } from "@/composables/useSpeech";
+import {
+  CHOICE_CONSTANTS,
+  choiceLoadError,
+  useChoiceSegment,
+} from "@/composables/cartoon/useChoiceSegment";
+import ChoiceSegmentView from "@/components/organisms/cartoon/ChoiceSegmentView.vue";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
-import { zhuyinSymbolByCardKey, zhuyinSymbols } from "@/constants/zhuyinSymbols";
+import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import { lineAudio } from "@/constants/lineAudio";
 import { preloadImageUrls } from "@/services/imagePreload";
-import { dealZhuyinBatches } from "@/services/zhuyinBatches";
 import type {
   ChoiceSegment,
   ScriptData,
@@ -95,6 +100,8 @@ const layerError = computed<string | null>(() => {
             return `選項圖片不在場景圖層中：${option.pictureId}`;
           }
         }
+        const loadError = choiceLoadError(segment);
+        if (loadError) return loadError;
       }
     }
   }
@@ -108,12 +115,6 @@ const current = computed<Located | null>(
 );
 const lineDone = ref(false);
 const records = ref<Record<string, string>>({});
-const pickedPictureId = ref<string | null>(null);
-const message = ref<string | null>(null);
-const parentListOpen = ref(false);
-const batchIndex = ref(0);
-const cardsSettled = ref(false);
-let settleTimer: ReturnType<typeof setTimeout> | undefined;
 
 const segmentText = computed<string>(() => {
   const segment = current.value?.segment;
@@ -148,14 +149,12 @@ const seekFound = ref(false);
  *  disabled until the swap lands back on the pick segment. */
 const swapSpeaking = ref(false);
 
-/** A choice segment's side line (lead-in or reshuffle line)
- *  currently on the bubble; the option cards stay untappable
- *  while one plays. leadInState tracks the lead-in across the
- *  card-settle wait: "waiting" until the cards land, "playing"
- *  while it speaks, "done" once the prompt takes over. */
+/** A choice segment's side line (lead-in, reshuffle or
+ *  exhausted line) currently on the bubble; the option cards
+ *  stay untappable while one plays. The choice module owns
+ *  the lines' sequencing; playback stays here with the
+ *  playback head (US-080 T04). */
 const transientLine = ref<SeekLine | null>(null);
-const leadInState = ref<"waiting" | "playing" | "done">("done");
-const reshuffleSpeaking = ref(false);
 
 /** The symbol the child picked earlier, resolved through the
  *  choice record the seek segment names. */
@@ -202,7 +201,7 @@ const bubbleText = computed(() => {
   if (segment?.type === "choice" && transientLine.value) {
     return transientLine.value.text;
   }
-  return message.value ?? segmentText.value;
+  return segmentText.value;
 });
 const bubbleSpeaker = computed(() => {
   const segment = current.value?.segment;
@@ -218,52 +217,36 @@ const bubbleSpeaker = computed(() => {
   return speakerNames[vocabularyKeyOrSelf(segment.speaker)] ?? "";
 });
 
-/** Card layers of the current scene that are choice options. */
-const optionLayers = computed(() => {
-  const item = current.value;
-  if (!item || item.segment.type !== "choice") return [];
-  const pictureIds = new Set(item.segment.options.map((o) => o.pictureId));
-  return (item.scene.layers ?? []).filter((layer) =>
-    pictureIds.has(layer.id),
-  );
+const {
+  pickedPictureId,
+  parentListOpen,
+  cardsSettled,
+  reshuffleSpeaking,
+  visibleOptions,
+  optionLayers,
+  leadInPending,
+  dealForCurrent,
+  armSettle,
+  enter: enterChoice,
+  pick,
+  reshuffle,
+  parentPick,
+  clearPick,
+} = useChoiceSegment({
+  current: () => current.value,
+  playSideLine: (line, after) => playTransientLine(line, after),
+  speakPrompt: () => speakSegment(),
+  recordPick: (recordAs, optionId) => {
+    records.value = { ...records.value, [recordAs]: optionId };
+  },
+  navigate: (segmentId) => goTo(segmentId),
+  sideLineActive: () => transientLine.value !== null,
 });
 
-/** Batches are dealt when the choice segment is entered, not
- *  derived: D06 deals a random three each visit, so the deal is
- *  state, reshuffled on every entry (goTo and mount both call
- *  dealBatches). The reshuffle button then walks the dealt
- *  batches in order until they run out. */
-const dealtBatches = ref<ChoiceSegment["options"][]>([]);
-const dealtSegmentId = ref<string | null>(null);
-
-function dealBatches() {
-  const item = current.value;
-  if (!item || item.segment.type !== "choice") return;
-  const optionByCardKey = new Map(
-    item.segment.options.map((o) => [vocabularyKeyOrSelf(o.pictureId), o]),
-  );
-  const symbols = item.segment.options
-    .map((o) => zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(o.pictureId)))
-    .filter((symbol) => symbol !== undefined);
-  dealtBatches.value = dealZhuyinBatches(symbols).map((batch) =>
-    batch
-      .map((symbol) => optionByCardKey.get(symbol.cardKey!))
-      .filter((option) => option !== undefined),
-  );
-  dealtSegmentId.value = item.segment.id;
-  batchIndex.value = 0;
-}
-
-const batches = computed(() => {
-  const item = current.value;
-  if (!item || item.segment.type !== "choice") return [];
-  return dealtSegmentId.value === item.segment.id ? dealtBatches.value : [];
-});
-
-// A script that starts on the choice segment deals during setup,
-// so the first render already shows the batch; later entries
-// deal through goTo.
-dealBatches();
+// A script that starts on the choice segment deals during
+// setup, so the first render already shows the batch; later
+// entries deal through the module's enter().
+dealForCurrent();
 
 /** Every option picture id in the script's choice segments, so
  *  the picked ending can hide the unpicked cards. */
@@ -277,9 +260,6 @@ const allOptionPictureIds = computed(() => {
   return ids;
 });
 
-const visibleOptions = computed(
-  () => batches.value[batchIndex.value] ?? [],
-);
 const isPickedEnding = computed(
   () => current.value?.segment.type === "ending" && pickedPictureId.value,
 );
@@ -365,26 +345,6 @@ function playTransientLine(line: SeekLine, after?: () => void) {
     .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
     .then(done)
     .catch(() => done(true));
-}
-
-/** The pick scene's cards have landed: a choice with a lead-in
- *  plays it now, and the prompt (and tappable cards) follow only
- *  once it finishes. */
-function onCardsSettled() {
-  const item = current.value;
-  if (!item || item.segment.type !== "choice" || !item.segment.leadIn) {
-    return;
-  }
-  if (leadInState.value !== "waiting") return;
-  leadInState.value = "playing";
-  const leadIn = item.segment.leadIn;
-  playTransientLine(
-    { speakerId: leadIn.speaker, text: leadIn.text, audioKey: leadIn.audio },
-    () => {
-      leadInState.value = "done";
-      speakSegment();
-    },
-  );
 }
 
 function startSeek() {
@@ -541,7 +501,7 @@ function swapCard() {
       const rest = { ...records.value };
       delete rest[segment.fromRecord];
       records.value = rest;
-      pickedPictureId.value = null;
+      clearPick();
       goTo(target.segment.id);
     },
   );
@@ -551,20 +511,15 @@ function speakSegment() {
   const item = current.value;
   if (!item) return;
   lineDone.value = false;
-  message.value = null;
   const segment = item.segment;
   if (segment.type === "seek") {
     seekLine.value = null;
     startSeek();
     return;
   }
-  if (
-    segment.type === "choice" &&
-    segment.leadIn &&
-    leadInState.value !== "done"
-  ) {
-    // The lead-in goes first (onCardsSettled plays it once the
-    // cards land); the prompt waits for it to finish.
+  if (segment.type === "choice" && leadInPending.value) {
+    // The lead-in goes first (the choice module plays it once
+    // the cards land); the prompt waits for it to finish.
     return;
   }
   const text = segmentText.value;
@@ -644,13 +599,9 @@ function goTo(id: string) {
   // arming the replay recovery or advancing anything.
   speech.cancel();
   currentId.value = id;
-  dealBatches();
-  batchIndex.value = 0;
-  parentListOpen.value = false;
   seekLine.value = null;
   transientLine.value = null;
-  reshuffleSpeaking.value = false;
-  armCardSettle();
+  enterChoice();
   speakSegment();
 }
 
@@ -681,82 +632,6 @@ function replayCurrent() {
   speakSegment();
 }
 
-function armCardSettle() {
-  // Entering the pick scene: the characters are already at
-  // their new spots; the cards fly in after them and become
-  // tappable only once they settle (design revision 2026-12-23:
-  // do not crowd the move and the flight into one moment).
-  clearTimeout(settleTimer);
-  const segment = current.value?.segment;
-  leadInState.value =
-    segment?.type === "choice" && segment.leadIn ? "waiting" : "done";
-  cardsSettled.value = segment?.type !== "choice";
-  if (!cardsSettled.value) {
-    settleTimer = setTimeout(() => {
-      cardsSettled.value = true;
-      onCardsSettled();
-    }, 950);
-  }
-}
-
-function pick(optionId: string) {
-  const item = current.value;
-  if (!item || item.segment.type !== "choice") return;
-  if (transientLine.value) return;
-  const option = item.segment.options.find((o) => o.id === optionId);
-  if (!option) return;
-  records.value = { ...records.value, [item.segment.recordAs]: option.id };
-  pickedPictureId.value = option.pictureId;
-  if (typeof option.next === "string") goTo(option.next);
-}
-
-function reshuffle() {
-  if (reshuffleSpeaking.value) return;
-  if (batchIndex.value < batches.value.length - 1) {
-    const segment = current.value?.segment;
-    if (segment?.type === "choice" && segment.reshuffleLine) {
-      // Mimi announces the swap before the new cards land; with
-      // no next batch this line stays silent and the reshuffle
-      // goes straight to its no-more-cards message below.
-      reshuffleSpeaking.value = true;
-      const line = segment.reshuffleLine;
-      playTransientLine(
-        { speakerId: line.speaker, text: line.text, audioKey: line.audio },
-        () => {
-          batchIndex.value += 1;
-          reshuffleSpeaking.value = false;
-        },
-      );
-      return;
-    }
-    batchIndex.value += 1;
-    return;
-  }
-  // No next batch: the cards stay and Mimi says so — the same
-  // rule as the mailbox reshuffle running out (US-066/US-069).
-  message.value = "沒有其他卡片了，從這幾張挑一張吧！";
-  lineDone.value = false;
-  lineGeneration += 1;
-  const url = lineAudio["mimi-courtyard-no-more-cards"];
-  void speech
-    .speak({ kind: "recording", url })
-    .then(() => {
-      lineDone.value = true;
-    })
-    .catch(() => {
-      lineDone.value = true;
-    });
-}
-
-function parentPick(cardKey: string) {
-  const item = current.value;
-  if (!item || item.segment.type !== "choice") return;
-  const option = item.segment.options.find(
-    (o) => vocabularyKeyOrSelf(o.pictureId) === cardKey,
-  );
-  if (option) pick(option.id);
-}
-
 /** Autoplay can refuse the line before the first tap; the first
  *  tap anywhere then plays the current line once. The arm belongs
  *  to the segment whose line failed: a line cancelled by a fast
@@ -784,7 +659,6 @@ function onFirstTap() {
 }
 onBeforeUnmount(() => {
   window.removeEventListener("pointerdown", onFirstTap);
-  clearTimeout(settleTimer);
 });
 
 /** Every picture this script can show: scene backgrounds and
@@ -832,7 +706,7 @@ onMounted(() => {
   if (!layerError.value && !seekError.value) {
     preloadImageUrls(scriptPictureUrls());
   }
-  armCardSettle();
+  armSettle();
   speakSegment();
 });
 </script>
@@ -886,7 +760,7 @@ onMounted(() => {
           class="layered-layer layered-card"
           :disabled="!cardsSettled || !!transientLine"
           :style="{
-            left: `${[29, 50, 71][visibleOptions.findIndex((o) => o.pictureId === layer.id)] ?? layer.x}%`,
+            left: `${CHOICE_CONSTANTS.cardSlotX[visibleOptions.findIndex((o) => o.pictureId === layer.id)] ?? layer.x}%`,
             top: `${layer.y}%`,
             height: `${layer.height}%`,
             transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
@@ -991,19 +865,16 @@ onMounted(() => {
     <button type="button" class="layered-map capsule" @click="emit('backToMap')">
       回地圖
     </button>
-    <div v-if="current.segment.type === 'choice'" class="layered-pick-bar">
-      <button
-        type="button"
-        class="capsule"
-        :disabled="reshuffleSpeaking"
-        @click="reshuffle"
-      >
-        換一批
-      </button>
-      <button type="button" class="capsule" @click="parentListOpen = true">
-        家長指定
-      </button>
-    </div>
+    <ChoiceSegmentView
+      v-if="current.segment.type === 'choice'"
+      :options="(current.segment as ChoiceSegment).options"
+      :panel-open="parentListOpen"
+      :reshuffle-disabled="reshuffleSpeaking"
+      @reshuffle="reshuffle"
+      @open-panel="parentListOpen = true"
+      @close-panel="parentListOpen = false"
+      @parent-pick="parentPick"
+    />
     <div v-if="showContinue" class="layered-end">
       <button
         type="button"
@@ -1045,36 +916,6 @@ onMounted(() => {
     </div>
     <div v-if="current.segment.type === 'ending'" class="layered-end">
       <button type="button" class="capsule" @click="emit('replay')">重播</button>
-    </div>
-    <div v-if="parentListOpen" class="layered-parent-list">
-      <div class="layered-parent-panel">
-        <p class="layered-parent-title">家長指定：點一個注音符號</p>
-        <div class="layered-parent-grid">
-          <template v-for="symbol in zhuyinSymbols" :key="symbol.glyph">
-            <button
-              v-if="
-                symbol.cardKey &&
-                (current.segment as ChoiceSegment).options.some(
-                  (o) => vocabularyKeyOrSelf(o.pictureId) === symbol.cardKey,
-                )
-              "
-              type="button"
-              class="layered-parent-glyph"
-              @click="parentPick(symbol.cardKey)"
-            >
-              {{ symbol.glyph }}
-            </button>
-            <span v-else class="layered-parent-glyph">{{ symbol.glyph }}</span>
-          </template>
-        </div>
-        <button
-          type="button"
-          class="capsule"
-          @click="parentListOpen = false"
-        >
-          關閉
-        </button>
-      </div>
     </div>
   </div>
 </template>
@@ -1186,15 +1027,6 @@ onMounted(() => {
   position: absolute;
   right: 2%;
   top: 3%;
-}
-
-.layered-pick-bar {
-  position: absolute;
-  left: 50%;
-  bottom: 4%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.6rem;
 }
 
 .layered-end {
@@ -1339,56 +1171,6 @@ onMounted(() => {
     opacity: 1;
     scale: 1;
   }
-}
-
-.layered-parent-list {
-  position: absolute;
-  inset: 0;
-  background: rgba(59, 42, 32, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.layered-parent-panel {
-  background: #fff8ec;
-  border-radius: 1rem;
-  padding: 1rem 1.2rem;
-  max-width: 70%;
-  text-align: center;
-}
-
-.layered-parent-title {
-  margin: 0 0 0.6rem;
-  font-weight: 700;
-  color: #5b3a22;
-}
-
-.layered-parent-grid {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 0.3rem;
-  margin-bottom: 0.8rem;
-}
-
-.layered-parent-glyph {
-  font-size: 1.3rem;
-  line-height: 1.4;
-  color: #5b3a22;
-  background: none;
-  border: none;
-  padding: 0.15rem;
-}
-
-button.layered-parent-glyph {
-  cursor: pointer;
-  border-radius: 0.5rem;
-  font-weight: 700;
-}
-
-button.layered-parent-glyph:hover {
-  background: #c65d3a;
-  color: #fff8ec;
 }
 
 .layered-error {

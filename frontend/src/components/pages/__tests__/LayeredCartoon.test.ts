@@ -182,6 +182,11 @@ function script(start = "s1-mimi"): ScriptData {
               text: "好，看看另外三張！",
               audio: "mimi-courtyard-reshuffle-look",
             },
+            exhaustedLine: {
+              speaker: characterIds.cat,
+              text: "沒有其他卡片了，從這幾張挑一張吧！",
+              audio: "mimi-courtyard-no-more-cards",
+            },
             recordAs: "symbol",
             options: [
               { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
