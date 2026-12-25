@@ -3404,6 +3404,11 @@
         "wrongOnceAudio": "mimi-courtyard-seek-try-again",
         "wrongTwiceText": "它躲在亮亮的地方喔！",
         "wrongTwiceAudio": "mimi-courtyard-seek-glow-hint",
+        "swapLine": {
+         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
+         "text": "好，這張先放著，我們回去選卡片。",
+         "audio": "buzto-courtyard-swap-card"
+        },
         "next": "s3-done"
        },
        {

@@ -4,7 +4,7 @@ import { nextTick } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
-import type { ScriptData } from "@/interfaces/flow";
+import type { ScriptData, SeekSegment } from "@/interfaces/flow";
 import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
 
 /** Speech is faked with manually finished lines: jsdom recordings
@@ -214,6 +214,11 @@ function script(start = "s1-mimi"): ScriptData {
             wrongOnceAudio: "mimi-courtyard-seek-try-again",
             wrongTwiceText: "它躲在亮亮的地方喔！",
             wrongTwiceAudio: "mimi-courtyard-seek-glow-hint",
+            swapLine: {
+              speaker: characterIds.rabbit,
+              text: "好，這張先放著，我們回去選卡片。",
+              audio: "buzto-courtyard-swap-card",
+            },
             next: "s3-done",
           },
           {
@@ -453,5 +458,84 @@ describe("LayeredCartoon (US-069 S3 seek the symbol)", () => {
     await new Promise((r) => setTimeout(r, 0));
     await nextTick();
     expect(speakCalls.length).toBe(callsAtSeek);
+  });
+});
+
+describe("LayeredCartoon (US-083 swap the card at the seek done state)", () => {
+  async function enterSeek(wrapper: ReturnType<typeof mount>) {
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await finishUntil(wrapper, "ㄅ 就躲在這張卡裡面");
+    await finishNextLine(); // the intro line; the child may tap now
+  }
+
+  async function finishSeek(wrapper: ReturnType<typeof mount>) {
+    await wrapper.find(".seek-hotspot").trigger("click");
+    await finishUntil(wrapper, "點一點 ㄅ，還可以再聽一次喔。");
+    await finishNextLine(); // the guide line; the seek is done
+  }
+
+  function buttonByText(wrapper: ReturnType<typeof mount>, text: string) {
+    return wrapper.findAll("button").find((b) => b.text() === text);
+  }
+
+  it("shows the swap button in the parent bar only once the seek is done", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: script("s2-pick") },
+    });
+    await enterSeek(wrapper);
+    // Still seeking: no swap button anywhere on the stage.
+    expect(buttonByText(wrapper, "換一張卡")).toBeUndefined();
+    await finishSeek(wrapper);
+    // Parent control area, not the child's end-state bar (design
+    // 2026-12-25: the swap is the parent's call, kept out of the
+    // child's view next to continue).
+    const swap = buttonByText(wrapper, "換一張卡");
+    expect(swap).toBeDefined();
+    expect(wrapper.find(".layered-parent-bar").exists()).toBe(true);
+    expect(
+      wrapper.find(".layered-parent-bar").text(),
+    ).toContain("換一張卡");
+    expect(wrapper.find(".layered-end").text()).not.toContain("換一張卡");
+    expect(buttonByText(wrapper, "繼續")).toBeDefined();
+  });
+
+  it("swap plays Buzto's line, returns to the pick and restarts the next seek from the top", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: script("s2-pick") },
+    });
+    await enterSeek(wrapper);
+    await finishSeek(wrapper);
+    await buttonByText(wrapper, "換一張卡")!.trigger("click");
+    expect(wrapper.text()).toContain("好，這張先放著，我們回去選卡片。");
+    await finishNextLine(); // the swap line; the flow returns to the pick
+    await passLeadIn(wrapper);
+    expect(wrapper.text()).toContain("你想先認識哪一張？");
+    expect(wrapper.findAll(".layered-card")).toHaveLength(3);
+    // The dropped card kept no progress: picking again starts a
+    // fresh seek (its opening lines, no revealed glyph).
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    expect(wrapper.find(".seek-glyph-card").exists()).toBe(true);
+    expect(wrapper.find(".seek-revealed-glyph").exists()).toBe(false);
+    expect(buttonByText(wrapper, "換一張卡")).toBeUndefined();
+  });
+
+  it("a seek segment without a swapLine shows continue only", async () => {
+    const s = script("s2-pick");
+    const seekScene = s.scenes.find((scene) =>
+      scene.segments.some((segment) => segment.type === "seek"),
+    )!;
+    const seek = seekScene.segments.find(
+      (segment) => segment.type === "seek",
+    ) as SeekSegment;
+    delete seek.swapLine;
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    await enterSeek(wrapper);
+    await finishSeek(wrapper);
+    expect(buttonByText(wrapper, "換一張卡")).toBeUndefined();
+    const cont = buttonByText(wrapper, "繼續");
+    expect(cont).toBeDefined();
+    await cont!.trigger("click");
+    expect(wrapper.text()).toContain("重播");
   });
 });
