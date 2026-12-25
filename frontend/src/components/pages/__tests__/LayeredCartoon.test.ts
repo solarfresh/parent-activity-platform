@@ -219,6 +219,7 @@ function script(start = "s1-mimi"): ScriptData {
             wrongOnceAudio: "mimi-courtyard-seek-try-again",
             wrongTwiceText: "它躲在亮亮的地方喔！",
             wrongTwiceAudio: "mimi-courtyard-seek-glow-hint",
+            feedbackStrategy: "practice-ladder",
             swapLine: {
               speaker: characterIds.rabbit,
               text: "好，這張先放著，我們回去選卡片。",
@@ -542,5 +543,66 @@ describe("LayeredCartoon (US-083 swap the card at the seek done state)", () => {
     expect(cont).toBeDefined();
     await cont!.trigger("click");
     expect(wrapper.text()).toContain("重播");
+  });
+});
+
+describe("LayeredCartoon (US-080 T06 seek feedback strategies)", () => {
+  function scriptWithStrategy(strategy: string | undefined) {
+    const data = script("s2-pick");
+    const seek = data.scenes
+      .flatMap((scene) => scene.segments)
+      .find((segment) => segment.id === "s3-seek") as SeekSegment;
+    if (strategy === undefined) {
+      delete (seek as { feedbackStrategy?: string }).feedbackStrategy;
+    } else {
+      seek.feedbackStrategy = strategy;
+    }
+    return data;
+  }
+
+  async function enterSeek(data: ScriptData) {
+    const wrapper = mount(LayeredCartoon, { props: { script: data } });
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await finishUntil(wrapper, "ㄅ 就躲在這張卡裡面");
+    await finishNextLine(); // the intro line; the child may tap now
+    return wrapper;
+  }
+
+  it("quiz-no-hints: repeated wrong taps repeat the feedback line and never glow", async () => {
+    const wrapper = await enterSeek(scriptWithStrategy("quiz-no-hints"));
+    await wrapper.find(".seek-card-tap").trigger("click");
+    expect(wrapper.text()).toContain("不是那裡，再找找看！");
+    await finishNextLine(); // feedback done; intro is back
+    await wrapper.find(".seek-card-tap").trigger("click");
+    expect(wrapper.text()).toContain("不是那裡，再找找看！");
+    expect(wrapper.text()).not.toContain("它躲在亮亮的地方喔！");
+    expect(wrapper.find(".seek-hotspot").classes()).not.toContain(
+      "seek-hotspot--glow",
+    );
+  });
+
+  async function enterSeekExpectingError(data: ScriptData) {
+    const wrapper = mount(LayeredCartoon, { props: { script: data } });
+    await passLeadIn(wrapper);
+    await wrapper.findAll(".layered-card")[0].trigger("click");
+    await nextTick();
+    return wrapper;
+  }
+
+  it("an unknown strategy name fails the load loudly, naming the strategy", async () => {
+    const wrapper = await enterSeekExpectingError(
+      scriptWithStrategy("no-such-strategy"),
+    );
+    expect(wrapper.text()).toContain("劇本載入失敗");
+    expect(wrapper.text()).toContain("未知的點錯回饋策略：no-such-strategy");
+  });
+
+  it("a seek segment without a strategy name fails the load loudly", async () => {
+    const wrapper = await enterSeekExpectingError(
+      scriptWithStrategy(undefined),
+    );
+    expect(wrapper.text()).toContain("劇本載入失敗");
+    expect(wrapper.text()).toContain("未帶點錯回饋策略");
   });
 });
