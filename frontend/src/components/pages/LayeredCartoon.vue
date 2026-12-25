@@ -14,6 +14,11 @@ import {
   useChoiceSegment,
 } from "@/composables/cartoon/useChoiceSegment";
 import ChoiceSegmentView from "@/components/organisms/cartoon/ChoiceSegmentView.vue";
+import {
+  useSeekSegment,
+  type SeekPlaybackLine,
+} from "@/composables/cartoon/useSeekSegment";
+import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
 import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import { lineAudio } from "@/constants/lineAudio";
@@ -124,76 +129,16 @@ const segmentText = computed<string>(() => {
   return "";
 });
 
-/** Seek segment state (US-069 S3). The seek segment runs its own
- *  line sequence — reaction, intro, wrong-tap feedback, found,
- *  guide — so the bubble follows seekLine while it is active. */
-type SeekPhase =
-  | "reaction"
-  | "intro"
-  | "seeking"
-  | "feedback"
-  | "found"
-  | "guide"
-  | "done";
-interface SeekLine {
-  speakerId: string;
-  text: string;
-  audioKey?: string;
-}
-const seekPhase = ref<SeekPhase>("reaction");
-const seekLine = ref<SeekLine | null>(null);
-const seekWrongs = ref(0);
-const seekGlow = ref(false);
-const seekFound = ref(false);
-/** The swap-card line is playing; both end-state buttons stay
- *  disabled until the swap lands back on the pick segment. */
-const swapSpeaking = ref(false);
+/** The seek segment's state and handlers live in the seek
+ *  module (US-080 T05); the core destructures them below under
+ *  their established names. */
 
 /** A choice segment's side line (lead-in, reshuffle or
  *  exhausted line) currently on the bubble; the option cards
  *  stay untappable while one plays. The choice module owns
  *  the lines' sequencing; playback stays here with the
  *  playback head (US-080 T04). */
-const transientLine = ref<SeekLine | null>(null);
-
-/** The symbol the child picked earlier, resolved through the
- *  choice record the seek segment names. */
-const seekSymbol = computed(() => {
-  const segment = current.value?.segment;
-  if (!segment || segment.type !== "seek") return null;
-  const optionId = records.value[segment.fromRecord];
-  if (!optionId) return null;
-  for (const { segment: candidate } of located.value.values()) {
-    if (candidate.type !== "choice") continue;
-    const option = candidate.options.find((o) => o.id === optionId);
-    if (option) {
-      return (
-        zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(option.pictureId)) ??
-        null
-      );
-    }
-  }
-  return null;
-});
-
-/** A picked card without seek data or without its corner-free
- *  artwork is a data error and fails loudly, naming the card —
- *  there is no fallback card or hotspot (owner rule). */
-const seekError = computed<string | null>(() => {
-  const segment = current.value?.segment;
-  if (!segment || segment.type !== "seek") return null;
-  const symbol = seekSymbol.value;
-  if (!symbol) {
-    return `找不到先前選的符號（record "${segment.fromRecord}"）`;
-  }
-  if (!symbol.seek) {
-    return `符號 ${symbol.glyph} 還沒有 S3 尋找資料（熱區與錄音）`;
-  }
-  if (!layerPictures[symbol.seek.plainCardKey]) {
-    return `未登記的無角標卡圖：${symbol.seek.plainCardKey}`;
-  }
-  return null;
-});
+const transientLine = ref<SeekPlaybackLine | null>(null);
 
 const bubbleText = computed(() => {
   const segment = current.value?.segment;
@@ -248,6 +193,62 @@ const {
 // entries deal through the module's enter().
 dealForCurrent();
 
+const {
+  phase: seekPhase,
+  line: seekLine,
+  glow: seekGlow,
+  found: seekFound,
+  swapSpeaking,
+  symbol: seekSymbol,
+  error: seekError,
+  enter: enterSeek,
+  tapWrong: tapSeekWrong,
+  tapHotspot: tapSeekHotspot,
+  replaySymbol: replaySeekSymbol,
+  swapCard,
+  clearLine: clearSeekLine,
+} = useSeekSegment({
+  current: () => current.value,
+  playLine: (line, after) => playSeekLine(line, after),
+  playRecording: (audioKey) => {
+    const url = lineAudio[audioKey];
+    if (!url) {
+      console.error(`未登記的台詞音檔：${audioKey}`);
+      return;
+    }
+    void speech.speak({ kind: "recording", url }).catch(() => {});
+  },
+  records: () => records.value,
+  symbolForOption: (optionId) => {
+    for (const { segment: candidate } of located.value.values()) {
+      if (candidate.type !== "choice") continue;
+      const option = candidate.options.find((o) => o.id === optionId);
+      if (option) {
+        return (
+          zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(option.pictureId)) ??
+          null
+        );
+      }
+    }
+    return null;
+  },
+  pictureRegistered: (key) => !!layerPictures[key],
+  clearRecord: (recordKey) => {
+    const rest = { ...records.value };
+    delete rest[recordKey];
+    records.value = rest;
+  },
+  choiceSegmentIdForRecord: (recordAs) => {
+    const target = [...located.value.values()].find(
+      ({ segment: candidate }) =>
+        candidate.type === "choice" && candidate.recordAs === recordAs,
+    );
+    return target?.segment.id ?? null;
+  },
+  clearPick,
+  navigate: (segmentId) => goTo(segmentId),
+});
+
 /** Every option picture id in the script's choice segments, so
  *  the picked ending can hide the unpicked cards. */
 const allOptionPictureIds = computed(() => {
@@ -280,14 +281,6 @@ function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
     : layerPictures[vocabularyKeyOrSelf(layer.id)].src;
 }
 
-function fillSeekTemplate(template: string): string {
-  const symbol = seekSymbol.value;
-  if (!symbol?.seek) return template;
-  return template
-    .replaceAll("{glyph}", symbol.glyph)
-    .replaceAll("{word}", symbol.seek.word);
-}
-
 /** Every line start bumps this. A line that ends as failed
  *  because a NEWER line superseded it (useSpeech cancels the old
  *  recording when a new one starts) must not act on its ending —
@@ -297,9 +290,8 @@ function fillSeekTemplate(template: string): string {
  *  and only a line that was not superseded advances its chain. */
 let lineGeneration = 0;
 
-function playSeekLine(line: SeekLine, after?: () => void) {
+function playSeekLine(line: SeekPlaybackLine, after?: () => void) {
   const generation = ++lineGeneration;
-  seekLine.value = line;
   lineDone.value = false;
   const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
   if (line.audioKey && !url) {
@@ -321,7 +313,7 @@ function playSeekLine(line: SeekLine, after?: () => void) {
 /** Play a choice segment's side line on the bubble; the line
  *  clears itself when it ends, then `after` runs. A failed line
  *  still advances, for the same reason as speakText. */
-function playTransientLine(line: SeekLine, after?: () => void) {
+function playTransientLine(line: SeekPlaybackLine, after?: () => void) {
   const generation = ++lineGeneration;
   transientLine.value = line;
   lineDone.value = false;
@@ -347,174 +339,14 @@ function playTransientLine(line: SeekLine, after?: () => void) {
     .catch(() => done(true));
 }
 
-function startSeek() {
-  const item = current.value;
-  if (!item || item.segment.type !== "seek" || seekError.value) return;
-  const segment = item.segment;
-  const symbol = seekSymbol.value!;
-  const seek = symbol.seek!;
-  seekPhase.value = "reaction";
-  seekWrongs.value = 0;
-  seekGlow.value = false;
-  seekFound.value = false;
-  playSeekLine(
-    {
-      speakerId: segment.speaker,
-      text: seek.reactionText,
-      audioKey: seek.reactionAudio,
-    },
-    () => {
-      seekPhase.value = "intro";
-      playSeekLine(
-        {
-          speakerId: segment.speaker,
-          text: fillSeekTemplate(segment.introTemplate),
-          audioKey: seek.introAudio,
-        },
-        () => {
-          seekPhase.value = "seeking";
-        },
-      );
-    },
-  );
-}
-
-function seekIntroLine(): SeekLine {
-  const segment = current.value!.segment as SeekSegment;
-  return {
-    speakerId: segment.speaker,
-    text: fillSeekTemplate(segment.introTemplate),
-    audioKey: seekSymbol.value!.seek!.introAudio,
-  };
-}
-
-function tapSeekWrong() {
-  const item = current.value;
-  if (!item || item.segment.type !== "seek" || seekPhase.value !== "seeking") {
-    return;
-  }
-  const segment = item.segment;
-  seekWrongs.value += 1;
-  seekPhase.value = "feedback";
-  if (seekWrongs.value === 1) {
-    playSeekLine(
-      {
-        speakerId: segment.speaker,
-        text: segment.wrongOnceText,
-        audioKey: segment.wrongOnceAudio,
-      },
-      () => {
-        seekLine.value = seekIntroLine();
-        seekPhase.value = "seeking";
-      },
-    );
-  } else {
-    seekGlow.value = true;
-    playSeekLine(
-      {
-        speakerId: segment.speaker,
-        text: segment.wrongTwiceText,
-        audioKey: segment.wrongTwiceAudio,
-      },
-      () => {
-        seekLine.value = seekIntroLine();
-        seekPhase.value = "seeking";
-      },
-    );
-  }
-}
-
-function tapSeekHotspot() {
-  const item = current.value;
-  if (!item || item.segment.type !== "seek" || seekPhase.value !== "seeking") {
-    return;
-  }
-  const segment = item.segment;
-  const seek = seekSymbol.value!.seek!;
-  seekFound.value = true;
-  seekPhase.value = "found";
-  playSeekLine(
-    {
-      speakerId: segment.speaker,
-      text: fillSeekTemplate(segment.foundTemplate),
-      audioKey: seek.foundAudio,
-    },
-    () => {
-      seekPhase.value = "guide";
-      playSeekLine(
-        {
-          speakerId: segment.guideSpeaker,
-          text: fillSeekTemplate(segment.guideTemplate),
-          audioKey: seek.guideAudio,
-        },
-        () => {
-          seekPhase.value = "done";
-        },
-      );
-    },
-  );
-}
-
-function replaySeekSymbol() {
-  const seek = seekSymbol.value?.seek;
-  if (!seek || !seekFound.value) return;
-  const url = lineAudio[seek.symbolAudio];
-  if (!url) {
-    console.error(`未登記的台詞音檔：${seek.symbolAudio}`);
-    return;
-  }
-  void speech.speak({ kind: "recording", url }).catch(() => {});
-}
-
-/** Parent action in the seek done state (US-083, design
- *  2026-12-25): put the learned card back and pick a new one.
- *  The seek segment's swapLine plays first (Buzto narrates the
- *  swap), then the flow returns to the choice segment that
- *  recorded fromRecord — goTo re-deals its batches, so the
- *  dropped card is neither excluded nor guaranteed, and the
- *  pick record is cleared first: the card keeps no progress
- *  and a re-pick starts its seek from the top. A seek segment
- *  without a swapLine has no button, and a fromRecord no choice
- *  segment recorded is a data error, reported loudly. */
-function swapCard() {
-  const item = current.value;
-  if (!item || item.segment.type !== "seek") return;
-  if (seekPhase.value !== "done" || swapSpeaking.value) return;
-  const segment = item.segment;
-  const line = segment.swapLine;
-  if (!line) return;
-  const target = [...located.value.values()].find(
-    ({ segment: candidate }) =>
-      candidate.type === "choice" && candidate.recordAs === segment.fromRecord,
-  );
-  if (!target) {
-    console.error(
-      `找不到記錄「${segment.fromRecord}」的選卡段落，無法換一張卡`,
-    );
-    return;
-  }
-  swapSpeaking.value = true;
-  playSeekLine(
-    { speakerId: line.speaker, text: line.text, audioKey: line.audio },
-    () => {
-      swapSpeaking.value = false;
-      const rest = { ...records.value };
-      delete rest[segment.fromRecord];
-      records.value = rest;
-      clearPick();
-      goTo(target.segment.id);
-    },
-  );
-}
-
 function speakSegment() {
   const item = current.value;
   if (!item) return;
   lineDone.value = false;
   const segment = item.segment;
   if (segment.type === "seek") {
-    seekLine.value = null;
-    startSeek();
+    clearSeekLine();
+    enterSeek();
     return;
   }
   if (segment.type === "choice" && leadInPending.value) {
@@ -599,7 +431,7 @@ function goTo(id: string) {
   // arming the replay recovery or advancing anything.
   speech.cancel();
   currentId.value = id;
-  seekLine.value = null;
+  clearSeekLine();
   transientLine.value = null;
   enterChoice();
   speakSegment();
@@ -794,61 +626,16 @@ onMounted(() => {
         />
       </template>
     </template>
-    <div
+    <SeekSegmentView
       v-if="current.segment.type === 'seek' && seekSymbol?.seek && !seekError"
-      class="layered-seek"
-    >
-      <div class="seek-glyph-card" aria-hidden="true">
-        <span>{{ seekSymbol.glyph }}</span>
-      </div>
-      <div class="seek-image-card">
-        <img
-          :src="layerPictures[seekSymbol.seek.plainCardKey].src"
-          :alt="layerPictures[seekSymbol.seek.plainCardKey].label"
-        />
-        <button
-          type="button"
-          class="seek-card-tap"
-          aria-label="點卡片找符號"
-          @click="tapSeekWrong"
-        ></button>
-        <button
-          type="button"
-          class="seek-hotspot"
-          :class="{
-            'seek-hotspot--glow': seekGlow && !seekFound,
-            'seek-hotspot--found': seekFound,
-          }"
-          :style="{
-            left: `${seekSymbol.seek.hotspot.x}%`,
-            top: `${seekSymbol.seek.hotspot.y}%`,
-            width: `${seekSymbol.seek.hotspot.w}%`,
-            height: `${seekSymbol.seek.hotspot.h}%`,
-          }"
-          :aria-label="`符號藏在${seekSymbol.seek.word}的這裡`"
-          @click="tapSeekHotspot"
-        ></button>
-        <button
-          v-if="seekFound"
-          type="button"
-          class="seek-revealed-glyph"
-          :style="{
-            left: `${seekSymbol.seek.reveal.x}%`,
-            top: `${seekSymbol.seek.reveal.y}%`,
-          }"
-          aria-label="點符號再聽一次"
-          @click="replaySeekSymbol"
-        >
-          <span
-            class="seek-revealed-glyph__inner"
-            :style="{
-              transform: `scale(${seekSymbol.seek.revealScaleX ?? 1}, ${seekSymbol.seek.revealScaleY ?? 1})`,
-            }"
-            >{{ seekSymbol.glyph }}</span
-          >
-        </button>
-      </div>
-    </div>
+      :symbol="seekSymbol"
+      :picture="layerPictures[seekSymbol.seek.plainCardKey]"
+      :glow="seekGlow"
+      :found="seekFound"
+      @tap-wrong="tapSeekWrong"
+      @tap-hotspot="tapSeekHotspot"
+      @replay-symbol="replaySeekSymbol"
+    />
     <SpeechBubble
       v-if="bubbleText"
       class="layered-bubble"
@@ -1045,132 +832,6 @@ onMounted(() => {
   top: 10%;
   display: flex;
   gap: 0.6rem;
-}
-
-/* S3 seek: glyph card and image card side by side, same height,
-   the pair is the scene's focus; characters stay at the edges
-   from the pick scene. Card boxes keep the artwork's 4:5 aspect
-   so hotspot percentages map onto the picture itself. */
-.layered-seek {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.seek-glyph-card,
-.seek-image-card {
-  position: absolute;
-  top: 46%;
-  height: 52%;
-  aspect-ratio: 4 / 5;
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-}
-
-.seek-image-card {
-  left: 62%;
-}
-
-.seek-glyph-card {
-  left: 31%;
-  background: #fdf6ec;
-  border: 3px solid #b4552d;
-  border-radius: 6% / 5%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 18px rgba(91, 58, 34, 0.25);
-}
-
-.seek-glyph-card span {
-  font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
-  font-weight: 900;
-  color: #a5482d;
-  font-size: calc(min(100vw, 177.78dvh) * 0.16);
-  line-height: 1;
-}
-
-.seek-image-card img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.seek-card-tap,
-.seek-hotspot {
-  position: absolute;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.seek-card-tap {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.seek-hotspot {
-  border-radius: 18%;
-}
-
-.seek-hotspot--glow {
-  box-shadow:
-    0 0 0 3px rgba(255, 190, 80, 0.9),
-    0 0 26px 12px rgba(255, 190, 80, 0.55);
-  animation: seek-glow-pulse 1.2s ease-in-out infinite;
-}
-
-.seek-hotspot--found {
-  background: rgba(255, 200, 90, 0.35);
-  box-shadow: 0 0 0 3px rgba(255, 190, 80, 0.9);
-}
-
-@keyframes seek-glow-pulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 3px rgba(255, 190, 80, 0.9),
-      0 0 18px 8px rgba(255, 190, 80, 0.4);
-  }
-  50% {
-    box-shadow:
-      0 0 0 3px rgba(255, 190, 80, 0.9),
-      0 0 30px 14px rgba(255, 190, 80, 0.65);
-  }
-}
-
-.seek-revealed-glyph {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
-  font-weight: 900;
-  color: #a5482d;
-  font-size: calc(min(100vw, 177.78dvh) * 0.072);
-  line-height: 1;
-  text-shadow:
-    0 0 6px #fdf6ec,
-    0 0 14px #fdf6ec;
-  animation: seek-reveal 0.6s ease-out;
-}
-.seek-revealed-glyph__inner {
-  display: inline-block;
-}
-
-@keyframes seek-reveal {
-  from {
-    opacity: 0;
-    scale: 0.3;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
 }
 
 .layered-error {
