@@ -113,7 +113,7 @@ describe("choice module contract", () => {
     } satisfies ChoiceSegmentHost;
   }
 
-  it("a pick ends through the notice: record and next go to the core", () => {
+  it("a pick ends through the notice: it carries facts only, never a destination", () => {
     const endSegment = vi.fn();
     const choice = mountComposable(() => useChoiceSegment(choiceHost(endSegment)));
     choice.enter();
@@ -122,7 +122,6 @@ describe("choice module contract", () => {
     expect(endSegment).toHaveBeenCalledWith({
       recordAs: "symbol",
       optionId: "cup",
-      next: "s3-seek",
     });
   });
 
@@ -192,7 +191,6 @@ describe("seek module contract", () => {
           ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
           : null,
       pictureRegistered: () => true,
-      choiceSegmentIdForRecord: () => "s2-pick",
       endSegment,
     } satisfies SeekSegmentHost;
     const seek = mountComposable(() => useSeekSegment(host));
@@ -219,7 +217,6 @@ describe("seek module contract", () => {
     afters.shift()?.(); // swap line finished -> end notice
     expect(endSegment).toHaveBeenCalledTimes(1);
     expect(endSegment).toHaveBeenCalledWith({
-      next: "s2-pick",
       clearRecordKey: "symbol",
     });
   });

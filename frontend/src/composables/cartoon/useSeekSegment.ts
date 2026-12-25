@@ -64,16 +64,12 @@ export interface SeekSegmentHost {
    *  null when the option names no symbol card. */
   symbolForOption: (optionId: string) => ZhuyinSymbol | null;
   pictureRegistered: (key: string) => boolean;
-  /** The id of the choice segment that recorded under this key,
-   *  or null when no choice segment did (a data error). A pure
-   *  lookup: the swap-card flow validates its target before
-   *  playing its line; the move itself goes through the end
-   *  notice. */
-  choiceSegmentIdForRecord: (recordAs: string) => string | null;
-  /** The end notice: this segment is over. The core clears
-   *  the named record (and the pick state behind it) when
-   *  clearRecordKey is given, then advances to next. */
-  endSegment: (end: { next: string; clearRecordKey?: string }) => void;
+  /** The end notice carries facts only — the swap happened,
+   *  and this is the record it puts back. Where the flow goes
+   *  is the core's business: it clears the record and returns
+   *  to the segment that recorded it, resolved from the
+   *  segment data by the core. */
+  endSegment: (end: { clearRecordKey: string }) => void;
 }
 
 /** Seek segment phases (US-069 S3). The seek segment runs its
@@ -253,27 +249,19 @@ export function useSeekSegment(host: SeekSegmentHost) {
   /** Parent action in the seek done state (US-083, design
    *  2026-12-25): put the learned card back and pick a new one.
    *  The seek segment's swapLine plays first (Buzto narrates the
-   *  swap), then the flow returns to the choice segment that
-   *  recorded fromRecord — navigation re-deals its batches, so
-   *  the dropped card is neither excluded nor guaranteed, and
-   *  the pick record is cleared first: the card keeps no
-   *  progress and a re-pick starts its seek from the top. A seek
-   *  segment without a swapLine has no button, and a fromRecord
-   *  no choice segment recorded is a data error, reported
-   *  loudly. */
+   *  swap), then the module sends its end notice naming the
+   *  record to clear; the core clears it and returns the flow
+   *  to the choice segment that recorded it — re-entering
+   *  re-deals its batches, so the dropped card is neither
+   *  excluded nor guaranteed, and the card keeps no progress:
+   *  a re-pick starts its seek from the top. A seek segment
+   *  without a swapLine has no button. */
   function swapCard() {
     const segment = currentSeekSegment();
     if (!segment) return;
     if (phase.value !== "done" || swapSpeaking.value) return;
     const swapLine = segment.swapLine;
     if (!swapLine) return;
-    const targetId = host.choiceSegmentIdForRecord(segment.fromRecord);
-    if (!targetId) {
-      console.error(
-        `找不到記錄「${segment.fromRecord}」的選卡段落，無法換一張卡`,
-      );
-      return;
-    }
     swapSpeaking.value = true;
     play(
       {
@@ -283,10 +271,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
       },
       () => {
         swapSpeaking.value = false;
-        host.endSegment({
-          next: targetId,
-          clearRecordKey: segment.fromRecord,
-        });
+        host.endSegment({ clearRecordKey: segment.fromRecord });
       },
     );
   }

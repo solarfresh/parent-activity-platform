@@ -163,7 +163,6 @@ const bubbleSpeaker = computed(() => {
 });
 
 const {
-  pickedPictureId,
   parentListOpen,
   cardsSettled,
   reshuffleSpeaking,
@@ -171,23 +170,25 @@ const {
   optionLayers,
   leadInPending,
   dealForCurrent,
-  armSettle,
   enter: enterChoice,
   leave: leaveChoice,
   pick,
   reshuffle,
   parentPick,
-  clearPick,
 } = useChoiceSegment({
   current: () => current.value,
   playSideLine: (line, after) => playTransientLine(line, after),
   speakPrompt: () => speakSegment(),
-  // The choice module's end notice (US-080 T07a): the core
-  // writes the pick record and advances — modules never do
-  // either themselves.
-  endSegment: ({ recordAs, optionId, next }) => {
+  // The choice module's end notice (US-080 T07a): it carries
+  // facts only — the core writes the record and computes the
+  // continuation from the segment data (a plain next advances;
+  // a branch rule is the core's to evaluate, US-089).
+  endSegment: ({ recordAs, optionId }) => {
     records.value = { ...records.value, [recordAs]: optionId };
-    if (next) goTo(next);
+    const segment = current.value?.segment;
+    if (segment?.type !== "choice") return;
+    const option = segment.options.find((o) => o.id === optionId);
+    if (option && typeof option.next === "string") goTo(option.next);
   },
   sideLineActive: () => transientLine.value !== null,
 });
@@ -237,25 +238,42 @@ const {
     return null;
   },
   pictureRegistered: (key) => !!layerPictures[key],
-  choiceSegmentIdForRecord: (recordAs) => {
+  // The seek module's end notice (US-080 T07a): it carries
+  // facts only — the core clears the named record and returns
+  // the flow to the choice segment that recorded it, resolved
+  // from the segment data by the core. No choice segment
+  // recording under that key is a data error, reported loudly.
+  endSegment: ({ clearRecordKey }) => {
+    const rest = { ...records.value };
+    delete rest[clearRecordKey];
+    records.value = rest;
     const target = [...located.value.values()].find(
       ({ segment: candidate }) =>
-        candidate.type === "choice" && candidate.recordAs === recordAs,
+        candidate.type === "choice" && candidate.recordAs === clearRecordKey,
     );
-    return target?.segment.id ?? null;
-  },
-  // The seek module's end notice (US-080 T07a): the core
-  // clears the record the notice names — and the choice
-  // module's pick state behind it — then advances.
-  endSegment: ({ next, clearRecordKey }) => {
-    if (clearRecordKey) {
-      const rest = { ...records.value };
-      delete rest[clearRecordKey];
-      records.value = rest;
-      clearPick();
+    if (!target) {
+      console.error(
+        `找不到記錄「${clearRecordKey}」的選卡段落，無法換一張卡`,
+      );
+      return;
     }
-    goTo(next);
+    goTo(target.segment.id);
   },
+});
+
+/** The picture the child picked, derived from the records —
+ *  the single source of truth for a pick. The ending segment
+ *  presents it; no module keeps a parallel copy. */
+const pickedPictureId = computed(() => {
+  let pictureId: string | null = null;
+  for (const { segment } of located.value.values()) {
+    if (segment.type !== "choice") continue;
+    const option = segment.options.find(
+      (o) => o.id === records.value[segment.recordAs],
+    );
+    if (option) pictureId = option.pictureId;
+  }
+  return pictureId;
 });
 
 /** Every option picture id in the script's choice segments, so
@@ -354,10 +372,9 @@ function speakSegment() {
   lineDone.value = false;
   const segment = item.segment;
   if (segment.type === "seek") {
-    // Enter hook (US-080 T07a): the module starts its line
-    // sequence from the top; the previous segment's leave()
-    // already cleared the bubble line on the way here.
-    enterSeek();
+    // The seek module plays its own line sequence from its
+    // enter hook (enterCurrent); the playback head has
+    // nothing to speak for a seek segment.
     return;
   }
   if (segment.type === "choice" && leadInPending.value) {
@@ -448,8 +465,18 @@ function goTo(id: string) {
   if (outgoing?.type === "choice") leaveChoice();
   currentId.value = id;
   transientLine.value = null;
-  enterChoice();
+  enterCurrent();
   speakSegment();
+}
+
+/** Enter hook, single call point (US-080 T07a): goTo and the
+ *  initial mount hand the incoming segment to its module here
+ *  — choice and seek enter through this one dispatch, the
+ *  shape US-090's reaction module will join. */
+function enterCurrent() {
+  const segment = current.value?.segment;
+  if (segment?.type === "choice") enterChoice();
+  else if (segment?.type === "seek") enterSeek();
 }
 
 /** Bubble tap replay: for a seek segment, replay only the line
@@ -553,7 +580,7 @@ onMounted(() => {
   if (!layerError.value && !seekError.value) {
     preloadImageUrls(scriptPictureUrls());
   }
-  armSettle();
+  enterCurrent();
   speakSegment();
 });
 </script>

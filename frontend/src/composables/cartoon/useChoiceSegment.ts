@@ -55,15 +55,12 @@ export interface ChoiceSegmentHost {
   /** Speak the current segment's prompt; the module calls
    *  this once a lead-in finishes. */
   speakPrompt: () => void;
-  /** The end notice: the pick is final. The core writes the
-   *  record and advances to next when the option carries one
-   *  (an option whose next is a branch rule records without
-   *  advancing until US-089 lands rule evaluation). */
-  endSegment: (end: {
-    recordAs: string;
-    optionId: string;
-    next?: string;
-  }) => void;
+  /** The end notice carries facts only — which option was
+   *  picked, under which record key. Where the flow goes next
+   *  is the core's business: it reads the continuation from
+   *  the segment data itself (a plain next advances; a branch
+   *  rule is evaluated by the core, US-089). */
+  endSegment: (end: { recordAs: string; optionId: string }) => void;
   /** Whether a side line is currently on the bubble; option
    *  cards stay untappable while one plays. */
   sideLineActive: () => boolean;
@@ -83,7 +80,6 @@ export function choiceLoadError(segment: ChoiceSegment): string | null {
 }
 
 export function useChoiceSegment(host: ChoiceSegmentHost) {
-  const pickedPictureId = ref<string | null>(null);
   const parentListOpen = ref(false);
   const batchIndex = ref(0);
   const cardsSettled = ref(false);
@@ -208,21 +204,19 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     if (host.sideLineActive()) return;
     const option = item.segment.options.find((o) => o.id === optionId);
     if (!option) return;
-    pickedPictureId.value = option.pictureId;
     host.endSegment({
       recordAs: item.segment.recordAs,
       optionId: option.id,
-      next: typeof option.next === "string" ? option.next : undefined,
     });
   }
 
   /** Leave hook (the core calls this on every segment change
    *  away from a choice segment): drop what only belongs to
    *  the segment in progress — the pending card-settle timer
-   *  and a reshuffle line still marked as speaking. The pick
-   *  itself is NOT cleared: it already happened, and the
-   *  ending segment's presentation reads pickedPictureId
-   *  after the flow has left. */
+   *  and a reshuffle line still marked as speaking. The module
+   *  holds no pick state: the pick lives in the core's records
+   *  alone, and anything that presents it derives it from
+   *  there. */
   function leave() {
     clearTimeout(settleTimer);
     reshuffleSpeaking.value = false;
@@ -281,19 +275,11 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     if (option) pick(option.id);
   }
 
-  /** Forget the current pick. The core calls this when a seek
-   *  segment ends with a swap-card notice: the learned card
-   *  goes back before the flow returns here. */
-  function clearPick() {
-    pickedPictureId.value = null;
-  }
-
   onBeforeUnmount(() => {
     clearTimeout(settleTimer);
   });
 
   return {
-    pickedPictureId,
     parentListOpen,
     batchIndex,
     cardsSettled,
@@ -310,6 +296,5 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     pick,
     reshuffle,
     parentPick,
-    clearPick,
   };
 }
