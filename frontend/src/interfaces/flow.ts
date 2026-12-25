@@ -179,9 +179,16 @@ export interface ChoiceSegment extends SegmentBase {
    *  points out the three cards before Mimi asks). */
   leadIn?: ChoiceSideLine;
   /** Optional line played when 換一批 actually swaps to a next
-   *  batch. When no batch remains, the reshuffle keeps its own
-   *  no-more-cards message and this line is not played. */
+   *  batch. When no batch remains, this line is not played;
+   *  exhaustedLine plays instead. */
   reshuffleLine?: ChoiceSideLine;
+  /** Line played when 換一批 runs out of batches: the cards
+   *  stay and the speaker says so. Required on choice
+   *  segments — even a single-batch segment runs out on the
+   *  first press — and the layered player fails the load
+   *  without it: the message lives in the script data, not
+   *  in the player (US-082 item 2, US-080 T04). */
+  exhaustedLine?: ChoiceSideLine;
   zhuyin?: string;
   /** Record key for the chosen option id, e.g. "want", "method". */
   recordAs: string;
