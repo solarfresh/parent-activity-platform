@@ -602,3 +602,151 @@ describe("LayeredCartoon (US-080 T06 seek feedback strategies)", () => {
     expect(wrapper.text()).toContain("未帶點錯回饋策略");
   });
 });
+
+describe("LayeredCartoon (US-090 reaction segments)", () => {
+  /** A kitchen script: a choice, the reaction it causes, a
+   *  line in the same scene, then a line across the scene
+   *  border. The reaction's text carries a {want} placeholder
+   *  filled from the choice record's label. */
+  function reactionScript(): ScriptData {
+    return {
+      id: "519de1cb-f535-4e70-8858-f7eecbdc55f6",
+      title: "廚房反應測試",
+      presentation: "layered",
+      start: "c1-choose",
+      words: {},
+      scenes: [
+        {
+          id: "room",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [characterIds.rabbit, characterIds.cat],
+          layers: [
+            { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 22, y: 66, height: 52 },
+            { kind: "character", id: characterIds.cat, pose: "hold-box", x: 62, y: 62, height: 58 },
+            { kind: "picture", id: zhuyinCardIds.cup, x: 32, y: 44, height: 42 },
+            { kind: "picture", id: zhuyinCardIds.door, x: 50, y: 44, height: 42 },
+          ],
+          segments: [
+            {
+              id: "c1-choose",
+              type: "choice",
+              speaker: characterIds.cat,
+              prompt: "你想要哪一個？",
+              batchingStrategy: "all",
+              recordAs: "want",
+              options: [
+                { id: "tart", pictureId: zhuyinCardIds.cup, name: "蛋塔", next: "r1-react" },
+                { id: "pudding", pictureId: zhuyinCardIds.door, name: "奶酪", next: "r1-react" },
+              ],
+            },
+            {
+              id: "r1-react",
+              type: "reaction",
+              speaker: characterIds.cat,
+              text: "好！你想要{want}！",
+              next: "l1-make",
+            },
+            {
+              id: "l1-make",
+              type: "line",
+              speaker: characterIds.rabbit,
+              text: "我們來做吧。",
+              next: "l2-serve",
+            },
+          ],
+        },
+        {
+          id: "table",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [characterIds.rabbit, characterIds.cat],
+          layers: [
+            { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 22, y: 66, height: 52 },
+          ],
+          segments: [
+            {
+              id: "l2-serve",
+              type: "line",
+              speaker: characterIds.rabbit,
+              text: "做好了，端上桌！",
+              next: "e1-end",
+            },
+            { id: "e1-end", type: "ending", speaker: characterIds.rabbit, text: "下次再一起做點心。" },
+          ],
+        },
+      ],
+    };
+  }
+
+  async function pickAndReachReaction(optionIndex: number) {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: reactionScript() },
+    });
+    // The choice has no lead-in: the prompt plays at mount,
+    // and the cards unlock once they settle (~950ms).
+    await finishNextLine();
+    const cards = wrapper.findAll(".layered-card");
+    expect(cards.length).toBe(2);
+    for (
+      let i = 0;
+      i < 30 &&
+      (cards[optionIndex].element as HTMLButtonElement).disabled;
+      i++
+    ) {
+      await new Promise((r) => setTimeout(r, 50));
+      await nextTick();
+    }
+    await cards[optionIndex].trigger("click");
+    await nextTick();
+    return wrapper;
+  }
+
+  it("the reaction's text fills from the record the child just made", async () => {
+    const wrapper = await pickAndReachReaction(0);
+    expect(wrapper.text()).toContain("好！你想要蛋塔！");
+  });
+
+  // Discriminating pair (US-090 brief): the same reaction
+  // segment under a different prior record must read
+  // differently — that record-dependence is what makes it a
+  // reaction and not a line.
+  it("a different pick makes the same reaction read differently", async () => {
+    const wrapper = await pickAndReachReaction(1);
+    expect(wrapper.text()).toContain("好！你想要奶酪！");
+    expect(wrapper.text()).not.toContain("好！你想要蛋塔！");
+  });
+
+  it("a finished reaction hands over inside the scene, then waits at the scene border", async () => {
+    const wrapper = await pickAndReachReaction(0);
+    await finishNextLine(); // reaction line finished
+    // Same scene: the next line starts by itself after the beat.
+    await new Promise((r) => setTimeout(r, 600));
+    await nextTick();
+    expect(wrapper.text()).toContain("我們來做吧。");
+    await finishNextLine(); // l1-make finished
+    // Across the scene border the flow waits for the tap.
+    const cont = wrapper
+      .findAll("button")
+      .find((b) => b.text().includes("繼續"));
+    expect(cont).toBeDefined();
+    await cont!.trigger("click");
+    await nextTick();
+    expect(wrapper.text()).toContain("做好了，端上桌！");
+  });
+
+  it("tapping the bubble during a reaction replays its line, not the sequence", async () => {
+    const wrapper = await pickAndReachReaction(0);
+    const before = speakCalls.length;
+    await wrapper.find(".speech-bubble").trigger("click");
+    await nextTick();
+    expect(speakCalls.length).toBe(before + 1);
+    expect(wrapper.text()).toContain("好！你想要蛋塔！");
+  });
+
+  // The continuation half of the discriminating pair — a
+  // reaction whose next is a branch rule evaluated from the
+  // records — waits on US-089 (BranchRule evaluation in the
+  // layered core); the text half is covered above.
+  it.skip("a reaction with a branch-rule next continues by the records (US-089)", () => {});
+});
