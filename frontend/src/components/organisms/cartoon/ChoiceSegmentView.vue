@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CapsuleButton from "@/components/molecules/controls/CapsuleButton.vue";
 import type { ChoiceCandidate } from "@/interfaces/flow";
 
 /** Choice segment controls (US-080 T04, generalized in
@@ -31,23 +32,16 @@ const emit = defineEmits<{
 
 <template>
   <div class="layered-pick-bar">
-    <button
+    <CapsuleButton
       v-if="canReshuffle"
-      type="button"
-      class="choice-capsule"
       :disabled="reshuffleDisabled"
       @click="emit('reshuffle')"
     >
       換一批
-    </button>
-    <button
-      v-if="panelTitle"
-      type="button"
-      class="choice-capsule"
-      @click="emit('openPanel')"
-    >
+    </CapsuleButton>
+    <CapsuleButton v-if="panelTitle" @click="emit('openPanel')">
       家長指定
-    </button>
+    </CapsuleButton>
   </div>
   <div v-if="panelOpen && panelTitle" class="layered-parent-list">
     <div class="layered-parent-panel">
@@ -64,32 +58,12 @@ const emit = defineEmits<{
           <span>{{ candidate.name }}</span>
         </button>
       </div>
-      <button type="button" class="choice-capsule" @click="emit('closePanel')">
-        關閉
-      </button>
+      <CapsuleButton @click="emit('closePanel')">關閉</CapsuleButton>
     </div>
   </div>
 </template>
 
 <style scoped>
-/* The player's .capsule style is scoped to the player
-   component and cannot reach into this one, so the module
-   carries the same capsule spec under its own class. */
-.choice-capsule {
-  border: 2px solid #5b3a22;
-  background: rgba(255, 248, 236, 0.96);
-  color: #5b3a22;
-  border-radius: 999px;
-  padding: 0.45rem 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.choice-capsule:hover {
-  background: #c65d3a;
-  color: #fff8ec;
-}
-
 .layered-pick-bar {
   position: absolute;
   left: 50%;

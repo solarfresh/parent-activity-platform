@@ -4,14 +4,13 @@ import { defineComponent, nextTick } from "vue";
 import { describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
-import {
-  useChoiceSegment,
-  type ChoiceSegmentHost,
-} from "@/composables/cartoon/useChoiceSegment";
-import {
-  useSeekSegment,
-  type SeekSegmentHost,
-} from "@/composables/cartoon/useSeekSegment";
+import { useChoiceSegment } from "@/composables/cartoon/useChoiceSegment";
+import { useSeekSegment } from "@/composables/cartoon/useSeekSegment";
+import type {
+  ChoiceSegmentHost,
+  PlaybackLine,
+  SeekSegmentHost,
+} from "@/interfaces/playback";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import {
   LAYERED_PLAYER_SEGMENT_TYPES,
@@ -169,9 +168,10 @@ const seekSegment: SeekSegment = {
 };
 
 describe("seek module contract", () => {
-  it("swap ends through the notice, naming the record to clear; leave drops the bubble line", () => {
+  it("swap ends through the notice, naming the record to clear; its lines live with the core", () => {
     const endSegment = vi.fn();
     const afters: Array<(() => void) | undefined> = [];
+    const playedLines: PlaybackLine[] = [];
     const host = {
       current: () => ({
         scene: {
@@ -183,8 +183,12 @@ describe("seek module contract", () => {
         },
         segment: seekSegment,
       }),
-      playLine: (_line: unknown, after?: () => void) => {
+      playLine: (line: PlaybackLine, after?: () => void) => {
+        playedLines.push(line);
         afters.push(after);
+      },
+      showLine: (line: PlaybackLine) => {
+        playedLines.push(line);
       },
       playRecording: () => {},
       records: () => ({ symbol: "cup" }),
@@ -203,10 +207,12 @@ describe("seek module contract", () => {
     afters.shift()?.(); // intro finished -> seeking
     expect(seek.phase.value).toBe("seeking");
 
-    // Leave hook: the line on the bubble is dropped.
-    expect(seek.line.value).not.toBeNull();
-    seek.leave();
-    expect(seek.line.value).toBeNull();
+    // The module hands its lines to the core, which holds
+    // what is on the bubble (US-080 T07d); the module keeps
+    // no line of its own.
+    expect(playedLines.map((l) => l.text).at(-1)).toContain(
+      "就躲在這張卡裡面",
+    );
 
     // Re-enter and run to done, then swap.
     seek.enter();
@@ -222,6 +228,48 @@ describe("seek module contract", () => {
     expect(endSegment).toHaveBeenCalledWith({
       clearRecordKey: "symbol",
     });
+  });
+
+  it("leave drops a swap still marked as speaking", () => {
+    const afters: Array<(() => void) | undefined> = [];
+    const host = {
+      current: () => ({
+        scene: {
+          id: "courtyard-learn",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [],
+          segments: [seekSegment],
+        },
+        segment: seekSegment,
+      }),
+      playLine: (_line: PlaybackLine, after?: () => void) => {
+        afters.push(after);
+      },
+      showLine: () => {},
+      playRecording: () => {},
+      records: () => ({ symbol: "cup" }),
+      symbolForOption: (optionId: string) =>
+        optionId === "cup"
+          ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
+          : null,
+      pictureRegistered: () => true,
+      pictureFor: (key: string) => ({ src: `/media/${key}.webp`, label: key }),
+      endSegment: vi.fn(),
+    } satisfies SeekSegmentHost;
+    const seek = mountComposable(() => useSeekSegment(host));
+
+    seek.enter();
+    afters.shift()?.();
+    afters.shift()?.();
+    seek.tapHotspot();
+    afters.shift()?.();
+    afters.shift()?.();
+    expect(seek.phase.value).toBe("done");
+    seek.swapCard();
+    expect(seek.swapSpeaking.value).toBe(true);
+    seek.leave();
+    expect(seek.swapSpeaking.value).toBe(false);
   });
 });
 
