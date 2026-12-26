@@ -22,7 +22,7 @@ import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vu
 import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
 import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
-import { lineAudio } from "@/constants/lineAudio";
+import { lineAudioUrl } from "@/constants/lineAudio";
 import { preloadImageUrls } from "@/services/imagePreload";
 import type {
   ChoiceSegment,
@@ -223,11 +223,8 @@ const {
     moduleLine.value = line;
   },
   playRecording: (audioKey) => {
-    const url = lineAudio[audioKey];
-    if (!url) {
-      console.error(`未登記的台詞音檔：${audioKey}`);
-      return;
-    }
+    const url = lineAudioUrl(audioKey);
+    if (!url) return;
     void speech.speak({ kind: "recording", url }).catch(() => {});
   },
   records: () => records.value,
@@ -379,10 +376,7 @@ function playModuleLine(
   const generation = ++lineGeneration;
   moduleLine.value = line;
   lineDone.value = false;
-  const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
-  if (line.audioKey && !url) {
-    console.error(`未登記的台詞音檔：${line.audioKey}`);
-  }
+  const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
   const settle = (advance: boolean) => {
     lineDone.value = true;
     // toRaw: the ref hands back a reactive proxy of the
@@ -421,20 +415,15 @@ function speakSegment() {
   }
   if (segment.type === "reaction") {
     // The reaction module resolved its line at enter and
-    // handed it over (moduleLine); the playback head speaks
-    // it with the ordinary line machinery, so a reaction
-    // advances and waits at scene borders exactly like a
-    // line (US-090).
+    // handed it over (moduleLine); it plays through the same
+    // segment-line path as a line segment's own line, so a
+    // reaction advances and waits at scene borders exactly
+    // like a line (US-090).
     if (!moduleLine.value) {
       lineDone.value = true;
       return;
     }
-    const line = moduleLine.value;
-    const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
-    if (line.audioKey && !url) {
-      console.error(`未登記的台詞音檔：${line.audioKey}`);
-    }
-    speakText(line.text, url, segment);
+    playSegmentLine(moduleLine.value, segment);
     return;
   }
   if (segment.type === "choice" && leadInPending.value) {
@@ -447,15 +436,29 @@ function speakSegment() {
     lineDone.value = true;
     return;
   }
-  const audioKey =
-    segment.type === "line" || segment.type === "choice"
-      ? segment.audio
-      : undefined;
-  const url = audioKey ? lineAudio[audioKey] : undefined;
-  if (audioKey && !url) {
-    console.error(`未登記的台詞音檔：${audioKey}`);
-  }
-  speakText(text, url, segment);
+  playSegmentLine(
+    {
+      speakerId: segment.speaker,
+      text,
+      audioKey:
+        segment.type === "line" || segment.type === "choice"
+          ? segment.audio
+          : undefined,
+    },
+    segment,
+  );
+}
+
+/** Play one segment line (US-093): the minimal shape — a
+ *  speaker and a text — is the baseline, and the recording
+ *  capability attaches only when the data carries an audio
+ *  key. That lookup is the only place a segment line
+ *  consults the recording registry; a line without a key
+ *  goes straight to computer voice and never pays for the
+ *  recording pipeline. */
+function playSegmentLine(line: PlaybackLine, segment: ScriptSegment) {
+  const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+  speakText(line.text, url, segment);
 }
 
 function speakText(
@@ -555,7 +558,7 @@ function replayCurrent() {
   if (moduleLine.value) {
     const line = moduleLine.value;
     ++lineGeneration;
-    const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
+    const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
     void speech
       .speak(
         url ? { kind: "recording", url } : { kind: "tts", text: line.text },

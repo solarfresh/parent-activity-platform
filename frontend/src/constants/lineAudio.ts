@@ -396,3 +396,18 @@ export const lineAudio: Record<string, string> = {
   "buzto-courtyard-seek-fishbowl-tap-replay": buztoSeekFishbowlReplay,
   "mimi-zhuyin-symbol-yu": mimiSymbolYu,
 };
+
+/** The one place a recording key resolves to its URL
+ *  (US-093): the recording capability is optional — callers
+ *  consult this only for a line whose data carries an audio
+ *  key, and a line without one never touches the registry.
+ *  An unregistered key is a script error: it is reported
+ *  loudly, naming the key, and the caller falls back to
+ *  computer voice so the child is never stuck. */
+export function lineAudioUrl(audioKey: string): string | undefined {
+  const url = lineAudio[audioKey];
+  if (!url) {
+    console.error(`未登記的台詞音檔：${audioKey}`);
+  }
+  return url;
+}
