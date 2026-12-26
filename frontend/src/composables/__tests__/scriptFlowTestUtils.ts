@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import { createRenderer, defineComponent, h } from "vue";
+
+import { seedMediaByKey } from "@/__tests__/seedMedia";
 
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
@@ -39,9 +42,19 @@ const seed = JSON.parse(
 
 // Tests resolve script catalog ids through the real seed
 // catalog, exactly like the app does through the catalog API.
-// Seed JSON predates catalog media, so entries carry an empty
-// media set, as an API item without media files would.
-setCatalogEntries(seed.catalog.map((item) => ({ ...item, media: {} })));
+// Media comes from the seed import package, mirroring what the
+// API serves after an import (US-079 T05).
+const mediaByKey = seedMediaByKey(
+  fileURLToPath(
+    new URL("../../../../backend/materials/data/media", import.meta.url),
+  ),
+);
+setCatalogEntries(
+  seed.catalog.map((item) => ({
+    ...item,
+    media: mediaByKey.get(item.key) ?? {},
+  })),
+);
 const seedIdByKey = new Map(seed.catalog.map((item) => [item.key, item.id]));
 function seedId(key: string): string {
   const id = seedIdByKey.get(key);
