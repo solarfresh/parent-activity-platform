@@ -1,8 +1,8 @@
 import { defineStore } from "pinia";
 
 import { fetchRuntimeConfig, type RuntimeConfig } from "@/api/configApi";
-import { fetchVocabularyCatalog } from "@/api/vocabularyApi";
-import { setVocabularyCatalog } from "@/state/vocabularyCatalog";
+import { fetchCatalogEntries } from "@/api/catalogApi";
+import { setCatalogEntries } from "@/state/catalog";
 
 /** Runtime config (issue #189 T02): loaded once by App.vue at
  *  startup, before any page renders. A failed load keeps the
@@ -19,10 +19,10 @@ export const useConfigStore = defineStore("config", {
   actions: {
     async load() {
       this.config = await fetchRuntimeConfig();
-      // The vocabulary catalog loads with the config gate: pages
-      // resolve script vocabulary ids to keys through it, so a
+      // The catalog catalog loads with the config gate: pages
+      // resolve script catalog ids to keys through it, so a
       // failed catalog is the same startup failure as config.
-      setVocabularyCatalog(await fetchVocabularyCatalog());
+      setCatalogEntries(await fetchCatalogEntries());
       this.loaded = true;
     },
   },

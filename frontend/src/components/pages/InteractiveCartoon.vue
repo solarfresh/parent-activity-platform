@@ -23,8 +23,8 @@ import {
 import SlideTrack from "@/components/organisms/track/SlideTrack.vue";
 import AnchorBox from "@/components/molecules/scene/AnchorBox.vue";
 import { useScriptFlow } from "@/composables/useScriptFlow";
-import { effectKeys as effectVocabularyIds, propKeys as propIds } from "@/constants/vocabularyKeys";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { effectKeys as effectCatalogIds, propKeys as propIds } from "@/constants/catalogKeys";
+import { catalogKeyOrSelf } from "@/state/catalog";
 import { useFullscreen } from "@/composables/useFullscreen";
 import { useSegmentSpeech } from "@/composables/useSegmentSpeech";
 import { useSpeech } from "@/composables/useSpeech";
@@ -230,12 +230,12 @@ const centrePropKey = computed(() =>
 const centrePropClass = computed(() => ({
   "is-dome":
     centreProp.value !== null &&
-    vocabularyKeyOrSelf(centreProp.value.id) === propIds.dome,
+    catalogKeyOrSelf(centreProp.value.id) === propIds.dome,
   "is-ball":
     centreProp.value !== null &&
-    vocabularyKeyOrSelf(centreProp.value.id) === propIds.ball,
+    catalogKeyOrSelf(centreProp.value.id) === propIds.ball,
   "is-reveal": flow.effects.value.some(
-    (effect) => vocabularyKeyOrSelf(effect.id) === effectVocabularyIds.slogan,
+    (effect) => catalogKeyOrSelf(effect.id) === effectCatalogIds.slogan,
   ),
 }));
 const rabbit = computed(() =>

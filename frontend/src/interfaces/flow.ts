@@ -21,9 +21,9 @@
  *   what changes (speaker and action, centre prop, effects). A
  *   segment that does not name a prop keeps the previous segment's
  *   prop; `prop: null` clears it.
- * - Every vocabulary item — word, prop, background, character,
+ * - Every catalog item — word, prop, background, character,
  *   effect — is referenced by a stable id. Script data stores ids
- *   and mappings only, so the same ids can later key vocabulary
+ *   and mappings only, so the same ids can later key catalog
  *   tables in the backend DB without changing the script shape.
  * - A practice round is a segment type, not a component. Its rhythm
  *   (demonstrate, stop and practise, parent confirms, story reacts)
@@ -31,7 +31,7 @@
  *   practice gets the same rhythm. Practice fields stay generic
  *   (word reference, demonstration mode, confirmation), never one
  *   situation's content, so the conversion layer (Backlog US-019) can
- *   target segment types as its vocabulary.
+ *   target segment types as its catalog.
  * - Speech starts as computer voice; the interface reserves a
  *   recorded-audio source so swapping implementation later does not
  *   change callers.
@@ -45,8 +45,8 @@
 
 import type { Ref } from "vue";
 
-/** Who is speaking or acting, by UUID vocabulary id (characterIds
- *  in vocabularyKeys). The assembling page maps ids to components. */
+/** Who is speaking or acting, by UUID catalog id (characterIds
+ *  in catalogKeys). The assembling page maps ids to components. */
 export type SpeakerId = string;
 
 /** A conditional jump: taken when every recorded choice in `when`
@@ -69,11 +69,11 @@ export interface RecordRef {
   fromRecord: string;
 }
 
-/** A prop parameter: a literal vocabulary id, or a record reference
+/** A prop parameter: a literal catalog id, or a record reference
  *  resolved when the segment plays. */
 export type PropParamValue = string | RecordRef;
 
-/** Centre-stage prop for a segment: vocabulary id plus parameters,
+/** Centre-stage prop for a segment: catalog id plus parameters,
  *  e.g. `{ id: propIds.snack, params: { kind: { fromRecord: "product" },
  *  sauce: { fromRecord: "sauce" } } }`. Components render the id;
  *  script data never carries drawing instructions. */
@@ -129,14 +129,14 @@ export interface LineSegment extends SegmentBase {
    *  registry); omitted means computer voice. */
   audio?: string;
   zhuyin?: string;
-  /** Character action vocabulary id while speaking. */
+  /** Character action catalog id while speaking. */
   action?: string;
   next: NextTarget;
 }
 
 export interface ChoiceOptionSegmentData {
   id: string;
-  /** Prop vocabulary id for the option's picture, rendered by
+  /** Prop catalog id for the option's picture, rendered by
    *  PropPicture (R4 first batch removed the transitional emoji
    *  display field). */
   pictureId: string;
@@ -197,7 +197,7 @@ export interface ChoiceSegment extends SegmentBase {
 
 /** One entry in a script's word table: the familiar word, the
  *  units the track shows (zhuyin symbols, letters, numbers), and
- *  the prop vocabulary id of its picture. Keyed by word id in
+ *  the prop catalog id of its picture. Keyed by word id in
  *  ScriptData.words; the same ids later key the DB word table. */
 export interface WordEntry {
   word: string;
@@ -342,7 +342,7 @@ export const LAYERED_PLAYER_SEGMENT_TYPES = [
  *  percent of stage height, x/y the layer centre in percent. */
 export interface SceneLayer {
   kind: "character" | "picture";
-  /** Character or picture vocabulary id. */
+  /** Character or picture catalog id. */
   id: string;
   /** Character pose name (character layers). */
   pose?: string;
@@ -354,12 +354,12 @@ export interface SceneLayer {
 
 export interface ScriptScene {
   id: string;
-  /** Background UUID vocabulary id (backgroundIds: kitchen, garden). */
+  /** Background UUID catalog id (backgroundIds: kitchen, garden). */
   backgroundId: string;
-  /** Stage mode UUID vocabulary id (stageModeIds: warm, cool,
+  /** Stage mode UUID catalog id (stageModeIds: warm, cool,
    *  magic, garden; colour and persistent ambience). */
   stageMode: string;
-  /** Characters present in this scene, by vocabulary id. */
+  /** Characters present in this scene, by catalog id. */
   characters: SpeakerId[];
   /** Parent-facing progress step label for this scene. */
   stepLabel?: string;
@@ -389,7 +389,7 @@ export interface Derivation {
 }
 
 /** One situation as the player eats it: scenes of segments, a word
- *  table, and declared derivations. All vocabulary is referenced
+ *  table, and declared derivations. All catalog is referenced
  *  by id so the shape can move to backend DB tables unchanged. */
 export interface ScriptData {
   id: string;

@@ -37,7 +37,7 @@ class SchemaTests(SimpleTestCase):
             "/api/v1/situations/{id}",
             "/api/v1/locations",
             "/api/v1/locations/{id}/situations",
-            "/api/v1/vocabulary",
+            "/api/v1/catalog",
         })
         # The list envelope is described, not just the item serializer.
         stage_list = schema["paths"]["/api/v1/stages"]["get"]

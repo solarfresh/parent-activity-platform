@@ -10,12 +10,12 @@ from rest_framework.response import Response
 
 from iam.auth import api_key_valid
 from .models import (
-    Activity, Combo, LearningSituation, Location, Service, Stage, VocabularyItem,
+    Activity, Combo, LearningSituation, Location, Service, Stage, CatalogItem,
 )
 from .serializers import (
     ActivitySerializer, ComboSerializer, LearningSituationSummarySerializer,
     LocationSerializer, ServiceSerializer, StageSerializer,
-    VocabularySerializer,
+    CatalogSerializer,
 )
 
 
@@ -201,27 +201,27 @@ class LocationSituationsView(APIView):
         return _list_response(items, None)
 
 
-class VocabularyListView(APIView):
-    """Public catalog of PUBLISHED vocabulary (US-078 D06).
+class CatalogListView(APIView):
+    """Public catalog of PUBLISHED catalog (US-078 D06).
 
-    The boundary follows the vocabulary item's own status, not any
+    The boundary follows the catalog item's own status, not any
     one script's visibility: published items are shared building
     blocks that public and signed-in players alike assemble
     pictures from, so this list is public like the situation and
-    location lists. Draft or private vocabulary must never be
+    location lists. Draft or private catalog must never be
     served here; it gets a separate authenticated endpoint when
     it exists.
     """
 
-    @extend_schema(operation_id="vocabulary_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode")], responses={200: _envelope("VocabularyList", VocabularySerializer), 400: ErrorSerializer})
+    @extend_schema(operation_id="catalog_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode")], responses={200: _envelope("CatalogList", CatalogSerializer), 400: ErrorSerializer})
     async def get(self, request):
-        items = VocabularyItem.objects.filter(
-            status=VocabularyItem.Status.PUBLISHED)
+        items = CatalogItem.objects.filter(
+            status=CatalogItem.Status.PUBLISHED)
         kind = request.query_params.get("kind")
         if kind:
-            if kind not in VocabularyItem.Kind.values:
+            if kind not in CatalogItem.Kind.values:
                 return Response(
-                    {"error": f"unknown vocabulary kind: {kind}"}, status=400)
+                    {"error": f"unknown catalog kind: {kind}"}, status=400)
             items = items.filter(kind=kind)
-        results = await _serialize(VocabularySerializer, items)
+        results = await _serialize(CatalogSerializer, items)
         return _list_response(results, None)

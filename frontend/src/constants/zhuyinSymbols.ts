@@ -13,7 +13,7 @@
  */
 export interface ZhuyinSymbol {
   glyph: string;
-  /** Vocabulary key of the symbol's anchor card, when it exists. */
+  /** Catalog key of the symbol's anchor card, when it exists. */
   cardKey?: string;
   /** Glyphs too shape-similar to share a batch with this one. */
   shapeSimilar: string[];

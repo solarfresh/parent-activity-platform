@@ -5,7 +5,7 @@ import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackground
 import { validateScript } from "@/composables/useScriptFlow";
 import type { ScriptData } from "@/interfaces/flow";
 import {
-  backgroundIds as backgroundVocabularyIds,
+  backgroundIds as backgroundCatalogIds,
   characterIds,
   propIds,
   stageModeIds,
@@ -52,7 +52,7 @@ function syntheticScript(): ScriptData {
     scenes: [
       {
         id: "only",
-        backgroundId: backgroundVocabularyIds.kitchen,
+        backgroundId: backgroundCatalogIds.kitchen,
         stageMode: stageModeIds.warm,
         characters: [characterIds.rabbit],
         segments: [

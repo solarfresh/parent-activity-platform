@@ -6,10 +6,10 @@ from django.db import transaction
 
 from materials.models import LearningSituation
 from materials.serializers import LearningSituationWriteSerializer
-from materials.vocabulary import upsert_vocabulary
+from materials.utils import upsert_catalog_item
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
-    VocabularySeedSerializer,
+    CatalogSeedSerializer,
 )
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "situations.json"
@@ -17,10 +17,10 @@ DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "situations.json"
 
 class Command(BaseCommand):
     help = (
-        "Import situation scripts and their vocabulary from situations.json "
+        "Import situation scripts and their catalog from situations.json "
         "(idempotent upsert). Separate from import_slice: slice materials "
         "and situation scripts have different lifecycles, and situations go "
-        "through the shared script validation (unknown vocabulary id, "
+        "through the shared script validation (unknown catalog id, "
         "invalid jump or unsupported format version fails the whole "
         "import and writes nothing)."
     )
@@ -33,18 +33,18 @@ class Command(BaseCommand):
         # Section shape is checked up front (a missing section is an
         # error, not an empty import), but item validation stays
         # interleaved with writing inside one transaction: situation
-        # reference validation needs this batch's vocabulary already
+        # reference validation needs this batch's catalog already
         # written, so the batch cannot be fully validated first.
         # Any failure rolls the whole batch back.
-        vocabulary_items = VocabularySeedSerializer.section_items(data)
+        catalog_items = CatalogSeedSerializer.section_items(data)
         situation_items = LearningSituationSeedSerializer.section_items(data)
         with transaction.atomic():
             seen_ids = set()
             seen_keys = set()
-            for raw in vocabulary_items:
-                item = VocabularySeedSerializer.validate_item(
+            for raw in catalog_items:
+                item = CatalogSeedSerializer.validate_item(
                     raw, seen_ids, seen_keys)
-                upsert_vocabulary(
+                upsert_catalog_item(
                     item["kind"], item["id"], item["name"],
                     item["status"], item["data"], key=item["key"])
             seen_ids = set()
@@ -68,5 +68,5 @@ class Command(BaseCommand):
                         f"{errors[0]}")
                 serializer.save(id=item["id"])
         self.stdout.write(self.style.SUCCESS(
-            f"Imported {len(vocabulary_items)} vocabulary items, "
+            f"Imported {len(catalog_items)} catalog items, "
             f"{len(situation_items)} situations."))

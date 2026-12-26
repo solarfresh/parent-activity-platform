@@ -1,7 +1,7 @@
 import type { Component } from "vue";
 
-import { propKeys as propIds } from "@/constants/vocabularyKeys";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { propKeys as propIds } from "@/constants/catalogKeys";
+import { catalogKeyOrSelf } from "@/state/catalog";
 import BarleyTeaPicture from "./pictures/BarleyTeaPicture.vue";
 import BlackTeaPicture from "./pictures/BlackTeaPicture.vue";
 import CaramelSaucePicture from "./pictures/CaramelSaucePicture.vue";
@@ -37,8 +37,8 @@ import OutfitHeartPicture from "./pictures/OutfitHeartPicture.vue";
 import OutfitStarPicture from "./pictures/OutfitStarPicture.vue";
 
 /**
- * Prop picture registry: the platform's illustration vocabulary as
- * data. Script data references a picture by its UUID id by vocabulary key (vocabularyKeys); this object
+ * Prop picture registry: the platform's illustration catalog as
+ * data. Script data references a picture by its UUID id by catalog key (catalogKeys); this object
  * maps each id to its information (label, viewBox) and to the
  * component that draws it. Drawings stay component templates — no
  * SVG strings, no v-html — so parameters and animation can be
@@ -47,7 +47,7 @@ import OutfitStarPicture from "./pictures/OutfitStarPicture.vue";
  * kind and sauce, D06); PropPicture forwards them as props.
  *
  * The id list is enumerable (`propPictureIds`) for load-time id
- * validation (R2b) and for matching the DB vocabulary table later:
+ * validation (R2b) and for matching the DB catalog table later:
  * the same ids key both. Adding a picture means adding one drawing
  * component and one entry here; script data shape does not change.
  */
@@ -155,6 +155,6 @@ export const propPictureIds = Object.keys(propPictures) as PropPictureId[];
 /** Registry lookup that accepts any script string id. */
 export function getPropPicture(pictureId: string): PropPictureEntry | undefined {
   return (propPictures as Record<string, PropPictureEntry>)[
-    vocabularyKeyOrSelf(pictureId)
+    catalogKeyOrSelf(pictureId)
   ];
 }

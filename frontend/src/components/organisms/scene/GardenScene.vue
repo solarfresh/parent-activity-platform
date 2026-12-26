@@ -7,7 +7,7 @@ import type { GardenSceneProps, StageMode } from "@/interfaces/scene";
  *  background, drawn in the prototype style — thick dark-brown
  *  outlines, saturated colours, grass, flowers, a picket fence and
  *  a tree instead of the kitchen decor. Background identity comes
- *  from the scene's backgroundId vocabulary; stageMode still
+ *  from the scene's backgroundId catalog; stageMode still
  *  selects the palette, so a garden under another mode tints
  *  rather than turning back into a kitchen. Presentation only. */
 const props = withDefaults(defineProps<GardenSceneProps>(), {

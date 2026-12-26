@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { catalogKeyOrSelf } from "@/state/catalog";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import { dealZhuyinBatches } from "@/services/zhuyinBatches";
 import type {
@@ -102,10 +102,10 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     const item = host.current();
     if (!item || item.segment.type !== "choice") return;
     const optionByCardKey = new Map(
-      item.segment.options.map((o) => [vocabularyKeyOrSelf(o.pictureId), o]),
+      item.segment.options.map((o) => [catalogKeyOrSelf(o.pictureId), o]),
     );
     const symbols = item.segment.options
-      .map((o) => zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(o.pictureId)))
+      .map((o) => zhuyinSymbolByCardKey.get(catalogKeyOrSelf(o.pictureId)))
       .filter((symbol) => symbol !== undefined);
     dealtBatches.value = dealZhuyinBatches(symbols).map((batch) =>
       batch
@@ -270,7 +270,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     const item = host.current();
     if (!item || item.segment.type !== "choice") return;
     const option = item.segment.options.find(
-      (o) => vocabularyKeyOrSelf(o.pictureId) === cardKey,
+      (o) => catalogKeyOrSelf(o.pictureId) === cardKey,
     );
     if (option) pick(option.id);
   }

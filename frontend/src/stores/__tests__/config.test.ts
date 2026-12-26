@@ -7,8 +7,8 @@ vi.mock("@/api/configApi", () => ({
   fetchRuntimeConfig: vi.fn(),
 }));
 
-vi.mock("@/api/vocabularyApi", () => ({
-  fetchVocabularyCatalog: vi.fn().mockResolvedValue([]),
+vi.mock("@/api/catalogApi", () => ({
+  fetchCatalogEntries: vi.fn().mockResolvedValue([]),
 }));
 
 import { fetchRuntimeConfig } from "@/api/configApi";

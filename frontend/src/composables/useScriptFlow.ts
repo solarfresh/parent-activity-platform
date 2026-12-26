@@ -1,5 +1,5 @@
 import { computed, onBeforeUnmount, ref } from "vue";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { catalogKeyOrSelf } from "@/state/catalog";
 
 import {
   resolvePracticeWord,
@@ -53,7 +53,7 @@ function jumpTargets(target: NextTarget): string[] {
 /** Load-time validation (R2b): a script referencing a word or
  *  picture the frontend cannot render fails loudly at load, with
  *  every problem listed, instead of silently playing blank. The
- *  backend import validation already guarantees DB vocabulary;
+ *  backend import validation already guarantees DB catalog;
  *  this checks the frontend-renderable subset — the script word
  *  table and the propPictures registry ids the page passes in.
  *  Exported so App can validate before mounting the player and
@@ -68,7 +68,7 @@ export function validateScript(
   if (knownBackgroundIds) {
     const knownBackgrounds = new Set(knownBackgroundIds);
     for (const scene of script.scenes) {
-      if (!knownBackgrounds.has(vocabularyKeyOrSelf(scene.backgroundId))) {
+      if (!knownBackgrounds.has(catalogKeyOrSelf(scene.backgroundId))) {
         problems.push(
           `scene "${scene.id}" references unknown background id "${scene.backgroundId}"`,
         );
@@ -94,7 +94,7 @@ export function validateScript(
     // Practice pictures render since R4b, so word-table picture
     // ids are validated like option and centre-prop ids.
     for (const [wordId, entry] of Object.entries(script.words)) {
-      if (entry.pictureId && !knownPictures.has(vocabularyKeyOrSelf(entry.pictureId))) {
+      if (entry.pictureId && !knownPictures.has(catalogKeyOrSelf(entry.pictureId))) {
         problems.push(
           `word "${wordId}" references unknown picture id "${entry.pictureId}"`,
         );
@@ -132,14 +132,14 @@ export function validateScript(
       if (knownPictures) {
         if (segment.type === "choice") {
           for (const option of segment.options) {
-            if (!knownPictures.has(vocabularyKeyOrSelf(option.pictureId))) {
+            if (!knownPictures.has(catalogKeyOrSelf(option.pictureId))) {
               problems.push(
                 `segment "${segment.id}" option "${option.id}" references unknown picture id "${option.pictureId}"`,
               );
             }
           }
         }
-        if (segment.prop && !knownPictures.has(vocabularyKeyOrSelf(segment.prop.id))) {
+        if (segment.prop && !knownPictures.has(catalogKeyOrSelf(segment.prop.id))) {
           problems.push(
             `segment "${segment.id}" centre prop references unknown picture id "${segment.prop.id}"`,
           );

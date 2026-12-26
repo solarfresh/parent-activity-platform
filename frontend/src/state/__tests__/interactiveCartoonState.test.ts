@@ -6,7 +6,7 @@ import {
 } from "@/components/organisms/scene/sceneBackgrounds";
 import type { ScriptScene } from "@/interfaces/flow";
 import { backgroundIds, characterIds, stageModeIds } from "@/composables/__tests__/scriptFlowTestUtils";
-import { backgroundKeys } from "@/constants/vocabularyKeys";
+import { backgroundKeys } from "@/constants/catalogKeys";
 import {
   fillRecord,
   rabbitAppearance,
@@ -16,7 +16,7 @@ import {
 
 /**
  * Pure state-mapping tests (issue #54): placeholder filling and
- * the vocabulary-to-prop mappings the assembly page relies on.
+ * the catalog-to-prop mappings the assembly page relies on.
  * Playthrough-level coverage lives in useScriptFlow.test.ts.
  */
 

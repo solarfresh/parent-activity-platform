@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { validateScript } from "@/composables/useScriptFlow";
-import { backgroundKeys as backgroundVocabularyIds } from "@/constants/vocabularyKeys";
+import { backgroundKeys as backgroundCatalogIds } from "@/constants/catalogKeys";
 import { propIds } from "@/composables/__tests__/scriptFlowTestUtils";
 
 import { parkLearningSituation, play } from "./scriptFlowTestUtils";
@@ -22,7 +22,7 @@ describe("park situation playthroughs", () => {
       const run = play(parkLearningSituation, { ...base, ...path });
       expect(run.flow.waitingFor.value).toBe("ended");
       expect(run.visited.at(-1)).toBe("p71-ending");
-      expect(run.backgroundIds).toEqual(new Set([backgroundVocabularyIds.park]));
+      expect(run.backgroundIds).toEqual(new Set([backgroundCatalogIds.park]));
       expect(run.propBySegment.get("p06-bear-wall")?.id).toBe(propIds.ball);
       const allText = [...run.bubbleBySegment.values()].join("");
       expect(allText).toContain(path.trace);

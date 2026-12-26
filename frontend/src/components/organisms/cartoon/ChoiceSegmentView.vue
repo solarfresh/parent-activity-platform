@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { catalogKeyOrSelf } from "@/state/catalog";
 import { zhuyinSymbols } from "@/constants/zhuyinSymbols";
 import type { ChoiceSegment } from "@/interfaces/flow";
 
@@ -47,7 +47,7 @@ const emit = defineEmits<{
             v-if="
               symbol.cardKey &&
               options.some(
-                (o) => vocabularyKeyOrSelf(o.pictureId) === symbol.cardKey,
+                (o) => catalogKeyOrSelf(o.pictureId) === symbol.cardKey,
               )
             "
             type="button"

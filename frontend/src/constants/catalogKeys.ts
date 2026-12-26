@@ -1,10 +1,10 @@
 /**
- * Stable vocabulary keys: the human-readable names the backend
- * vocabulary table owns (VocabularyItem.key) and the frontend
+ * Stable catalog keys: the human-readable names the backend
+ * catalog table owns (CatalogItem.key) and the frontend
  * picture registries bind to. Scripts and the API carry UUIDs;
- * the vocabulary catalog (state/vocabularyCatalog) resolves a
+ * the catalog catalog (state/catalog) resolves a
  * UUID to its key, and registries key on the key, so adding a
- * vocabulary item never means copying a UUID into the frontend.
+ * catalog item never means copying a UUID into the frontend.
  */
 export const characterKeys = {
   rabbit: "character-buzto",

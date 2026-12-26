@@ -1,27 +1,27 @@
 import type { Component } from "vue";
 
-import { backgroundKeys } from "@/constants/vocabularyKeys";
+import { backgroundKeys } from "@/constants/catalogKeys";
 
 import GardenScene from "./GardenScene.vue";
 import KitchenScene from "./KitchenScene.vue";
 import ParkScene from "./ParkScene.vue";
 
 /**
- * Scene background registry (issue #56): the background vocabulary
+ * Scene background registry (issue #56): the background catalog
  * as data, modelled on the propPictures registry. A script scene
- * references its background by UUID id (`backgroundId`, vocabularyKeys); this
+ * references its background by UUID id (`backgroundId`, catalogKeys); this
  * object maps each id to its information (label) and to the
  * component that draws it. Drawings stay component templates — no
  * SVG strings, no v-html.
  *
- * Background identity and stage palette are separate vocabulary:
+ * Background identity and stage palette are separate catalog:
  * `backgroundId` decides what place the scene is (kitchen, garden),
  * `stageMode` decides the colour mood (warm, cool, magic, garden);
- * both are UUID vocabulary ids bound by key in vocabularyKeys
+ * both are UUID catalog ids bound by key in catalogKeys
  * and is passed to the background component as its mode.
  *
  * The id list is enumerable (`sceneBackgroundIds`) for load-time
- * id validation and for matching the DB vocabulary table: the same
+ * id validation and for matching the DB catalog table: the same
  * ids key both. Adding a background means adding one drawing
  * component and one entry here; script data shape does not change.
  * An id with no entry is a script error and load validation

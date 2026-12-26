@@ -19,7 +19,7 @@ import {
   type SeekPlaybackLine,
 } from "@/composables/cartoon/useSeekSegment";
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { catalogKeyOrSelf } from "@/state/catalog";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import { lineAudio } from "@/constants/lineAudio";
 import { preloadImageUrls } from "@/services/imagePreload";
@@ -30,7 +30,7 @@ import type {
   ScriptSegment,
   SeekSegment,
 } from "@/interfaces/flow";
-import { characterKeys as characterIds } from "@/constants/vocabularyKeys";
+import { characterKeys as characterIds } from "@/constants/catalogKeys";
 
 
 /**
@@ -79,22 +79,22 @@ const located = computed<Map<string, Located>>(() => {
 
 const layerError = computed<string | null>(() => {
   for (const scene of props.script.scenes) {
-    if (!layerBackgrounds[vocabularyKeyOrSelf(scene.backgroundId)]) {
+    if (!layerBackgrounds[catalogKeyOrSelf(scene.backgroundId)]) {
       return `未登記的圖層背景：${scene.backgroundId}`;
     }
     for (const layer of scene.layers ?? []) {
       if (layer.kind === "character") {
-        if (!characterPosePictures[vocabularyKeyOrSelf(layer.id)]?.[layer.pose ?? ""]) {
+        if (!characterPosePictures[catalogKeyOrSelf(layer.id)]?.[layer.pose ?? ""]) {
           return `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`;
         }
-      } else if (!layerPictures[vocabularyKeyOrSelf(layer.id)]) {
+      } else if (!layerPictures[catalogKeyOrSelf(layer.id)]) {
         return `未登記的圖層圖片：${layer.id}`;
       }
     }
     for (const segment of scene.segments) {
       if (segment.type === "choice") {
         for (const option of segment.options) {
-          if (!layerPictures[vocabularyKeyOrSelf(option.pictureId)]) {
+          if (!layerPictures[catalogKeyOrSelf(option.pictureId)]) {
             return `未登記的選項圖片：${option.pictureId}`;
           }
           if (
@@ -152,14 +152,14 @@ const bubbleSpeaker = computed(() => {
   const segment = current.value?.segment;
   if (segment?.type === "choice" && transientLine.value) {
     return (
-      speakerNames[vocabularyKeyOrSelf(transientLine.value.speakerId)] ?? ""
+      speakerNames[catalogKeyOrSelf(transientLine.value.speakerId)] ?? ""
     );
   }
   if (segment?.type === "seek" && seekLine.value) {
-    return speakerNames[vocabularyKeyOrSelf(seekLine.value.speakerId)] ?? "";
+    return speakerNames[catalogKeyOrSelf(seekLine.value.speakerId)] ?? "";
   }
   if (!segment || !("speaker" in segment)) return "";
-  return speakerNames[vocabularyKeyOrSelf(segment.speaker)] ?? "";
+  return speakerNames[catalogKeyOrSelf(segment.speaker)] ?? "";
 });
 
 const {
@@ -230,7 +230,7 @@ const {
       const option = candidate.options.find((o) => o.id === optionId);
       if (option) {
         return (
-          zhuyinSymbolByCardKey.get(vocabularyKeyOrSelf(option.pictureId)) ??
+          zhuyinSymbolByCardKey.get(catalogKeyOrSelf(option.pictureId)) ??
           null
         );
       }
@@ -304,8 +304,8 @@ const showContinue = computed(() => {
 
 function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
   return layer.kind === "character"
-    ? characterPosePictures[vocabularyKeyOrSelf(layer.id)][layer.pose ?? ""].src
-    : layerPictures[vocabularyKeyOrSelf(layer.id)].src;
+    ? characterPosePictures[catalogKeyOrSelf(layer.id)][layer.pose ?? ""].src
+    : layerPictures[catalogKeyOrSelf(layer.id)].src;
 }
 
 /** Every line start bumps this. A line that ends as failed
@@ -549,26 +549,26 @@ function scriptPictureUrls(): string[] {
   };
   for (const scene of props.script.scenes) {
     const background =
-      layerBackgrounds[vocabularyKeyOrSelf(scene.backgroundId)];
+      layerBackgrounds[catalogKeyOrSelf(scene.backgroundId)];
     if (background) urls.add(background.src);
     for (const layer of scene.layers ?? []) {
       if (layer.kind === "character") {
         const pose =
-          characterPosePictures[vocabularyKeyOrSelf(layer.id)]?.[
+          characterPosePictures[catalogKeyOrSelf(layer.id)]?.[
             layer.pose ?? ""
           ];
         if (pose) urls.add(pose.src);
       } else {
-        addPicture(vocabularyKeyOrSelf(layer.id));
+        addPicture(catalogKeyOrSelf(layer.id));
       }
     }
   }
   for (const { segment } of located.value.values()) {
     if (segment.type !== "choice") continue;
     for (const option of segment.options) {
-      addPicture(vocabularyKeyOrSelf(option.pictureId));
+      addPicture(catalogKeyOrSelf(option.pictureId));
       const symbol = zhuyinSymbolByCardKey.get(
-        vocabularyKeyOrSelf(option.pictureId),
+        catalogKeyOrSelf(option.pictureId),
       );
       if (symbol?.seek) addPicture(symbol.seek.plainCardKey);
     }
@@ -593,8 +593,8 @@ onMounted(() => {
   <div v-else-if="current" class="layered-stage">
     <img
       class="layered-bg"
-      :src="layerBackgrounds[vocabularyKeyOrSelf(current.scene.backgroundId)].src"
-      :alt="layerBackgrounds[vocabularyKeyOrSelf(current.scene.backgroundId)].label"
+      :src="layerBackgrounds[catalogKeyOrSelf(current.scene.backgroundId)].src"
+      :alt="layerBackgrounds[catalogKeyOrSelf(current.scene.backgroundId)].label"
     />
     <template v-if="isPickedEnding">
       <img
@@ -614,8 +614,8 @@ onMounted(() => {
       />
       <img
         class="layered-layer layered-picked"
-        :src="layerPictures[vocabularyKeyOrSelf(pickedPictureId!)].src"
-        :alt="layerPictures[vocabularyKeyOrSelf(pickedPictureId!)].label"
+        :src="layerPictures[catalogKeyOrSelf(pickedPictureId!)].src"
+        :alt="layerPictures[catalogKeyOrSelf(pickedPictureId!)].label"
         :style="{ left: '50%', top: '44%', height: '58%' }"
       />
     </template>

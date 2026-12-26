@@ -22,8 +22,8 @@ import {
   backgroundKeys as backgroundIds,
   characterKeys as characterIds,
   stageModeKeys as stageModeIds,
-} from "@/constants/vocabularyKeys";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+} from "@/constants/catalogKeys";
+import { catalogKeyOrSelf } from "@/state/catalog";
 
 /**
  * State package for the interactive-cartoon player (T25): current
@@ -93,10 +93,10 @@ export function bubbleZhuyin(
 }
 
 /** Saturated stage palette from the scene's stage mode (R4a).
- *  The scene carries the persistent setting; unknown vocabulary
+ *  The scene carries the persistent setting; unknown catalog
  *  ids keep the warm kitchen rather than blanking the stage. */
 export function sceneStageMode(scene: ScriptScene | null): StageMode {
-  switch (scene ? vocabularyKeyOrSelf(scene.stageMode) : undefined) {
+  switch (scene ? catalogKeyOrSelf(scene.stageMode) : undefined) {
     case stageModeIds.cool:
       return "cool";
     case stageModeIds.magic:
@@ -108,22 +108,22 @@ export function sceneStageMode(scene: ScriptScene | null): StageMode {
   }
 }
 
-/** Background vocabulary id for the current scene (issue #56):
+/** Background catalog id for the current scene (issue #56):
  *  the scene declares which place it is, and the assembly page
  *  renders the registered background for that id. Before a scene
  *  is entered (start panel) the kitchen shows. An unknown id
  *  passes through untouched so load validation and the page can
  *  reject it by name — never a silent fallback background. */
 export function sceneBackgroundKey(scene: ScriptScene | null): string {
-  return scene ? vocabularyKeyOrSelf(scene.backgroundId) : backgroundIds.kitchen;
+  return scene ? catalogKeyOrSelf(scene.backgroundId) : backgroundIds.kitchen;
 }
 
 /** Parent-facing label for the current speaker. Character ids are
- *  UUID vocabulary; this player knows its two recurring speakers by
- *  name by vocabulary key (vocabularyKeys) and shows no label for a future character
+ *  UUID catalog; this player knows its two recurring speakers by
+ *  name by catalog key (catalogKeys) and shows no label for a future character
  *  until it is registered there — never the raw UUID. */
 export function bubbleSpeaker(segment: ScriptSegment | null): string {
-  const speaker = segment ? vocabularyKeyOrSelf(segment.speaker) : "";
+  const speaker = segment ? catalogKeyOrSelf(segment.speaker) : "";
   if (speaker === characterIds.mother) return "兔媽媽";
   if (speaker === characterIds.rabbit) return "小兔子";
   if (speaker === characterIds.bear) return "小熊";
@@ -161,7 +161,7 @@ export function stageFocus(segment: ScriptSegment | null): StageFocus {
   return segment?.type === "practice" ? "dimmed" : "normal";
 }
 
-/** Action vocabulary UUID -> rabbit component action. */
+/** Action catalog UUID -> rabbit component action. */
 const RABBIT_ACTIONS: Record<string, RabbitAction> = {
   [actionIds.happy]: "happy",
   [actionIds.waving]: "waving",
@@ -171,7 +171,7 @@ const RABBIT_ACTIONS: Record<string, RabbitAction> = {
   [actionIds.sitting]: "sitting",
 };
 
-/** Rabbit action: the segment's action vocabulary when she is the
+/** Rabbit action: the segment's action catalog when she is the
  *  speaker, pointing while asking, speaking while voice plays. */
 export function rabbitAction(
   segment: ScriptSegment | null,
@@ -179,22 +179,22 @@ export function rabbitAction(
 ): RabbitAction {
   if (!segment) return "idle";
   if (
-    vocabularyKeyOrSelf(segment.speaker) === characterIds.rabbit &&
+    catalogKeyOrSelf(segment.speaker) === characterIds.rabbit &&
     "action" in segment &&
     segment.action &&
-    RABBIT_ACTIONS[vocabularyKeyOrSelf(segment.action)]
+    RABBIT_ACTIONS[catalogKeyOrSelf(segment.action)]
   ) {
-    return RABBIT_ACTIONS[vocabularyKeyOrSelf(segment.action)];
+    return RABBIT_ACTIONS[catalogKeyOrSelf(segment.action)];
   }
   if (segment.type === "choice" || segment.type === "material") {
     return "pointing";
   }
-  if (speaking && vocabularyKeyOrSelf(segment.speaker) === characterIds.rabbit)
+  if (speaking && catalogKeyOrSelf(segment.speaker) === characterIds.rabbit)
     return "speaking";
   return "idle";
 }
 
-/** Action vocabulary UUID -> mother component action. */
+/** Action catalog UUID -> mother component action. */
 const MOTHER_ACTIONS: Record<string, MotherAction> = {
   [actionIds.happy]: "happy",
   [actionIds.waving]: "waving",
@@ -206,14 +206,14 @@ export function motherAction(
   segment: ScriptSegment | null,
   speaking: boolean,
 ): MotherAction {
-  if (!segment || vocabularyKeyOrSelf(segment.speaker) !== characterIds.mother)
+  if (!segment || catalogKeyOrSelf(segment.speaker) !== characterIds.mother)
     return "idle";
   if (
     "action" in segment &&
     segment.action &&
-    MOTHER_ACTIONS[vocabularyKeyOrSelf(segment.action)]
+    MOTHER_ACTIONS[catalogKeyOrSelf(segment.action)]
   ) {
-    return MOTHER_ACTIONS[vocabularyKeyOrSelf(segment.action)];
+    return MOTHER_ACTIONS[catalogKeyOrSelf(segment.action)];
   }
   return speaking ? "speaking" : "idle";
 }
@@ -223,7 +223,7 @@ export function motherAction(
 export function rabbitVisible(scene: ScriptScene | null): boolean {
   return (
     !scene ||
-    scene.characters.some((id) => vocabularyKeyOrSelf(id) === characterIds.rabbit)
+    scene.characters.some((id) => catalogKeyOrSelf(id) === characterIds.rabbit)
   );
 }
 
@@ -233,9 +233,9 @@ export function motherVisible(
 ): boolean {
   if (scene)
     return scene.characters.some(
-      (id) => vocabularyKeyOrSelf(id) === characterIds.mother,
+      (id) => catalogKeyOrSelf(id) === characterIds.mother,
     );
-  return segment ? vocabularyKeyOrSelf(segment.speaker) === characterIds.mother : false;
+  return segment ? catalogKeyOrSelf(segment.speaker) === characterIds.mother : false;
 }
 
 const SOCIAL_ACTIONS: Record<string, BearAction> = {
@@ -252,7 +252,7 @@ function socialAction(
   speaking: boolean,
   speakerId: string,
 ): BearAction {
-  if (!segment || vocabularyKeyOrSelf(segment.speaker) !== speakerId) {
+  if (!segment || catalogKeyOrSelf(segment.speaker) !== speakerId) {
     // A tired/sitting cat keeps resting while others speak in the
     // rest scene; the segment action still names her state there.
     return "idle";
@@ -260,9 +260,9 @@ function socialAction(
   if (
     "action" in segment &&
     segment.action &&
-    SOCIAL_ACTIONS[vocabularyKeyOrSelf(segment.action)]
+    SOCIAL_ACTIONS[catalogKeyOrSelf(segment.action)]
   ) {
-    return SOCIAL_ACTIONS[vocabularyKeyOrSelf(segment.action)];
+    return SOCIAL_ACTIONS[catalogKeyOrSelf(segment.action)];
   }
   return speaking ? "speaking" : "idle";
 }
@@ -275,12 +275,12 @@ export function catAction(segment: ScriptSegment | null, speaking: boolean): Cat
 }
 export function bearVisible(scene: ScriptScene | null): boolean {
   return Boolean(
-    scene?.characters.some((id) => vocabularyKeyOrSelf(id) === characterIds.bear),
+    scene?.characters.some((id) => catalogKeyOrSelf(id) === characterIds.bear),
   );
 }
 export function catVisible(scene: ScriptScene | null): boolean {
   return Boolean(
-    scene?.characters.some((id) => vocabularyKeyOrSelf(id) === characterIds.cat),
+    scene?.characters.some((id) => catalogKeyOrSelf(id) === characterIds.cat),
   );
 }
 
