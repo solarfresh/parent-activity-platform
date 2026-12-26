@@ -237,23 +237,27 @@ def extract_references(document):
     return references
 
 
-def validate_script_document(document, format_version, catalog_keys, event_ids=None):
-    """Validate one script document; return its reference set.
+def _format_version_problems(format_version):
+    """The formatVersion check, as a problems list like every
+    other area below: validate_script_document aggregates the
+    areas in a fixed order and raises once."""
+    if format_version not in SUPPORTED_FORMAT_VERSIONS:
+        return [
+            f"unsupported formatVersion: {format_version!r} "
+            f"(supported: {sorted(SUPPORTED_FORMAT_VERSIONS)})"]
+    return []
 
-    ``catalog_keys`` is the set of (kind, id) pairs that exist;
-    ``event_ids`` is the set of story-event ids that exist (scene
-    ``eventIds`` and choice option ``unlockEventIds``; a missing field
-    means no events / unlocks nothing).
-    Raises ScriptValidationError listing every problem found.
+
+def _segment_graph_problems(document):
+    """Segment structure and jump targets.
+
+    One traversal collects the segment ids and every jump
+    (``next``, including branch rules and choice options), then
+    the checks report, in order: malformed scenes / segments,
+    duplicate ids, no segments, a missing start segment, and
+    jumps to unknown segments.
     """
     problems = []
-    if format_version not in SUPPORTED_FORMAT_VERSIONS:
-        problems.append(
-            f"unsupported formatVersion: {format_version!r} "
-            f"(supported: {sorted(SUPPORTED_FORMAT_VERSIONS)})")
-    if not isinstance(document, dict):
-        raise ScriptValidationError("script document must be an object")
-
     segment_ids = []
     jumps = []  # (segment_id, target)
     for scene in document.get("scenes") or []:
@@ -286,7 +290,21 @@ def validate_script_document(document, format_version, catalog_keys, event_ids=N
     for segment_id, target in jumps:
         if target not in seen:
             problems.append(f"segment {segment_id} jumps to unknown segment: {target!r}")
+    return problems
 
+
+def _event_problems(document, event_ids):
+    """Story-event references: scene ``eventIds`` and choice
+    option ``unlockEventIds`` (shape and existence).
+
+    The option unlock checks keep the reach they had in the
+    inline version: they run only for a scene whose eventIds are
+    present and well-formed — a scene without eventIds skips them
+    along with the rest of the scene's event checks. Widening
+    that reach changes which documents are rejected, so it is a
+    separate decision, not part of this split.
+    """
+    problems = []
     known_events = set(event_ids or ())
     for scene in document.get("scenes") or []:
         if not isinstance(scene, dict):
@@ -327,12 +345,37 @@ def validate_script_document(document, format_version, catalog_keys, event_ids=N
                             f"segment {segment.get('id')!r} option "
                             f"{option.get('id')!r} unlocks unknown event "
                             f"id: {event_id}")
+    return problems
 
+
+def _unknown_reference_problems(references, catalog_keys):
+    """Extracted references that no catalog item provides."""
+    return [
+        f"references unknown {kind} catalog id: {item_id}"
+        for kind, item_id in sorted(references - set(catalog_keys))
+    ]
+
+
+def validate_script_document(document, format_version, catalog_keys, event_ids=None):
+    """Validate one script document; return its reference set.
+
+    ``catalog_keys`` is the set of (kind, id) pairs that exist;
+    ``event_ids`` is the set of story-event ids that exist (scene
+    ``eventIds`` and choice option ``unlockEventIds``; a missing field
+    means no events / unlocks nothing).
+    Raises ScriptValidationError listing every problem found.
+    """
+    if not isinstance(document, dict):
+        raise ScriptValidationError("script document must be an object")
+
+    problems = []
+    problems.extend(_format_version_problems(format_version))
+    problems.extend(_segment_graph_problems(document))
+    problems.extend(_event_problems(document, event_ids))
     problems.extend(_choice_option_problems(document))
 
     references = extract_references(document)
-    for kind, item_id in sorted(references - set(catalog_keys)):
-        problems.append(f"references unknown {kind} catalog id: {item_id}")
+    problems.extend(_unknown_reference_problems(references, catalog_keys))
 
     if problems:
         raise ScriptValidationError("\n".join(problems))
