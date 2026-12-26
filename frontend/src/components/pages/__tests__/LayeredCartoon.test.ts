@@ -4,18 +4,19 @@ import { nextTick } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
-import { lineAudioUrl } from "@/constants/lineAudio";
+import { audioUrl } from "@/state/mediaAudio";
 import type { ScriptData, SeekSegment } from "@/interfaces/flow";
 import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
 
 /** The recording resolver, spied through the real
- *  implementation (US-093): behavior is unchanged, but tests
- *  can now see which lines consult the recording registry —
- *  a line without an audio key must never pay for it. */
-vi.mock("@/constants/lineAudio", async (importOriginal) => {
+ *  implementation (US-093, rewired by US-098): behavior is
+ *  unchanged, but tests can now see which lines consult the
+ *  catalog for a recording — a line without an audio key must
+ *  never pay for it. */
+vi.mock("@/state/mediaAudio", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@/constants/lineAudio")>();
-  return { ...actual, lineAudioUrl: vi.fn(actual.lineAudioUrl) };
+    await importOriginal<typeof import("@/state/mediaAudio")>();
+  return { ...actual, audioUrl: vi.fn(actual.audioUrl) };
 });
 
 /** Speech is faked with manually finished lines: jsdom recordings
@@ -762,8 +763,8 @@ describe("LayeredCartoon (US-090 reaction segments)", () => {
   it.skip("a reaction with a branch-rule next continues by the records (US-089)", () => {});
 });
 
-describe("LayeredCartoon (US-093 recording as an optional capability)", () => {
-  const resolver = vi.mocked(lineAudioUrl);
+describe("LayeredCartoon (US-098 recordings resolved from the catalog)", () => {
+  const resolver = vi.mocked(audioUrl);
 
   beforeEach(() => {
     resolver.mockClear();
@@ -798,15 +799,16 @@ describe("LayeredCartoon (US-093 recording as an optional capability)", () => {
     };
   }
 
-  it("a line with an audio key consults the resolver and plays its recording", async () => {
+  it("a line with an audio key resolves its recording on the speaker's catalog item", async () => {
     mount(LayeredCartoon, { props: { script: script() } });
     await nextTick();
     expect(resolver).toHaveBeenCalledWith(
+      "character-mimi",
       "mimi-courtyard-wind-scattered",
     );
   });
 
-  it("lines and reactions without audio never touch the recording registry", async () => {
+  it("lines and reactions without audio never touch the recording lookup", async () => {
     const wrapper = mount(LayeredCartoon, {
       props: { script: silentScript() },
     });
@@ -821,33 +823,24 @@ describe("LayeredCartoon (US-093 recording as an optional capability)", () => {
     expect(resolver).not.toHaveBeenCalled();
   });
 
-  it("an unregistered audio key is reported loudly and the line still plays by voice", async () => {
-    const errors = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+  it("an audio key the catalog does not carry throws naming the item and key", async () => {
     const data = silentScript();
     const first = data.scenes[0].segments[0];
     if (first.type === "line") first.audio = "no-such-recording";
-    const wrapper = mount(LayeredCartoon, { props: { script: data } });
-    await nextTick();
-    expect(errors.mock.calls.flat().join(" ")).toContain(
-      "未登記的台詞音檔：no-such-recording",
-    );
-    await finishNextLine();
-    await new Promise((r) => setTimeout(r, 600));
-    await nextTick();
-    expect(wrapper.text()).toContain("好啊，我最喜歡了！");
-    errors.mockRestore();
+    expect(() =>
+      mount(LayeredCartoon, { props: { script: data } }),
+    ).toThrow('catalog item "character-buzto" has no media "no-such-recording"');
   });
 
-  it("the resolver returns the URL for a registered key and undefined for an unknown one", () => {
-    expect(lineAudioUrl("mimi-courtyard-wind-scattered")).toContain(
-      ".mp3",
+  it("the resolver returns the catalog URL for a carried key and throws for an unknown one", () => {
+    expect(
+      audioUrl("character-mimi", "mimi-courtyard-wind-scattered"),
+    ).toContain("mimi-courtyard-wind-scattered");
+    expect(
+      audioUrl("character-mimi", "mimi-courtyard-wind-scattered"),
+    ).toContain(".mp3");
+    expect(() => audioUrl("character-mimi", "no-such-recording")).toThrow(
+      'catalog item "character-mimi" has no media "no-such-recording"',
     );
-    const errors = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
-    expect(lineAudioUrl("no-such-recording")).toBeUndefined();
-    errors.mockRestore();
   });
 });
