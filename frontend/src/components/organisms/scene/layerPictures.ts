@@ -150,7 +150,7 @@ export const layerPictures: Record<string, { label: string; src: string }> = {
   [zhuyinCardIds.fishbowl]: { label: "注音卡 ㄩ 魚缸", src: anchorFishbowl },
   // Corner-free variants of the same cards for S3 (US-069): the
   // glyph card is the only symbol reference there, so the image
-  // card hides its corner index. Keys match the plainCardKey in
+  // card hides its corner index. Keys match the pictureKey in
   // each symbol's seek data (constants/zhuyinSymbols.ts); they are
   // artwork variants of the same catalog items, not separate
   // catalog, so they stay frontend-registry only.

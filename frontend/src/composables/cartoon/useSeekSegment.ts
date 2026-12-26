@@ -110,9 +110,9 @@ export function useSeekSegment(host: SeekSegmentHost) {
     return host.symbolForOption(optionId);
   });
 
-  /** A picked card without seek data or without its corner-free
-   *  artwork is a data error and fails loudly, naming the card —
-   *  there is no fallback card or hotspot (owner rule). */
+  /** A picked card without seek data or without its artwork is
+   *  a data error and fails loudly, naming the card — there is
+   *  no fallback card or hotspot (owner rule). */
   const error = computed<string | null>(() => {
     const segment = currentSeekSegment();
     if (!segment) return null;
@@ -123,8 +123,8 @@ export function useSeekSegment(host: SeekSegmentHost) {
     if (!picked.seek) {
       return `符號 ${picked.glyph} 還沒有 S3 尋找資料（熱區與錄音）`;
     }
-    if (!host.pictureRegistered(picked.seek.plainCardKey)) {
-      return `未登記的無角標卡圖：${picked.seek.plainCardKey}`;
+    if (!host.pictureRegistered(picked.seek.pictureKey)) {
+      return `未登記的卡圖：${picked.seek.pictureKey}`;
     }
     if (!segment.feedbackStrategy) {
       return `seek 段落 ${segment.id} 未帶點錯回饋策略（feedbackStrategy）`;
