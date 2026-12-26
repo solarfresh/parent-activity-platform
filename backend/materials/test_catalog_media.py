@@ -5,8 +5,8 @@ sha256 of the content, so the URL a client caches against changes
 exactly when the file changes. These tests pin the store function's
 contract — idempotent re-stores, one row per (item, name), changed
 content moving the row to a new path — at the storage layer, and the
-import-package behaviour (T03) below it; serving (T04) adds its
-cases to this file later.
+import-package behaviour (T03) and the catalog API media field
+(T05) below it; serving (T04) adds its cases to this file later.
 """
 
 import hashlib
@@ -17,7 +17,8 @@ from pathlib import Path
 from django.core.files.storage import default_storage
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase, override_settings
+from django.test import AsyncClient, TestCase, TransactionTestCase
+from django.test import override_settings
 
 from .models import CatalogItem, CatalogMedia
 from .utils import store_catalog_media
@@ -119,3 +120,46 @@ class CatalogMediaImportTests(TestCase):
         self.import_package({"prop-cup/image.webp": b"pic-bytes"})
         self.import_package({"prop-cup/image.webp": b"pic-bytes"})
         self.assertEqual(CatalogMedia.objects.count(), 1)
+
+
+class CatalogMediaApiTests(TransactionTestCase):
+    """The catalog response carries each item's media URLs by name
+    (US-097 T05). Async client, like test_async_views: the catalog
+    view is async and reads prefetched relations."""
+
+    async def test_published_item_carries_media_urls_by_name(self):
+        item = await CatalogItem.objects.acreate(
+            kind="prop", key="prop-cup", name="杯子", status="published")
+        digest = hashlib.sha256(b"pic-bytes").hexdigest()
+        path = f"catalog/prop-cup/image/{digest}.webp"
+        await CatalogMedia.objects.acreate(
+            catalog_item=item, name="image", file=path,
+            content_hash=digest)
+        await CatalogMedia.objects.acreate(
+            catalog_item=item, name="back", file="catalog/prop-cup/back/x.webp",
+            content_hash=hashlib.sha256(b"back").hexdigest())
+        response = await AsyncClient().get("/api/v1/catalog")
+        self.assertEqual(response.status_code, 200)
+        results = response.json()["results"]
+        entry = next(r for r in results if r["key"] == "prop-cup")
+        self.assertEqual(set(entry["media"]), {"image", "back"})
+        self.assertTrue(entry["media"]["image"].endswith(path))
+
+    async def test_published_item_without_media_gets_empty_object(self):
+        await CatalogItem.objects.acreate(
+            kind="prop", key="prop-cup", name="杯子", status="published")
+        response = await AsyncClient().get("/api/v1/catalog")
+        results = response.json()["results"]
+        entry = next(r for r in results if r["key"] == "prop-cup")
+        self.assertEqual(entry["media"], {})
+
+    async def test_draft_item_and_its_media_stay_out_of_the_response(self):
+        item = await CatalogItem.objects.acreate(
+            kind="prop", key="prop-draft", name="草稿", status="draft")
+        await CatalogMedia.objects.acreate(
+            catalog_item=item, name="image",
+            file="catalog/prop-draft/image/x.webp",
+            content_hash=hashlib.sha256(b"x").hexdigest())
+        response = await AsyncClient().get("/api/v1/catalog")
+        keys = [r["key"] for r in response.json()["results"]]
+        self.assertNotIn("prop-draft", keys)
