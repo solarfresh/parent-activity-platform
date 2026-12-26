@@ -612,8 +612,8 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-ears",
     seek: {
       word: "耳朵",
-      hotspot: { x: 33, y: 33, w: 35, h: 35 },
-      reveal: { x: 51, y: 44 },
+      hotspot: { x: 33, y: 51, w: 35, h: 35 },
+      reveal: { x: 51, y: 62 },
       revealScaleX: 1.49,
       revealScaleY: 2.14,
       pictureKey: "prop-zhuyin-card-ears",
