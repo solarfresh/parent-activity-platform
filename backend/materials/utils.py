@@ -51,7 +51,7 @@ def upsert_catalog_item(kind, item_id, name, status, data=None, key=""):
     return item
 
 
-def store_catalog_media(item, name, content, extension):
+def store_catalog_media(item, name, content, extension, label=None):
     """Store one media file for a catalog item under ``name``.
 
     The file is content-addressed: its storage path embeds the sha256
@@ -64,6 +64,12 @@ def store_catalog_media(item, name, content, extension):
     the foundation). The write goes through Django's default storage
     directly — the FileField's own upload naming must not intervene,
     because the path has to be decided by the hash.
+
+    ``label`` is the media's optional description (US-079 D08). A
+    provided label is recorded with the row; re-storing the same
+    content with a different label updates only the label, and
+    storing changed content replaces the label with the one provided
+    (None clears it). The label never feeds the item's content_hash.
     """
     ext = extension.strip().lstrip(".").lower()
     if not ext:
@@ -72,6 +78,9 @@ def store_catalog_media(item, name, content, extension):
     media = CatalogMedia.objects.filter(
         catalog_item=item, name=name).first()
     if media is not None and media.content_hash == content_hash:
+        if label is not None and media.label != label:
+            media.label = label
+            media.save(update_fields=["label", "updated_at"])
         return media
     path = f"catalog/{item.key}/{name}/{content_hash}.{ext}"
     if not default_storage.exists(path):
@@ -79,8 +88,9 @@ def store_catalog_media(item, name, content, extension):
     if media is None:
         return CatalogMedia.objects.create(
             catalog_item=item, name=name, file=path,
-            content_hash=content_hash)
+            content_hash=content_hash, label=label)
     media.file = path
     media.content_hash = content_hash
+    media.label = label
     media.save()
     return media

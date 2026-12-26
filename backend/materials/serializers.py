@@ -309,6 +309,14 @@ class LocationSerializer(serializers.Serializer):
         source="published_situation_count")
 
 
+class CatalogMediaValueSerializer(serializers.Serializer):
+    """One media entry in the catalog response (US-079 D08): the
+    file URL plus the media's optional label (null when none)."""
+
+    url = serializers.CharField()
+    label = serializers.CharField(allow_null=True)
+
+
 class CatalogSerializer(serializers.Serializer):
     kind = serializers.CharField()
     id = serializers.UUIDField()
@@ -319,13 +327,16 @@ class CatalogSerializer(serializers.Serializer):
     media = serializers.SerializerMethodField()
 
     @extend_schema_field(
-        serializers.DictField(child=serializers.CharField()))
+        serializers.DictField(child=CatalogMediaValueSerializer()))
     def get_media(self, item):
-        # Media URLs by name (US-097 T05): the path is
+        # Media by name (US-097 T05, shape extended by US-079 D08):
+        # each value carries the file URL and its label. The path is
         # content-addressed, so the URL itself carries the version
-        # (a changed file is a different URL). The view prefetches
-        # ``media_files``; per the output-serializer convention this
-        # only reads that prefetched relation. Items without media
-        # get an empty object, never a missing field.
-        return {media.name: media.file.url
+        # (a changed file is a different URL). The label is the
+        # media's optional description, null when none was recorded.
+        # The view prefetches ``media_files``; per the
+        # output-serializer convention this only reads that
+        # prefetched relation. Items without media get an empty
+        # object, never a missing field.
+        return {media.name: {"url": media.file.url, "label": media.label}
                 for media in item.media_files.all()}

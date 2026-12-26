@@ -196,6 +196,14 @@ class CatalogMedia(models.Model):
     the path embeds the sha256 of the file content, so a changed file
     gets a new URL and an unchanged file keeps its URL (D03, A13 D06).
     One row per (item, name); replacing the content updates the row.
+
+    ``label`` is the media's own description — what this file is
+    (a picture's alt text, an audio clip's spoken line) — in the
+    nature of a column comment: it describes the media, pictures and
+    audio alike, and it is optional, null when nobody wrote one
+    (US-079 D08). It is deliberately not part of the item's
+    content_hash: editing a description must not bump the item
+    version or invalidate caches.
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -206,6 +214,7 @@ class CatalogMedia(models.Model):
     # field's own upload naming, so upload_to stays empty.
     file = models.FileField()
     content_hash = models.CharField(max_length=64)
+    label = models.CharField(max_length=200, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

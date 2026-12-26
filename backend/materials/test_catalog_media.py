@@ -64,6 +64,32 @@ class CatalogMediaStoreTests(TestCase):
         store_catalog_media(self.item, "back", b"same", "webp")
         self.assertEqual(CatalogMedia.objects.count(), 2)
 
+    def test_store_with_label_records_it(self):
+        media = store_catalog_media(
+            self.item, "image", b"pic", "webp", label="一隻杯子")
+        self.assertEqual(media.label, "一隻杯子")
+
+    def test_store_audio_with_label_records_it(self):
+        # Labels describe any media kind, audio included (US-079
+        # D08): the field is shared, not picture-only.
+        media = store_catalog_media(
+            self.item, "line-1", b"mp3-bytes", "mp3", label="杯子的杯")
+        self.assertEqual(media.label, "杯子的杯")
+
+    def test_store_without_label_leaves_it_null(self):
+        media = store_catalog_media(self.item, "image", b"pic", "webp")
+        self.assertIsNone(media.label)
+
+    def test_re_store_same_content_with_new_label_updates_label_only(self):
+        first = store_catalog_media(
+            self.item, "image", b"pic", "webp", label="舊說明")
+        updated = store_catalog_media(
+            self.item, "image", b"pic", "webp", label="新說明")
+        self.assertEqual(first.pk, updated.pk)
+        self.assertEqual(updated.file.name, first.file.name)
+        self.assertEqual(updated.label, "新說明")
+        self.assertEqual(CatalogMedia.objects.count(), 1)
+
     def test_empty_extension_raises(self):
         with self.assertRaises(ValueError):
             store_catalog_media(self.item, "image", b"data", "")
@@ -82,7 +108,7 @@ class CatalogMediaImportTests(TestCase):
         "status": "published", "data": {},
     }
 
-    def import_package(self, media_files=None):
+    def import_package(self, media_files=None, labels=None):
         tmp = tempfile.mkdtemp()
         seed_path = Path(tmp) / "situations.json"
         seed_path.write_text(json.dumps(
@@ -92,6 +118,11 @@ class CatalogMediaImportTests(TestCase):
             target = Path(tmp) / "media" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(content)
+        if labels is not None:
+            labels_path = Path(tmp) / "media" / "labels.json"
+            labels_path.parent.mkdir(parents=True, exist_ok=True)
+            labels_path.write_text(
+                json.dumps(labels, ensure_ascii=False), encoding="utf-8")
         call_command("import_situations", path=str(seed_path))
 
     def test_import_stores_media_on_the_catalog_item(self):
@@ -116,6 +147,31 @@ class CatalogMediaImportTests(TestCase):
         self.assertEqual(CatalogItem.objects.count(), 0)
         self.assertEqual(CatalogMedia.objects.count(), 0)
 
+    def test_import_carries_label_from_labels_json(self):
+        self.import_package(
+            {"prop-cup/image.webp": b"pic-bytes"},
+            labels={"prop-cup/image": "一隻杯子"})
+        self.assertEqual(CatalogMedia.objects.get().label, "一隻杯子")
+
+    def test_import_without_labels_json_stores_media_with_null_label(self):
+        self.import_package({"prop-cup/image.webp": b"pic-bytes"})
+        self.assertIsNone(CatalogMedia.objects.get().label)
+
+    def test_label_only_change_does_not_bump_item_version(self):
+        # Labels are descriptions, not playback content (US-079
+        # D08): editing one must not change the item's version or
+        # content hash.
+        self.import_package(
+            {"prop-cup/image.webp": b"pic-bytes"},
+            labels={"prop-cup/image": "一隻杯子"})
+        item = CatalogItem.objects.get(key="prop-cup")
+        self.import_package(
+            {"prop-cup/image.webp": b"pic-bytes"},
+            labels={"prop-cup/image": "一隻紅色杯子"})
+        item.refresh_from_db()
+        self.assertEqual(item.version, 1)
+        self.assertEqual(CatalogMedia.objects.get().label, "一隻紅色杯子")
+
     def test_importing_the_same_package_twice_keeps_one_media_row(self):
         self.import_package({"prop-cup/image.webp": b"pic-bytes"})
         self.import_package({"prop-cup/image.webp": b"pic-bytes"})
@@ -123,9 +179,11 @@ class CatalogMediaImportTests(TestCase):
 
 
 class CatalogMediaApiTests(TransactionTestCase):
-    """The catalog response carries each item's media URLs by name
-    (US-097 T05). Async client, like test_async_views: the catalog
-    view is async and reads prefetched relations."""
+    """The catalog response carries each item's media by name
+    (US-097 T05), each value holding the URL and the media's
+    optional label (US-079 D08). Async client, like
+    test_async_views: the catalog view is async and reads
+    prefetched relations."""
 
     async def test_published_item_carries_media_urls_by_name(self):
         item = await CatalogItem.objects.acreate(
@@ -143,7 +201,21 @@ class CatalogMediaApiTests(TransactionTestCase):
         results = response.json()["results"]
         entry = next(r for r in results if r["key"] == "prop-cup")
         self.assertEqual(set(entry["media"]), {"image", "back"})
-        self.assertTrue(entry["media"]["image"].endswith(path))
+        self.assertTrue(entry["media"]["image"]["url"].endswith(path))
+        self.assertIsNone(entry["media"]["image"]["label"])
+
+    async def test_published_item_carries_media_label(self):
+        item = await CatalogItem.objects.acreate(
+            kind="prop", key="prop-cup", name="杯子", status="published")
+        digest = hashlib.sha256(b"pic-bytes").hexdigest()
+        await CatalogMedia.objects.acreate(
+            catalog_item=item, name="image",
+            file=f"catalog/prop-cup/image/{digest}.webp",
+            content_hash=digest, label="一隻杯子")
+        response = await AsyncClient().get("/api/v1/catalog")
+        results = response.json()["results"]
+        entry = next(r for r in results if r["key"] == "prop-cup")
+        self.assertEqual(entry["media"]["image"]["label"], "一隻杯子")
 
     async def test_published_item_without_media_gets_empty_object(self):
         await CatalogItem.objects.acreate(
