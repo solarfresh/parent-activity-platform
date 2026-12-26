@@ -235,9 +235,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     seek: {
       word: "珍珠奶茶",
       hotspot: { x: 39, y: 36, w: 25, h: 19 },
-      reveal: { x: 53, y: 41 },
-      revealScaleX: 1.14,
-      revealScaleY: 1.1,
+      reveal: { x: 66, y: 36 },
+      revealScaleX: 1.46,
+      revealScaleY: 1.23,
       pictureKey: "prop-zhuyin-card-bubble-tea",
       reactionText: "珍珠奶茶！用吸管吸，珍珠就跑上來了！",
       reactionAudio: "mimi-courtyard-seek-bubble-tea-reaction",
