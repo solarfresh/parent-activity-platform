@@ -29,6 +29,20 @@ export async function fetchCatalogEntries(): Promise<CatalogEntry[]> {
         );
       }
     }
+    // Media (US-097): a name-to-URL object the backend always
+    // sends (empty when the item has no media). Anything else is
+    // a contract break, like a malformed identity field.
+    const media = item.media;
+    if (
+      typeof media !== "object" || media === null ||
+      Array.isArray(media) ||
+      Object.values(media).some((url) => typeof url !== "string")
+    ) {
+      throw new CodedError(
+        "api.invalid-shape",
+        `catalog catalog item ${index} field "media" is not a name-to-URL object`,
+      );
+    }
     return item as CatalogEntry;
   });
 }

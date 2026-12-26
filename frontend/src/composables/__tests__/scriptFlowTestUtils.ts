@@ -39,7 +39,9 @@ const seed = JSON.parse(
 
 // Tests resolve script catalog ids through the real seed
 // catalog, exactly like the app does through the catalog API.
-setCatalogEntries(seed.catalog);
+// Seed JSON predates catalog media, so entries carry an empty
+// media set, as an API item without media files would.
+setCatalogEntries(seed.catalog.map((item) => ({ ...item, media: {} })));
 const seedIdByKey = new Map(seed.catalog.map((item) => [item.key, item.id]));
 function seedId(key: string): string {
   const id = seedIdByKey.get(key);
