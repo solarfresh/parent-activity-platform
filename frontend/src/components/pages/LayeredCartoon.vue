@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, toRaw } from "vue";
 
+import CapsuleButton from "@/components/molecules/controls/CapsuleButton.vue";
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import { useSpeech } from "@/composables/useSpeech";
 import {
@@ -9,10 +10,11 @@ import {
   useChoiceSegment,
 } from "@/composables/cartoon/useChoiceSegment";
 import ChoiceSegmentView from "@/components/organisms/cartoon/ChoiceSegmentView.vue";
-import {
-  useSeekSegment,
-  type SeekPlaybackLine,
-} from "@/composables/cartoon/useSeekSegment";
+import { useSeekSegment } from "@/composables/cartoon/useSeekSegment";
+import type {
+  LocatedSegment,
+  PlaybackLine,
+} from "@/interfaces/playback";
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
@@ -60,13 +62,8 @@ const speakerNames: Record<string, string> = {
   [characterIds.bear]: "小熊",
 };
 
-interface Located {
-  scene: ScriptScene;
-  segment: ScriptSegment;
-}
-
-const located = computed<Map<string, Located>>(() => {
-  const map = new Map<string, Located>();
+const located = computed<Map<string, LocatedSegment>>(() => {
+  const map = new Map<string, LocatedSegment>();
   for (const scene of props.script.scenes) {
     for (const segment of scene.segments) {
       map.set(segment.id, { scene, segment });
@@ -113,7 +110,7 @@ const layerError = computed<string | null>(() => {
 
 const speech = useSpeech();
 const currentId = ref(props.script.start);
-const current = computed<Located | null>(
+const current = computed<LocatedSegment | null>(
   () => located.value.get(currentId.value) ?? null,
 );
 const lineDone = ref(false);
@@ -131,30 +128,25 @@ const segmentText = computed<string>(() => {
  *  module (US-080 T05); the core destructures them below under
  *  their established names. */
 
-/** A choice segment's side line (lead-in, reshuffle or
- *  exhausted line) currently on the bubble; the option cards
- *  stay untappable while one plays. The choice module owns
- *  the lines' sequencing; playback stays here with the
- *  playback head (US-080 T04). */
-const transientLine = ref<SeekPlaybackLine | null>(null);
+/** The module line currently on the bubble, whichever
+ *  segment module put it there (US-080 T07d: the core holds
+ *  module lines for every module — a choice side line, a seek
+ *  sequence line). The modules own their lines' sequencing;
+ *  the bubble and playback stay here with the core. A choice
+ *  side line clears itself when it ends; a seek line stays
+ *  until the module replaces it or the segment changes. */
+const moduleLine = ref<PlaybackLine | null>(null);
 
 const bubbleText = computed(() => {
-  const segment = current.value?.segment;
-  if (segment?.type === "seek" && seekLine.value) return seekLine.value.text;
-  if (segment?.type === "choice" && transientLine.value) {
-    return transientLine.value.text;
-  }
+  if (moduleLine.value) return moduleLine.value.text;
   return segmentText.value;
 });
 const bubbleSpeaker = computed(() => {
   const segment = current.value?.segment;
-  if (segment?.type === "choice" && transientLine.value) {
+  if (moduleLine.value) {
     return (
-      speakerNames[catalogKeyOrSelf(transientLine.value.speakerId)] ?? ""
+      speakerNames[catalogKeyOrSelf(moduleLine.value.speakerId)] ?? ""
     );
-  }
-  if (segment?.type === "seek" && seekLine.value) {
-    return speakerNames[catalogKeyOrSelf(seekLine.value.speakerId)] ?? "";
   }
   if (!segment || !("speaker" in segment)) return "";
   return speakerNames[catalogKeyOrSelf(segment.speaker)] ?? "";
@@ -178,7 +170,7 @@ const {
   parentPick,
 } = useChoiceSegment({
   current: () => current.value,
-  playSideLine: (line, after) => playTransientLine(line, after),
+  playSideLine: (line, after) => playModuleLine(line, after, false),
   speakPrompt: () => speakSegment(),
   // The choice module's end notice (US-080 T07a): it carries
   // facts only — the core writes the record and computes the
@@ -191,7 +183,7 @@ const {
     const option = segment.options.find((o) => o.id === optionId);
     if (option && typeof option.next === "string") goTo(option.next);
   },
-  sideLineActive: () => transientLine.value !== null,
+  sideLineActive: () => moduleLine.value !== null,
 });
 
 // A script that starts on the choice segment deals during
@@ -201,7 +193,6 @@ dealForCurrent();
 
 const {
   phase: seekPhase,
-  line: seekLine,
   swapSpeaking,
   symbol: seekSymbol,
   presentation: seekPresentation,
@@ -215,7 +206,10 @@ const {
   swapCard,
 } = useSeekSegment({
   current: () => current.value,
-  playLine: (line, after) => playSeekLine(line, after),
+  playLine: (line, after) => playModuleLine(line, after, true),
+  showLine: (line) => {
+    moduleLine.value = line;
+  },
   playRecording: (audioKey) => {
     const url = lineAudio[audioKey];
     if (!url) {
@@ -313,62 +307,71 @@ function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
     : pictureUrl(catalogKeyOrSelf(layer.id), "image");
 }
 
-/** Every line start bumps this. A line that ends as failed
- *  because a NEWER line superseded it (useSpeech cancels the old
- *  recording when a new one starts) must not act on its ending —
- *  neither arm the tap-to-replay recovery nor advance a line
- *  chain: the newer line owns the flow. Only a line that failed
- *  while still current (autoplay refused it) arms the recovery,
- *  and only a line that was not superseded advances its chain. */
+/** Core constants (US-080 T07d): the player core's own
+ *  timing values live in one table, like the segment
+ *  modules' constants. */
+const PLAYER_CONSTANTS = {
+  /** Beat between a finished line and the next segment's
+   *  line inside one scene, ms. */
+  lineChainBeatMs: 450,
+} as const;
+
+/** Every line start bumps this, and so does every segment
+ *  change. A line that ends as failed because a NEWER line
+ *  superseded it (useSpeech cancels the old recording when a
+ *  new one starts) must not act on its ending — neither arm
+ *  the tap-to-replay recovery nor advance a line chain: the
+ *  newer line owns the flow. Only a line that failed while
+ *  still current (autoplay refused it) arms the recovery,
+ *  and only a line that was not superseded advances its
+ *  chain. The rule covers every playback path through the
+ *  playback head (US-080 T07d): segment lines, module lines,
+ *  and the bubble-tap replay. */
 let lineGeneration = 0;
 
-function playSeekLine(line: SeekPlaybackLine, after?: () => void) {
+/** Play a segment module's line on the bubble (US-080 T07d:
+ *  one path for every module). The core holds the line in
+ *  moduleLine; `sticky` is the module's nature — a seek line
+ *  stays on the bubble until the module replaces it, a
+ *  choice side line clears itself when it ends. A superseded
+ *  line does not run its follow-up; a line that fails while
+ *  still current still advances, for the same reason as
+ *  speakText. */
+function playModuleLine(
+  line: PlaybackLine,
+  after: (() => void) | undefined,
+  sticky: boolean,
+) {
   const generation = ++lineGeneration;
+  moduleLine.value = line;
   lineDone.value = false;
   const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
   if (line.audioKey && !url) {
     console.error(`未登記的台詞音檔：${line.audioKey}`);
   }
-  void speech
-    .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
-    .then((finished) => {
-      lineDone.value = true;
-      if (!finished && generation !== lineGeneration) return;
-      after?.();
-    })
-    .catch(() => {
-      lineDone.value = true;
-      after?.();
-    });
-}
-
-/** Play a choice segment's side line on the bubble; the line
- *  clears itself when it ends, then `after` runs. A failed line
- *  still advances, for the same reason as speakText. */
-function playTransientLine(line: SeekPlaybackLine, after?: () => void) {
-  const generation = ++lineGeneration;
-  transientLine.value = line;
-  lineDone.value = false;
-  const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
-  if (line.audioKey && !url) {
-    console.error(`未登記的台詞音檔：${line.audioKey}`);
-  }
-  const done = (finished: boolean) => {
-    if (!finished && generation !== lineGeneration) {
-      // Superseded by a newer line: leave the newer line's
-      // bubble alone and do not run this line's follow-up.
-      if (transientLine.value === line) transientLine.value = null;
-      lineDone.value = true;
-      return;
-    }
-    transientLine.value = null;
+  const settle = (advance: boolean) => {
     lineDone.value = true;
-    after?.();
+    // toRaw: the ref hands back a reactive proxy of the
+    // line, which is never === the object the module passed.
+    if (!sticky && toRaw(moduleLine.value) === line) {
+      moduleLine.value = null;
+    }
+    if (advance) after?.();
   };
   void speech
     .speak(url ? { kind: "recording", url } : { kind: "tts", text: line.text })
-    .then(done)
-    .catch(() => done(true));
+    .then((finished) => {
+      if (!finished && generation !== lineGeneration) {
+        // Superseded by a newer line: leave the newer line's
+        // bubble alone and do not run this line's follow-up.
+        settle(false);
+        return;
+      }
+      settle(true);
+    })
+    .catch(() => {
+      settle(generation === lineGeneration);
+    });
 }
 
 function speakSegment() {
@@ -437,7 +440,7 @@ function speakText(
         const from = currentId.value;
         setTimeout(() => {
           if (currentId.value === from) goTo(segment.next as string);
-        }, 450);
+        }, PLAYER_CONSTANTS.lineChainBeatMs);
       }
     }
   };
@@ -455,6 +458,10 @@ function goTo(id: string) {
     return;
   }
   disarmTapReplay();
+  // A segment change supersedes every line still in flight:
+  // bumping the generation makes their endings inert before
+  // the voice even stops (US-080 T07d, the whole-chain rule).
+  ++lineGeneration;
   // A segment change stops the old segment's voice at the
   // boundary: a line left sounding until the next line happens
   // to start is how two scenes' lines overlap (the pick scene's
@@ -469,7 +476,7 @@ function goTo(id: string) {
   if (outgoing?.type === "seek") leaveSeek();
   if (outgoing?.type === "choice") leaveChoice();
   currentId.value = id;
-  transientLine.value = null;
+  moduleLine.value = null;
   enterCurrent();
   speakSegment();
 }
@@ -484,22 +491,15 @@ function enterCurrent() {
   else if (segment?.type === "seek") enterSeek();
 }
 
-/** Bubble tap replay: for a seek segment, replay only the line
- *  currently on the bubble, never restart the whole sequence. */
+/** Bubble tap replay: replay only the line currently on the
+ *  bubble, never restart a segment's sequence. The replay
+ *  joins the generation rule (US-080 T07d): it supersedes
+ *  the line in flight, whose ending must not advance a chain
+ *  or arm the tap recovery against the replay. */
 function replayCurrent() {
-  const segment = current.value?.segment;
-  if (segment?.type === "choice" && transientLine.value) {
-    const line = transientLine.value;
-    const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
-    void speech
-      .speak(
-        url ? { kind: "recording", url } : { kind: "tts", text: line.text },
-      )
-      .catch(() => {});
-    return;
-  }
-  if (segment?.type === "seek" && seekLine.value) {
-    const line = seekLine.value;
+  if (moduleLine.value) {
+    const line = moduleLine.value;
+    ++lineGeneration;
     const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
     void speech
       .speak(
@@ -632,7 +632,7 @@ onMounted(() => {
           "
           type="button"
           class="layered-layer layered-card"
-          :disabled="!cardsSettled || !!transientLine"
+          :disabled="!cardsSettled || !!moduleLine"
           :style="{
             left: `${CHOICE_CONSTANTS.cardSlotX[visibleOptions.findIndex((o) => o.pictureId === layer.id)] ?? layer.x}%`,
             top: `${layer.y}%`,
@@ -708,9 +708,9 @@ onMounted(() => {
       :visible="true"
       @replay="replayCurrent"
     />
-    <button type="button" class="layered-map capsule" @click="emit('backToMap')">
+    <CapsuleButton class="layered-map" @click="emit('backToMap')">
       回地圖
-    </button>
+    </CapsuleButton>
     <ChoiceSegmentView
       v-if="current.segment.type === 'choice'"
       :candidates="candidates"
@@ -724,16 +724,12 @@ onMounted(() => {
       @parent-pick="parentPick"
     />
     <div v-if="showContinue" class="layered-end">
-      <button
-        type="button"
-        class="capsule"
-        @click="goTo((current.segment as { next: string }).next)"
-      >
+      <CapsuleButton @click="goTo((current.segment as { next: string }).next)">
         繼續
-      </button>
+      </CapsuleButton>
     </div>
     <div v-if="current.segment.type === 'ending'" class="layered-end">
-      <button type="button" class="capsule" @click="emit('replay')">重播</button>
+      <CapsuleButton @click="emit('replay')">重播</CapsuleButton>
     </div>
   </div>
 </template>
@@ -824,21 +820,6 @@ onMounted(() => {
 
 .layered-stage :deep(.speech-bubble) {
   color: #5b3a22;
-}
-
-.capsule {
-  border: 2px solid #5b3a22;
-  background: rgba(255, 248, 236, 0.96);
-  color: #5b3a22;
-  border-radius: 999px;
-  padding: 0.45rem 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.capsule:hover {
-  background: #c65d3a;
-  color: #fff8ec;
 }
 
 .layered-map {

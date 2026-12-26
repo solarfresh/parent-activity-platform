@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CapsuleButton from "@/components/molecules/controls/CapsuleButton.vue";
 import { SEEK_CONSTANTS } from "@/composables/cartoon/useSeekSegment";
 import type { SeekPresentation } from "@/interfaces/flow";
 
@@ -79,47 +80,20 @@ const imageCardLeft = `${SEEK_CONSTANTS.imageCardLeftPct}%`;
     </div>
   </div>
   <div v-if="done" class="seek-end">
-    <button
+    <CapsuleButton
       v-if="canSwap"
-      type="button"
-      class="seek-capsule"
       :disabled="controlsDisabled"
       @click="emit('swap')"
     >
       換一張卡
-    </button>
-    <button
-      type="button"
-      class="seek-capsule"
-      :disabled="controlsDisabled"
-      @click="emit('advance')"
-    >
+    </CapsuleButton>
+    <CapsuleButton :disabled="controlsDisabled" @click="emit('advance')">
       繼續
-    </button>
+    </CapsuleButton>
   </div>
 </template>
 
 <style scoped>
-/* The player's .capsule style is scoped to the player
-   component and cannot reach into this one, so the module
-   carries the same capsule spec under its own class (the
-   choice view does the same; a shared extraction is
-   US-080 T07d's checklist). */
-.seek-capsule {
-  border: 2px solid #5b3a22;
-  background: rgba(255, 248, 236, 0.96);
-  color: #5b3a22;
-  border-radius: 999px;
-  padding: 0.45rem 1.1rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.seek-capsule:hover {
-  background: #c65d3a;
-  color: #fff8ec;
-}
-
 /* S3 seek: reference card and image card side by side, same
    height, the pair is the scene's focus; characters stay at
    the edges from the pick scene. Card boxes keep the

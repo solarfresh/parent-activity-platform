@@ -2,12 +2,12 @@ import { computed, ref } from "vue";
 
 import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
 import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
+import type { SeekPresentation, SeekSegment } from "@/interfaces/flow";
 import type {
-  ScriptScene,
-  ScriptSegment,
-  SeekPresentation,
-  SeekSegment,
-} from "@/interfaces/flow";
+  PlaybackLine,
+  SeekPhase,
+  SeekSegmentHost,
+} from "@/interfaces/playback";
 
 /** Seek module constants (US-080 T05): the seek segment's own
  *  layout values live with the module. The card pair's position
@@ -30,69 +30,8 @@ export const SEEK_CONSTANTS = {
   revealedGlyphFontRatio: 0.072,
 } as const;
 
-/** A line the seek module asks the player core to play on the
- *  bubble. Playback itself — speech, the line-generation guard —
- *  stays with the core's playback head (US-080 T04 precedent);
- *  unlike a choice side line, a seek line stays on the bubble
- *  until the module replaces it. */
-export interface SeekPlaybackLine {
-  speakerId: string;
-  text: string;
-  audioKey?: string;
-}
-
-interface LocatedLike {
-  scene: ScriptScene;
-  segment: ScriptSegment;
-}
-
-/** What the player core lends the seek module. The module
- *  meets the core only at the manual's three hooks (US-080
- *  T07a): enter() when the core hands it the segment, the
- *  endSegment notice when it finishes, and leave() when the
- *  core takes the segment away. Inside those hooks the module
- *  owns the seek segment's state and handlers; records and
- *  advancement belong to the core — the module never navigates,
- *  writes records or touches another module itself. */
-export interface SeekSegmentHost {
-  current: () => LocatedLike | null;
-  playLine: (line: SeekPlaybackLine, after?: () => void) => void;
-  /** Replay a standalone recording by its audio key (the
-   *  revealed glyph replays the symbol's own sound). */
-  playRecording: (audioKey: string) => void;
-  records: () => Record<string, string>;
-  /** The zhuyin symbol an earlier choice option stands for, or
-   *  null when the option names no symbol card. */
-  symbolForOption: (optionId: string) => ZhuyinSymbol | null;
-  pictureRegistered: (key: string) => boolean;
-  /** Resolve a card picture to its URL and label for the
-   *  presentation; only called once the load check above
-   *  has passed, so the picture is known to be registered. */
-  pictureFor: (key: string) => { src: string; label: string };
-  /** The end notice carries facts only — the swap happened,
-   *  and this is the record it puts back. Where the flow goes
-   *  is the core's business: it clears the record and returns
-   *  to the segment that recorded it, resolved from the
-   *  segment data by the core. */
-  endSegment: (end: { clearRecordKey: string }) => void;
-}
-
-/** Seek segment phases (US-069 S3). The seek segment runs its
- *  own line sequence — reaction, intro, wrong-tap feedback,
- *  found, guide — so the bubble follows the module's line while
- *  it is active. */
-export type SeekPhase =
-  | "reaction"
-  | "intro"
-  | "seeking"
-  | "feedback"
-  | "found"
-  | "guide"
-  | "done";
-
 export function useSeekSegment(host: SeekSegmentHost) {
   const phase = ref<SeekPhase>("reaction");
-  const line = ref<SeekPlaybackLine | null>(null);
   const wrongs = ref(0);
   const glow = ref(false);
   const found = ref(false);
@@ -179,8 +118,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
       .replaceAll("{word}", picked.seek.word);
   }
 
-  function play(nextLine: SeekPlaybackLine, after?: () => void) {
-    line.value = nextLine;
+  function play(nextLine: PlaybackLine, after?: () => void) {
     host.playLine(nextLine, after);
   }
 
@@ -214,7 +152,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
     );
   }
 
-  function introLine(): SeekPlaybackLine {
+  function introLine(): PlaybackLine {
     const segment = currentSeekSegment()!;
     return {
       speakerId: segment.speaker,
@@ -242,7 +180,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
         audioKey: decision.audioKey,
       },
       () => {
-        line.value = introLine();
+        host.showLine(introLine());
         phase.value = "seeking";
       },
     );
@@ -314,17 +252,17 @@ export function useSeekSegment(host: SeekSegmentHost) {
 
   /** Leave hook (the core calls this on every segment change
    *  away from a seek segment): drop what only belongs to the
-   *  segment in progress — the line on the bubble and a
-   *  swap still marked as speaking. Entering the seek segment
-   *  replays the sequence from the top through enter(). */
+   *  segment in progress — a swap still marked as speaking.
+   *  The line on the bubble is the core's to clear (it holds
+   *  module lines since US-080 T07d). Entering the seek
+   *  segment replays the sequence from the top through
+   *  enter(). */
   function leave() {
-    line.value = null;
     swapSpeaking.value = false;
   }
 
   return {
     phase,
-    line,
     wrongs,
     glow,
     found,
