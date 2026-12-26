@@ -140,6 +140,53 @@ class LearningSituationSummarySerializer(serializers.Serializer):
     invitationText = serializers.CharField(source="invitation_text")
 
 
+class LearningSituationScriptSerializer(serializers.Serializer):
+    """Response shape for one situation's script: the stored document
+    itself, plus the catalog manifest derived from the reference index
+    (A13, US-088 T04) — every catalog key the script references, with
+    each item's current version, so the loading layer can fetch by key
+    and compare versions per key.
+
+    The document's top-level keys vary by document (derivations,
+    presentation, …) and pass through untouched; only the manifest is
+    added, and it is response-only — never written back into the stored
+    document. The view prefetches the reference index
+    (``catalog_references`` with ``catalog_item``, ordered by key);
+    per the output-serializer convention at the top of this file, this
+    serializer only reads that prefetched relation.
+    """
+
+    manifest = serializers.SerializerMethodField()
+
+    @extend_schema_field({
+        "type": "object",
+        "properties": {
+            "catalog": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "key": {"type": "string"},
+                        "version": {"type": "integer"},
+                    },
+                    "required": ["key", "version"],
+                },
+            },
+        },
+        "required": ["catalog"],
+    })
+    def get_manifest(self, situation):
+        return {"catalog": [
+            {"key": reference.catalog_item.key,
+             "version": reference.catalog_item.version}
+            for reference in situation.catalog_references.all()]}
+
+    def to_representation(self, instance):
+        document = dict(instance.script)
+        document["manifest"] = self.get_manifest(instance)
+        return document
+
+
 class LearningSituationWriteSerializer(serializers.ModelSerializer):
     """The one validated write path for a whole situation document.
 
@@ -249,7 +296,7 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
                 for key in self._references:
                     LearningSituationCatalogReference.objects.get_or_create(
                         situation=situation,
-                        catalog=self._catalog[key])
+                        catalog_item=self._catalog[key])
         return situation
 
 
