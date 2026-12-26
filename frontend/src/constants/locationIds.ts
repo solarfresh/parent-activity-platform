@@ -1,11 +1,11 @@
 /**
  * LearningSituation and Location ids this frontend knows by name.
- * These are content/place rows, not vocabulary: situations are
+ * These are content/place rows, not catalog: situations are
  * addressed by id in routes, and the town map placement registry
  * keys on location UUIDs so renaming a place in the backend seed
- * does not drop its dedicated marker. Vocabulary ids are NOT
- * listed here — vocabulary binds by key (vocabularyKeys.ts) via
- * the catalog (state/vocabularyCatalog.ts).
+ * does not drop its dedicated marker. Catalog ids are NOT
+ * listed here — catalog binds by key (catalogKeys.ts) via
+ * the catalog (state/catalog.ts).
  */
 export const situationIds = {
   eggTartTransformation: "b89cabbd-36a9-5039-b0a0-46a0c274b9c3",

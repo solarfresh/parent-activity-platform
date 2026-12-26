@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { backgroundKeys as backgroundVocabularyIds } from "@/constants/vocabularyKeys";
+import { backgroundKeys as backgroundCatalogIds } from "@/constants/catalogKeys";
 import { propIds } from "@/composables/__tests__/scriptFlowTestUtils";
 import { rabbitAppearance } from "@/state/interactiveCartoonState";
 
@@ -106,7 +106,7 @@ describe("seed situation playthroughs", () => {
       // Backgrounds: the cooking scenes are the kitchen and the
       // ending scene is the garden (issue #56), on every path.
       expect(run.backgroundIds).toEqual(
-        new Set([backgroundVocabularyIds.kitchen, backgroundVocabularyIds.garden]),
+        new Set([backgroundCatalogIds.kitchen, backgroundCatalogIds.garden]),
       );
 
       // Centre prop: the mixing bowl appears for stirring and is

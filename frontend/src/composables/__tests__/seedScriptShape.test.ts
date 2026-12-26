@@ -15,7 +15,7 @@ import type { ScriptData } from "@/interfaces/flow";
 /**
  * T04c: the script document uses the same camelCase naming set as
  * the API and the flow interfaces (interfaces/flow.ts). The seed
- * envelope carries `formatVersion`, vocabulary kinds use
+ * envelope carries `formatVersion`, catalog kinds use
  * `stageMode`, and no key anywhere in the seed document is
  * snake_case. Record keys and option ids are values, not keys.
  */
@@ -28,7 +28,7 @@ const seed = JSON.parse(
     "utf-8",
   ),
 ) as {
-  vocabulary: { kind: string }[];
+  catalog: { kind: string }[];
   situations: { id: string; formatVersion: string; script: ScriptData }[];
 };
 
@@ -57,8 +57,8 @@ describe("seed script document shape (T04c)", () => {
     ]);
   });
 
-  it("uses the stageMode vocabulary kind", () => {
-    const kinds = new Set(seed.vocabulary.map((item) => item.kind));
+  it("uses the stageMode catalog kind", () => {
+    const kinds = new Set(seed.catalog.map((item) => item.kind));
     expect(kinds.has("stageMode")).toBe(true);
     expect(kinds.has("stage_mode")).toBe(false);
   });

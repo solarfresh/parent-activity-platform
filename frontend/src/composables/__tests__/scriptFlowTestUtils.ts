@@ -5,7 +5,7 @@ import { createRenderer, defineComponent, h } from "vue";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
 import { useScriptFlow } from "@/composables/useScriptFlow";
-import { setVocabularyCatalog } from "@/state/vocabularyCatalog";
+import { setCatalogEntries } from "@/state/catalog";
 import type {
   ResolvedProp,
   ScriptData,
@@ -34,20 +34,20 @@ const seed = JSON.parse(
   ),
 ) as {
   situations: { script: ScriptData }[];
-  vocabulary: { id: string; key: string; kind: string; name: string }[];
+  catalog: { id: string; key: string; kind: string; name: string }[];
 };
 
-// Tests resolve script vocabulary ids through the real seed
+// Tests resolve script catalog ids through the real seed
 // catalog, exactly like the app does through the catalog API.
-setVocabularyCatalog(seed.vocabulary);
-const seedIdByKey = new Map(seed.vocabulary.map((item) => [item.key, item.id]));
+setCatalogEntries(seed.catalog);
+const seedIdByKey = new Map(seed.catalog.map((item) => [item.key, item.id]));
 function seedId(key: string): string {
   const id = seedIdByKey.get(key);
-  if (!id) throw new Error(`seed vocabulary has no key "${key}"`);
+  if (!id) throw new Error(`seed catalog has no key "${key}"`);
   return id;
 }
 
-/** Seed vocabulary UUIDs by the member names the old frontend
+/** Seed catalog UUIDs by the member names the old frontend
  *  constants used, for tests that build or assert script data. */
 export const characterIds = {
   rabbit: seedId("character-buzto"),

@@ -101,19 +101,19 @@ async function passLeadIn(wrapper: {
   expect(firstCard()?.disabled).toBe(false);
 }
 
-/** Seed vocabulary ids for anchor cards beyond the three that
+/** Seed catalog ids for anchor cards beyond the three that
  *  seedCatalog exports, read from the same seed file. */
-const seedVocabulary = (
+const seedCatalogEntries = (
   JSON.parse(
     readFileSync(
       resolve(process.cwd(), "../backend/materials/data/situations.json"),
       "utf-8",
     ),
-  ) as { vocabulary: { id: string; key: string }[] }
-).vocabulary;
+  ) as { catalog: { id: string; key: string }[] }
+).catalog;
 function cardId(key: string): string {
-  const item = seedVocabulary.find((v) => v.key === key);
-  if (!item) throw new Error(`seed vocabulary has no key "${key}"`);
+  const item = seedCatalogEntries.find((v) => v.key === key);
+  if (!item) throw new Error(`seed catalog has no key "${key}"`);
   return item.id;
 }
 
