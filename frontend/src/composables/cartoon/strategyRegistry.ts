@@ -1,4 +1,10 @@
-import type { SeekSegment } from "@/interfaces/flow";
+import { catalogKeyOrSelf } from "@/state/catalog";
+import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
+import { dealZhuyinBatches } from "@/services/zhuyinBatches";
+import type {
+  ChoiceOptionSegmentData,
+  SeekSegment,
+} from "@/interfaces/flow";
 
 /** The named-strategy registry (US-082 item 1, US-080 T06):
  *  behaviour shapes that scripts choose between live here, keyed
@@ -56,4 +62,52 @@ export const seekFeedbackStrategies: Record<string, SeekFeedbackStrategy> = {
     audioKey: segment.wrongOnceAudio,
     glow: false,
   }),
+};
+
+/** A choice batching strategy: how a choice segment's options
+ *  are dealt into the batches the pick bar walks through.
+ *  `batches` says whether dealing can produce more than one
+ *  batch — load validation requires exhaustedLine only then,
+ *  and the pick bar offers 換一批 only then. Dealing is a
+ *  fresh random deal where the strategy says so; it happens
+ *  on segment entry, in the choice module. */
+export interface ChoiceBatchingStrategy {
+  batches: boolean;
+  deal: (
+    options: ChoiceOptionSegmentData[],
+  ) => ChoiceOptionSegmentData[][];
+}
+
+export const choiceBatchingStrategies: Record<
+  string,
+  ChoiceBatchingStrategy
+> = {
+  /** Every option in a single batch, in data order: the
+   *  plain choice — pick one of these. No 換一批. */
+  all: {
+    batches: false,
+    deal: (options) => [[...options]],
+  },
+  /** The US-069 pick-a-symbol deal (D06): a random three at
+   *  a time, shape- and sound-similar symbols never in the
+   *  same batch. Options whose picture is not a zhuyin anchor
+   *  card take no part in this deal. */
+  "zhuyin-grouped": {
+    batches: true,
+    deal: (options) => {
+      const optionByCardKey = new Map(
+        options.map((o) => [catalogKeyOrSelf(o.pictureId), o]),
+      );
+      const symbols = options
+        .map((o) =>
+          zhuyinSymbolByCardKey.get(catalogKeyOrSelf(o.pictureId)),
+        )
+        .filter((symbol) => symbol !== undefined);
+      return dealZhuyinBatches(symbols).map((batch) =>
+        batch
+          .map((symbol) => optionByCardKey.get(symbol.cardKey!))
+          .filter((option) => option !== undefined),
+      );
+    },
+  },
 };
