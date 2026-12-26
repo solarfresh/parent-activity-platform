@@ -316,3 +316,16 @@ class CatalogSerializer(serializers.Serializer):
     name = serializers.CharField()
     status = serializers.CharField()
     data = serializers.JSONField()
+    media = serializers.SerializerMethodField()
+
+    @extend_schema_field(
+        serializers.DictField(child=serializers.CharField()))
+    def get_media(self, item):
+        # Media URLs by name (US-097 T05): the path is
+        # content-addressed, so the URL itself carries the version
+        # (a changed file is a different URL). The view prefetches
+        # ``media_files``; per the output-serializer convention this
+        # only reads that prefetched relation. Items without media
+        # get an empty object, never a missing field.
+        return {media.name: media.file.url
+                for media in item.media_files.all()}

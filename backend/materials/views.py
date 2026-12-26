@@ -235,5 +235,8 @@ class CatalogListView(APIView):
                 return Response(
                     {"error": f"unknown catalog kind: {kind}"}, status=400)
             items = items.filter(kind=kind)
+        # CatalogSerializer reads the prefetched media_files to build
+        # each item's media URLs (US-097 T05).
+        items = items.prefetch_related("media_files")
         results = await _serialize(CatalogSerializer, items)
         return _list_response(results, None)
