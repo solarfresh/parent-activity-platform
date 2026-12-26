@@ -234,7 +234,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-bubble-tea",
     seek: {
       word: "珍珠奶茶",
-      hotspot: { x: 39, y: 36, w: 25, h: 19 },
+      hotspot: { x: 49, y: 30, w: 31, h: 22 },
       reveal: { x: 66, y: 36 },
       revealScaleX: 1.46,
       revealScaleY: 1.23,
