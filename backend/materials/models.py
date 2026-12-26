@@ -167,6 +167,16 @@ class VocabularyItem(models.Model):
     name = models.CharField(max_length=128)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     data = models.JSONField(default=dict)
+    # Content version for the catalog cache contract (A13 / US-088):
+    # starts at 1 and is bumped by the vocabulary write path only
+    # when the content hash changes, never by hand. ``content_hash``
+    # is the sha256 of the playback-affecting fields (kind, name,
+    # data — see vocabulary.content_hash_for); status is excluded
+    # because publication is a visibility rule, not content. An
+    # empty hash means the row predates hashing; the write path
+    # records the hash on first touch without bumping the version.
+    version = models.PositiveIntegerField(default=1)
+    content_hash = models.CharField(max_length=64, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
