@@ -498,11 +498,9 @@ describe("LayeredCartoon (US-083 swap the card at the seek done state)", () => {
     // child's view next to continue).
     const swap = buttonByText(wrapper, "換一張卡");
     expect(swap).toBeDefined();
-    expect(wrapper.find(".layered-parent-bar").exists()).toBe(true);
-    expect(
-      wrapper.find(".layered-parent-bar").text(),
-    ).toContain("換一張卡");
-    expect(wrapper.find(".layered-end").text()).not.toContain("換一張卡");
+    expect(wrapper.find(".seek-parent-bar").exists()).toBe(true);
+    expect(wrapper.find(".seek-parent-bar").text()).toContain("換一張卡");
+    expect(wrapper.find(".seek-end").text()).not.toContain("換一張卡");
     expect(buttonByText(wrapper, "繼續")).toBeDefined();
   });
 
