@@ -14,6 +14,8 @@ import {
   type SeekPlaybackLine,
 } from "@/composables/cartoon/useSeekSegment";
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
+import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
+import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
 import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
 import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
@@ -200,10 +202,10 @@ dealForCurrent();
 const {
   phase: seekPhase,
   line: seekLine,
-  glow: seekGlow,
-  found: seekFound,
   swapSpeaking,
   symbol: seekSymbol,
+  presentation: seekPresentation,
+  canSwap: seekCanSwap,
   error: seekError,
   enter: enterSeek,
   leave: leaveSeek,
@@ -237,6 +239,10 @@ const {
     return null;
   },
   pictureRegistered: (key) => catalogHasMedia(key, "image"),
+  pictureFor: (key) => ({
+    src: pictureUrl(key, "image"),
+    label: pictureLabel(key, "image"),
+  }),
   // The seek module's end notice (US-080 T07a): it carries
   // facts only — the core clears the named record and returns
   // the flow to the choice segment that recorded it, resolved
@@ -663,18 +669,32 @@ onMounted(() => {
       </template>
     </template>
     <SeekSegmentView
-      v-if="current.segment.type === 'seek' && seekSymbol?.seek && !seekError"
-      :symbol="seekSymbol"
-      :picture="{
-        src: pictureUrl(seekSymbol.seek.pictureKey, 'image'),
-        label: pictureLabel(seekSymbol.seek.pictureKey, 'image'),
-      }"
-      :glow="seekGlow"
-      :found="seekFound"
+      v-if="current.segment.type === 'seek' && seekPresentation && !seekError"
+      :presentation="seekPresentation"
+      :done="seekPhase === 'done'"
+      :can-swap="seekCanSwap"
+      :controls-disabled="swapSpeaking"
       @tap-wrong="tapSeekWrong"
       @tap-hotspot="tapSeekHotspot"
-      @replay-symbol="replaySeekSymbol"
-    />
+      @swap="swapCard"
+      @advance="goTo((current.segment as SeekSegment).next as string)"
+    >
+      <template #reference>
+        <ZhuyinSeekReferenceCard
+          v-if="seekSymbol"
+          :glyph="seekSymbol.glyph"
+        />
+      </template>
+      <template #reveal>
+        <ZhuyinSeekReveal
+          v-if="seekSymbol?.seek"
+          :glyph="seekSymbol.glyph"
+          :scale-x="seekSymbol.seek.revealScaleX ?? 1"
+          :scale-y="seekSymbol.seek.revealScaleY ?? 1"
+          @replay="replaySeekSymbol"
+        />
+      </template>
+    </SeekSegmentView>
     <SpeechBubble
       v-if="bubbleText"
       class="layered-bubble"
@@ -708,36 +728,6 @@ onMounted(() => {
         type="button"
         class="capsule"
         @click="goTo((current.segment as { next: string }).next)"
-      >
-        繼續
-      </button>
-    </div>
-    <div
-      v-if="
-        current.segment.type === 'seek' &&
-        seekPhase === 'done' &&
-        (current.segment as SeekSegment).swapLine
-      "
-      class="layered-parent-bar"
-    >
-      <button
-        type="button"
-        class="capsule"
-        :disabled="swapSpeaking"
-        @click="swapCard"
-      >
-        換一張卡
-      </button>
-    </div>
-    <div
-      v-if="current.segment.type === 'seek' && seekPhase === 'done'"
-      class="layered-end"
-    >
-      <button
-        type="button"
-        class="capsule"
-        :disabled="swapSpeaking"
-        @click="goTo((current.segment as SeekSegment).next as string)"
       >
         繼續
       </button>
@@ -861,16 +851,6 @@ onMounted(() => {
   position: absolute;
   right: 4%;
   bottom: 5%;
-  display: flex;
-  gap: 0.6rem;
-}
-
-/* Parent control area (US-083): top-right under the map button,
-   away from the child's bottom-right end-state buttons. */
-.layered-parent-bar {
-  position: absolute;
-  right: 2%;
-  top: 10%;
   display: flex;
   gap: 0.6rem;
 }
