@@ -4,10 +4,12 @@
 # misleading. Identifiers only — no data rows or key values change.
 #
 # Operation order matters: the old UniqueConstraint names the field
-# "vocabulary", so it must be removed before the AlterField below —
-# on SQLite an AlterField remakes the table from the current state,
-# and rendering the still-present constraint would look up the
-# already-renamed field and fail with FieldDoesNotExist.
+# "vocabulary", and RenameField does not rewrite constraint field
+# references in the migration state — while on SQLite the rename
+# itself remakes the table and renders that constraint. The
+# constraint must therefore be removed before the RenameField and
+# re-added after it, or applying this migration fails with
+# FieldDoesNotExist: ... has no field named 'vocabulary'.
 from django.db import migrations, models
 import django.db.models.deletion
 
@@ -27,14 +29,14 @@ class Migration(migrations.Migration):
             old_name="LearningSituationVocabularyReference",
             new_name="LearningSituationCatalogReference",
         ),
+        migrations.RemoveConstraint(
+            model_name="learningsituationcatalogreference",
+            name="unique_situation_vocabulary_ref",
+        ),
         migrations.RenameField(
             model_name="learningsituationcatalogreference",
             old_name="vocabulary",
             new_name="catalog_item",
-        ),
-        migrations.RemoveConstraint(
-            model_name="learningsituationcatalogreference",
-            name="unique_situation_vocabulary_ref",
         ),
         migrations.AlterField(
             model_name="learningsituationcatalogreference",
