@@ -165,6 +165,9 @@ const {
   visibleOptions,
   optionLayers,
   leadInPending,
+  candidates,
+  canReshuffle,
+  parentPanelTitle,
   dealForCurrent,
   enter: enterChoice,
   leave: leaveChoice,
@@ -690,8 +693,10 @@ onMounted(() => {
     </button>
     <ChoiceSegmentView
       v-if="current.segment.type === 'choice'"
-      :options="(current.segment as ChoiceSegment).options"
+      :candidates="candidates"
       :panel-open="parentListOpen"
+      :panel-title="parentPanelTitle"
+      :can-reshuffle="canReshuffle"
       :reshuffle-disabled="reshuffleSpeaking"
       @reshuffle="reshuffle"
       @open-panel="parentListOpen = true"
