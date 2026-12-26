@@ -268,3 +268,56 @@ class CatalogMediaServingTests(TestCase):
     def test_missing_media_path_is_404(self):
         response = Client().get("/media/catalog/nope/missing.webp")
         self.assertEqual(response.status_code, 404)
+
+
+class SeedPackageAudioMediaTests(TestCase):
+    """US-098 T02: the seed package carries every line recording on
+    its speaker's character item (placement 甲案: all recordings hang
+    on the speaker, media name = the full line key), so the catalog
+    API can hand the player a URL for each of the 195 keys the
+    frontend registry used to compile in."""
+
+    def setUp(self):
+        call_command("import_locations")
+        call_command("import_events")
+        call_command("import_situations")
+
+    def audio_names(self, item_key):
+        item = CatalogItem.objects.get(key=item_key)
+        return {
+            media.name
+            for media in item.media_files.all()
+            if media.file.name.endswith(".mp3")
+        }
+
+    def test_seed_package_registers_all_line_recordings(self):
+        data_dir = Path(__file__).resolve().parents[2] / "materials" / "data"
+        for item_key, speaker in (
+            ("character-mimi", "mimi"),
+            ("character-buzto", "buzto"),
+        ):
+            package_names = {
+                path.stem
+                for path in (data_dir / "media" / item_key).glob("*.mp3")
+            }
+            self.assertTrue(package_names, f"no audio packaged for {item_key}")
+            self.assertEqual(self.audio_names(item_key), package_names)
+        total = sum(
+            len(self.audio_names(key))
+            for key in ("character-mimi", "character-buzto")
+        )
+        self.assertEqual(total, 195)
+
+    def test_sample_recordings_resolve_to_stored_mp3_urls(self):
+        samples = (
+            ("character-mimi", "mimi-courtyard-wind-scattered"),
+            ("character-mimi", "mimi-courtyard-seek-cup-found"),
+            ("character-mimi", "mimi-zhuyin-symbol-b"),
+            ("character-buzto", "buzto-courtyard-swap-card"),
+            ("character-buzto", "buzto-courtyard-seek-cup-tap-replay"),
+        )
+        for item_key, name in samples:
+            item = CatalogItem.objects.get(key=item_key)
+            media = item.media_files.get(name=name)
+            self.assertTrue(media.file.name.endswith(".mp3"))
+            self.assertTrue(default_storage.exists(media.file.name))
