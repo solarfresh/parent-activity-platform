@@ -27,11 +27,13 @@ export interface CatalogEntry {
 const keyById = new Map<string, string>();
 const idByKey = new Map<string, string>();
 const mediaByKey = new Map<string, Record<string, CatalogMediaValue>>();
+let heldEntries: readonly CatalogEntry[] = [];
 
 export function setCatalogEntries(entries: readonly CatalogEntry[]): void {
   keyById.clear();
   idByKey.clear();
   mediaByKey.clear();
+  heldEntries = entries;
   for (const entry of entries) {
     keyById.set(entry.id, entry.key);
     idByKey.set(entry.key, entry.id);
@@ -84,4 +86,29 @@ export function catalogMediaUrl(key: string, name: string): string {
  *  an existing media without a label is a normal state. */
 export function catalogMediaLabel(key: string, name: string): string | null {
   return catalogMediaValue(key, name).label;
+}
+
+/** Whether a catalog item carries a media under the name — the
+ *  existence check behind script validation (US-079 T05), where
+ *  an unknown key simply means "not there", not an error. */
+export function catalogHasMedia(key: string, name: string): boolean {
+  return mediaByKey.get(key)?.[name] !== undefined;
+}
+
+/** Keys of catalog items that carry a picture (an "image"
+ *  media), backgrounds excluded — the known-picture list script
+ *  validation checks layered picture ids against (US-079 T05). */
+export function catalogPictureKeys(): string[] {
+  return heldEntries
+    .filter((entry) => entry.kind !== "background" && entry.media.image)
+    .map((entry) => entry.key);
+}
+
+/** Keys of background items that carry a picture — the
+ *  known-background list script validation checks layered
+ *  background ids against (US-079 T05). */
+export function catalogBackgroundKeys(): string[] {
+  return heldEntries
+    .filter((entry) => entry.kind === "background" && entry.media.image)
+    .map((entry) => entry.key);
 }
