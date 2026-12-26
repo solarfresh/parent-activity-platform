@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.http import Http404
-from django.urls import path
+from django.urls import path, re_path
+from django.views.static import serve
 
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
@@ -53,4 +54,10 @@ urlpatterns = [
     path("api/v1/locations", views.LocationListView.as_view()),
     path("api/v1/locations/<uuid:id>/situations", views.LocationSituationsView.as_view()),
     path("api/v1/catalog", views.CatalogListView.as_view()),
+    # Catalog media files (US-097 T04): served by Django in every
+    # environment — WhiteNoise covers only collected static files.
+    # The serve view resolves the path inside MEDIA_ROOT and rejects
+    # anything outside it. The prefix matches MEDIA_URL.
+    re_path(r"^media/(?P<path>.*)$", serve,
+            {"document_root": settings.MEDIA_ROOT}),
 ]

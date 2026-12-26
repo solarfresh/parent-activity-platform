@@ -5,8 +5,8 @@ sha256 of the content, so the URL a client caches against changes
 exactly when the file changes. These tests pin the store function's
 contract — idempotent re-stores, one row per (item, name), changed
 content moving the row to a new path — at the storage layer, and the
-import-package behaviour (T03) and the catalog API media field
-(T05) below it; serving (T04) adds its cases to this file later.
+import-package behaviour (T03), the catalog API media field
+(T05), and media serving (T04) below it.
 """
 
 import hashlib
@@ -17,7 +17,7 @@ from pathlib import Path
 from django.core.files.storage import default_storage
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import AsyncClient, TestCase, TransactionTestCase
+from django.test import AsyncClient, Client, TestCase, TransactionTestCase
 from django.test import override_settings
 
 from .models import CatalogItem, CatalogMedia
@@ -163,3 +163,22 @@ class CatalogMediaApiTests(TransactionTestCase):
         response = await AsyncClient().get("/api/v1/catalog")
         keys = [r["key"] for r in response.json()["results"]]
         self.assertNotIn("prop-draft", keys)
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class CatalogMediaServingTests(TestCase):
+    """Media URLs resolve to the stored bytes in every environment
+    (US-097 T04): Django serves media itself, WhiteNoise covers only
+    static files."""
+
+    def test_stored_media_is_served_at_its_url(self):
+        item = CatalogItem.objects.create(
+            kind="prop", key="prop-cup", name="杯子", status="published")
+        media = store_catalog_media(item, "image", b"pic-bytes", "webp")
+        response = Client().get("/" + media.file.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(b"".join(response.streaming_content), b"pic-bytes")
+
+    def test_missing_media_path_is_404(self):
+        response = Client().get("/media/catalog/nope/missing.webp")
+        self.assertEqual(response.status_code, 404)
