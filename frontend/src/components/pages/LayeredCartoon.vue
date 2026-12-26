@@ -19,18 +19,22 @@ import type {
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
-import {
-  catalogHasMedia,
-  catalogKeyOf,
-  catalogKeyOrSelf,
-} from "@/state/catalog";
-import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
+import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
+import { pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
-import { audioUrl } from "@/state/mediaAudio";
+import {
+  imageRefById,
+  layerPictureRef,
+  layerPictureUrl,
+  recordingUrl,
+  singlePicture,
+  singlePictureById,
+} from "@/services/playbackMedia";
 import { preloadImageUrls } from "@/services/imagePreload";
 import type {
   ChoiceSegment,
   ScriptData,
+  SceneLayer,
   ScriptScene,
   ScriptSegment,
   SeekSegment,
@@ -235,7 +239,7 @@ const {
     if (!segment || segment.type !== "seek") {
       throw new Error("playRecording called outside a seek segment");
     }
-    const url = audioUrl(catalogKeyOf(segment.speaker), audioKey);
+    const url = recordingUrl(segment.speaker, audioKey);
     void speech.speak({ kind: "recording", url }).catch(() => {});
   },
   records: () => records.value,
@@ -253,10 +257,7 @@ const {
     return null;
   },
   pictureRegistered: (key) => catalogHasMedia(key, "image"),
-  pictureFor: (key) => ({
-    src: pictureUrl(key, "image"),
-    label: pictureLabel(key, "image"),
-  }),
+  pictureFor: (key) => singlePicture(key),
   // The seek module's end notice (US-080 T07a): it carries
   // facts only — the core clears the named record and returns
   // the flow to the choice segment that recorded it, resolved
@@ -343,10 +344,8 @@ const showContinue = computed(() => {
   return !!next && next.scene.id !== item.scene.id;
 });
 
-function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
-  return layer.kind === "character"
-    ? pictureUrl(catalogKeyOrSelf(layer.id), layer.pose ?? "")
-    : pictureUrl(catalogKeyOrSelf(layer.id), "image");
+function layerSrc(layer: SceneLayer): string {
+  return layerPictureUrl(layer);
 }
 
 /** Core constants (US-080 T07d): the player core's own
@@ -388,7 +387,7 @@ function playModuleLine(
   moduleLine.value = line;
   lineDone.value = false;
   const url = line.audioKey
-    ? audioUrl(catalogKeyOf(line.speakerId), line.audioKey)
+    ? recordingUrl(line.speakerId, line.audioKey)
     : undefined;
   const settle = (advance: boolean) => {
     lineDone.value = true;
@@ -473,7 +472,7 @@ function speakSegment() {
  *  pays for the recording pipeline. */
 function playSegmentLine(line: PlaybackLine, segment: ScriptSegment) {
   const url = line.audioKey
-    ? audioUrl(catalogKeyOf(line.speakerId), line.audioKey)
+    ? recordingUrl(line.speakerId, line.audioKey)
     : undefined;
   speakText(line.text, url, segment);
 }
@@ -576,7 +575,7 @@ function replayCurrent() {
     const line = moduleLine.value;
     ++lineGeneration;
     const url = line.audioKey
-      ? audioUrl(catalogKeyOf(line.speakerId), line.audioKey)
+      ? recordingUrl(line.speakerId, line.audioKey)
       : undefined;
     void speech
       .speak(
@@ -631,13 +630,11 @@ function scriptPictureUrls(): string[] {
     if (catalogHasMedia(key, name)) urls.add(pictureUrl(key, name));
   };
   for (const scene of props.script.scenes) {
-    addPicture(catalogKeyOrSelf(scene.backgroundId), "image");
+    const background = imageRefById(scene.backgroundId);
+    addPicture(background.key, background.name);
     for (const layer of scene.layers ?? []) {
-      if (layer.kind === "character") {
-        addPicture(catalogKeyOrSelf(layer.id), layer.pose ?? "");
-      } else {
-        addPicture(catalogKeyOrSelf(layer.id), "image");
-      }
+      const ref = layerPictureRef(layer);
+      addPicture(ref.key, ref.name);
     }
   }
   for (const { segment } of located.value.values()) {
@@ -670,8 +667,8 @@ onMounted(() => {
   <div v-else-if="current" class="layered-stage">
     <img
       class="layered-bg"
-      :src="pictureUrl(catalogKeyOrSelf(current.scene.backgroundId), 'image')"
-      :alt="pictureLabel(catalogKeyOrSelf(current.scene.backgroundId), 'image')"
+      :src="singlePictureById(current.scene.backgroundId).src"
+      :alt="singlePictureById(current.scene.backgroundId).label"
     />
     <template v-if="isPickedEnding">
       <img
@@ -691,8 +688,8 @@ onMounted(() => {
       />
       <img
         class="layered-layer layered-picked"
-        :src="pictureUrl(catalogKeyOrSelf(pickedPictureId!), 'image')"
-        :alt="pictureLabel(catalogKeyOrSelf(pickedPictureId!), 'image')"
+        :src="singlePictureById(pickedPictureId!).src"
+        :alt="singlePictureById(pickedPictureId!).label"
         :style="{ left: '50%', top: '44%', height: '58%' }"
       />
     </template>
