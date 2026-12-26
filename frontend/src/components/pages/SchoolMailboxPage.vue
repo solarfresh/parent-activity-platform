@@ -13,8 +13,8 @@ import InvitationCard from "@/components/molecules/InvitationCard.vue";
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import { useSpeech } from "@/composables/useSpeech";
 import type { LearningSituationSummary } from "@/interfaces/map";
-import { characterKeys, propKeys } from "@/constants/vocabularyKeys";
-import { vocabularyIdOf } from "@/state/vocabularyCatalog";
+import { characterKeys, propKeys } from "@/constants/catalogKeys";
+import { catalogIdOf } from "@/state/catalog";
 import arrivalAudio from "@/assets/audio/buzto/arrival.mp3";
 import boardAudio from "@/assets/audio/buzto/board.mp3";
 import cards1Audio from "@/assets/audio/buzto/cards-1.mp3";
@@ -52,8 +52,8 @@ const previewCard: LearningSituationSummary = {
   locationId: "preview",
   revision: 1,
   formatVersion: "1",
-  senderId: vocabularyIdOf(characterKeys.cat),
-  representativePropId: vocabularyIdOf(propKeys.symbolCardBox),
+  senderId: catalogIdOf(characterKeys.cat),
+  representativePropId: catalogIdOf(propKeys.symbolCardBox),
   invitationText: "卡片被風吹散了，幫我找一找！",
 };
 const isOpen = ref(returned);
