@@ -13,6 +13,19 @@ from materials import views
 from .views import RuntimeConfigView
 
 
+def _serve_catalog_media(request, path):
+    """Serve one catalog media file (US-097 T04).
+
+    document_root is read from the current settings on every
+    request instead of being bound when this module is imported,
+    so serving always reads the same MEDIA_ROOT the storage side
+    writes to. The two desynced whenever MEDIA_ROOT changed after
+    import — the backend media tests override it, and their
+    serving cases answered 404 while storage wrote elsewhere.
+    """
+    return serve(request, path, document_root=settings.MEDIA_ROOT)
+
+
 # The generated API documentation is a development aid only. In
 # production (DEBUG off) the schema and Swagger UI must not expose
 # the API structure, so both endpoints answer 404 there.
@@ -58,6 +71,5 @@ urlpatterns = [
     # environment — WhiteNoise covers only collected static files.
     # The serve view resolves the path inside MEDIA_ROOT and rejects
     # anything outside it. The prefix matches MEDIA_URL.
-    re_path(r"^media/(?P<path>.*)$", serve,
-            {"document_root": settings.MEDIA_ROOT}),
+    re_path(r"^media/(?P<path>.*)$", _serve_catalog_media),
 ]

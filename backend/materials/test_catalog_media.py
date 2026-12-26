@@ -247,9 +247,23 @@ class CatalogMediaServingTests(TestCase):
         item = CatalogItem.objects.create(
             kind="prop", key="prop-cup", name="杯子", status="published")
         media = store_catalog_media(item, "image", b"pic-bytes", "webp")
-        response = Client().get("/" + media.file.url)
+        response = Client().get(media.file.url)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(b"".join(response.streaming_content), b"pic-bytes")
+
+    def test_webp_media_is_served_as_image_webp(self):
+        # Regression (found in US-079 T08 acceptance): Python's
+        # built-in mimetypes map has no .webp, so on a system
+        # without /etc/mime.types the serve view labels catalog
+        # pictures application/octet-stream and browsers download
+        # them instead of rendering. settings.py registers the
+        # type; this asserts the served header carries it.
+        item = CatalogItem.objects.create(
+            kind="prop", key="prop-cup", name="杯子", status="published")
+        media = store_catalog_media(item, "image", b"pic-bytes", "webp")
+        response = Client().get(media.file.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "image/webp")
 
     def test_missing_media_path_is_404(self):
         response = Client().get("/media/catalog/nope/missing.webp")
