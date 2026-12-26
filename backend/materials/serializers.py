@@ -324,6 +324,14 @@ class CatalogSerializer(serializers.Serializer):
     name = serializers.CharField()
     status = serializers.CharField()
     data = serializers.JSONField()
+    # The item's content version (A13 / US-088): every response
+    # carries it, in keys mode and in the full list alike (US-088
+    # D12 — the field changes nothing for the full list's current
+    # consumers, so there is no second serializer shape for it).
+    # The per-key version comparison itself belongs to the loading
+    # layer, which reads versions from the script manifest and
+    # from keys-mode responses.
+    version = serializers.IntegerField()
     media = serializers.SerializerMethodField()
 
     @extend_schema_field(
