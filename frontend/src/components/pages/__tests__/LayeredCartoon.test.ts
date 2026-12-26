@@ -485,7 +485,7 @@ describe("LayeredCartoon (US-083 swap the card at the seek done state)", () => {
     return wrapper.findAll("button").find((b) => b.text() === text);
   }
 
-  it("shows the swap button in the parent bar only once the seek is done", async () => {
+  it("shows the swap button in the end bar next to continue only once the seek is done", async () => {
     const wrapper = mount(LayeredCartoon, {
       props: { script: script("s2-pick") },
     });
@@ -493,14 +493,12 @@ describe("LayeredCartoon (US-083 swap the card at the seek done state)", () => {
     // Still seeking: no swap button anywhere on the stage.
     expect(buttonByText(wrapper, "換一張卡")).toBeUndefined();
     await finishSeek(wrapper);
-    // Parent control area, not the child's end-state bar (design
-    // 2026-12-25: the swap is the parent's call, kept out of the
-    // child's view next to continue).
+    // Bottom-right end bar, next to continue (owner decision
+    // 2026-12-26 after the first local check, replacing the
+    // US-083 top-right parent-bar placement).
     const swap = buttonByText(wrapper, "換一張卡");
     expect(swap).toBeDefined();
-    expect(wrapper.find(".seek-parent-bar").exists()).toBe(true);
-    expect(wrapper.find(".seek-parent-bar").text()).toContain("換一張卡");
-    expect(wrapper.find(".seek-end").text()).not.toContain("換一張卡");
+    expect(wrapper.find(".seek-end").text()).toContain("換一張卡");
     expect(buttonByText(wrapper, "繼續")).toBeDefined();
   });
 

@@ -78,8 +78,9 @@ const imageCardLeft = `${SEEK_CONSTANTS.imageCardLeftPct}%`;
       </div>
     </div>
   </div>
-  <div v-if="done && canSwap" class="seek-parent-bar">
+  <div v-if="done" class="seek-end">
     <button
+      v-if="canSwap"
       type="button"
       class="seek-capsule"
       :disabled="controlsDisabled"
@@ -87,8 +88,6 @@ const imageCardLeft = `${SEEK_CONSTANTS.imageCardLeftPct}%`;
     >
       換一張卡
     </button>
-  </div>
-  <div v-if="done" class="seek-end">
     <button
       type="button"
       class="seek-capsule"
@@ -207,16 +206,10 @@ const imageCardLeft = `${SEEK_CONSTANTS.imageCardLeftPct}%`;
 }
 
 /* Done-state controls, moved in from the player template
-   (US-080 T07c): the parent swap sits top-right, away from
-   the child's bottom-right advance. */
-.seek-parent-bar {
-  position: absolute;
-  right: 2%;
-  top: 10%;
-  display: flex;
-  gap: 0.6rem;
-}
-
+   (US-080 T07c): the swap sits in the bottom-right end bar,
+   next to advance (owner decision 2026-12-26, replacing the
+   US-083 top-right parent-bar placement after its first
+   local check). */
 .seek-end {
   position: absolute;
   right: 4%;
