@@ -19,10 +19,14 @@ import type {
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
-import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
+import {
+  catalogHasMedia,
+  catalogKeyOf,
+  catalogKeyOrSelf,
+} from "@/state/catalog";
 import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
-import { lineAudioUrl } from "@/constants/lineAudio";
+import { audioUrl } from "@/state/mediaAudio";
 import { preloadImageUrls } from "@/services/imagePreload";
 import type {
   ChoiceSegment,
@@ -223,8 +227,15 @@ const {
     moduleLine.value = line;
   },
   playRecording: (audioKey) => {
-    const url = lineAudioUrl(audioKey);
-    if (!url) return;
+    // Recordings hang on the speaker's catalog item under the
+    // line key (US-098): a bare recording belongs to the current
+    // seek segment's speaker, and the catalog lookup throws
+    // naming the item and key when the data is missing.
+    const segment = current.value?.segment;
+    if (!segment || segment.type !== "seek") {
+      throw new Error("playRecording called outside a seek segment");
+    }
+    const url = audioUrl(catalogKeyOf(segment.speaker), audioKey);
     void speech.speak({ kind: "recording", url }).catch(() => {});
   },
   records: () => records.value,
@@ -376,7 +387,9 @@ function playModuleLine(
   const generation = ++lineGeneration;
   moduleLine.value = line;
   lineDone.value = false;
-  const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+  const url = line.audioKey
+    ? audioUrl(catalogKeyOf(line.speakerId), line.audioKey)
+    : undefined;
   const settle = (advance: boolean) => {
     lineDone.value = true;
     // toRaw: the ref hands back a reactive proxy of the
@@ -453,11 +466,15 @@ function speakSegment() {
  *  speaker and a text — is the baseline, and the recording
  *  capability attaches only when the data carries an audio
  *  key. That lookup is the only place a segment line
- *  consults the recording registry; a line without a key
- *  goes straight to computer voice and never pays for the
- *  recording pipeline. */
+ *  consults the catalog (US-098: recordings hang on the
+ *  speaker's catalog item under the line key, and a key the
+ *  catalog does not carry throws naming both); a line
+ *  without a key goes straight to computer voice and never
+ *  pays for the recording pipeline. */
 function playSegmentLine(line: PlaybackLine, segment: ScriptSegment) {
-  const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+  const url = line.audioKey
+    ? audioUrl(catalogKeyOf(line.speakerId), line.audioKey)
+    : undefined;
   speakText(line.text, url, segment);
 }
 
@@ -558,7 +575,9 @@ function replayCurrent() {
   if (moduleLine.value) {
     const line = moduleLine.value;
     ++lineGeneration;
-    const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+    const url = line.audioKey
+      ? audioUrl(catalogKeyOf(line.speakerId), line.audioKey)
+      : undefined;
     void speech
       .speak(
         url ? { kind: "recording", url } : { kind: "tts", text: line.text },
