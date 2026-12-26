@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
-import { singlePictureById } from "@/services/playbackMedia";
+import { singlePictureById } from "@/services/catalogMedia";
 import { choiceBatchingStrategies } from "@/composables/cartoon/strategyRegistry";
 import type { ChoiceCandidate, ChoiceSegment } from "@/interfaces/flow";
 import type {
