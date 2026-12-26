@@ -304,7 +304,7 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     expect(wrapper.findAll(".layered-card")).toHaveLength(0);
     expect(wrapper.find(".seek-glyph-card").text()).toBe("ㄇ");
     expect(wrapper.find(".seek-image-card img").attributes("alt")).toBe(
-      "注音卡 ㄇ 門（無角標）",
+      "注音卡 ㄇ 門",
     );
     expect(wrapper.text()).toContain("門！是我每天上學會經過的門！");
     await finishUntil(wrapper, "ㄇ 就躲在這張卡裡面");
