@@ -414,7 +414,22 @@ class LearningSituationApiTests(TestCase):
                           if item["title"] == "小兔子做點心給媽媽")
         response = self.get(f"/api/v1/situations/{situation_id}")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), seed_document())
+        body = response.json()
+        # US-088 T04 adds a top-level manifest next to the document;
+        # the document itself must still equal the seed document, and
+        # the manifest must list exactly the situation's recorded
+        # catalog references with their current versions.
+        manifest = body.pop("manifest")
+        self.assertEqual(body, seed_document())
+        references = (LearningSituationCatalogReference.objects
+                      .filter(situation_id=situation_id)
+                      .select_related("catalog_item"))
+        expected = sorted(
+            ({"key": ref.catalog_item.key,
+              "version": ref.catalog_item.version}
+             for ref in references),
+            key=lambda entry: entry["key"])
+        self.assertEqual(manifest, {"catalog": expected})
 
     def test_unpublished_situation_not_exposed(self):
         draft_id, review_id = str(uuid.uuid4()), str(uuid.uuid4())
