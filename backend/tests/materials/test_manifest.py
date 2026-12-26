@@ -12,12 +12,12 @@ from pathlib import Path
 from django.core.management import call_command
 from django.test import TestCase
 
-from .models import CatalogItem, LearningSituation
-from .script_validation import (
+from materials.models import CatalogItem, LearningSituation
+from materials.script_validation import (
     _record_option_references, extract_references)
-from .utils import upsert_catalog_item
+from materials.utils import upsert_catalog_item
 
-SEED_PATH = Path(__file__).parent / "data" / "situations.json"
+SEED_PATH = Path(__file__).resolve().parents[2] / "materials" / "data" / "situations.json"
 LAYERED_TITLE = "大樹下聽音找卡"
 
 

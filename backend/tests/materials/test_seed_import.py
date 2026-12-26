@@ -15,10 +15,10 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
 
-from .management.commands.import_slice import validate as validate_slice
-from .models import LearningSituation, Event, Location, Stage, CatalogItem
+from materials.management.commands.import_slice import validate as validate_slice
+from materials.models import LearningSituation, Event, Location, Stage, CatalogItem
 
-DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "materials" / "data"
 
 
 def load_seed(name):

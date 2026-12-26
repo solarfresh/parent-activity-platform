@@ -5,8 +5,8 @@ User = get_user_model()
 from django.test import RequestFactory, TestCase
 from rest_framework.response import Response
 
-from .authentication import CookieJWTAuthentication
-from .utils import issue_login_cookie
+from iam.authentication import CookieJWTAuthentication
+from iam.utils import issue_login_cookie
 
 
 class CookieJWTAuthenticationTests(TestCase):

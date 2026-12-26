@@ -3,9 +3,9 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 from django.test import TestCase
 
-from .models import Identity
-from .exceptions import AccountDeactivated, AccountMergeConflict
-from .services import resolve_identity
+from iam.models import Identity
+from iam.exceptions import AccountDeactivated, AccountMergeConflict
+from iam.services import resolve_identity
 
 
 def verified_email(email):

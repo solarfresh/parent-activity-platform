@@ -10,8 +10,8 @@ import uuid
 
 from django.test import TestCase
 
-from .models import CatalogItem
-from .utils import content_hash_for, upsert_catalog_item
+from materials.models import CatalogItem
+from materials.utils import content_hash_for, upsert_catalog_item
 
 
 class CatalogVersioningTests(TestCase):

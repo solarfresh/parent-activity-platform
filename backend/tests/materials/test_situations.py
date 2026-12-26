@@ -11,11 +11,11 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from iam.auth import create_api_key
-from .serializers import LearningSituationWriteSerializer
-from .models import LearningSituation, LearningSituationCatalogReference, Event, Location, CatalogItem
-from .script_validation import ScriptValidationError, extract_references
+from materials.serializers import LearningSituationWriteSerializer
+from materials.models import LearningSituation, LearningSituationCatalogReference, Event, Location, CatalogItem
+from materials.script_validation import ScriptValidationError, extract_references
 
-SEED_PATH = Path(__file__).parent / "data" / "situations.json"
+SEED_PATH = Path(__file__).resolve().parents[2] / "materials" / "data" / "situations.json"
 
 
 def home_id():

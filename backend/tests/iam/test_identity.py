@@ -4,7 +4,7 @@ User = get_user_model()
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
-from .models import Identity
+from iam.models import Identity
 
 
 class IdentityModelTests(TestCase):

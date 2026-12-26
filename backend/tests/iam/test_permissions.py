@@ -5,7 +5,7 @@ User = get_user_model()
 from asgiref.sync import async_to_sync
 from django.test import TestCase
 
-from .permissions import (
+from iam.permissions import (
     ACTION_CHANGE_ROLES, ACTION_MANAGE_ACCOUNTS, ACTION_PARENT,
     PlatformRolePermission)
 

@@ -4,7 +4,7 @@ from django.test import AsyncClient, TransactionTestCase
 
 from iam.auth import hash_key
 from iam.models import ApiKey
-from .models import Activity, Location, Stage, CatalogItem
+from materials.models import Activity, Location, Stage, CatalogItem
 
 
 # The API views are async (ASGI, tracker T01). The existing sync-client

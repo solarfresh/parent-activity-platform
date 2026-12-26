@@ -20,8 +20,8 @@ from django.core.management.base import CommandError
 from django.test import AsyncClient, Client, TestCase, TransactionTestCase
 from django.test import override_settings
 
-from .models import CatalogItem, CatalogMedia
-from .utils import store_catalog_media
+from materials.models import CatalogItem, CatalogMedia
+from materials.utils import store_catalog_media
 
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())

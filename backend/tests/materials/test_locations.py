@@ -4,8 +4,8 @@ from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
-from .models import Location
-from .test_situations import seed_document, write_situation
+from materials.models import Location
+from tests.materials.test_situations import seed_document, write_situation
 
 
 class LocationImportTests(TestCase):

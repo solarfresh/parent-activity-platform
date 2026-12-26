@@ -9,7 +9,7 @@ from django.core.management.base import CommandError
 from asgiref.sync import async_to_sync
 from django.test import TestCase
 
-from .permissions import ACTION_MANAGE_ACCOUNTS, PlatformRolePermission
+from iam.permissions import ACTION_MANAGE_ACCOUNTS, PlatformRolePermission
 
 User = get_user_model()
 

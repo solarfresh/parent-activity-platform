@@ -11,7 +11,7 @@ and reads prefetched relations.
 """
 from django.test import AsyncClient, TransactionTestCase
 
-from .models import CatalogItem
+from materials.models import CatalogItem
 
 
 async def make_item(key, kind="prop", status="published", version=1):

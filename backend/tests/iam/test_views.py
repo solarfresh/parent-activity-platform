@@ -7,7 +7,7 @@ User = get_user_model()
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from .exceptions import ProviderExchangeError
+from iam.exceptions import ProviderExchangeError
 
 IDENTITY = {
     "provider": "google", "provider_user_id": "g-1", "name": "小明",
@@ -47,7 +47,7 @@ class GoogleLoginTests(TestCase):
 
     def test_deactivated(self):
         user = User.objects.create(username="a@example.com", is_active=False)
-        from .models import Identity
+        from iam.models import Identity
         Identity.objects.create(
             user=user, provider="google", provider_user_id="g-1")
         with patch("iam.views.exchange_google_code", return_value=IDENTITY):
@@ -101,7 +101,7 @@ class GoogleBackendGapTests(TestCase):
         self.client = APIClient()
 
     def test_merge_conflict_409(self):
-        from .exceptions import AccountMergeConflict
+        from iam.exceptions import AccountMergeConflict
         with patch("iam.views.resolve_identity",
                    side_effect=AccountMergeConflict("x")), \
                 patch("iam.views.exchange_google_code", return_value=IDENTITY):
@@ -113,7 +113,7 @@ class GoogleBackendGapTests(TestCase):
 
     def test_unverified_email_does_not_merge(self):
         existing = User.objects.create(username="a@example.com")
-        from .models import Identity
+        from iam.models import Identity
         Identity.objects.create(
             user=existing, provider="line", provider_user_id="l-1",
             email="a@example.com", email_verified=True,
@@ -149,7 +149,7 @@ class AdminAccountsTests(TestCase):
         self.parent_group, _ = Group.objects.get_or_create(name="parent")
 
     def _login(self, user):
-        from .utils import issue_login_cookie
+        from iam.utils import issue_login_cookie
         from rest_framework.response import Response
         response = Response()
         issue_login_cookie(response, user)
@@ -181,7 +181,7 @@ class AdminActionTests(TestCase):
         self.admin_group, _ = Group.objects.get_or_create(name="admin")
         self.admin = User.objects.create(username="a@example.com")
         self.admin.groups.add(self.admin_group)
-        from .utils import issue_login_cookie
+        from iam.utils import issue_login_cookie
         from rest_framework.response import Response
         response = Response()
         issue_login_cookie(response, self.admin)
@@ -194,7 +194,7 @@ class AdminActionTests(TestCase):
         self.assertEqual(response.status_code, 200)
         target.refresh_from_db()
         self.assertFalse(target.is_active)
-        from .models import AdminActionLog
+        from iam.models import AdminActionLog
         self.assertEqual(AdminActionLog.objects.count(), 1)
 
     def test_last_admin_cannot_deactivate_self(self):
@@ -218,7 +218,7 @@ class AdminGroupsTests(TestCase):
         admin_group, _ = Group.objects.get_or_create(name="admin")
         self.admin = User.objects.create(username="g@example.com")
         self.admin.groups.add(admin_group)
-        from .utils import issue_login_cookie
+        from iam.utils import issue_login_cookie
         from rest_framework.response import Response
         response = Response()
         issue_login_cookie(response, self.admin)
@@ -229,7 +229,7 @@ class AdminGroupsTests(TestCase):
             "/api/v1/admin/groups",
             {"name": "editor", "actions": ["parent"]}, format="json")
         self.assertEqual(response.status_code, 201)
-        from .models import GroupAction
+        from iam.models import GroupAction
         self.assertTrue(GroupAction.objects.filter(
             group__name="editor", action="parent").exists())
 

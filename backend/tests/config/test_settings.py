@@ -13,7 +13,7 @@ from pathlib import Path
 
 from django.test import SimpleTestCase
 
-BACKEND_DIR = Path(__file__).resolve().parent.parent
+BACKEND_DIR = Path(__file__).resolve().parents[2]
 ENV_KEYS = ("DJANGO_SECRET_KEY", "DJANGO_DEBUG")
 EMIT_LOGS = (
     "import django, logging;"

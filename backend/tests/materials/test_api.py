@@ -8,10 +8,10 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from iam.auth import create_api_key, hash_key
-from .management.commands.import_slice import validate
+from materials.management.commands.import_slice import validate
 from iam.models import ApiKey
 
-SLICE_PATH = Path(__file__).parent / "data" / "slice.json"
+SLICE_PATH = Path(__file__).resolve().parents[2] / "materials" / "data" / "slice.json"
 
 
 class ApiTests(TestCase):
