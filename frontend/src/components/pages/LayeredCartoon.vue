@@ -20,13 +20,23 @@ import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue"
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
 import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
-import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
-import { lineAudioUrl } from "@/constants/lineAudio";
+import {
+  carriedPictureUrl,
+  imageRef,
+  imageRefById,
+  layerPictureRef,
+  layerPictureUrl,
+  recordingUrl,
+  singlePicture,
+  singlePictureCarried,
+  singlePictureById,
+} from "@/services/catalogMedia";
 import { preloadImageUrls } from "@/services/imagePreload";
 import type {
   ChoiceSegment,
   ScriptData,
+  SceneLayer,
   ScriptScene,
   ScriptSegment,
   SeekSegment,
@@ -74,23 +84,23 @@ const located = computed<Map<string, LocatedSegment>>(() => {
 });
 
 const layerError = computed<string | null>(() => {
+  const carried = (ref: { key: string; name: string }) =>
+    catalogHasMedia(ref.key, ref.name);
   for (const scene of props.script.scenes) {
-    if (!catalogHasMedia(catalogKeyOrSelf(scene.backgroundId), "image")) {
+    if (!carried(imageRefById(scene.backgroundId))) {
       return `未登記的圖層背景：${scene.backgroundId}`;
     }
     for (const layer of scene.layers ?? []) {
-      if (layer.kind === "character") {
-        if (!catalogHasMedia(catalogKeyOrSelf(layer.id), layer.pose ?? "")) {
-          return `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`;
-        }
-      } else if (!catalogHasMedia(catalogKeyOrSelf(layer.id), "image")) {
-        return `未登記的圖層圖片：${layer.id}`;
+      if (!carried(layerPictureRef(layer))) {
+        return layer.kind === "character"
+          ? `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`
+          : `未登記的圖層圖片：${layer.id}`;
       }
     }
     for (const segment of scene.segments) {
       if (segment.type === "choice") {
         for (const option of segment.options) {
-          if (!catalogHasMedia(catalogKeyOrSelf(option.pictureId), "image")) {
+          if (!carried(imageRefById(option.pictureId))) {
             return `未登記的選項圖片：${option.pictureId}`;
           }
           if (
@@ -223,8 +233,15 @@ const {
     moduleLine.value = line;
   },
   playRecording: (audioKey) => {
-    const url = lineAudioUrl(audioKey);
-    if (!url) return;
+    // Recordings hang on the speaker's catalog item under the
+    // line key (US-098): a bare recording belongs to the current
+    // seek segment's speaker, and the catalog lookup throws
+    // naming the item and key when the data is missing.
+    const segment = current.value?.segment;
+    if (!segment || segment.type !== "seek") {
+      throw new Error("playRecording called outside a seek segment");
+    }
+    const url = recordingUrl(segment.speaker, audioKey);
     void speech.speak({ kind: "recording", url }).catch(() => {});
   },
   records: () => records.value,
@@ -241,11 +258,8 @@ const {
     }
     return null;
   },
-  pictureRegistered: (key) => catalogHasMedia(key, "image"),
-  pictureFor: (key) => ({
-    src: pictureUrl(key, "image"),
-    label: pictureLabel(key, "image"),
-  }),
+  pictureRegistered: (key) => singlePictureCarried(key),
+  pictureFor: (key) => singlePicture(key),
   // The seek module's end notice (US-080 T07a): it carries
   // facts only — the core clears the named record and returns
   // the flow to the choice segment that recorded it, resolved
@@ -332,10 +346,8 @@ const showContinue = computed(() => {
   return !!next && next.scene.id !== item.scene.id;
 });
 
-function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
-  return layer.kind === "character"
-    ? pictureUrl(catalogKeyOrSelf(layer.id), layer.pose ?? "")
-    : pictureUrl(catalogKeyOrSelf(layer.id), "image");
+function layerSrc(layer: SceneLayer): string {
+  return layerPictureUrl(layer);
 }
 
 /** Core constants (US-080 T07d): the player core's own
@@ -376,7 +388,9 @@ function playModuleLine(
   const generation = ++lineGeneration;
   moduleLine.value = line;
   lineDone.value = false;
-  const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+  const url = line.audioKey
+    ? recordingUrl(line.speakerId, line.audioKey)
+    : undefined;
   const settle = (advance: boolean) => {
     lineDone.value = true;
     // toRaw: the ref hands back a reactive proxy of the
@@ -453,11 +467,15 @@ function speakSegment() {
  *  speaker and a text — is the baseline, and the recording
  *  capability attaches only when the data carries an audio
  *  key. That lookup is the only place a segment line
- *  consults the recording registry; a line without a key
- *  goes straight to computer voice and never pays for the
- *  recording pipeline. */
+ *  consults the catalog (US-098: recordings hang on the
+ *  speaker's catalog item under the line key, and a key the
+ *  catalog does not carry throws naming both); a line
+ *  without a key goes straight to computer voice and never
+ *  pays for the recording pipeline. */
 function playSegmentLine(line: PlaybackLine, segment: ScriptSegment) {
-  const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+  const url = line.audioKey
+    ? recordingUrl(line.speakerId, line.audioKey)
+    : undefined;
   speakText(line.text, url, segment);
 }
 
@@ -558,7 +576,9 @@ function replayCurrent() {
   if (moduleLine.value) {
     const line = moduleLine.value;
     ++lineGeneration;
-    const url = line.audioKey ? lineAudioUrl(line.audioKey) : undefined;
+    const url = line.audioKey
+      ? recordingUrl(line.speakerId, line.audioKey)
+      : undefined;
     void speech
       .speak(
         url ? { kind: "recording", url } : { kind: "tts", text: line.text },
@@ -608,27 +628,24 @@ onBeforeUnmount(() => {
  *  preloaded — the load validation has already reported it. */
 function scriptPictureUrls(): string[] {
   const urls = new Set<string>();
-  const addPicture = (key: string, name: string) => {
-    if (catalogHasMedia(key, name)) urls.add(pictureUrl(key, name));
+  const addRef = (ref: { key: string; name: string }) => {
+    const url = carriedPictureUrl(ref);
+    if (url) urls.add(url);
   };
   for (const scene of props.script.scenes) {
-    addPicture(catalogKeyOrSelf(scene.backgroundId), "image");
+    addRef(imageRefById(scene.backgroundId));
     for (const layer of scene.layers ?? []) {
-      if (layer.kind === "character") {
-        addPicture(catalogKeyOrSelf(layer.id), layer.pose ?? "");
-      } else {
-        addPicture(catalogKeyOrSelf(layer.id), "image");
-      }
+      addRef(layerPictureRef(layer));
     }
   }
   for (const { segment } of located.value.values()) {
     if (segment.type !== "choice") continue;
     for (const option of segment.options) {
-      addPicture(catalogKeyOrSelf(option.pictureId), "image");
+      addRef(imageRefById(option.pictureId));
       const symbol = zhuyinSymbolByCardKey.get(
         catalogKeyOrSelf(option.pictureId),
       );
-      if (symbol?.seek) addPicture(symbol.seek.pictureKey, "image");
+      if (symbol?.seek) addRef(imageRef(symbol.seek.pictureKey));
     }
   }
   return [...urls];
@@ -651,8 +668,8 @@ onMounted(() => {
   <div v-else-if="current" class="layered-stage">
     <img
       class="layered-bg"
-      :src="pictureUrl(catalogKeyOrSelf(current.scene.backgroundId), 'image')"
-      :alt="pictureLabel(catalogKeyOrSelf(current.scene.backgroundId), 'image')"
+      :src="singlePictureById(current.scene.backgroundId).src"
+      :alt="singlePictureById(current.scene.backgroundId).label"
     />
     <template v-if="isPickedEnding">
       <img
@@ -672,8 +689,8 @@ onMounted(() => {
       />
       <img
         class="layered-layer layered-picked"
-        :src="pictureUrl(catalogKeyOrSelf(pickedPictureId!), 'image')"
-        :alt="pictureLabel(catalogKeyOrSelf(pickedPictureId!), 'image')"
+        :src="singlePictureById(pickedPictureId!).src"
+        :alt="singlePictureById(pickedPictureId!).label"
         :style="{ left: '50%', top: '44%', height: '58%' }"
       />
     </template>

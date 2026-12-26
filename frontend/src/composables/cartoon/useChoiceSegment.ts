@@ -1,7 +1,6 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
-import { catalogKeyOrSelf } from "@/state/catalog";
-import { pictureUrl } from "@/state/mediaPictures";
+import { singlePictureById } from "@/services/catalogMedia";
 import { choiceBatchingStrategies } from "@/composables/cartoon/strategyRegistry";
 import type { ChoiceCandidate, ChoiceSegment } from "@/interfaces/flow";
 import type {
@@ -242,10 +241,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     return item.segment.options.map((option) => ({
       optionId: option.id,
       name: option.name,
-      pictureUrl: pictureUrl(
-        catalogKeyOrSelf(option.pictureId),
-        "image",
-      ),
+      pictureUrl: singlePictureById(option.pictureId).src,
     }));
   });
 

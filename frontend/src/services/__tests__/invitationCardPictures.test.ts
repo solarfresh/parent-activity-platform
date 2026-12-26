@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   propPictureFor,
   senderPictureFor,
-} from "@/components/molecules/invitationCardPictures";
+} from "@/services/catalogMedia";
 import { characterIds, propIds } from "@/__tests__/seedCatalog";
 
 describe("invitation card picture helper (US-079 T06)", () => {
