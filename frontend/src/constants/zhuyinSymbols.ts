@@ -480,9 +480,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-praying",
     seek: {
       word: "拜拜",
-      hotspot: { x: 34, y: 64, w: 18, h: 18 },
-      reveal: { x: 43, y: 69 },
-      revealScaleX: 0.87,
+      hotspot: { x: 37, y: 64, w: 25, h: 18 },
+      reveal: { x: 49, y: 69 },
+      revealScaleX: 1.21,
       revealScaleY: 1.05,
       pictureKey: "prop-zhuyin-card-praying",
       reactionText: "拜拜！老爺爺跪著拜拜，我也要學！",
