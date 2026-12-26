@@ -48,6 +48,17 @@ MIDDLEWARE = ["corsheaders.middleware.CorsMiddleware",
               "django.middleware.common.CommonMiddleware"]
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+# Catalog media (US-097): files stored by the catalog media
+# foundation live under MEDIA_ROOT and are served by Django itself
+# in every environment (see config.urls). WhiteNoise serves only
+# collected static files — it does not serve media — so media goes
+# through django.views.static.serve; the accepted cost is that the
+# app process serves the bytes without long-lived cache headers,
+# which is negligible at the project's current scale. Moving media
+# to a proxy or object storage is a deployment decision (US-002)
+# and would not change these URLs.
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
 ROOT_URLCONF = "config.urls"
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", default="")
 GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET", default="")
