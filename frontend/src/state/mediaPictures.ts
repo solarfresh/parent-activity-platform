@@ -1,4 +1,4 @@
-import { catalogMediaUrl } from "@/state/catalog";
+import { catalogMediaLabel, catalogMediaUrl } from "@/state/catalog";
 
 /**
  * Picture media lookup (US-097, decision D06): resolve a catalog
@@ -11,4 +11,15 @@ import { catalogMediaUrl } from "@/state/catalog";
  */
 export function pictureUrl(key: string, name: string): string {
   return catalogMediaUrl(key, name);
+}
+
+/**
+ * Picture label for use as img alt text (US-079 D08/D09): the
+ * media's own description. A picture whose media carries no
+ * label gets an empty string — no alt text at all, rather than a
+ * borrowed item name. The media itself missing still throws from
+ * the catalog state, like pictureUrl.
+ */
+export function pictureLabel(key: string, name: string): string {
+  return catalogMediaLabel(key, name) ?? "";
 }

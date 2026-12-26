@@ -6,21 +6,27 @@
  * frontend never copies UUIDs. An unknown id is a data error and
  * throws naming the id — no silent fallback picture.
  *
- * Entries also carry the item's media URLs by name (US-097);
- * the media lookups in state/mediaPictures and state/mediaAudio
- * resolve through catalogMediaUrl below.
+ * Entries also carry the item's media by name (US-097), each
+ * value holding the file URL and the media's optional label
+ * (US-079 D08); the media lookups in state/mediaPictures and
+ * state/mediaAudio resolve through the accessors below.
  */
+export interface CatalogMediaValue {
+  url: string;
+  label: string | null;
+}
+
 export interface CatalogEntry {
   id: string;
   key: string;
   kind: string;
   name: string;
-  media: Record<string, string>;
+  media: Record<string, CatalogMediaValue>;
 }
 
 const keyById = new Map<string, string>();
 const idByKey = new Map<string, string>();
-const mediaByKey = new Map<string, Record<string, string>>();
+const mediaByKey = new Map<string, Record<string, CatalogMediaValue>>();
 
 export function setCatalogEntries(entries: readonly CatalogEntry[]): void {
   keyById.clear();
@@ -51,17 +57,31 @@ export function catalogIdOf(key: string): string {
   return id;
 }
 
+function catalogMediaValue(key: string, name: string): CatalogMediaValue {
+  const media = mediaByKey.get(key);
+  if (!media) throw new Error(`unknown catalog key "${key}"`);
+  const value = media[name];
+  if (!value) {
+    throw new Error(`catalog item "${key}" has no media "${name}"`);
+  }
+  return value;
+}
+
 /** Media URL for one named media of a catalog item, as a
  *  root-relative path on the backend origin (the API is
  *  same-origin, like the endpoints in api/endpoints). An unknown
  *  key or media name is a data error and throws naming both —
  *  no fallback picture or silent empty source. */
 export function catalogMediaUrl(key: string, name: string): string {
-  const media = mediaByKey.get(key);
-  if (!media) throw new Error(`unknown catalog key "${key}"`);
-  const path = media[name];
-  if (!path) {
-    throw new Error(`catalog item "${key}" has no media "${name}"`);
-  }
+  const path = catalogMediaValue(key, name).url;
   return path.startsWith("/") ? path : `/${path}`;
+}
+
+/** Label of one named media of a catalog item — the media's own
+ *  description (US-079 D08), or null when nobody wrote one.
+ *  Unknown keys and names throw exactly like catalogMediaUrl:
+ *  asking about media that does not exist is a data error, while
+ *  an existing media without a label is a normal state. */
+export function catalogMediaLabel(key: string, name: string): string | null {
+  return catalogMediaValue(key, name).label;
 }
