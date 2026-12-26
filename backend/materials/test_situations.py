@@ -56,12 +56,12 @@ class LearningSituationImportTests(TestCase):
         self.assertEqual(situation.revision, 1)
         self.assertEqual(situation.format_version, "1")
         self.assertEqual(situation.location.name, "家")
-        indexed = {(ref.catalog.kind, str(ref.catalog.id))
+        indexed = {(ref.catalog_item.kind, str(ref.catalog_item.id))
                    for ref in situation.catalog_references.select_related("catalog_item")}
         self.assertEqual(indexed, extract_references(situation.script))
         # Spot-check each reference kind the seed script actually uses,
         # by display name (ids are UUIDs).
-        indexed_names = {(ref.catalog.kind, ref.catalog.name)
+        indexed_names = {(ref.catalog_item.kind, ref.catalog_item.name)
                          for ref in situation.catalog_references.select_related("catalog_item")}
         for key in [("prop", "烤箱"), ("prop", "蛋塔"), ("character", "兔媽媽"),
                     ("background", "花園"), ("stageMode", "魔法"),
@@ -87,7 +87,7 @@ class LearningSituationImportTests(TestCase):
         text = "".join(s.get("text", "") + s.get("prompt", "") for s in segments)
         self.assertGreaterEqual(text.count("先看一看，再問一問"), 6)
         self.assertIn("朋友累了，陪他休息", text)
-        indexed_names = {(ref.catalog.kind, ref.catalog.name)
+        indexed_names = {(ref.catalog_item.kind, ref.catalog_item.name)
                          for ref in situation.catalog_references.select_related("catalog_item")}
         for key in [("character", "小熊"), ("character", "小貓"),
                     ("background", "公園"), ("prop", "球"),

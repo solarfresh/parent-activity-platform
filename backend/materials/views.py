@@ -2,7 +2,8 @@ import uuid
 
 from adrf.views import APIView
 from django.http import JsonResponse
-from django.db.models import Count, Q
+from django.db.models import Count, Prefetch, Q
+from django.db.models.query import aprefetch_related_objects
 from django.shortcuts import aget_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
 from rest_framework import serializers
@@ -10,12 +11,13 @@ from rest_framework.response import Response
 
 from iam.auth import api_key_valid
 from .models import (
-    Activity, Combo, LearningSituation, Location, Service, Stage, CatalogItem,
+    Activity, Combo, LearningSituation, LearningSituationCatalogReference,
+    Location, Service, Stage, CatalogItem,
 )
 from .serializers import (
-    ActivitySerializer, ComboSerializer, LearningSituationSummarySerializer,
-    LocationSerializer, ServiceSerializer, StageSerializer,
-    CatalogSerializer,
+    ActivitySerializer, ComboSerializer, LearningSituationScriptSerializer,
+    LearningSituationSummarySerializer, LocationSerializer, ServiceSerializer,
+    StageSerializer, CatalogSerializer,
 )
 
 
@@ -165,14 +167,24 @@ class LearningSituationListView(APIView):
 
 
 class LearningSituationScriptView(APIView):
-    @extend_schema(operation_id="situations_retrieve", responses={200: inline_serializer("LearningSituationScript", {"id": serializers.UUIDField(), "title": serializers.CharField(), "start": serializers.CharField(), "words": serializers.JSONField(), "scenes": serializers.JSONField()}), 404: ErrorSerializer})
+    @extend_schema(operation_id="situations_retrieve", responses={200: LearningSituationScriptSerializer, 404: ErrorSerializer})
     async def get(self, request, id):
         # The response body is the script document itself, in the
-        # player's ScriptData shape. Unpublished situations are not
-        # visible.
+        # player's ScriptData shape, plus the catalog manifest the
+        # serializer derives from the reference index. Unpublished
+        # situations are not visible.
         situation = await aget_object_or_404(
             LearningSituation, id=id, status=LearningSituation.Status.PUBLISHED)
-        return Response(situation.script)
+        # Prefetch the reference index (ordered by catalog key) so the
+        # output serializer reads loaded relations only.
+        await aprefetch_related_objects(
+            [situation],
+            Prefetch(
+                "catalog_references",
+                queryset=LearningSituationCatalogReference.objects
+                .select_related("catalog_item")
+                .order_by("catalog_item__key")))
+        return Response(LearningSituationScriptSerializer(situation).data)
 
 
 # Map places are public like published situations: the town map is the

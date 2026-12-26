@@ -68,6 +68,18 @@ def extract_references(document):
         add("stageMode", scene.get("stageMode"))
         for character in scene.get("characters") or []:
             add("character", character)
+        for layer in scene.get("layers") or []:
+            if not isinstance(layer, dict):
+                continue
+            # Layer kinds name the catalog kind directly, except
+            # "picture", whose items are catalog props (the same
+            # mapping as the option pictureId below). Layer ids are
+            # references in their own right: a picture layer's id may
+            # appear nowhere else in the document.
+            layer_kind = layer.get("kind")
+            if isinstance(layer_kind, str) and layer_kind:
+                add("prop" if layer_kind == "picture" else layer_kind,
+                    layer.get("id"))
         for segment in scene.get("segments") or []:
             if not isinstance(segment, dict):
                 continue

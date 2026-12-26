@@ -1,0 +1,107 @@
+"""US-088 T04: the script response carries the catalog manifest.
+
+The manifest is the A13 contract the loading layer builds on: every
+catalog key the script references (the reference index the write path
+maintains), each with the item's *current* version, sorted by key. It
+is derived at response time by the script serializer from the
+prefetched reference index — never stored in the document.
+"""
+import json
+from pathlib import Path
+
+from django.core.management import call_command
+from django.test import TestCase
+
+from .models import CatalogItem, LearningSituation
+from .script_validation import extract_references
+from .utils import upsert_catalog_item
+
+SEED_PATH = Path(__file__).parent / "data" / "situations.json"
+LAYERED_TITLE = "大樹下聽音找卡"
+
+
+def import_seed():
+    call_command("import_locations")
+    call_command("import_events")
+    call_command("import_situations")
+
+
+def layered_situation():
+    return LearningSituation.objects.get(title=LAYERED_TITLE)
+
+
+class ScriptManifestTests(TestCase):
+    def setUp(self):
+        import_seed()
+        self.situation = layered_situation()
+
+    def get_script(self, situation):
+        # The sync test client exercises the async views through
+        # Django's sync adaptation, as in test_situations.
+        response = self.client.get(f"/api/v1/situations/{situation.id}")
+        self.assertEqual(response.status_code, 200)
+        return response.json()
+
+    def test_manifest_lists_all_referenced_keys_with_current_versions(self):
+        data = self.get_script(self.situation)
+        entries = data["manifest"]["catalog"]
+        expected = {}
+        for kind, item_id in extract_references(self.situation.script):
+            item = CatalogItem.objects.get(kind=kind, id=item_id)
+            expected[item.key] = item.version
+        self.assertEqual(
+            {entry["key"]: entry["version"] for entry in entries},
+            expected)
+        # Deterministic order for the loading layer's batching.
+        self.assertEqual([entry["key"] for entry in entries],
+                         sorted(expected))
+
+    def test_manifest_includes_picture_referenced_only_by_a_layer(self):
+        # The scattered-card picture in the courtyard scene is
+        # referenced only from a scene layer's id; before the
+        # extractor learned to walk layers, the reference index (and
+        # therefore the manifest) missed it entirely.
+        picture = CatalogItem.objects.get(
+            id="a4550396-1e04-41fc-aae3-76dee23bfe8d")
+        data = self.get_script(self.situation)
+        keys = [entry["key"] for entry in data["manifest"]["catalog"]]
+        self.assertIn(picture.key, keys)
+
+    def test_manifest_reflects_version_bump_without_reimport(self):
+        # A catalog item changing anywhere must show up in every
+        # referencing script's manifest immediately: versions are
+        # read live, not snapshotted at the script's import time.
+        data = self.get_script(self.situation)
+        first = data["manifest"]["catalog"][0]
+        item = CatalogItem.objects.get(key=first["key"])
+        self.assertEqual(first["version"], item.version)
+        upsert_catalog_item(
+            item.kind, item.id, item.name, item.status,
+            {**(item.data or {}), "manifestProbe": True}, item.key)
+        bumped = CatalogItem.objects.get(key=first["key"])
+        self.assertEqual(bumped.version, item.version + 1)
+        data = self.get_script(self.situation)
+        versions = {entry["key"]: entry["version"]
+                    for entry in data["manifest"]["catalog"]}
+        self.assertEqual(versions[first["key"]], bumped.version)
+
+    def test_reimport_does_not_duplicate_manifest_entries(self):
+        call_command("import_situations")
+        data = self.get_script(self.situation)
+        keys = [entry["key"] for entry in data["manifest"]["catalog"]]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_document_passes_through_and_manifest_is_response_only(self):
+        data = self.get_script(self.situation)
+        for key, value in self.situation.script.items():
+            self.assertEqual(data[key], value)
+        self.assertIn("manifest", data)
+        self.situation.refresh_from_db()
+        self.assertNotIn("manifest", self.situation.script)
+
+    def test_unpublished_situation_returns_404_without_manifest(self):
+        self.situation.status = LearningSituation.Status.DRAFT
+        self.situation.save(update_fields=["status"])
+        response = self.client.get(f"/api/v1/situations/{self.situation.id}")
+        self.assertEqual(response.status_code, 404)
+        self.assertNotIn("manifest", response.content.decode())
