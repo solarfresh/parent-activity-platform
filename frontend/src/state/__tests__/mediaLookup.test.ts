@@ -2,9 +2,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { setCatalogEntries } from "@/state/catalog";
 import { audioUrl } from "@/state/mediaAudio";
-import { pictureUrl } from "@/state/mediaPictures";
+import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 import {
   audioUrl as audioUrlFromMedia,
+  pictureLabel as pictureLabelFromMedia,
   pictureUrl as pictureUrlFromMedia,
 } from "@/state/media";
 
@@ -22,8 +23,14 @@ describe("media lookups", () => {
         kind: "prop",
         name: "杯子",
         media: {
-          image: "media/catalog/prop-cup/image/abc.webp",
-          sound: "media/catalog/prop-cup/sound/def.mp3",
+          image: {
+            url: "media/catalog/prop-cup/image/abc.webp",
+            label: "一隻杯子",
+          },
+          sound: {
+            url: "media/catalog/prop-cup/sound/def.mp3",
+            label: null,
+          },
         },
       },
       {
@@ -63,6 +70,25 @@ describe("media lookups", () => {
     );
   });
 
+  it("resolves a picture label for alt text", () => {
+    expect(pictureLabel("prop-cup", "image")).toBe("一隻杯子");
+  });
+
+  it("gives an empty string for media without a label", () => {
+    // No label means no alt text at all (US-079 D09), not an
+    // error and not a borrowed name.
+    expect(pictureLabel("prop-cup", "sound")).toBe("");
+  });
+
+  it("throws for picture labels of media that does not exist", () => {
+    expect(() => pictureLabel("no-such-key", "image")).toThrow(
+      'unknown catalog key "no-such-key"',
+    );
+    expect(() => pictureLabel("prop-empty", "image")).toThrow(
+      'catalog item "prop-empty" has no media "image"',
+    );
+  });
+
   it("the combined entry exposes both lookups", () => {
     expect(pictureUrlFromMedia("prop-cup", "image")).toBe(
       "/media/catalog/prop-cup/image/abc.webp",
@@ -70,5 +96,6 @@ describe("media lookups", () => {
     expect(audioUrlFromMedia("prop-cup", "sound")).toBe(
       "/media/catalog/prop-cup/sound/def.mp3",
     );
+    expect(pictureLabelFromMedia("prop-cup", "image")).toBe("一隻杯子");
   });
 });

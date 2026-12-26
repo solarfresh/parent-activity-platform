@@ -5,5 +5,5 @@
  * on its own piece; this module only re-exports both for
  * callers that need either kind.
  */
-export { pictureUrl } from "@/state/mediaPictures";
+export { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 export { audioUrl } from "@/state/mediaAudio";

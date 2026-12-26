@@ -29,18 +29,32 @@ export async function fetchCatalogEntries(): Promise<CatalogEntry[]> {
         );
       }
     }
-    // Media (US-097): a name-to-URL object the backend always
-    // sends (empty when the item has no media). Anything else is
-    // a contract break, like a malformed identity field.
+    // Media (US-097, shape extended by US-079 D08): an object
+    // from media name to {url, label} that the backend always
+    // sends (empty when the item has no media; label is the
+    // media's optional description, null when none). Anything
+    // else is a contract break, like a malformed identity field.
     const media = item.media;
     if (
       typeof media !== "object" || media === null ||
       Array.isArray(media) ||
-      Object.values(media).some((url) => typeof url !== "string")
+      Object.values(media).some((value) => {
+        if (
+          typeof value !== "object" || value === null ||
+          Array.isArray(value)
+        ) {
+          return true;
+        }
+        const entry = value as { url?: unknown; label?: unknown };
+        return (
+          typeof entry.url !== "string" ||
+          (entry.label !== null && typeof entry.label !== "string")
+        );
+      })
     ) {
       throw new CodedError(
         "api.invalid-shape",
-        `catalog catalog item ${index} field "media" is not a name-to-URL object`,
+        `catalog catalog item ${index} field "media" is not a name-to-{url, label} object`,
       );
     }
     return item as CatalogEntry;
