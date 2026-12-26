@@ -5,6 +5,7 @@ import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
 import type {
   ScriptScene,
   ScriptSegment,
+  SeekPresentation,
   SeekSegment,
 } from "@/interfaces/flow";
 
@@ -64,6 +65,10 @@ export interface SeekSegmentHost {
    *  null when the option names no symbol card. */
   symbolForOption: (optionId: string) => ZhuyinSymbol | null;
   pictureRegistered: (key: string) => boolean;
+  /** Resolve a card picture to its URL and label for the
+   *  presentation; only called once the load check above
+   *  has passed, so the picture is known to be registered. */
+  pictureFor: (key: string) => { src: string; label: string };
   /** The end notice carries facts only — the swap happened,
    *  and this is the record it puts back. Where the flow goes
    *  is the core's business: it clears the record and returns
@@ -133,6 +138,37 @@ export function useSeekSegment(host: SeekSegmentHost) {
       return `未知的點錯回饋策略：${segment.feedbackStrategy}`;
     }
     return null;
+  });
+
+  /** The picked card as neutral presentation for the view:
+   *  picture, hotspot and reveal geometry, glow and found
+   *  state. What the target *is* — the glyph on the reference
+   *  card and the revealed mark — stays the usage's own and
+   *  reaches the view through its slots, not through here. */
+  const presentation = computed<SeekPresentation | null>(() => {
+    const picked = symbol.value;
+    if (!picked?.seek) return null;
+    const seek = picked.seek;
+    return {
+      picture: host.pictureFor(seek.pictureKey),
+      hotspot: { ...seek.hotspot },
+      hotspotLabel: `符號藏在${seek.word}的這裡`,
+      reveal: {
+        x: seek.reveal.x,
+        y: seek.reveal.y,
+        scaleX: seek.revealScaleX ?? 1,
+        scaleY: seek.revealScaleY ?? 1,
+      },
+      glow: glow.value,
+      found: found.value,
+    };
+  });
+
+  /** Whether the current segment offers the parent swap:
+   *  it carries a swap line and the seek has run its course. */
+  const canSwap = computed(() => {
+    const segment = currentSeekSegment();
+    return !!segment?.swapLine && phase.value === "done";
   });
 
   function fillTemplate(template: string): string {
@@ -294,6 +330,8 @@ export function useSeekSegment(host: SeekSegmentHost) {
     found,
     swapSpeaking,
     symbol,
+    presentation,
+    canSwap,
     error,
     enter,
     leave,
