@@ -33,7 +33,7 @@ const glyphFontSize = `calc(min(100vw, 177.78dvh) * ${SEEK_CONSTANTS.glyphFontRa
 }
 
 .seek-glyph-card span {
-  font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
   font-weight: 900;
   color: #a5482d;
   font-size: v-bind(glyphFontSize);
