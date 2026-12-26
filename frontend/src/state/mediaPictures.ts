@@ -8,6 +8,11 @@ import { catalogMediaLabel, catalogMediaUrl } from "@/state/catalog";
  * (US-098) each depend on their own piece; state/media is the
  * combined entry over both. Unknown keys or names throw from the
  * catalog state — no fallback picture.
+ * Consumer note (US-098 T03): surfaces do not call this
+ * lookup directly — catalog media resolution goes through
+ * src/services/catalogMedia, which composes these lookups
+ * with the placement rules. This module is a building block
+ * for that service and for state-internal use.
  */
 export function pictureUrl(key: string, name: string): string {
   return catalogMediaUrl(key, name);
