@@ -203,9 +203,9 @@ function script(start = "s1-mimi"): ScriptData {
             },
             recordAs: "symbol",
             options: [
-              { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
-              { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s3-seek" },
-              { id: "sprout", pictureId: zhuyinCardIds.sprout, name: "芽", next: "s3-seek" },
+              { id: "cup", kind: "item", itemId: zhuyinCardIds.cup, text: "ㄅ", name: "杯子", next: "s3-seek" },
+              { id: "door", kind: "item", itemId: zhuyinCardIds.door, text: "ㄇ", name: "門", next: "s3-seek" },
+              { id: "sprout", kind: "item", itemId: zhuyinCardIds.sprout, text: "ㄚ", name: "芽", next: "s3-seek" },
             ],
           },
         ],
@@ -348,10 +348,80 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     );
     const candidates = wrapper.findAll(".layered-parent-candidate");
     expect(candidates).toHaveLength(3);
-    const door = candidates.find((c) => c.text() === "門");
+    // US-105: the panel is a text surface — the parent picks by
+    // the glyph (the option's text), the name is only a label.
+    const door = candidates.find(
+      (c) => c.find(".layered-parent-text").text() === "ㄇ",
+    );
     expect(door).toBeDefined();
     await door!.trigger("click");
     expect(wrapper.find(".seek-glyph-card").text()).toBe("ㄇ");
+  });
+});
+
+describe("LayeredCartoon (US-105 option shape load validation)", () => {
+  function pickSegment(s: ScriptData) {
+    for (const scene of s.scenes) {
+      for (const segment of scene.segments) {
+        if (segment.id === "s2-pick" && segment.type === "choice") {
+          return segment;
+        }
+      }
+    }
+    throw new Error("fixture: no pick segment");
+  }
+
+  function rawOption(s: ScriptData): Record<string, unknown> {
+    return pickSegment(s).options[0] as unknown as Record<
+      string,
+      unknown
+    >;
+  }
+
+  it("an option without a kind fails the load, naming the option", () => {
+    const s = script("s2-pick");
+    delete rawOption(s).kind;
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    expect(wrapper.text()).toContain("未宣告 kind");
+    wrapper.unmount();
+  });
+
+
+  it("an option without display text fails the load", () => {
+    const s = script("s2-pick");
+    rawOption(s).text = "";
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    expect(wrapper.text()).toContain("缺顯示文字");
+    wrapper.unmount();
+  });
+
+  it("an item option carrying a pictureId fails the load", () => {
+    const s = script("s2-pick");
+    rawOption(s).pictureId = rawOption(s).itemId;
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    expect(wrapper.text()).toContain("是 item 選項但帶了 pictureId");
+    wrapper.unmount();
+  });
+
+  it("a text option carrying an itemId fails the load", () => {
+    const s = script("s2-pick");
+    const option = rawOption(s);
+    option.kind = "text";
+    option.pictureId = option.itemId;
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    expect(wrapper.text()).toContain("是 text 選項但帶了 itemId");
+    wrapper.unmount();
+  });
+
+  it("a seek source with a text option fails the load", () => {
+    const s = script("s2-pick");
+    const option = rawOption(s);
+    option.kind = "text";
+    option.pictureId = option.itemId;
+    delete option.itemId;
+    const wrapper = mount(LayeredCartoon, { props: { script: s } });
+    expect(wrapper.text()).toContain("來源選項須全為 item");
+    wrapper.unmount();
   });
 });
 
@@ -648,8 +718,8 @@ describe("LayeredCartoon (US-090 reaction segments)", () => {
               batchingStrategy: "all",
               recordAs: "want",
               options: [
-                { id: "tart", pictureId: zhuyinCardIds.cup, name: "蛋塔", next: "r1-react" },
-                { id: "pudding", pictureId: zhuyinCardIds.door, name: "奶酪", next: "r1-react" },
+                { id: "tart", kind: "item", itemId: zhuyinCardIds.cup, name: "蛋塔", text: "蛋塔", next: "r1-react" },
+                { id: "pudding", kind: "item", itemId: zhuyinCardIds.door, name: "奶酪", text: "奶酪", next: "r1-react" },
               ],
             },
             {

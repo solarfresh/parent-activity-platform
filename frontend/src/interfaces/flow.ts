@@ -134,14 +134,20 @@ export interface LineSegment extends SegmentBase {
   next: NextTarget;
 }
 
-export interface ChoiceOptionSegmentData {
+/** The base every choice option carries (US-105): identity, the
+ *  record label and the display text. The two kinds below split
+ *  on how the option refers to its target, never on how it looks —
+ *  a card's display stays layered (picture + text + zhuyin may
+ *  all show at once). */
+export interface ChoiceOptionBase {
   id: string;
-  /** Prop catalog id for the option's picture, rendered by
-   *  PropPicture (R4 first batch removed the transitional emoji
-   *  display field). */
-  pictureId: string;
   /** Name spoken aloud; also the label `{key}` placeholders fill. */
   name: string;
+  /** The option's own display text: what the parent panel lists
+   *  and what a text card shows. Not a fallback for `name` — each
+   *  field does its own job. Distinct from `zhuyin`, which
+   *  annotates the word this choice leads to practising. */
+  text: string;
   /** Large zhuyin shown under the picture (R4b, prototype choice
    *  cards): the word this choice leads to practising. Optional —
    *  choices without a word (outfits) show none. */
@@ -150,6 +156,41 @@ export interface ChoiceOptionSegmentData {
    *  unlocks nothing). Only options that enact the event carry it. */
   unlockEventIds?: string[];
   next: NextTarget;
+}
+
+/** An option that IS a catalog item (US-105): the anchor card,
+ *  the egg tart, the outfit. Its picture comes from the item's
+ *  media; backtracking and seek resolution follow `itemId`. */
+export interface ItemChoiceOption extends ChoiceOptionBase {
+  kind: "item";
+  /** Catalog id of the item this option is. */
+  itemId: string;
+}
+
+/** An option the script authors as text (US-105): a behaviour in
+ *  the park episode, a spoken answer. It has no catalog target;
+ *  `pictureId` is a decorative picture only, may be omitted, and
+ *  nothing ever resolves through it. */
+export interface TextChoiceOption extends ChoiceOptionBase {
+  kind: "text";
+  /** Decorative prop catalog id, rendered by PropPicture. */
+  pictureId?: string;
+}
+
+export type ChoiceOptionSegmentData =
+  | ItemChoiceOption
+  | TextChoiceOption;
+
+/** The catalog id of the picture an option shows, whichever
+ *  field carries it: the item itself for an item option, the
+ *  decorative picture for a text option. Undefined when the
+ *  option shows no picture. This is also the id a scene layer
+ *  carries for the option's card (a picture layer's id is the
+ *  catalog item it shows). */
+export function choiceOptionPictureId(
+  option: ChoiceOptionSegmentData,
+): string | undefined {
+  return option.kind === "item" ? option.itemId : option.pictureId;
 }
 
 /** A character asks; the child taps a picture option. The choice is
@@ -252,13 +293,15 @@ export interface PracticeSegment extends SegmentBase {
  *  branches in the data. */
 /** One candidate of a choice segment as the choice module
  *  presents it to its view: the option's identity, its display
- *  name and its picture, already resolved. The view renders
- *  candidates and reports option ids back; it never sees
- *  segment data or the catalog. */
+ *  text and name, and its picture when it has one, already
+ *  resolved. The view renders candidates and reports option
+ *  ids back; it never sees segment data or the catalog. */
 export interface ChoiceCandidate {
   optionId: string;
   name: string;
-  pictureUrl: string;
+  /** Display text (US-105): the parent panel's primary content. */
+  text: string;
+  pictureUrl?: string;
 }
 
 /** A seek segment's presentation, neutralised: the picture

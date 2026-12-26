@@ -33,13 +33,14 @@ import {
   singlePictureById,
 } from "@/services/catalogMedia";
 import { preloadImageUrls } from "@/services/imagePreload";
-import type {
-  ChoiceSegment,
-  ScriptData,
-  SceneLayer,
-  ScriptScene,
-  ScriptSegment,
-  SeekSegment,
+import {
+  choiceOptionPictureId,
+  type ChoiceSegment,
+  type ScriptData,
+  type SceneLayer,
+  type ScriptScene,
+  type ScriptSegment,
+  type SeekSegment,
 } from "@/interfaces/flow";
 import { characterKeys as characterIds } from "@/constants/catalogKeys";
 
@@ -100,19 +101,70 @@ const layerError = computed<string | null>(() => {
     for (const segment of scene.segments) {
       if (segment.type === "choice") {
         for (const option of segment.options) {
-          if (!carried(imageRefById(option.pictureId))) {
-            return `未登記的選項圖片：${option.pictureId}`;
+          // US-105: the kind shape is data, checked on the raw
+          // document — an option that mixes the two kinds'
+          // fields up, or drops its display text, is a script
+          // error and fails the load loudly. The checks read
+          // the option as raw fields: the static types claim
+          // the shape already holds, the load has to verify it.
+          const raw = option as {
+            kind?: string;
+            text?: unknown;
+            itemId?: string;
+            pictureId?: string;
+          };
+          const optionLabel = `選項 ${segment.id}／${option.id}`;
+          if (raw.kind !== "item" && raw.kind !== "text") {
+            return `${optionLabel} 未宣告 kind（item／text）`;
           }
-          if (
-            !(scene.layers ?? []).some(
-              (layer) => layer.id === option.pictureId,
-            )
-          ) {
-            return `選項圖片不在場景圖層中：${option.pictureId}`;
+          if (typeof raw.text !== "string" || !raw.text) {
+            return `${optionLabel} 缺顯示文字（text）`;
+          }
+          if (raw.kind === "item") {
+            if (!raw.itemId) {
+              return `${optionLabel} 是 item 選項但缺 itemId`;
+            }
+            if (raw.pictureId !== undefined) {
+              return `${optionLabel} 是 item 選項但帶了 pictureId`;
+            }
+          } else if (raw.itemId !== undefined) {
+            return `${optionLabel} 是 text 選項但帶了 itemId`;
+          }
+          const pictureId = choiceOptionPictureId(option);
+          if (pictureId) {
+            if (!carried(imageRefById(pictureId))) {
+              return `未登記的選項圖片：${pictureId}`;
+            }
+            if (
+              !(scene.layers ?? []).some(
+                (layer) => layer.id === pictureId,
+              )
+            ) {
+              return `選項圖片不在場景圖層中：${pictureId}`;
+            }
           }
         }
         const loadError = choiceLoadError(segment);
         if (loadError) return loadError;
+      }
+    }
+    // A seek segment resolves its target from a record; the
+    // choice that wrote the record must be all-item, because
+    // backtracking collects its options' items as the seek's
+    // possible set (US-105, the frontend half of the backend
+    // write-path rule).
+    for (const segment of scene.segments) {
+      if (segment.type !== "seek" || !segment.fromRecord) continue;
+      for (const otherScene of props.script.scenes) {
+        for (const candidate of otherScene.segments) {
+          if (
+            candidate.type === "choice" &&
+            candidate.recordAs === segment.fromRecord &&
+            candidate.options.some((o) => o.kind !== "item")
+          ) {
+            return `seek 段落 ${segment.id} 的來源選項須全為 item：${candidate.id}`;
+          }
+        }
       }
     }
   }
@@ -250,8 +302,11 @@ const {
       if (candidate.type !== "choice") continue;
       const option = candidate.options.find((o) => o.id === optionId);
       if (option) {
+        // US-105: the seek resolves through the option's item
+        // directly — no more picture -> card key reverse lookup.
+        if (option.kind !== "item") return null;
         return (
-          zhuyinSymbolByCardKey.get(catalogKeyOrSelf(option.pictureId)) ??
+          zhuyinSymbolByCardKey.get(catalogKeyOrSelf(option.itemId)) ??
           null
         );
       }
@@ -310,7 +365,7 @@ const pickedPictureId = computed(() => {
     const option = segment.options.find(
       (o) => o.id === records.value[segment.recordAs],
     );
-    if (option) pictureId = option.pictureId;
+    if (option) pictureId = choiceOptionPictureId(option) ?? null;
   }
   return pictureId;
 });
@@ -321,7 +376,10 @@ const allOptionPictureIds = computed(() => {
   const ids = new Set<string>();
   for (const { segment } of located.value.values()) {
     if (segment.type === "choice") {
-      for (const option of segment.options) ids.add(option.pictureId);
+      for (const option of segment.options) {
+        const pictureId = choiceOptionPictureId(option);
+        if (pictureId) ids.add(pictureId);
+      }
     }
   }
   return ids;
@@ -641,11 +699,14 @@ function scriptPictureUrls(): string[] {
   for (const { segment } of located.value.values()) {
     if (segment.type !== "choice") continue;
     for (const option of segment.options) {
-      addRef(imageRefById(option.pictureId));
-      const symbol = zhuyinSymbolByCardKey.get(
-        catalogKeyOrSelf(option.pictureId),
-      );
-      if (symbol?.seek) addRef(imageRef(symbol.seek.pictureKey));
+      const pictureId = choiceOptionPictureId(option);
+      if (pictureId) addRef(imageRefById(pictureId));
+      if (option.kind === "item") {
+        const symbol = zhuyinSymbolByCardKey.get(
+          catalogKeyOrSelf(option.itemId),
+        );
+        if (symbol?.seek) addRef(imageRef(symbol.seek.pictureKey));
+      }
     }
   }
   return [...urls];
@@ -703,13 +764,13 @@ onMounted(() => {
           v-if="
             current.segment.type === 'choice' &&
             optionLayers.some((o) => o.id === layer.id) &&
-            visibleOptions.some((o) => o.pictureId === layer.id)
+            visibleOptions.some((o) => choiceOptionPictureId(o) === layer.id)
           "
           type="button"
           class="layered-layer layered-card"
           :disabled="!cardsSettled || !!moduleLine"
           :style="{
-            left: `${CHOICE_CONSTANTS.cardSlotX[visibleOptions.findIndex((o) => o.pictureId === layer.id)] ?? layer.x}%`,
+            left: `${CHOICE_CONSTANTS.cardSlotX[visibleOptions.findIndex((o) => choiceOptionPictureId(o) === layer.id)] ?? layer.x}%`,
             top: `${layer.y}%`,
             height: `${layer.height}%`,
             transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
@@ -717,7 +778,7 @@ onMounted(() => {
           @click="
             pick(
               (current.segment as ChoiceSegment).options.find(
-                (o) => o.pictureId === layer.id,
+                (o) => choiceOptionPictureId(o) === layer.id,
               )!.id,
             )
           "
