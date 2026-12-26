@@ -629,8 +629,8 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-toothbrush",
     seek: {
       word: "牙刷",
-      hotspot: { x: 12, y: 41, w: 76, h: 18 },
-      reveal: { x: 50, y: 46 },
+      hotspot: { x: 12, y: 70, w: 76, h: 18 },
+      reveal: { x: 50, y: 75 },
       revealScaleX: 3.51,
       revealScaleY: 1.67,
       pictureKey: "prop-zhuyin-card-toothbrush",
