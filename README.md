@@ -61,7 +61,7 @@ docker compose -f docker-compose.yml exec backend python manage.py promote_admin
 On startup the backend container runs `migrate`, `import_slice`,
 `import_locations` (town-map locations), `import_events`
 (story events), then `import_situations` (situation scripts and
-vocabulary) automatically, so the seed data is current after
+catalog) automatically, so the seed data is current after
 every start. All imports are idempotent, so
 re-running them after an update is safe.
 
@@ -168,7 +168,7 @@ Both are development-only (`DEBUG` on) and return 404 in production.
   `learningGoal`, `locationId`, and `formatVersion`), matching the
   frontend interfaces.
 - The script document itself uses the same camelCase set, including the
-  seed envelope's `formatVersion` and the vocabulary kind value
+  seed envelope's `formatVersion` and the catalog kind value
   `stageMode` (status `inReview`); the old snake_case names are not
   accepted.
 - Material responses include the material `version`.
@@ -195,6 +195,6 @@ group-management page exist; no co-editing editor or
 proposals/review yet, no payments, no ranking, no fixed timetable,
 no private records. Seed materials live in
 `backend/materials/data/slice.json`; re-import with `python manage.py import_slice`.
-Seed situation scripts and their vocabulary live in
+Seed situation scripts and their catalog live in
 `backend/materials/data/situations.json`; re-import with
 `python manage.py import_situations`.

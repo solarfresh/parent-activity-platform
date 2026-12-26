@@ -4,7 +4,7 @@ from django.test import AsyncClient, TransactionTestCase
 
 from iam.auth import hash_key
 from iam.models import ApiKey
-from .models import Activity, Location, Stage, VocabularyItem
+from .models import Activity, Location, Stage, CatalogItem
 
 
 # The API views are async (ASGI, tracker T01). The existing sync-client
@@ -62,16 +62,16 @@ class AsyncApiTests(TransactionTestCase):
         self.assertEqual(authorized.status_code, 200)
         self.assertEqual(authorized.json()["count"], 0)
 
-    async def test_vocabulary_catalog_is_public(self):
-        # US-078 D06: the catalog serves published vocabulary only
+    async def test_catalog_is_public(self):
+        # US-078 D06: the catalog serves published catalog only
         # and is public (players load it before sign-in); the family
         # API key gate on the agent resources must not block it.
         await ApiKey.objects.acreate(
             name="family", key_hash=hash_key("pap_test-key"))
-        await VocabularyItem.objects.acreate(
-            key="character-test-cat", kind=VocabularyItem.Kind.CHARACTER,
-            name="測試貓", status=VocabularyItem.Status.PUBLISHED)
-        response = await AsyncClient().get("/api/v1/vocabulary")
+        await CatalogItem.objects.acreate(
+            key="character-test-cat", kind=CatalogItem.Kind.CHARACTER,
+            name="測試貓", status=CatalogItem.Status.PUBLISHED)
+        response = await AsyncClient().get("/api/v1/catalog")
         self.assertEqual(response.status_code, 200)
         results = response.json()["results"]
         self.assertEqual([item["key"] for item in results],

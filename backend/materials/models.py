@@ -77,9 +77,9 @@ class LearningSituation(models.Model):
     stay empty while drafting but publishing requires it (D12).
 
     Hybrid split decided 2026-12-16 (see the architecture design page,
-    script and vocabulary data format): scenes, segments and derivations
-    belong to this situation only, so they stay in the document; vocabulary
-    shared across situations lives in VocabularyItem and is referenced by
+    script and catalog data format): scenes, segments and derivations
+    belong to this situation only, so they stay in the document; catalog
+    shared across situations lives in CatalogItem and is referenced by
     its UUID id (ids are UUIDs so they cannot be guessed; human-readable
     text lives in name/title fields). ``revision`` guards future whole-document writes against
     silently overwriting a concurrent edit; ``format_version`` lets old
@@ -111,11 +111,11 @@ class LearningSituation(models.Model):
     # limit_choices_to documents the intent here. PROTECT so a
     # referenced sender/prop cannot be silently deleted.
     sender = models.ForeignKey(
-        "VocabularyItem", on_delete=models.PROTECT, null=True, blank=True,
+        "CatalogItem", on_delete=models.PROTECT, null=True, blank=True,
         limit_choices_to={"kind": "character"},
         related_name="sent_situations")
     representative_prop = models.ForeignKey(
-        "VocabularyItem", on_delete=models.PROTECT, null=True, blank=True,
+        "CatalogItem", on_delete=models.PROTECT, null=True, blank=True,
         limit_choices_to={"kind": "prop"},
         related_name="represented_situations")
     invitation_text = models.CharField(max_length=256, blank=True, default="")
@@ -131,11 +131,11 @@ class LearningSituation(models.Model):
         ordering = ["sort_order", "name"]
 
 
-class VocabularyItem(models.Model):
-    """One vocabulary entry referenced by script documents by stable id.
+class CatalogItem(models.Model):
+    """One catalog entry referenced by script documents by stable id.
 
     A single table with a ``kind`` column (word / prop / background /
-    character / effect / action / stageMode): a new vocabulary kind is a
+    character / effect / action / stageMode): a new catalog kind is a
     new kind value, not a new table. ``data`` holds kind-specific
     structured content (for props, the drawing-description object of
     backlog US-023 later). Identity is the UUID primary key alone; two
@@ -158,7 +158,7 @@ class VocabularyItem(models.Model):
         PUBLISHED = "published", "已發布"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    # Stable human-readable key (vocabulary key catalog): the one
+    # Stable human-readable key (catalog key): the one
     # name other systems bind to (frontend picture registries key
     # on it). The UUID stays the internal identity scripts and
     # relations reference; the key is unique and never recycled.
@@ -168,10 +168,10 @@ class VocabularyItem(models.Model):
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
     data = models.JSONField(default=dict)
     # Content version for the catalog cache contract (A13 / US-088):
-    # starts at 1 and is bumped by the vocabulary write path only
+    # starts at 1 and is bumped by the catalog write path only
     # when the content hash changes, never by hand. ``content_hash``
     # is the sha256 of the playback-affecting fields (kind, name,
-    # data — see vocabulary.content_hash_for); status is excluded
+    # data — see catalog.content_hash_for); status is excluded
     # because publication is a visibility rule, not content. An
     # empty hash means the row predates hashing; the write path
     # records the hash on first touch without bumping the version.
@@ -184,8 +184,8 @@ class VocabularyItem(models.Model):
         ordering = ["kind", "name"]
 
 
-class LearningSituationVocabularyReference(models.Model):
-    """Reference index: which vocabulary items a situation's script uses.
+class LearningSituationCatalogReference(models.Model):
+    """Reference index: which catalog items a situation's script uses.
 
     Derived data extracted from the script document at import/write time;
     the document stays the single source of truth. It answers "which
@@ -194,14 +194,14 @@ class LearningSituationVocabularyReference(models.Model):
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    situation = models.ForeignKey(LearningSituation, on_delete=models.CASCADE, related_name="vocabulary_references")
-    vocabulary = models.ForeignKey(
-        VocabularyItem, on_delete=models.CASCADE, related_name="situation_references")
+    situation = models.ForeignKey(LearningSituation, on_delete=models.CASCADE, related_name="catalog_references")
+    catalog_item = models.ForeignKey(
+        CatalogItem, on_delete=models.CASCADE, related_name="situation_references")
 
     class Meta:
-        ordering = ["situation", "vocabulary"]
+        ordering = ["situation", "catalog_item"]
         constraints = [
-            models.UniqueConstraint(fields=["situation", "vocabulary"], name="unique_situation_vocabulary_ref"),
+            models.UniqueConstraint(fields=["situation", "catalog_item"], name="unique_situation_catalog_ref"),
         ]
 
 

@@ -52,5 +52,5 @@ urlpatterns = [
     path("api/v1/situations/<uuid:id>", views.LearningSituationScriptView.as_view()),
     path("api/v1/locations", views.LocationListView.as_view()),
     path("api/v1/locations/<uuid:id>/situations", views.LocationSituationsView.as_view()),
-    path("api/v1/vocabulary", views.VocabularyListView.as_view()),
+    path("api/v1/catalog", views.CatalogListView.as_view()),
 ]

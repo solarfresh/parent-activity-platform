@@ -25,7 +25,7 @@ while seed validation stops at the first problem.
 from django.core.management.base import CommandError
 from rest_framework import serializers
 
-from .models import LearningSituation, VocabularyItem
+from .models import LearningSituation, CatalogItem
 
 
 class SeedItemSerializer(serializers.Serializer):
@@ -184,14 +184,14 @@ class EventSeedSerializer(SeedItemSerializer):
     sort_order = serializers.IntegerField(required=False, default=0)
 
 
-class VocabularySeedSerializer(SeedItemSerializer):
-    section = "vocabulary"
+class CatalogSeedSerializer(SeedItemSerializer):
+    section = "catalog"
     key = serializers.SlugField(max_length=128)
-    kind = serializers.ChoiceField(choices=VocabularyItem.Kind.values)
+    kind = serializers.ChoiceField(choices=CatalogItem.Kind.values)
     name = serializers.CharField(max_length=128, trim_whitespace=False)
     status = serializers.ChoiceField(
-        choices=VocabularyItem.Status.values,
-        required=False, default=VocabularyItem.Status.PUBLISHED)
+        choices=CatalogItem.Status.values,
+        required=False, default=CatalogItem.Status.PUBLISHED)
     data = serializers.DictField(required=False, default=dict)
 
 
@@ -216,9 +216,9 @@ class LearningSituationSeedSerializer(SeedItemSerializer):
     # fails naming formatVersion instead of importing under a
     # second naming set.
     # Invitation-card fields (US-068): optional and nullable for now
-    # (D03), referenced by vocabulary UUID (D04). Existence and kind
+    # (D03), referenced by catalog UUID (D04). Existence and kind
     # are checked by LearningSituationWriteSerializer at write time,
-    # where this batch's vocabulary is already in the DB.
+    # where this batch's catalog is already in the DB.
     sender = serializers.UUIDField(
         required=False, allow_null=True, default=None)
     representativeProp = serializers.UUIDField(

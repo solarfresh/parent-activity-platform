@@ -2,16 +2,16 @@
 
 One validation path for every way a script enters the database: the seed
 import command today, the co-editing write API later (backlog US-004).
-Rules decided 2026-12-16 (architecture design page, script and vocabulary
+Rules decided 2026-12-16 (architecture design page, script and catalog
 data format): the format version must be supported, every referenced
-vocabulary id must exist, the start segment must exist, and every segment
+catalog id must exist, the start segment must exist, and every segment
 jump (``next``, including branch rules and choice options) must land on a
 real segment. A document that fails validation is rejected whole; nothing
 is written.
 
 The document shape is the player's ScriptData (frontend
 ``interfaces/flow.ts``, R2a): ``start``, ``words``, ``derivations`` and
-``scenes`` of segments. Vocabulary references are (kind, id) pairs:
+``scenes`` of segments. Catalog references are (kind, id) pairs:
 
 - scene ``backgroundId`` -> background, ``stageMode`` -> stageMode,
   ``characters`` -> character
@@ -26,9 +26,9 @@ The document shape is the player's ScriptData (frontend
   (missing means it unlocks nothing)
 
 Literal prop/effect parameter values are not validated: a parameter may
-hold a choice value (for example a sauce id) rather than a vocabulary id,
+hold a choice value (for example a sauce id) rather than a catalog id,
 and the document does not say which. Record references
-(``{"fromRecord": ...}``) name choice records, not vocabulary.
+(``{"fromRecord": ...}``) name choice records, not catalog.
 """
 
 SUPPORTED_FORMAT_VERSIONS = {"1"}
@@ -93,10 +93,10 @@ def extract_references(document):
     return references
 
 
-def validate_script_document(document, format_version, vocabulary_keys, event_ids=None):
+def validate_script_document(document, format_version, catalog_keys, event_ids=None):
     """Validate one script document; return its reference set.
 
-    ``vocabulary_keys`` is the set of (kind, id) pairs that exist;
+    ``catalog_keys`` is the set of (kind, id) pairs that exist;
     ``event_ids`` is the set of story-event ids that exist (scene
     ``eventIds`` and choice option ``unlockEventIds``; a missing field
     means no events / unlocks nothing).
@@ -185,8 +185,8 @@ def validate_script_document(document, format_version, vocabulary_keys, event_id
                             f"id: {event_id}")
 
     references = extract_references(document)
-    for kind, item_id in sorted(references - set(vocabulary_keys)):
-        problems.append(f"references unknown {kind} vocabulary id: {item_id}")
+    for kind, item_id in sorted(references - set(catalog_keys)):
+        problems.append(f"references unknown {kind} catalog id: {item_id}")
 
     if problems:
         raise ScriptValidationError("\n".join(problems))

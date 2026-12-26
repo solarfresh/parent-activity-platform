@@ -16,7 +16,7 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from .management.commands.import_slice import validate as validate_slice
-from .models import LearningSituation, Event, Location, Stage, VocabularyItem
+from .models import LearningSituation, Event, Location, Stage, CatalogItem
 
 DATA_DIR = Path(__file__).parent / "data"
 
@@ -138,29 +138,29 @@ class LearningSituationSeedValidationTests(SeedImportTestCase):
         call_command("import_locations")
         call_command("import_events")
 
-    def test_missing_vocabulary_section_fails_without_writing(self):
+    def test_missing_catalog_section_fails_without_writing(self):
         data = load_seed("situations.json")
-        del data["vocabulary"]
+        del data["catalog"]
         with self.assertRaises(CommandError) as caught:
             self.import_data("import_situations", data)
-        self.assertIn("vocabulary", str(caught.exception))
+        self.assertIn("catalog", str(caught.exception))
         self.assertEqual(LearningSituation.objects.count(), 0)
 
-    def test_unknown_vocabulary_kind_fails_without_writing(self):
+    def test_unknown_catalog_kind_fails_without_writing(self):
         data = load_seed("situations.json")
-        data["vocabulary"][0]["kind"] = "planet"
+        data["catalog"][0]["kind"] = "planet"
         with self.assertRaises(CommandError) as caught:
             self.import_data("import_situations", data)
         self.assertIn("kind", str(caught.exception))
-        self.assertEqual(VocabularyItem.objects.count(), 0)
+        self.assertEqual(CatalogItem.objects.count(), 0)
 
-    def test_duplicate_vocabulary_id_rolls_back_batch(self):
+    def test_duplicate_catalog_id_rolls_back_batch(self):
         data = load_seed("situations.json")
-        data["vocabulary"].append(dict(data["vocabulary"][0]))
+        data["catalog"].append(dict(data["catalog"][0]))
         with self.assertRaises(CommandError):
             self.import_data("import_situations", data)
         # Items written before the duplicate roll back with it.
-        self.assertEqual(VocabularyItem.objects.count(), 0)
+        self.assertEqual(CatalogItem.objects.count(), 0)
         self.assertEqual(LearningSituation.objects.count(), 0)
 
     def test_duplicate_situation_id_rolls_back_batch(self):
@@ -169,7 +169,7 @@ class LearningSituationSeedValidationTests(SeedImportTestCase):
         with self.assertRaises(CommandError):
             self.import_data("import_situations", data)
         self.assertEqual(LearningSituation.objects.count(), 0)
-        self.assertEqual(VocabularyItem.objects.count(), 0)
+        self.assertEqual(CatalogItem.objects.count(), 0)
 
     def test_malformed_situation_id_fails_as_command_error(self):
         data = load_seed("situations.json")
@@ -217,33 +217,33 @@ class PublishedLearningGoalTests(SeedImportTestCase):
         self.assertEqual(situation.learning_goal, "")
 
 
-class VocabularyKeySeedTests(SeedImportTestCase):
-    """Vocabulary keys: required, unique in the batch, and served by
+class CatalogKeySeedTests(SeedImportTestCase):
+    """Catalog keys: required, unique in the batch, and served by
     the catalog API (the frontend binds pictures by key)."""
 
-    def test_seed_vocabulary_all_keyed_and_unique(self):
+    def test_seed_catalog_all_keyed_and_unique(self):
         data = load_seed("situations.json")
-        keys = [item["key"] for item in data["vocabulary"]]
+        keys = [item["key"] for item in data["catalog"]]
         self.assertEqual(len(keys), len(set(keys)))
         self.assertTrue(all(keys))
 
     def test_missing_key_fails_without_writing(self):
         data = load_seed("situations.json")
-        del data["vocabulary"][0]["key"]
+        del data["catalog"][0]["key"]
         with self.assertRaises(CommandError):
             self.import_data("import_situations", data)
-        self.assertEqual(VocabularyItem.objects.count(), 0)
+        self.assertEqual(CatalogItem.objects.count(), 0)
 
     def test_duplicate_key_fails_without_writing(self):
         data = load_seed("situations.json")
-        data["vocabulary"][1]["key"] = data["vocabulary"][0]["key"]
+        data["catalog"][1]["key"] = data["catalog"][0]["key"]
         with self.assertRaises(CommandError):
             self.import_data("import_situations", data)
-        self.assertEqual(VocabularyItem.objects.count(), 0)
+        self.assertEqual(CatalogItem.objects.count(), 0)
 
     def test_catalog_serves_keys(self):
         self.import_data("import_locations", load_seed("locations.json"))
         self.import_data("import_events", load_seed("events.json"))
         self.import_data("import_situations", load_seed("situations.json"))
-        item = VocabularyItem.objects.get(key="character-mimi")
+        item = CatalogItem.objects.get(key="character-mimi")
         self.assertEqual(item.name, "小貓")

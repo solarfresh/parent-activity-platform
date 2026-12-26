@@ -2,7 +2,7 @@
 # candidate 4): the whole API surface uses one naming set, matching the
 # frontend interfaces. Database columns and the non-script seed files
 # stay snake_case internally; the script document surface (seed
-# envelope formatVersion, vocabulary kind stageMode, status inReview)
+# envelope formatVersion, catalog kind stageMode, status inReview)
 # was renamed to camelCase in T04c, so values passed through here
 # already use the same set. Each serializer writes
 # its camelCase keys explicitly (option A) rather than running a generic
@@ -22,9 +22,9 @@ from rest_framework import serializers
 from .models import (
     Event,
     LearningSituation,
-    LearningSituationVocabularyReference,
+    LearningSituationCatalogReference,
     Location,
-    VocabularyItem,
+    CatalogItem,
 )
 from .script_validation import ScriptValidationError, validate_script_document
 
@@ -154,7 +154,7 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
     are both rejected naming the field. Saving bumps ``revision``
     only when content actually changed, so a later whole-document
     write can detect a concurrent edit by revision mismatch instead
-    of silently overwriting it, and keeps the derived vocabulary
+    of silently overwriting it, and keeps the derived catalog
     reference index in sync with the script.
     """
 
@@ -174,13 +174,13 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
     sortOrder = serializers.IntegerField(
         source="sort_order", required=False, default=0)
     sender = serializers.PrimaryKeyRelatedField(
-        queryset=VocabularyItem.objects.filter(
-            kind=VocabularyItem.Kind.CHARACTER),
+        queryset=CatalogItem.objects.filter(
+            kind=CatalogItem.Kind.CHARACTER),
         required=False, allow_null=True, default=None)
     representativeProp = serializers.PrimaryKeyRelatedField(
         source="representative_prop",
-        queryset=VocabularyItem.objects.filter(
-            kind=VocabularyItem.Kind.PROP),
+        queryset=CatalogItem.objects.filter(
+            kind=CatalogItem.Kind.PROP),
         required=False, allow_null=True, default=None)
     invitationText = serializers.CharField(
         source="invitation_text", max_length=19, trim_whitespace=False,
@@ -208,20 +208,20 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
                 {"learningGoal":
                  "published situation requires a learning goal"})
         self._references = None
-        self._vocabulary = None
+        self._catalog = None
         if "script" in attrs or "format_version" in attrs:
-            vocabulary = {(item.kind, str(item.id)): item
-                          for item in VocabularyItem.objects.all()}
+            catalog = {(item.kind, str(item.id)): item
+                          for item in CatalogItem.objects.all()}
             try:
                 self._references = validate_script_document(
                     merged("script"), merged("format_version"),
-                    set(vocabulary),
+                    set(catalog),
                     {str(event_id) for event_id in
                      Event.objects.values_list("id", flat=True)})
             except ScriptValidationError as error:
                 raise serializers.ValidationError(
                     {"script": str(error)}) from error
-            self._vocabulary = vocabulary
+            self._catalog = catalog
         return attrs
 
     def save(self, **kwargs):
@@ -242,14 +242,14 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
                     situation.revision += 1
                     situation.save(update_fields=["revision", "updated_at"])
             if self._references is not None:
-                LearningSituationVocabularyReference.objects.filter(
+                LearningSituationCatalogReference.objects.filter(
                     situation=situation).exclude(
-                    vocabulary__in=[self._vocabulary[key]
+                    catalog_item__in=[self._catalog[key]
                                     for key in self._references]).delete()
                 for key in self._references:
-                    LearningSituationVocabularyReference.objects.get_or_create(
+                    LearningSituationCatalogReference.objects.get_or_create(
                         situation=situation,
-                        vocabulary=self._vocabulary[key])
+                        catalog=self._catalog[key])
         return situation
 
 
@@ -262,7 +262,7 @@ class LocationSerializer(serializers.Serializer):
         source="published_situation_count")
 
 
-class VocabularySerializer(serializers.Serializer):
+class CatalogSerializer(serializers.Serializer):
     kind = serializers.CharField()
     id = serializers.UUIDField()
     key = serializers.CharField()
