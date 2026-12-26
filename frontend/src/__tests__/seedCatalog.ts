@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
+import { seedMediaByKey } from "@/__tests__/seedMedia";
 import { setCatalogEntries } from "@/state/catalog";
 
 /**
@@ -18,9 +19,17 @@ const seed = JSON.parse(
   catalog: { id: string; key: string; kind: string; name: string }[];
 };
 
-// Seed JSON predates catalog media; entries carry an empty
-// media set, as an API item without media files would.
-setCatalogEntries(seed.catalog.map((item) => ({ ...item, media: {} })));
+// Media comes from the seed import package, mirroring what
+// the catalog API serves after an import (US-079 T05).
+const mediaByKey = seedMediaByKey(
+  resolve(process.cwd(), "../backend/materials/data/media"),
+);
+setCatalogEntries(
+  seed.catalog.map((item) => ({
+    ...item,
+    media: mediaByKey.get(item.key) ?? {},
+  })),
+);
 const byKey = new Map(seed.catalog.map((item) => [item.key, item.id]));
 function seedId(key: string): string {
   const id = byKey.get(key);

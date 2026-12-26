@@ -279,9 +279,9 @@ function sixOptionScript(): ScriptData {
   return s;
 }
 
-/** The dealt cards are identified by their artwork file: the
- *  card images render with an empty alt, and the src slug is the
- *  card key's tail (anchor-cup.webp for prop-zhuyin-card-cup). */
+/** The dealt cards are identified by their artwork URL: the
+ *  card images render with an empty alt, and the catalog media
+ *  URL carries the card key (…/prop-zhuyin-card-cup/image/…). */
 const glyphByCardSlug = new Map(
   zhuyinSymbols
     .filter((symbol) => symbol.cardKey)
@@ -298,7 +298,7 @@ function dealtGlyphs(wrapper: {
     .findAll(".layered-card")
     .map((card) => {
       const src = card.find("img").element.getAttribute("src") ?? "";
-      const match = /anchor-(.+)\.webp/.exec(src);
+      const match = /prop-zhuyin-card-([a-z-]+)\//.exec(src);
       const glyph = match ? glyphByCardSlug.get(match[1]) : undefined;
       if (!glyph) throw new Error(`card src has no glyph: ${src}`);
       return glyph;

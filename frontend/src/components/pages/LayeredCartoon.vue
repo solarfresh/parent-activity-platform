@@ -2,11 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
-import {
-  characterPosePictures,
-  layerBackgrounds,
-  layerPictures,
-} from "@/components/organisms/scene/layerPictures";
 import { useSpeech } from "@/composables/useSpeech";
 import {
   CHOICE_CONSTANTS,
@@ -19,7 +14,8 @@ import {
   type SeekPlaybackLine,
 } from "@/composables/cartoon/useSeekSegment";
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
-import { catalogKeyOrSelf } from "@/state/catalog";
+import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
+import { pictureLabel, pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import { lineAudio } from "@/constants/lineAudio";
 import { preloadImageUrls } from "@/services/imagePreload";
@@ -79,22 +75,22 @@ const located = computed<Map<string, Located>>(() => {
 
 const layerError = computed<string | null>(() => {
   for (const scene of props.script.scenes) {
-    if (!layerBackgrounds[catalogKeyOrSelf(scene.backgroundId)]) {
+    if (!catalogHasMedia(catalogKeyOrSelf(scene.backgroundId), "image")) {
       return `未登記的圖層背景：${scene.backgroundId}`;
     }
     for (const layer of scene.layers ?? []) {
       if (layer.kind === "character") {
-        if (!characterPosePictures[catalogKeyOrSelf(layer.id)]?.[layer.pose ?? ""]) {
+        if (!catalogHasMedia(catalogKeyOrSelf(layer.id), layer.pose ?? "")) {
           return `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`;
         }
-      } else if (!layerPictures[catalogKeyOrSelf(layer.id)]) {
+      } else if (!catalogHasMedia(catalogKeyOrSelf(layer.id), "image")) {
         return `未登記的圖層圖片：${layer.id}`;
       }
     }
     for (const segment of scene.segments) {
       if (segment.type === "choice") {
         for (const option of segment.options) {
-          if (!layerPictures[catalogKeyOrSelf(option.pictureId)]) {
+          if (!catalogHasMedia(catalogKeyOrSelf(option.pictureId), "image")) {
             return `未登記的選項圖片：${option.pictureId}`;
           }
           if (
@@ -237,7 +233,7 @@ const {
     }
     return null;
   },
-  pictureRegistered: (key) => !!layerPictures[key],
+  pictureRegistered: (key) => catalogHasMedia(key, "image"),
   // The seek module's end notice (US-080 T07a): it carries
   // facts only — the core clears the named record and returns
   // the flow to the choice segment that recorded it, resolved
@@ -304,8 +300,8 @@ const showContinue = computed(() => {
 
 function layerSrc(layer: NonNullable<ScriptScene["layers"]>[number]): string {
   return layer.kind === "character"
-    ? characterPosePictures[catalogKeyOrSelf(layer.id)][layer.pose ?? ""].src
-    : layerPictures[catalogKeyOrSelf(layer.id)].src;
+    ? pictureUrl(catalogKeyOrSelf(layer.id), layer.pose ?? "")
+    : pictureUrl(catalogKeyOrSelf(layer.id), "image");
 }
 
 /** Every line start bumps this. A line that ends as failed
@@ -537,40 +533,35 @@ onBeforeUnmount(() => {
 
 /** Every picture this script can show: scene backgrounds and
  *  layers, plus — for a pick-a-symbol choice — every option's
- *  card and the plain (corner-free) variant the seek segment
- *  shows after a pick. Preloading them at mount means a
- *  reshuffle swaps between cached pictures instead of waiting
- *  on cold fetches batch by batch. */
+ *  card and the card artwork the seek segment shows after a
+ *  pick. Preloading them at mount means a reshuffle swaps
+ *  between cached pictures instead of waiting on cold fetches
+ *  batch by batch. Pictures resolve through the catalog media
+ *  (US-079); one the catalog does not carry is simply not
+ *  preloaded — the load validation has already reported it. */
 function scriptPictureUrls(): string[] {
   const urls = new Set<string>();
-  const addPicture = (key: string) => {
-    const picture = layerPictures[key];
-    if (picture) urls.add(picture.src);
+  const addPicture = (key: string, name: string) => {
+    if (catalogHasMedia(key, name)) urls.add(pictureUrl(key, name));
   };
   for (const scene of props.script.scenes) {
-    const background =
-      layerBackgrounds[catalogKeyOrSelf(scene.backgroundId)];
-    if (background) urls.add(background.src);
+    addPicture(catalogKeyOrSelf(scene.backgroundId), "image");
     for (const layer of scene.layers ?? []) {
       if (layer.kind === "character") {
-        const pose =
-          characterPosePictures[catalogKeyOrSelf(layer.id)]?.[
-            layer.pose ?? ""
-          ];
-        if (pose) urls.add(pose.src);
+        addPicture(catalogKeyOrSelf(layer.id), layer.pose ?? "");
       } else {
-        addPicture(catalogKeyOrSelf(layer.id));
+        addPicture(catalogKeyOrSelf(layer.id), "image");
       }
     }
   }
   for (const { segment } of located.value.values()) {
     if (segment.type !== "choice") continue;
     for (const option of segment.options) {
-      addPicture(catalogKeyOrSelf(option.pictureId));
+      addPicture(catalogKeyOrSelf(option.pictureId), "image");
       const symbol = zhuyinSymbolByCardKey.get(
         catalogKeyOrSelf(option.pictureId),
       );
-      if (symbol?.seek) addPicture(symbol.seek.plainCardKey);
+      if (symbol?.seek) addPicture(symbol.seek.pictureKey, "image");
     }
   }
   return [...urls];
@@ -593,8 +584,8 @@ onMounted(() => {
   <div v-else-if="current" class="layered-stage">
     <img
       class="layered-bg"
-      :src="layerBackgrounds[catalogKeyOrSelf(current.scene.backgroundId)].src"
-      :alt="layerBackgrounds[catalogKeyOrSelf(current.scene.backgroundId)].label"
+      :src="pictureUrl(catalogKeyOrSelf(current.scene.backgroundId), 'image')"
+      :alt="pictureLabel(catalogKeyOrSelf(current.scene.backgroundId), 'image')"
     />
     <template v-if="isPickedEnding">
       <img
@@ -614,8 +605,8 @@ onMounted(() => {
       />
       <img
         class="layered-layer layered-picked"
-        :src="layerPictures[catalogKeyOrSelf(pickedPictureId!)].src"
-        :alt="layerPictures[catalogKeyOrSelf(pickedPictureId!)].label"
+        :src="pictureUrl(catalogKeyOrSelf(pickedPictureId!), 'image')"
+        :alt="pictureLabel(catalogKeyOrSelf(pickedPictureId!), 'image')"
         :style="{ left: '50%', top: '44%', height: '58%' }"
       />
     </template>
@@ -671,7 +662,10 @@ onMounted(() => {
     <SeekSegmentView
       v-if="current.segment.type === 'seek' && seekSymbol?.seek && !seekError"
       :symbol="seekSymbol"
-      :picture="layerPictures[seekSymbol.seek.plainCardKey]"
+      :picture="{
+        src: pictureUrl(seekSymbol.seek.pictureKey, 'image'),
+        label: pictureLabel(seekSymbol.seek.pictureKey, 'image'),
+      }"
       :glow="seekGlow"
       :found="seekFound"
       @tap-wrong="tapSeekWrong"

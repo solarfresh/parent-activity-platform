@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Regression guard for optimization T01: The script query must validate a
- * fetched script against the frontend picture/background
- * registries before handing it to the player. PR #61 added this
+ * fetched script against the known picture/background lists
+ * (component registries plus, since US-079, the catalog data)
+ * before handing it to the player. PR #61 added this
  * boundary and the F3 App rewrite (#88) silently dropped it, so
  * an invalid script threw during player mount and left a blank
  * page. The validation rules themselves are covered in
@@ -25,7 +26,7 @@ describe("Player page pre-mount script validation (T01)", () => {
     const fetchAt = appSource.indexOf("getSituationScript(situationId.value)");
     const validateAt = appSource.indexOf("validateScript(");
     const picturesAt = appSource.indexOf("...propPictureIds");
-    const layeredAt = appSource.indexOf("...Object.keys(layerPictures)");
+    const layeredAt = appSource.indexOf("...catalogPictureKeys()");
     expect(picturesAt).toBeGreaterThan(validateAt);
     expect(layeredAt).toBeGreaterThan(validateAt);
     const returnAt = appSource.indexOf("return loaded;");

@@ -6,11 +6,11 @@ import { CodedError } from "@/api/errors";
 import { getSituationScript } from "@/api/situationApi";
 import { getLocationSituations, getLocations } from "@/api/locationApi";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
-import {
-  layerBackgrounds,
-  layerPictures,
-} from "@/components/organisms/scene/layerPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
+import {
+  catalogBackgroundKeys,
+  catalogPictureKeys,
+} from "@/state/catalog";
 import { validateScript } from "@/composables/useScriptFlow";
 import { useToastStore } from "@/stores/toast";
 
@@ -72,12 +72,14 @@ export function useSituationScriptQuery(situationId: Ref<string>) {
       const loaded = await getSituationScript(situationId.value);
       try {
         // Known pictures span both players: component props and
-        // layered pictures (US-069 choice options point at layered
-        // anchor cards, which the prop registry does not hold).
+        // the layered player's catalog pictures (US-069 choice
+        // options point at layered anchor cards, which the prop
+        // registry does not hold; since US-079 the layered lists
+        // come from the catalog data instead of a registry).
         validateScript(
           loaded,
-          [...propPictureIds, ...Object.keys(layerPictures)],
-          [...sceneBackgroundIds, ...Object.keys(layerBackgrounds)],
+          [...propPictureIds, ...catalogPictureKeys()],
+          [...sceneBackgroundIds, ...catalogBackgroundKeys()],
         );
       } catch (error) {
         // Registry message for parents; the problem list stays in

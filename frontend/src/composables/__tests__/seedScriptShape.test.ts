@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 
 import "@/__tests__/seedCatalog";
 import { propPictureIds } from "@/components/molecules/props/propPictures";
-import {
-  layerBackgrounds,
-  layerPictures,
-} from "@/components/organisms/scene/layerPictures";
 import { sceneBackgroundIds } from "@/components/organisms/scene/sceneBackgrounds";
+import {
+  catalogBackgroundKeys,
+  catalogPictureKeys,
+} from "@/state/catalog";
 import { validateScript } from "@/composables/useScriptFlow";
 import type { ScriptData } from "@/interfaces/flow";
 
@@ -72,8 +72,8 @@ describe("seed script document shape (T04c)", () => {
       expect(() =>
         validateScript(
           situation.script,
-          [...propPictureIds, ...Object.keys(layerPictures)],
-          [...sceneBackgroundIds, ...Object.keys(layerBackgrounds)],
+          [...propPictureIds, ...catalogPictureKeys()],
+          [...sceneBackgroundIds, ...catalogBackgroundKeys()],
         ),
       ).not.toThrow();
     }

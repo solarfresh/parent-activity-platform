@@ -6,7 +6,7 @@ import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
  *  card and the image card side by side, with the hotspot, its
  *  glow and the revealed glyph. State and handlers live in
  *  useSeekSegment; this view only receives the picked symbol,
- *  its corner-free artwork and the glow / found flags, and
+ *  its artwork and the glow / found flags, and
  *  reports taps back. Unlike the choice view's option cards,
  *  these cards are the segment's own stage content — no scene
  *  layer competes with them — so they live here rather than in
