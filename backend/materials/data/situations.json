@@ -1063,20 +1063,26 @@
         "options": [
          {
           "id": "apron",
-          "pictureId": "104fff6c-4eae-508a-99d1-c418476a529e",
+          "kind": "item",
+          "itemId": "104fff6c-4eae-508a-99d1-c418476a529e",
           "name": "圍裙",
+          "text": "圍裙",
           "next": "s02-opening"
          },
          {
           "id": "dress",
-          "pictureId": "ed2f0684-fddc-5b80-845c-8a4fee935695",
+          "kind": "item",
+          "itemId": "ed2f0684-fddc-5b80-845c-8a4fee935695",
           "name": "粉紅洋裝",
+          "text": "粉紅洋裝",
           "next": "s02-opening"
          },
          {
           "id": "overalls",
-          "pictureId": "5ea834fd-9f7d-59a3-bc1c-0d753a32ab62",
+          "kind": "item",
+          "itemId": "5ea834fd-9f7d-59a3-bc1c-0d753a32ab62",
           "name": "吊帶褲",
+          "text": "吊帶褲",
           "next": "s02-opening"
          }
         ]
@@ -1140,8 +1146,10 @@
         "options": [
          {
           "id": "egg-tart",
-          "pictureId": "ff416774-58ff-5e71-a187-3598d074625a",
+          "kind": "item",
+          "itemId": "ff416774-58ff-5e71-a187-3598d074625a",
           "name": "蛋塔",
+          "text": "蛋塔",
           "next": "s07-want-word",
           "zhuyin": "ㄊㄚˇ",
           "unlockEventIds": [
@@ -1150,8 +1158,10 @@
          },
          {
           "id": "milk-custard",
-          "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
+          "kind": "item",
+          "itemId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
           "name": "奶酪",
+          "text": "奶酪",
           "next": "s07-want-word",
           "zhuyin": "ㄋㄞˇ",
           "unlockEventIds": [
@@ -1240,8 +1250,10 @@
         "options": [
          {
           "id": "bake",
-          "pictureId": "c9467bcd-7b78-56c6-8891-77c4a74ba006",
+          "kind": "item",
+          "itemId": "c9467bcd-7b78-56c6-8891-77c4a74ba006",
           "name": "倒進塔皮烤",
+          "text": "倒進塔皮烤",
           "next": "s12-method-word",
           "zhuyin": "ㄎㄠˇ",
           "unlockEventIds": [
@@ -1250,8 +1262,10 @@
          },
          {
           "id": "chill",
-          "pictureId": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",
+          "kind": "item",
+          "itemId": "40e88b00-7d8b-5239-80b8-1d26b98bf3b9",
           "name": "倒進杯子冰",
+          "text": "倒進杯子冰",
           "next": "s12-method-word",
           "zhuyin": "ㄅㄧㄥ",
           "unlockEventIds": [
@@ -1367,15 +1381,19 @@
         "options": [
          {
           "id": "egg-tart",
-          "pictureId": "ff416774-58ff-5e71-a187-3598d074625a",
+          "kind": "item",
+          "itemId": "ff416774-58ff-5e71-a187-3598d074625a",
           "name": "蛋塔",
+          "text": "蛋塔",
           "next": "s15-guess-recap",
           "zhuyin": "ㄊㄚˇ"
          },
          {
           "id": "milk-custard",
-          "pictureId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
+          "kind": "item",
+          "itemId": "f96a97c3-50ea-5002-bbec-4e69efd5732a",
           "name": "奶酪",
+          "text": "奶酪",
           "next": "s15-guess-recap",
           "zhuyin": "ㄋㄞˇ"
          }
@@ -1577,8 +1595,10 @@
         "options": [
          {
           "id": "strawberry",
-          "pictureId": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956",
+          "kind": "item",
+          "itemId": "65fde6d0-3a5e-58bb-be4b-7050a2a3d956",
           "name": "草莓醬",
+          "text": "草莓醬",
           "next": "s23-sauce-word",
           "zhuyin": "ㄇㄟˊ",
           "unlockEventIds": [
@@ -1587,8 +1607,10 @@
          },
          {
           "id": "caramel",
-          "pictureId": "83c338a2-5269-5538-8cb7-89c43c268a79",
+          "kind": "item",
+          "itemId": "83c338a2-5269-5538-8cb7-89c43c268a79",
           "name": "焦糖醬",
+          "text": "焦糖醬",
           "next": "s23-sauce-word",
           "zhuyin": "ㄊㄤˊ",
           "unlockEventIds": [
@@ -1738,15 +1760,19 @@
         "options": [
          {
           "id": "barley",
-          "pictureId": "1aff3ffb-598c-5a88-9c12-4090d73d3961",
+          "kind": "item",
+          "itemId": "1aff3ffb-598c-5a88-9c12-4090d73d3961",
           "name": "麥茶",
+          "text": "麥茶",
           "next": "s29-drink-word",
           "zhuyin": "ㄇㄞˋ"
          },
          {
           "id": "black-tea",
-          "pictureId": "52154593-3ef6-5aad-b9ef-8325d6afe37b",
+          "kind": "item",
+          "itemId": "52154593-3ef6-5aad-b9ef-8325d6afe37b",
           "name": "紅茶",
+          "text": "紅茶",
           "next": "s29-drink-word",
           "zhuyin": "ㄏㄨㄥˊ"
          }
@@ -1946,14 +1972,18 @@
         "options": [
          {
           "id": "heart",
+          "kind": "text",
           "pictureId": "7faac5a6-5b97-509d-ade2-54385e6200cf",
           "name": "紅色愛心衣",
+          "text": "紅色愛心衣",
           "next": "p04-outfit-done"
          },
          {
           "id": "star",
+          "kind": "text",
           "pictureId": "2d958dcd-4d63-54fa-9dc0-dd479b4d431e",
           "name": "藍色星星衣",
+          "text": "藍色星星衣",
           "next": "p04-outfit-done"
          }
         ]
@@ -2023,14 +2053,18 @@
         "options": [
          {
           "id": "grab",
+          "kind": "text",
           "pictureId": "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
           "name": "跑進去搶球",
+          "text": "跑進去搶球",
           "next": "p10-grab-bear"
          },
          {
           "id": "wave",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "站在旁邊揮手等",
+          "text": "站在旁邊揮手等",
           "next": "p16-wave-rabbit",
           "unlockEventIds": [
            "d1c8ec3d-508d-59bf-adb6-1d4ed37ead39"
@@ -2038,8 +2072,10 @@
          },
          {
           "id": "shout",
+          "kind": "text",
           "pictureId": "48cfbd82-3254-5efc-8229-2a0a156c1789",
           "name": "大聲叫停",
+          "text": "大聲叫停",
           "next": "p13-shout-rabbit"
          }
         ]
@@ -2153,14 +2189,18 @@
         "options": [
          {
           "id": "take",
+          "kind": "text",
           "pictureId": "ee686c50-16cc-5aca-b2da-b891cd9b62fd",
           "name": "直接跑進去拿球",
+          "text": "直接跑進去拿球",
           "next": "p22-take-bear"
          },
          {
           "id": "ask",
+          "kind": "text",
           "pictureId": "4e9aeea3-5d8e-5c0f-851c-5f7265dc10d7",
           "name": "站在旁邊問：我可以一起玩嗎",
+          "text": "站在旁邊問：我可以一起玩嗎",
           "next": "p27-ask-rabbit",
           "unlockEventIds": [
            "d1c8ec3d-508d-59bf-adb6-1d4ed37ead39"
@@ -2168,8 +2208,10 @@
          },
          {
           "id": "away",
+          "kind": "text",
           "pictureId": "be2f7643-3393-5eb4-b532-18ad74f6e823",
           "name": "轉身走開",
+          "text": "轉身走開",
           "next": "p25-away-bear"
          }
         ]
@@ -2251,8 +2293,10 @@
         "options": [
          {
           "id": "clap",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "拍手",
+          "text": "拍手",
           "next": "p32-count-1"
          }
         ]
@@ -2275,8 +2319,10 @@
         "options": [
          {
           "id": "clap",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "拍手",
+          "text": "拍手",
           "next": "p34-count-2"
          }
         ]
@@ -2299,8 +2345,10 @@
         "options": [
          {
           "id": "clap",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "拍手",
+          "text": "拍手",
           "next": "p36-count-3"
          }
         ]
@@ -2323,8 +2371,10 @@
         "options": [
          {
           "id": "clap",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "拍手",
+          "text": "拍手",
           "next": "p38-count-4"
          }
         ]
@@ -2347,8 +2397,10 @@
         "options": [
          {
           "id": "clap",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "拍手",
+          "text": "拍手",
           "next": "p40-count-5"
          }
         ]
@@ -2411,14 +2463,18 @@
         "options": [
          {
           "id": "ignore",
+          "kind": "text",
           "pictureId": "115abb5f-90a5-5cb9-a441-6dac5e7cbe46",
           "name": "繼續丟球不理她",
+          "text": "繼續丟球不理她",
           "next": "p46-ignore-cat"
          },
          {
           "id": "greet",
+          "kind": "text",
           "pictureId": "d8df1dea-27f2-5ea7-a0e9-39b9125670ef",
           "name": "學小熊打招呼，挪出位置",
+          "text": "學小熊打招呼，挪出位置",
           "next": "p52-greet-rabbit",
           "unlockEventIds": [
            "8efcd78f-a677-5a84-96bc-daa4427d7e91"
@@ -2426,8 +2482,10 @@
          },
          {
           "id": "hide",
+          "kind": "text",
           "pictureId": "eb679a45-cf0d-5a94-88c9-dbe816b66122",
           "name": "把球藏起來",
+          "text": "把球藏起來",
           "next": "p49-hide-cat"
          }
         ]
@@ -2549,20 +2607,26 @@
         "options": [
          {
           "id": "keep",
+          "kind": "text",
           "pictureId": "33c10fe5-ce4f-5fe6-8a4a-69d129ce639e",
           "name": "繼續丟球給她",
+          "text": "繼續丟球給她",
           "next": "p59-keep-bear"
          },
          {
           "id": "shout",
+          "kind": "text",
           "pictureId": "94cafede-52b4-54c8-95d8-6377c486e874",
           "name": "大聲叫她起來玩",
+          "text": "大聲叫她起來玩",
           "next": "p61-shout-cat"
          },
          {
           "id": "sit",
+          "kind": "text",
           "pictureId": "50b60e4f-89a9-57fe-8f49-05a9e5bee830",
           "name": "停下來陪她坐",
+          "text": "停下來陪她坐",
           "next": "p64-sit-cat",
           "unlockEventIds": [
            "388cd4b1-fefc-5ad3-8137-932a342a8123"
@@ -2661,8 +2725,10 @@
         "options": [
          {
           "id": "wave",
+          "kind": "text",
           "pictureId": "9c5e505c-8780-50d9-82f4-446116bd345e",
           "name": "揮手說拜拜",
+          "text": "揮手說拜拜",
           "next": "p69-rabbit-bye"
          }
         ]
@@ -3163,224 +3229,298 @@
         "options": [
          {
           "id": "cup",
-          "pictureId": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
+          "kind": "item",
+          "itemId": "87c3202f-44aa-4b25-8063-0b29ac0d4db6",
           "name": "杯子",
+          "text": "ㄅ",
           "next": "s3-seek"
          },
          {
           "id": "grandma",
-          "pictureId": "6f1734ed-a02a-4fef-abbd-14a63989dd8f",
+          "kind": "item",
+          "itemId": "6f1734ed-a02a-4fef-abbd-14a63989dd8f",
           "name": "婆婆",
+          "text": "ㄆ",
           "next": "s3-seek"
          },
          {
           "id": "door",
-          "pictureId": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
+          "kind": "item",
+          "itemId": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
           "name": "門",
+          "text": "ㄇ",
           "next": "s3-seek"
          },
          {
           "id": "spilled-cup",
-          "pictureId": "4af1a7c3-b561-4d39-842c-3d65d08c2f39",
+          "kind": "item",
+          "itemId": "4af1a7c3-b561-4d39-842c-3d65d08c2f39",
           "name": "水杯",
+          "text": "ㄈ",
           "next": "s3-seek"
          },
          {
           "id": "knife",
-          "pictureId": "1449d268-affc-4b6a-8765-0e71b5cc7651",
+          "kind": "item",
+          "itemId": "1449d268-affc-4b6a-8765-0e71b5cc7651",
           "name": "刀",
+          "text": "ㄉ",
           "next": "s3-seek"
          },
          {
           "id": "soccer",
-          "pictureId": "b765a460-aca5-4108-8012-0d6228152a26",
+          "kind": "item",
+          "itemId": "b765a460-aca5-4108-8012-0d6228152a26",
           "name": "足球",
+          "text": "ㄊ",
           "next": "s3-seek"
          },
          {
           "id": "bird",
-          "pictureId": "d99cbe51-ae18-4396-beac-8a465aec6529",
+          "kind": "item",
+          "itemId": "d99cbe51-ae18-4396-beac-8a465aec6529",
           "name": "鳥",
+          "text": "ㄋ",
           "next": "s3-seek"
          },
          {
           "id": "moose",
-          "pictureId": "3eb768b7-812b-4df4-9d92-f907e4c25a29",
+          "kind": "item",
+          "itemId": "3eb768b7-812b-4df4-9d92-f907e4c25a29",
           "name": "麋鹿",
+          "text": "ㄌ",
           "next": "s3-seek"
          },
          {
           "id": "drum",
-          "pictureId": "2c4646da-23d6-4272-a68c-1750eadb6d25",
+          "kind": "item",
+          "itemId": "2c4646da-23d6-4272-a68c-1750eadb6d25",
           "name": "鼓",
+          "text": "ㄍ",
           "next": "s3-seek"
          },
          {
           "id": "binoculars",
-          "pictureId": "10a5d516-817d-48a3-b7fb-10977f540c4f",
+          "kind": "item",
+          "itemId": "10a5d516-817d-48a3-b7fb-10977f540c4f",
           "name": "望遠鏡",
+          "text": "ㄎ",
           "next": "s3-seek"
          },
          {
           "id": "bubble-tea",
-          "pictureId": "86e8a021-a35d-492e-969c-4cbdd1e43431",
+          "kind": "item",
+          "itemId": "86e8a021-a35d-492e-969c-4cbdd1e43431",
           "name": "珍珠奶茶",
+          "text": "ㄏ",
           "next": "s3-seek"
          },
          {
           "id": "muscle",
-          "pictureId": "155249c3-241e-4a90-9d7c-2e63d9fb7c82",
+          "kind": "item",
+          "itemId": "155249c3-241e-4a90-9d7c-2e63d9fb7c82",
           "name": "肌肉",
+          "text": "ㄐ",
           "next": "s3-seek"
          },
          {
           "id": "penguin",
-          "pictureId": "2c61ae04-1e15-40fb-8c3a-4ff787ea0135",
+          "kind": "item",
+          "itemId": "2c61ae04-1e15-40fb-8c3a-4ff787ea0135",
           "name": "企鵝",
+          "text": "ㄑ",
           "next": "s3-seek"
          },
          {
           "id": "vacuum",
-          "pictureId": "ac676523-bfd6-4b27-8edf-9f86242b86b9",
+          "kind": "item",
+          "itemId": "ac676523-bfd6-4b27-8edf-9f86242b86b9",
           "name": "吸塵器",
+          "text": "ㄒ",
           "next": "s3-seek"
          },
          {
           "id": "cactus",
-          "pictureId": "9bc63b2d-2913-41b7-bcdf-70f1ac687f17",
+          "kind": "item",
+          "itemId": "9bc63b2d-2913-41b7-bcdf-70f1ac687f17",
           "name": "仙人掌",
+          "text": "ㄓ",
           "next": "s3-seek"
          },
          {
           "id": "singing",
-          "pictureId": "84d57870-bc9d-4bc3-905d-7d7a5456a2b0",
+          "kind": "item",
+          "itemId": "84d57870-bc9d-4bc3-905d-7d7a5456a2b0",
           "name": "唱歌",
+          "text": "ㄔ",
           "next": "s3-seek"
          },
          {
           "id": "snake",
-          "pictureId": "d73bf9c2-e831-41ff-a567-c52dd0c35595",
+          "kind": "item",
+          "itemId": "d73bf9c2-e831-41ff-a567-c52dd0c35595",
           "name": "蛇",
+          "text": "ㄕ",
           "next": "s3-seek"
          },
          {
           "id": "calendar",
-          "pictureId": "035c35b3-1206-4353-a724-6ccc8e848f29",
+          "kind": "item",
+          "itemId": "035c35b3-1206-4353-a724-6ccc8e848f29",
           "name": "日曆",
+          "text": "ㄖ",
           "next": "s3-seek"
          },
          {
           "id": "thumbs-up",
-          "pictureId": "3a0e8f69-9e89-45d0-96fb-0f7c2ef3451b",
+          "kind": "item",
+          "itemId": "3a0e8f69-9e89-45d0-96fb-0f7c2ef3451b",
           "name": "讚",
+          "text": "ㄗ",
           "next": "s3-seek"
          },
          {
           "id": "strawberry",
-          "pictureId": "dc340e41-4f95-4be1-a0ae-4efa87e3b274",
+          "kind": "item",
+          "itemId": "dc340e41-4f95-4be1-a0ae-4efa87e3b274",
           "name": "草莓",
+          "text": "ㄘ",
           "next": "s3-seek"
          },
          {
           "id": "umbrella",
-          "pictureId": "846c9e10-bf4b-442f-8209-408c184ca288",
+          "kind": "item",
+          "itemId": "846c9e10-bf4b-442f-8209-408c184ca288",
           "name": "傘",
+          "text": "ㄙ",
           "next": "s3-seek"
          },
          {
           "id": "sprout",
-          "pictureId": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
+          "kind": "item",
+          "itemId": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
           "name": "芽",
+          "text": "ㄚ",
           "next": "s3-seek"
          },
          {
           "id": "nest",
-          "pictureId": "d2feb878-2be1-438e-9644-491591e7d5c9",
+          "kind": "item",
+          "itemId": "d2feb878-2be1-438e-9644-491591e7d5c9",
           "name": "鳥窩",
+          "text": "ㄛ",
           "next": "s3-seek"
          },
          {
           "id": "goose",
-          "pictureId": "3c12a9d4-dfff-4764-9626-7915ddf06e6a",
+          "kind": "item",
+          "itemId": "3c12a9d4-dfff-4764-9626-7915ddf06e6a",
           "name": "鵝",
+          "text": "ㄜ",
           "next": "s3-seek"
          },
          {
           "id": "shoe",
-          "pictureId": "c5d22ac4-1972-4f34-89ba-56a7eddde673",
+          "kind": "item",
+          "itemId": "c5d22ac4-1972-4f34-89ba-56a7eddde673",
           "name": "鞋",
+          "text": "ㄝ",
           "next": "s3-seek"
          },
          {
           "id": "praying",
-          "pictureId": "101c2d1b-95b3-4baf-b035-68726b30c1e0",
+          "kind": "item",
+          "itemId": "101c2d1b-95b3-4baf-b035-68726b30c1e0",
           "name": "拜拜",
+          "text": "ㄞ",
           "next": "s3-seek"
          },
          {
           "id": "fishtail",
-          "pictureId": "a9e3c8c6-4df8-47df-8992-ad7c3dd738af",
+          "kind": "item",
+          "itemId": "a9e3c8c6-4df8-47df-8992-ad7c3dd738af",
           "name": "魚尾",
+          "text": "ㄟ",
           "next": "s3-seek"
          },
          {
           "id": "waist",
-          "pictureId": "06b91e7f-e5b4-4acb-8a80-ab6615ff0f65",
+          "kind": "item",
+          "itemId": "06b91e7f-e5b4-4acb-8a80-ab6615ff0f65",
           "name": "插腰",
+          "text": "ㄠ",
           "next": "s3-seek"
          },
          {
           "id": "hand",
-          "pictureId": "1821355a-4267-44d4-97e6-bcbd249e93b6",
+          "kind": "item",
+          "itemId": "1821355a-4267-44d4-97e6-bcbd249e93b6",
           "name": "手",
+          "text": "ㄡ",
           "next": "s3-seek"
          },
          {
           "id": "helmet",
-          "pictureId": "fdbda181-8ee5-4c78-a952-4af293e16e17",
+          "kind": "item",
+          "itemId": "fdbda181-8ee5-4c78-a952-4af293e16e17",
           "name": "安全帽",
+          "text": "ㄢ",
           "next": "s3-seek"
          },
          {
           "id": "stretch",
-          "pictureId": "afcbb12c-0b7a-4e40-96e2-c4d61e9d8fd7",
+          "kind": "item",
+          "itemId": "afcbb12c-0b7a-4e40-96e2-c4d61e9d8fd7",
           "name": "伸展",
+          "text": "ㄣ",
           "next": "s3-seek"
          },
          {
           "id": "starfruit",
-          "pictureId": "9e07e640-5818-49df-8286-635a57b18117",
+          "kind": "item",
+          "itemId": "9e07e640-5818-49df-8286-635a57b18117",
           "name": "楊桃",
+          "text": "ㄤ",
           "next": "s3-seek"
          },
          {
           "id": "bee",
-          "pictureId": "b8489b5c-ec42-4a2f-b198-ab55a11c28e9",
+          "kind": "item",
+          "itemId": "b8489b5c-ec42-4a2f-b198-ab55a11c28e9",
           "name": "蜜蜂",
+          "text": "ㄥ",
           "next": "s3-seek"
          },
          {
           "id": "ears",
-          "pictureId": "10720f2b-ea7d-4117-b363-a80d3e2dff2b",
+          "kind": "item",
+          "itemId": "10720f2b-ea7d-4117-b363-a80d3e2dff2b",
           "name": "耳朵",
+          "text": "ㄦ",
           "next": "s3-seek"
          },
          {
           "id": "toothbrush",
-          "pictureId": "7f2f23a5-365d-460f-ad95-b0a0f098133e",
+          "kind": "item",
+          "itemId": "7f2f23a5-365d-460f-ad95-b0a0f098133e",
           "name": "牙刷",
+          "text": "ㄧ",
           "next": "s3-seek"
          },
          {
           "id": "turtle",
-          "pictureId": "f3a1ea88-c7e2-4318-b2c2-d8450f8eab98",
+          "kind": "item",
+          "itemId": "f3a1ea88-c7e2-4318-b2c2-d8450f8eab98",
           "name": "烏龜",
+          "text": "ㄨ",
           "next": "s3-seek"
          },
          {
           "id": "fishbowl",
-          "pictureId": "634ecd39-723a-422b-b967-d564252d7101",
+          "kind": "item",
+          "itemId": "634ecd39-723a-422b-b967-d564252d7101",
           "name": "魚缸",
+          "text": "ㄩ",
           "next": "s3-seek"
          }
         ]

@@ -14,7 +14,8 @@ from django.test import TestCase
 
 from materials.models import CatalogItem, LearningSituation
 from materials.script_validation import (
-    _record_option_references, extract_references)
+    ScriptValidationError, _record_option_references,
+    extract_references, validate_script_document)
 from materials.utils import upsert_catalog_item
 
 SEED_PATH = Path(__file__).resolve().parents[2] / "materials" / "data" / "situations.json"
@@ -125,8 +126,10 @@ class RecordBacktrackingTests(TestCase):
             "segments": [
                 {"id": "pick", "type": "choice", "recordAs": "symbol",
                  "options": [
-                     {"id": "cup", "pictureId": "prop-cup-id"},
-                     {"id": "door", "pictureId": "prop-door-id"}]},
+                     {"id": "cup", "kind": "item",
+                      "itemId": "prop-cup-id"},
+                     {"id": "door", "kind": "item",
+                      "itemId": "prop-door-id"}]},
                 {"id": "seek", "type": "seek", "fromRecord": "symbol"},
             ]}]}
 
@@ -134,6 +137,20 @@ class RecordBacktrackingTests(TestCase):
         self.assertEqual(
             _record_option_references(self.document(), "symbol"),
             {("prop", "prop-cup-id"), ("prop", "prop-door-id")})
+
+    def test_backtracking_ignores_a_decorative_picture_id(self):
+        # US-105: backtracking follows itemId only. A text option's
+        # pictureId is a decorative direct reference; it must never
+        # enter a seek's possible set.
+        document = self.document()
+        document["scenes"][0]["segments"][0]["options"].append(
+            {"id": "note", "kind": "text",
+             "pictureId": "prop-note-picture-id"})
+        self.assertEqual(
+            _record_option_references(document, "symbol"),
+            {("prop", "prop-cup-id"), ("prop", "prop-door-id")})
+        self.assertIn(("prop", "prop-note-picture-id"),
+                      extract_references(document))
 
     def test_backtracking_unknown_record_collects_nothing(self):
         self.assertEqual(
@@ -155,3 +172,78 @@ class RecordBacktrackingTests(TestCase):
         possible = _record_option_references(document, "symbol")
         self.assertEqual(len(possible), 37)
         self.assertTrue(possible <= extract_references(document))
+
+
+class ChoiceOptionKindValidationTests(TestCase):
+    """US-105: kind/field consistency for choice options.
+
+    The write path rejects a document whose options mix the two
+    kinds' fields up (architecture decision 2026-12-26): an item
+    option must carry itemId and no pictureId, a text option must
+    carry no itemId, and a choice a seek resolves through
+    fromRecord must be all-item.
+    """
+
+    CATALOG = {("prop", "item-1"), ("prop", "pic-1")}
+
+    def document(self, options, extra_segments=()):
+        return {
+            "start": "pick",
+            "scenes": [{
+                "id": "scene-1",
+                "segments": [
+                    {"id": "pick", "type": "choice", "options": options},
+                    {"id": "end", "type": "ending"},
+                    *extra_segments,
+                ]}]}
+
+    def option(self, **fields):
+        return {"id": "opt", "next": "end", **fields}
+
+    def assert_invalid(self, document, fragment):
+        with self.assertRaises(ScriptValidationError) as caught:
+            validate_script_document(document, "1", self.CATALOG)
+        self.assertIn(fragment, str(caught.exception))
+
+    def test_mixed_kinds_in_one_segment_are_valid(self):
+        document = self.document([
+            self.option(kind="item", itemId="item-1"),
+            self.option(id="opt2", kind="text", pictureId="pic-1"),
+            self.option(id="opt3", kind="text"),
+        ])
+        references = validate_script_document(document, "1", self.CATALOG)
+        self.assertEqual(
+            references, {("prop", "item-1"), ("prop", "pic-1")})
+
+    def test_item_option_without_item_id_is_rejected(self):
+        self.assert_invalid(
+            self.document([self.option(kind="item")]), "no itemId")
+
+    def test_item_option_with_a_picture_id_is_rejected(self):
+        self.assert_invalid(
+            self.document([self.option(
+                kind="item", itemId="item-1", pictureId="pic-1")]),
+            "carries a pictureId")
+
+    def test_text_option_with_an_item_id_is_rejected(self):
+        self.assert_invalid(
+            self.document([self.option(kind="text", itemId="item-1")]),
+            "carries an itemId")
+
+    def test_option_without_a_kind_is_rejected(self):
+        self.assert_invalid(
+            self.document([self.option(itemId="item-1")]),
+            "must declare kind")
+
+    def test_seek_source_with_a_text_option_is_rejected(self):
+        pick = {"id": "pick", "type": "choice", "recordAs": "symbol",
+                "options": [
+                    self.option(kind="item", itemId="item-1"),
+                    self.option(id="opt2", kind="text")]}
+        seek = {"id": "seek", "type": "seek",
+                "fromRecord": "symbol", "next": "end"}
+        document = {
+            "start": "pick",
+            "scenes": [{"id": "scene-1", "segments": [
+                pick, seek, {"id": "end", "type": "ending"}]}]}
+        self.assert_invalid(document, "not kind 'item'")

@@ -146,10 +146,10 @@ class LearningSituationImportTests(TestCase):
         prop_ids = {item["name"]: item["id"] for item in seed["catalog"]
                     if item["kind"] == "prop"}
         self.assertEqual(
-            [o["pictureId"] for o in by_id["s01-outfit"]["options"]],
+            [o["itemId"] for o in by_id["s01-outfit"]["options"]],
             [prop_ids["圍裙"], prop_ids["粉紅洋裝"], prop_ids["吊帶褲"]])
         self.assertEqual(
-            [o["pictureId"] for o in by_id["s28-drink"]["options"]],
+            [o["itemId"] for o in by_id["s28-drink"]["options"]],
             [prop_ids["麥茶"], prop_ids["紅茶"]])
         self.assertEqual(by_id["s06-want"]["options"][0]["zhuyin"], "ㄊㄚˇ")
         self.assertEqual(by_id["s09-stir"]["prop"], {"id": prop_ids["攪拌碗"]})
@@ -274,7 +274,7 @@ class LearningSituationImportTests(TestCase):
         call_command("import_events")
         call_command("import_situations")
         document = copy.deepcopy(seed_document())
-        document["scenes"][0]["segments"][0]["options"][0]["pictureId"] = "no-such-prop"
+        document["scenes"][0]["segments"][0]["options"][0]["itemId"] = "no-such-prop"
         with self.assertRaises(ScriptValidationError) as caught:
             write_situation(str(uuid.uuid4()), "壞情境", "測試目標", "壞情境", "published", "1", document, home_id())
         self.assertIn("no-such-prop", str(caught.exception))

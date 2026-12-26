@@ -200,9 +200,9 @@ function script(start = "s1-mimi"): ScriptData {
             },
             recordAs: "symbol",
             options: [
-              { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
-              { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s3-seek" },
-              { id: "sprout", pictureId: zhuyinCardIds.sprout, name: "芽", next: "s3-seek" },
+              { id: "cup", kind: "item", itemId: zhuyinCardIds.cup, text: "ㄅ", name: "杯子", next: "s3-seek" },
+              { id: "door", kind: "item", itemId: zhuyinCardIds.door, text: "ㄇ", name: "門", next: "s3-seek" },
+              { id: "sprout", kind: "item", itemId: zhuyinCardIds.sprout, text: "ㄚ", name: "芽", next: "s3-seek" },
             ],
           },
         ],
@@ -274,7 +274,9 @@ function sixOptionScript(): ScriptData {
   if (segment.type !== "choice") throw new Error("fixture: not a choice");
   segment.options = cards.map((card) => ({
     id: card.id,
-    pictureId: cardId(card.key),
+    kind: "item" as const,
+    itemId: cardId(card.key),
+    text: zhuyinSymbols.find((s) => s.cardKey === card.key)?.glyph ?? "",
     name: card.name,
     next: "s3-seek",
   }));
@@ -424,7 +426,9 @@ describe("LayeredCartoon characterization: load validation (US-080 T02)", () => 
     const s = script("s2-pick");
     const segment = s.scenes[1].segments[0];
     if (segment.type !== "choice") throw new Error("fixture: not a choice");
-    segment.options[0].pictureId = "00000000-0000-0000-0000-000000000000";
+    const firstOption = segment.options[0];
+    if (firstOption.kind !== "item") throw new Error("fixture: not an item option");
+    firstOption.itemId = "00000000-0000-0000-0000-000000000000";
     const wrapper = mount(LayeredCartoon, { props: { script: s } });
     expect(wrapper.text()).toContain("未登記的選項圖片");
   });

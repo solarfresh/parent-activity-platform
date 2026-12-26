@@ -54,8 +54,8 @@ const emit = defineEmits<{
           class="layered-parent-candidate"
           @click="emit('parentPick', candidate.optionId)"
         >
-          <img :src="candidate.pictureUrl" :alt="candidate.name" />
-          <span>{{ candidate.name }}</span>
+          <span class="layered-parent-text">{{ candidate.text }}</span>
+          <span class="layered-parent-name">{{ candidate.name }}</span>
         </button>
       </div>
       <CapsuleButton @click="emit('closePanel')">關閉</CapsuleButton>
@@ -114,15 +114,23 @@ const emit = defineEmits<{
   border: none;
   border-radius: 0.5rem;
   padding: 0.3rem;
-  font-size: 0.95rem;
-  font-weight: 700;
   color: #5b3a22;
   cursor: pointer;
 }
 
-.layered-parent-candidate img {
-  width: 100%;
-  border-radius: 0.4rem;
+/* The panel is a text surface (US-105): the parent picks by
+   the option's display text, so the text leads large and the
+   name follows as a small label. Pictures stay on the stage. */
+.layered-parent-text {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.layered-parent-name {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #8a6a4d;
 }
 
 .layered-parent-candidate:hover {

@@ -17,7 +17,10 @@ The document shape is the player's ScriptData (frontend
   ``characters`` -> character
 - segment ``speaker`` -> character, ``action`` -> action,
   ``prop.id`` -> prop, ``effects[].id`` -> effect
-- choice option ``pictureId`` and material item ``picture`` -> prop
+- choice option ``itemId`` -> prop (the catalog item the option IS;
+  US-105 kind "item"), choice option ``pictureId`` -> prop (a
+  decorative picture on a kind "text" option) and material item
+  ``picture`` -> prop
 - word-table entry ``pictureId`` -> prop; practice word references
   (fixed ``wordId`` and record-mapped values) -> word
 - derivation outcome ids (``map`` values) -> prop
@@ -78,22 +81,87 @@ def _record_option_references(document, record_name):
     """The (kind, id) pairs reachable through one record.
 
     The possible set of a fromRecord consumer: every option of the
-    choice segment that wrote the record, by the field the options
-    use to name their catalog item (``pictureId`` -> prop). This is
-    the backtracking rule of A14 / US-088 D11, shared with US-101's
-    publication validation; it is spelled out here instead of
-    relying on the unconditional option scan in
-    ``extract_references`` happening to cover the same items.
+    choice segment that wrote the record, by the field that names
+    the option's catalog item as its target (``itemId`` -> prop,
+    US-105: backtracking follows the item reference, never the
+    decorative ``pictureId``). This is the backtracking rule of
+    A14 / US-088 D11, shared with US-101's publication validation;
+    it is spelled out here instead of relying on the unconditional
+    option scan in ``extract_references`` happening to cover the
+    same items.
     """
     references = set()
     choice = _choice_by_record(document).get(record_name)
     if choice is not None:
         for option in choice.get("options") or []:
             if isinstance(option, dict):
-                picture_id = option.get("pictureId")
-                if isinstance(picture_id, str) and picture_id:
-                    references.add(("prop", picture_id))
+                item_id = option.get("itemId")
+                if isinstance(item_id, str) and item_id:
+                    references.add(("prop", item_id))
     return references
+
+
+def _choice_option_problems(document):
+    """US-105 kind/field consistency for choice options.
+
+    Every choice option declares a kind (architecture decision
+    2026-12-26): an "item" option IS a catalog item (``itemId``
+    required, no ``pictureId`` — its picture comes from the item),
+    a "text" option is authored text (no ``itemId``; ``pictureId``
+    optional, decorative only). A choice that a seek segment
+    resolves through ``fromRecord`` must be all-item, because
+    backtracking collects its options' items as the possible set.
+    """
+    problems = []
+    choices = _choice_by_record(document)
+    seek_sources = {}  # record name -> a seek segment id using it
+    for scene in document.get("scenes") or []:
+        if not isinstance(scene, dict):
+            continue
+        for segment in scene.get("segments") or []:
+            if not isinstance(segment, dict):
+                continue
+            record_name = segment.get("fromRecord")
+            if isinstance(record_name, str) and record_name:
+                seek_sources.setdefault(record_name, segment.get("id"))
+            if segment.get("type") != "choice":
+                continue
+            for option in segment.get("options") or []:
+                if not isinstance(option, dict):
+                    continue
+                label = (f"segment {segment.get('id')!r} option "
+                         f"{option.get('id')!r}")
+                kind = option.get("kind")
+                if kind not in ("item", "text"):
+                    problems.append(
+                        f"{label} must declare kind 'item' or 'text'")
+                    continue
+                if kind == "item":
+                    item_id = option.get("itemId")
+                    if not (isinstance(item_id, str) and item_id):
+                        problems.append(
+                            f"{label} is kind 'item' but has no itemId")
+                    if option.get("pictureId") is not None:
+                        problems.append(
+                            f"{label} is kind 'item' but carries a "
+                            f"pictureId (its picture comes from the item)")
+                elif option.get("itemId") is not None:
+                    problems.append(
+                        f"{label} is kind 'text' but carries an itemId")
+    for record_name, seek_id in seek_sources.items():
+        source = choices.get(record_name)
+        if source is None:
+            continue
+        for option in source.get("options") or []:
+            if isinstance(option, dict) \
+                    and option.get("kind") != "item":
+                problems.append(
+                    f"segment {seek_id!r} resolves record "
+                    f"{record_name!r} from choice "
+                    f"{source.get('id')!r}, whose option "
+                    f"{option.get('id')!r} is not kind 'item' "
+                    f"(seek sources must be all-item)")
+    return problems
 
 
 def extract_references(document):
@@ -143,6 +211,12 @@ def extract_references(document):
                     add("effect", effect.get("id"))
             for option in segment.get("options") or []:
                 if isinstance(option, dict):
+                    # Both fields are direct references in their own
+                    # right: itemId is the item the option IS (its
+                    # picture loads through the item's media),
+                    # pictureId is a decorative picture on a text
+                    # option. Backtracking (above) reads itemId only.
+                    add("prop", option.get("itemId"))
                     add("prop", option.get("pictureId"))
             # A segment resolving its target from a record (seek's
             # fromRecord) contributes the source choice's whole
@@ -163,23 +237,27 @@ def extract_references(document):
     return references
 
 
-def validate_script_document(document, format_version, catalog_keys, event_ids=None):
-    """Validate one script document; return its reference set.
+def _format_version_problems(format_version):
+    """The formatVersion check, as a problems list like every
+    other area below: validate_script_document aggregates the
+    areas in a fixed order and raises once."""
+    if format_version not in SUPPORTED_FORMAT_VERSIONS:
+        return [
+            f"unsupported formatVersion: {format_version!r} "
+            f"(supported: {sorted(SUPPORTED_FORMAT_VERSIONS)})"]
+    return []
 
-    ``catalog_keys`` is the set of (kind, id) pairs that exist;
-    ``event_ids`` is the set of story-event ids that exist (scene
-    ``eventIds`` and choice option ``unlockEventIds``; a missing field
-    means no events / unlocks nothing).
-    Raises ScriptValidationError listing every problem found.
+
+def _segment_graph_problems(document):
+    """Segment structure and jump targets.
+
+    One traversal collects the segment ids and every jump
+    (``next``, including branch rules and choice options), then
+    the checks report, in order: malformed scenes / segments,
+    duplicate ids, no segments, a missing start segment, and
+    jumps to unknown segments.
     """
     problems = []
-    if format_version not in SUPPORTED_FORMAT_VERSIONS:
-        problems.append(
-            f"unsupported formatVersion: {format_version!r} "
-            f"(supported: {sorted(SUPPORTED_FORMAT_VERSIONS)})")
-    if not isinstance(document, dict):
-        raise ScriptValidationError("script document must be an object")
-
     segment_ids = []
     jumps = []  # (segment_id, target)
     for scene in document.get("scenes") or []:
@@ -212,7 +290,21 @@ def validate_script_document(document, format_version, catalog_keys, event_ids=N
     for segment_id, target in jumps:
         if target not in seen:
             problems.append(f"segment {segment_id} jumps to unknown segment: {target!r}")
+    return problems
 
+
+def _event_problems(document, event_ids):
+    """Story-event references: scene ``eventIds`` and choice
+    option ``unlockEventIds`` (shape and existence).
+
+    The option unlock checks keep the reach they had in the
+    inline version: they run only for a scene whose eventIds are
+    present and well-formed — a scene without eventIds skips them
+    along with the rest of the scene's event checks. Widening
+    that reach changes which documents are rejected, so it is a
+    separate decision, not part of this split.
+    """
+    problems = []
     known_events = set(event_ids or ())
     for scene in document.get("scenes") or []:
         if not isinstance(scene, dict):
@@ -253,10 +345,37 @@ def validate_script_document(document, format_version, catalog_keys, event_ids=N
                             f"segment {segment.get('id')!r} option "
                             f"{option.get('id')!r} unlocks unknown event "
                             f"id: {event_id}")
+    return problems
+
+
+def _unknown_reference_problems(references, catalog_keys):
+    """Extracted references that no catalog item provides."""
+    return [
+        f"references unknown {kind} catalog id: {item_id}"
+        for kind, item_id in sorted(references - set(catalog_keys))
+    ]
+
+
+def validate_script_document(document, format_version, catalog_keys, event_ids=None):
+    """Validate one script document; return its reference set.
+
+    ``catalog_keys`` is the set of (kind, id) pairs that exist;
+    ``event_ids`` is the set of story-event ids that exist (scene
+    ``eventIds`` and choice option ``unlockEventIds``; a missing field
+    means no events / unlocks nothing).
+    Raises ScriptValidationError listing every problem found.
+    """
+    if not isinstance(document, dict):
+        raise ScriptValidationError("script document must be an object")
+
+    problems = []
+    problems.extend(_format_version_problems(format_version))
+    problems.extend(_segment_graph_problems(document))
+    problems.extend(_event_problems(document, event_ids))
+    problems.extend(_choice_option_problems(document))
 
     references = extract_references(document)
-    for kind, item_id in sorted(references - set(catalog_keys)):
-        problems.append(f"references unknown {kind} catalog id: {item_id}")
+    problems.extend(_unknown_reference_problems(references, catalog_keys))
 
     if problems:
         raise ScriptValidationError("\n".join(problems))

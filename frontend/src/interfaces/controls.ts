@@ -27,9 +27,13 @@ export type OptionState = "available" | "selected" | "locked";
 
 export interface ChoiceOptionData {
   id: string;
-  /** Prop catalog id of the illustration shown to the child;
-   *  PropPicture renders it, script data never carries emoji. */
-  pictureId: string;
+  /** Catalog id of the item this option is (US-105 kind
+   *  "item"); PropPicture renders the item's illustration. */
+  itemId?: string;
+  /** Decorative prop catalog id (US-105 kind "text");
+   *  PropPicture renders it, script data never carries emoji.
+   *  Absent (with no itemId) shows no picture. */
+  pictureId?: string;
   /** Name spoken aloud; small text is for the co-viewing parent. */
   name: string;
   /** Large zhuyin under the picture (R4b); absent shows none. */

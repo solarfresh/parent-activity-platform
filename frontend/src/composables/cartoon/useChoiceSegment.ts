@@ -2,7 +2,11 @@ import { computed, onBeforeUnmount, ref } from "vue";
 
 import { singlePictureById } from "@/services/catalogMedia";
 import { choiceBatchingStrategies } from "@/composables/cartoon/strategyRegistry";
-import type { ChoiceCandidate, ChoiceSegment } from "@/interfaces/flow";
+import {
+  choiceOptionPictureId,
+  type ChoiceCandidate,
+  type ChoiceSegment,
+} from "@/interfaces/flow";
 import type {
   ChoiceSegmentHost,
   PlaybackLine,
@@ -87,11 +91,20 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     () => batches.value[batchIndex.value] ?? [],
   );
 
-  /** Card layers of the current scene that are choice options. */
+  /** Card layers of the current scene that are choice options.
+   *  A picture layer's id is the catalog item it shows, so an
+   *  option matches its layer by the picture it carries —
+   *  its item for an item option, its decorative picture for
+   *  a text option (US-105). Picture-less options have no
+   *  layer. */
   const optionLayers = computed(() => {
     const item = host.current();
     if (!item || item.segment.type !== "choice") return [];
-    const pictureIds = new Set(item.segment.options.map((o) => o.pictureId));
+    const pictureIds = new Set(
+      item.segment.options
+        .map((o) => choiceOptionPictureId(o))
+        .filter((id) => id !== undefined),
+    );
     return (item.scene.layers ?? []).filter((layer) =>
       pictureIds.has(layer.id),
     );
@@ -232,17 +245,24 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
   }
 
   /** Every option of the current segment as a view candidate:
-   *  identity, display name and resolved picture. The parent
-   *  panel lists these; the view never sees segment data or
-   *  the catalog. */
+   *  identity, display text and name, and the resolved picture
+   *  when the option carries one. The parent panel lists
+   *  these (text first, US-105); the view never sees segment
+   *  data or the catalog. */
   const candidates = computed<ChoiceCandidate[]>(() => {
     const item = host.current();
     if (!item || item.segment.type !== "choice") return [];
-    return item.segment.options.map((option) => ({
-      optionId: option.id,
-      name: option.name,
-      pictureUrl: singlePictureById(option.pictureId).src,
-    }));
+    return item.segment.options.map((option) => {
+      const pictureId = choiceOptionPictureId(option);
+      return {
+        optionId: option.id,
+        name: option.name,
+        text: option.text,
+        pictureUrl: pictureId
+          ? singlePictureById(pictureId).src
+          : undefined,
+      };
+    });
   });
 
   /** Whether the current segment's strategy deals batches:

@@ -2,6 +2,7 @@ import { computed, onBeforeUnmount, ref } from "vue";
 import { catalogKeyOrSelf } from "@/state/catalog";
 
 import {
+  choiceOptionPictureId,
   resolvePracticeWord,
   type ChoiceOptionSegmentData,
   type ChoiceRecord,
@@ -132,9 +133,13 @@ export function validateScript(
       if (knownPictures) {
         if (segment.type === "choice") {
           for (const option of segment.options) {
-            if (!knownPictures.has(catalogKeyOrSelf(option.pictureId))) {
+            // US-105: the picture an option shows comes from its
+            // item (itemId) or its decorative picture (pictureId);
+            // a picture-less text option references nothing.
+            const pictureId = choiceOptionPictureId(option);
+            if (pictureId && !knownPictures.has(catalogKeyOrSelf(pictureId))) {
               problems.push(
-                `segment "${segment.id}" option "${option.id}" references unknown picture id "${option.pictureId}"`,
+                `segment "${segment.id}" option "${option.id}" references unknown picture id "${pictureId}"`,
               );
             }
           }
