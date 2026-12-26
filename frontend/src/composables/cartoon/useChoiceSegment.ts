@@ -1,9 +1,10 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
 import { catalogKeyOrSelf } from "@/state/catalog";
-import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
-import { dealZhuyinBatches } from "@/services/zhuyinBatches";
+import { pictureUrl } from "@/state/mediaPictures";
+import { choiceBatchingStrategies } from "@/composables/cartoon/strategyRegistry";
 import type {
+  ChoiceCandidate,
   ChoiceSegment,
   ScriptScene,
   ScriptSegment,
@@ -66,14 +67,23 @@ export interface ChoiceSegmentHost {
   sideLineActive: () => boolean;
 }
 
-/** Load-time data check for one choice segment: every choice
- *  segment must carry the line that plays when 換一批 runs
- *  out — even a single-batch segment runs out on the first
- *  press. A missing line is a script error and fails the
- *  load loudly — there is no built-in fallback message in
- *  the player (US-082 item 2). */
+/** Load-time data check for one choice segment: the segment
+ *  must name a known batching strategy, and a segment whose
+ *  strategy deals more than one batch must carry the line
+ *  that plays when 換一批 runs out. A missing line is a
+ *  script error and fails the load loudly — there is no
+ *  built-in fallback message in the player (US-082 item 2).
+ *  A non-batching segment never offers 換一批, so it needs
+ *  no exhausted line (US-080 T07b). */
 export function choiceLoadError(segment: ChoiceSegment): string | null {
-  if (!segment.exhaustedLine) {
+  if (!segment.batchingStrategy) {
+    return `選卡段落未帶組批策略（batchingStrategy）：${segment.id}`;
+  }
+  const strategy = choiceBatchingStrategies[segment.batchingStrategy];
+  if (!strategy) {
+    return `未知的組批策略：${segment.batchingStrategy}`;
+  }
+  if (strategy.batches && !segment.exhaustedLine) {
     return `選卡段落缺換批用完台詞（exhaustedLine）：${segment.id}`;
   }
   return null;
@@ -91,27 +101,21 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
   let settleTimer: ReturnType<typeof setTimeout> | undefined;
 
   /** Batches are dealt when the choice segment is entered,
-   *  not derived: D06 deals a random three each visit, so the
-   *  deal is state, reshuffled on every entry. The reshuffle
-   *  button then walks the dealt batches in order until they
-   *  run out. */
+   *  not derived: a batching strategy may deal randomly
+   *  (zhuyin-grouped deals a random three each visit, US-069
+   *  D06), so the deal is state, redealt on every entry. The
+   *  reshuffle button then walks the dealt batches in order
+   *  until they run out. */
   const dealtBatches = ref<ChoiceSegment["options"][]>([]);
   const dealtSegmentId = ref<string | null>(null);
 
   function dealForCurrent() {
     const item = host.current();
     if (!item || item.segment.type !== "choice") return;
-    const optionByCardKey = new Map(
-      item.segment.options.map((o) => [catalogKeyOrSelf(o.pictureId), o]),
-    );
-    const symbols = item.segment.options
-      .map((o) => zhuyinSymbolByCardKey.get(catalogKeyOrSelf(o.pictureId)))
-      .filter((symbol) => symbol !== undefined);
-    dealtBatches.value = dealZhuyinBatches(symbols).map((batch) =>
-      batch
-        .map((symbol) => optionByCardKey.get(symbol.cardKey!))
-        .filter((option) => option !== undefined),
-    );
+    const strategy =
+      choiceBatchingStrategies[item.segment.batchingStrategy];
+    if (!strategy) return;
+    dealtBatches.value = strategy.deal(item.segment.options);
     dealtSegmentId.value = item.segment.id;
     batchIndex.value = 0;
   }
@@ -266,14 +270,46 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     });
   }
 
-  function parentPick(cardKey: string) {
-    const item = host.current();
-    if (!item || item.segment.type !== "choice") return;
-    const option = item.segment.options.find(
-      (o) => catalogKeyOrSelf(o.pictureId) === cardKey,
-    );
-    if (option) pick(option.id);
+  function parentPick(optionId: string) {
+    pick(optionId);
   }
+
+  /** Every option of the current segment as a view candidate:
+   *  identity, display name and resolved picture. The parent
+   *  panel lists these; the view never sees segment data or
+   *  the catalog. */
+  const candidates = computed<ChoiceCandidate[]>(() => {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return [];
+    return item.segment.options.map((option) => ({
+      optionId: option.id,
+      name: option.name,
+      pictureUrl: pictureUrl(
+        catalogKeyOrSelf(option.pictureId),
+        "image",
+      ),
+    }));
+  });
+
+  /** Whether the current segment's strategy deals batches:
+   *  the pick bar offers 換一批 only then. */
+  const canReshuffle = computed(() => {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return false;
+    return (
+      choiceBatchingStrategies[item.segment.batchingStrategy]
+        ?.batches ?? false
+    );
+  });
+
+  /** The parent panel's title, from the segment data; null
+   *  when the segment carries none — the panel and its
+   *  button exist only then. */
+  const parentPanelTitle = computed<string | null>(() => {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return null;
+    return item.segment.parentPanelTitle ?? null;
+  });
 
   onBeforeUnmount(() => {
     clearTimeout(settleTimer);
@@ -289,6 +325,9 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     visibleOptions,
     optionLayers,
     leadInPending,
+    candidates,
+    canReshuffle,
+    parentPanelTitle,
     dealForCurrent,
     armSettle,
     enter,

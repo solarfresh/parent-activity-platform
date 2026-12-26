@@ -183,12 +183,26 @@ export interface ChoiceSegment extends SegmentBase {
    *  exhaustedLine plays instead. */
   reshuffleLine?: ChoiceSideLine;
   /** Line played when 換一批 runs out of batches: the cards
-   *  stay and the speaker says so. Required on choice
-   *  segments — even a single-batch segment runs out on the
-   *  first press — and the layered player fails the load
-   *  without it: the message lives in the script data, not
-   *  in the player (US-082 item 2, US-080 T04). */
+   *  stay and the speaker says so. Required on segments whose
+   *  batching strategy deals more than one batch, and the
+   *  layered player fails the load without it there: the
+   *  message lives in the script data, not in the player
+   *  (US-082 item 2, US-080 T04; the requirement narrowed to
+   *  batching segments in US-080 T07b, where batching became
+   *  a named strategy — a segment that never swaps batches
+   *  has no 換一批 button and never reaches this line). */
   exhaustedLine?: ChoiceSideLine;
+  /** How the segment's options are dealt into batches, by
+   *  named strategy (strategyRegistry): "all" deals every
+   *  option in one batch; "zhuyin-grouped" deals the US-069
+   *  pick-a-symbol batches. The module never picks a shape
+   *  itself; an unknown name fails the load loudly. */
+  batchingStrategy: string;
+  /** Title of the parent designate panel. The panel exists
+   *  only on segments that carry this field: its presence is
+   *  the flag, and the wording lives in the script data, not
+   *  in the player. */
+  parentPanelTitle?: string;
   zhuyin?: string;
   /** Record key for the chosen option id, e.g. "want", "method". */
   recordAs: string;
@@ -236,6 +250,17 @@ export interface PracticeSegment extends SegmentBase {
  *  taps are feedback inside the segment (first tap: try-again
  *  line; second: the hotspot glows and the hint line plays), never
  *  branches in the data. */
+/** One candidate of a choice segment as the choice module
+ *  presents it to its view: the option's identity, its display
+ *  name and its picture, already resolved. The view renders
+ *  candidates and reports option ids back; it never sees
+ *  segment data or the catalog. */
+export interface ChoiceCandidate {
+  optionId: string;
+  name: string;
+  pictureUrl: string;
+}
+
 export interface SeekSegment extends SegmentBase {
   type: "seek";
   speaker: SpeakerId;

@@ -1056,6 +1056,7 @@
        {
         "id": "s01-outfit",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "先幫小兔子選衣服！",
         "recordAs": "appearance",
@@ -1132,6 +1133,7 @@
        {
         "id": "s06-want",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "你想要我做哪一種點心呢？蛋塔，還是奶酪？",
         "recordAs": "want",
@@ -1231,6 +1233,7 @@
        {
         "id": "s11-method",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "接下來，倒進塔皮烤，會變金黃酥酥的喔。倒進杯子冰，會變滑滑的喔。你選哪一個？",
         "recordAs": "method",
@@ -1357,6 +1360,7 @@
        {
         "id": "s14-guess",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "等一下，等一下！你猜猜看，會變成什麼？蛋塔，還是奶酪？",
         "recordAs": "guess",
@@ -1566,6 +1570,7 @@
        {
         "id": "s22-sauce",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "再淋上醬，會更好吃。草莓醬，還是焦糖醬？",
         "recordAs": "sauce",
@@ -1726,6 +1731,7 @@
        {
         "id": "s28-drink",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "再配一杯飲料。麥茶，還是紅茶？",
         "recordAs": "drink",
@@ -1933,6 +1939,7 @@
        {
         "id": "p03-outfit",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "6efbda8e-f0f4-5871-ae13-2a842f4d35ab",
         "prompt": "出門前，先選一件衣服吧！",
         "recordAs": "appearance",
@@ -2009,6 +2016,7 @@
        {
         "id": "p09-choice-watch",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "小兔子要怎麼做呢？",
         "recordAs": "watchReaction",
@@ -2138,6 +2146,7 @@
        {
         "id": "p21-choice-join",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "小兔子要怎麼做呢？",
         "recordAs": "joinReaction",
@@ -2235,6 +2244,7 @@
        {
         "id": "p31-clap-1",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "拍手數數，第1次！",
         "recordAs": "clap1",
@@ -2258,6 +2268,7 @@
        {
         "id": "p33-clap-2",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "拍手數數，第2次！",
         "recordAs": "clap2",
@@ -2281,6 +2292,7 @@
        {
         "id": "p35-clap-3",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "拍手數數，第3次！",
         "recordAs": "clap3",
@@ -2304,6 +2316,7 @@
        {
         "id": "p37-clap-4",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "拍手數數，第4次！",
         "recordAs": "clap4",
@@ -2327,6 +2340,7 @@
        {
         "id": "p39-clap-5",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "拍手數數，第5次！",
         "recordAs": "clap5",
@@ -2390,6 +2404,7 @@
        {
         "id": "p45-choice-cat",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "小貓也想玩，小兔子要怎麼做呢？",
         "recordAs": "catReaction",
@@ -2527,6 +2542,7 @@
        {
         "id": "p58-choice-rest",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "朋友累了，小兔子要怎麼做呢？",
         "recordAs": "restReaction",
@@ -2638,6 +2654,7 @@
        {
         "id": "p68-wave-choice",
         "type": "choice",
+        "batchingStrategy": "all",
         "speaker": "695fc148-450a-5b82-8196-79acaf99b8b9",
         "prompt": "揮揮手，說拜拜！",
         "recordAs": "goodbye",
@@ -3122,6 +3139,8 @@
        {
         "id": "s2-pick",
         "type": "choice",
+        "batchingStrategy": "zhuyin-grouped",
+        "parentPanelTitle": "家長指定：點一個注音符號",
         "speaker": "32123945-e527-5ff6-b5aa-a470087a3885",
         "prompt": "你想先認識哪一張？",
         "audio": "mimi-courtyard-meet-card",

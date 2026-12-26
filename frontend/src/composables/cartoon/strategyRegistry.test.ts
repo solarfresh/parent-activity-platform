@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
-import type { SeekSegment } from "@/interfaces/flow";
+import {
+  choiceBatchingStrategies,
+  seekFeedbackStrategies,
+} from "@/composables/cartoon/strategyRegistry";
+import { zhuyinSymbols } from "@/constants/zhuyinSymbols";
+import type {
+  ChoiceOptionSegmentData,
+  SeekSegment,
+} from "@/interfaces/flow";
 
 function seekSegment(): SeekSegment {
   return {
@@ -61,5 +68,55 @@ describe("seekFeedbackStrategies (US-080 T06)", () => {
         glow: false,
       });
     }
+  });
+});
+
+describe("choiceBatchingStrategies (US-080 T07b)", () => {
+  function option(id: string): ChoiceOptionSegmentData {
+    return { id, pictureId: id, name: id, next: "done" };
+  }
+
+  it("all: one batch with every option, in data order", () => {
+    const options = [option("a"), option("b"), option("c"), option("d")];
+    const strategy = choiceBatchingStrategies["all"];
+    expect(strategy.batches).toBe(false);
+    expect(strategy.deal(options)).toEqual([options]);
+  });
+
+  it("zhuyin-grouped: batches of at most three, every card dealt once, confusables apart", () => {
+    const carded = zhuyinSymbols.filter((s) => s.cardKey);
+    const options = carded.map((s) => ({
+      id: s.glyph,
+      pictureId: s.cardKey!,
+      name: s.glyph,
+      next: "done",
+    }));
+    const strategy = choiceBatchingStrategies["zhuyin-grouped"];
+    expect(strategy.batches).toBe(true);
+    const dealt = strategy.deal(options);
+    const flat = dealt.flat();
+    expect(flat).toHaveLength(options.length);
+    expect(new Set(flat.map((o) => o.id)).size).toBe(options.length);
+    const byGlyph = new Map(zhuyinSymbols.map((s) => [s.glyph, s]));
+    for (const batch of dealt) {
+      expect(batch.length).toBeLessThanOrEqual(3);
+      const glyphs = batch.map((o) => o.id);
+      for (const glyph of glyphs) {
+        const symbol = byGlyph.get(glyph)!;
+        for (const other of glyphs) {
+          if (other === glyph) continue;
+          expect(symbol.shapeSimilar).not.toContain(other);
+          expect(symbol.soundSimilar).not.toContain(other);
+        }
+      }
+    }
+  });
+
+  it("zhuyin-grouped: options without a zhuyin card take no part", () => {
+    const dealt = choiceBatchingStrategies["zhuyin-grouped"].deal([
+      option("oven"),
+      option("mixer"),
+    ]);
+    expect(dealt).toEqual([]);
   });
 });

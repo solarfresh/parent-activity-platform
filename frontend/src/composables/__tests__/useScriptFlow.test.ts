@@ -61,6 +61,7 @@ function syntheticScript(): ScriptData {
             type: "choice",
             speaker: characterIds.rabbit,
             prompt: "選做法",
+            batchingStrategy: "all",
             recordAs: "method",
             prop: { id: propIds.mixingBowl },
             options: [

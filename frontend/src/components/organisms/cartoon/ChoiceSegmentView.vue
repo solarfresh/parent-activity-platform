@@ -1,18 +1,23 @@
 <script setup lang="ts">
-import { catalogKeyOrSelf } from "@/state/catalog";
-import { zhuyinSymbols } from "@/constants/zhuyinSymbols";
-import type { ChoiceSegment } from "@/interfaces/flow";
+import type { ChoiceCandidate } from "@/interfaces/flow";
 
-/** Choice segment controls (US-080 T04): the pick bar
- *  (reshuffle / parent designate) and the parent panel that
- *  lists every option for a direct pick. Presentation only —
- *  the choice state and handlers live in useChoiceSegment;
- *  the option cards themselves stay in the player's layer
- *  loop, because a card's stacking order is its scene
- *  layer's order. */
+/** Choice segment controls (US-080 T04, generalized in
+ *  T07b): the pick bar (reshuffle / parent designate) and
+ *  the parent panel that lists every candidate for a direct
+ *  pick. Presentation only — the choice state and handlers
+ *  live in useChoiceSegment; the option cards themselves
+ *  stay in the player's layer loop, because a card's
+ *  stacking order is its scene layer's order. The view
+ *  renders the candidates the module hands it and reports
+ *  option ids back; it knows nothing about any one script's
+ *  content. 換一批 appears only when the segment's batching
+ *  strategy deals batches, and the parent panel only when
+ *  the segment data carries a panel title. */
 defineProps<{
-  options: ChoiceSegment["options"];
+  candidates: ChoiceCandidate[];
   panelOpen: boolean;
+  panelTitle: string | null;
+  canReshuffle: boolean;
   reshuffleDisabled: boolean;
 }>();
 
@@ -20,13 +25,14 @@ const emit = defineEmits<{
   reshuffle: [];
   openPanel: [];
   closePanel: [];
-  parentPick: [cardKey: string];
+  parentPick: [optionId: string];
 }>();
 </script>
 
 <template>
   <div class="layered-pick-bar">
     <button
+      v-if="canReshuffle"
       type="button"
       class="choice-capsule"
       :disabled="reshuffleDisabled"
@@ -34,30 +40,29 @@ const emit = defineEmits<{
     >
       換一批
     </button>
-    <button type="button" class="choice-capsule" @click="emit('openPanel')">
+    <button
+      v-if="panelTitle"
+      type="button"
+      class="choice-capsule"
+      @click="emit('openPanel')"
+    >
       家長指定
     </button>
   </div>
-  <div v-if="panelOpen" class="layered-parent-list">
+  <div v-if="panelOpen && panelTitle" class="layered-parent-list">
     <div class="layered-parent-panel">
-      <p class="layered-parent-title">家長指定：點一個注音符號</p>
+      <p class="layered-parent-title">{{ panelTitle }}</p>
       <div class="layered-parent-grid">
-        <template v-for="symbol in zhuyinSymbols" :key="symbol.glyph">
-          <button
-            v-if="
-              symbol.cardKey &&
-              options.some(
-                (o) => catalogKeyOrSelf(o.pictureId) === symbol.cardKey,
-              )
-            "
-            type="button"
-            class="layered-parent-glyph"
-            @click="emit('parentPick', symbol.cardKey)"
-          >
-            {{ symbol.glyph }}
-          </button>
-          <span v-else class="layered-parent-glyph">{{ symbol.glyph }}</span>
-        </template>
+        <button
+          v-for="candidate in candidates"
+          :key="candidate.optionId"
+          type="button"
+          class="layered-parent-candidate"
+          @click="emit('parentPick', candidate.optionId)"
+        >
+          <img :src="candidate.pictureUrl" :alt="candidate.name" />
+          <span>{{ candidate.name }}</span>
+        </button>
       </div>
       <button type="button" class="choice-capsule" @click="emit('closePanel')">
         關閉
@@ -108,6 +113,8 @@ const emit = defineEmits<{
   border-radius: 1rem;
   padding: 1rem 1.2rem;
   max-width: 70%;
+  max-height: 86%;
+  overflow-y: auto;
   text-align: center;
 }
 
@@ -119,27 +126,32 @@ const emit = defineEmits<{
 
 .layered-parent-grid {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 0.3rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
   margin-bottom: 0.8rem;
 }
 
-.layered-parent-glyph {
-  font-size: 1.3rem;
-  line-height: 1.4;
-  color: #5b3a22;
+.layered-parent-candidate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
   background: none;
   border: none;
-  padding: 0.15rem;
-}
-
-button.layered-parent-glyph {
-  cursor: pointer;
   border-radius: 0.5rem;
+  padding: 0.3rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  color: #5b3a22;
+  cursor: pointer;
 }
 
-button.layered-parent-glyph:hover {
+.layered-parent-candidate img {
+  width: 100%;
+  border-radius: 0.4rem;
+}
+
+.layered-parent-candidate:hover {
   background: #c65d3a;
   color: #fff8ec;
 }
