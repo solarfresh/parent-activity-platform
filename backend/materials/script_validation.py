@@ -28,7 +28,13 @@ The document shape is the player's ScriptData (frontend
 Literal prop/effect parameter values are not validated: a parameter may
 hold a choice value (for example a sauce id) rather than a catalog id,
 and the document does not say which. Record references
-(``{"fromRecord": ...}``) name choice records, not catalog.
+(``{"fromRecord": ...}``) name choice records, not catalog ids — but a
+segment whose target is resolved from a record at runtime (seek) still
+contributes catalog references: the extractor backtracks the record to
+the choice segment that wrote it and collects that choice's options as
+the possible set (A14 / US-088 D11), so the manifest a script ships
+with already holds every item such a segment can land on. US-101's
+publication validation shares this same backtracking rule.
 """
 
 SUPPORTED_FORMAT_VERSIONS = {"1"}
@@ -44,6 +50,50 @@ def _next_targets(next_value):
     if isinstance(next_value, list):
         return [rule.get("next") for rule in next_value if isinstance(rule, dict)]
     return [None]
+
+
+def _choice_by_record(document):
+    """Index choice segments by the record each one writes.
+
+    A segment with ``recordAs`` stores the child's pick under that
+    record name; segments that resolve their target from a record
+    (``fromRecord``) point back to it. First writer wins — a document
+    that writes one record from two choices is ambiguous, and the
+    load validation's jump checks are where that gets reported.
+    """
+    choices = {}
+    for scene in document.get("scenes") or []:
+        if not isinstance(scene, dict):
+            continue
+        for segment in scene.get("segments") or []:
+            if isinstance(segment, dict):
+                record = segment.get("recordAs")
+                if isinstance(record, str) and record \
+                        and record not in choices:
+                    choices[record] = segment
+    return choices
+
+
+def _record_option_references(document, record_name):
+    """The (kind, id) pairs reachable through one record.
+
+    The possible set of a fromRecord consumer: every option of the
+    choice segment that wrote the record, by the field the options
+    use to name their catalog item (``pictureId`` -> prop). This is
+    the backtracking rule of A14 / US-088 D11, shared with US-101's
+    publication validation; it is spelled out here instead of
+    relying on the unconditional option scan in
+    ``extract_references`` happening to cover the same items.
+    """
+    references = set()
+    choice = _choice_by_record(document).get(record_name)
+    if choice is not None:
+        for option in choice.get("options") or []:
+            if isinstance(option, dict):
+                picture_id = option.get("pictureId")
+                if isinstance(picture_id, str) and picture_id:
+                    references.add(("prop", picture_id))
+    return references
 
 
 def extract_references(document):
@@ -94,6 +144,14 @@ def extract_references(document):
             for option in segment.get("options") or []:
                 if isinstance(option, dict):
                     add("prop", option.get("pictureId"))
+            # A segment resolving its target from a record (seek's
+            # fromRecord) contributes the source choice's whole
+            # option set as its possible set (A14 / US-088 D11).
+            record_name = segment.get("fromRecord")
+            if isinstance(record_name, str) and record_name:
+                for kind, item_id in _record_option_references(
+                        document, record_name):
+                    add(kind, item_id)
             for item in segment.get("items") or []:
                 if isinstance(item, dict):
                     add("prop", item.get("picture"))

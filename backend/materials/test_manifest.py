@@ -13,7 +13,8 @@ from django.core.management import call_command
 from django.test import TestCase
 
 from .models import CatalogItem, LearningSituation
-from .script_validation import extract_references
+from .script_validation import (
+    _record_option_references, extract_references)
 from .utils import upsert_catalog_item
 
 SEED_PATH = Path(__file__).parent / "data" / "situations.json"
@@ -105,3 +106,52 @@ class ScriptManifestTests(TestCase):
         response = self.client.get(f"/api/v1/situations/{self.situation.id}")
         self.assertEqual(response.status_code, 404)
         self.assertNotIn("manifest", response.content.decode())
+
+
+class RecordBacktrackingTests(TestCase):
+    """US-088 T05 (D11/D13): the fromRecord backtracking rule.
+
+    A seek segment resolves its target from a record at runtime, so
+    the reference set must contain the whole option set of the
+    choice that wrote the record — spelled out as its own rule in
+    script_validation, not left to the unconditional option scan
+    happening to cover the same items. US-101's publication
+    validation will call the same rule.
+    """
+
+    def document(self):
+        return {"scenes": [{
+            "id": "scene-1",
+            "segments": [
+                {"id": "pick", "type": "choice", "recordAs": "symbol",
+                 "options": [
+                     {"id": "cup", "pictureId": "prop-cup-id"},
+                     {"id": "door", "pictureId": "prop-door-id"}]},
+                {"id": "seek", "type": "seek", "fromRecord": "symbol"},
+            ]}]}
+
+    def test_backtracking_collects_the_source_choice_options(self):
+        self.assertEqual(
+            _record_option_references(self.document(), "symbol"),
+            {("prop", "prop-cup-id"), ("prop", "prop-door-id")})
+
+    def test_backtracking_unknown_record_collects_nothing(self):
+        self.assertEqual(
+            _record_option_references(self.document(), "missing"), set())
+
+    def test_extracted_references_include_the_possible_set(self):
+        references = extract_references(self.document())
+        self.assertTrue(
+            _record_option_references(self.document(), "symbol")
+            <= references)
+
+    def test_seed_seek_possible_set_is_in_the_reference_set(self):
+        # Regression pin on the real seed: the layered episode's
+        # seek resolves "symbol" against the pick segment's 37
+        # anchor cards; every one must be in the reference set (and
+        # so in the manifest), before and after the explicit rule.
+        import_seed()
+        document = layered_situation().script
+        possible = _record_option_references(document, "symbol")
+        self.assertEqual(len(possible), 37)
+        self.assertTrue(possible <= extract_references(document))

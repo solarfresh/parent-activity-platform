@@ -225,7 +225,7 @@ class CatalogListView(APIView):
     it exists.
     """
 
-    @extend_schema(operation_id="catalog_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode")], responses={200: _envelope("CatalogList", CatalogSerializer), 400: ErrorSerializer})
+    @extend_schema(operation_id="catalog_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode"), OpenApiParameter("keys", str, description="Comma-separated catalog keys: return exactly those published items, in request order (US-088 T05)")], responses={200: _envelope("CatalogList", CatalogSerializer), 400: ErrorSerializer})
     async def get(self, request):
         items = CatalogItem.objects.filter(
             status=CatalogItem.Status.PUBLISHED)
@@ -238,5 +238,35 @@ class CatalogListView(APIView):
         # CatalogSerializer reads the prefetched media_files to build
         # each item's media URLs (US-097 T05).
         items = items.prefetch_related("media_files")
-        results = await _serialize(CatalogSerializer, items)
+        keys_param = request.query_params.get("keys")
+        if keys_param is None:
+            results = await _serialize(CatalogSerializer, items)
+            return _list_response(results, None)
+        # Keys mode (US-088 T05, A13): the loading layer asks for
+        # exactly the keys a script's manifest lists. The response
+        # follows the request order (the manifest's fetch order),
+        # repeated keys collapse to their first occurrence, and any
+        # requested key that does not resolve — unknown, unpublished
+        # or filtered out by kind — is a loud 400 naming the key;
+        # unknown and unpublished deliberately share that shape so
+        # the endpoint does not leak which keys exist as drafts
+        # (US-088 D08). The backend sets no list-length limit; how
+        # a long list is batched is the loading layer's call.
+        keys = []
+        for part in keys_param.split(","):
+            key = part.strip()
+            if key and key not in keys:
+                keys.append(key)
+        if not keys:
+            return Response(
+                {"error": "keys parameter lists no keys"}, status=400)
+        by_key = {}
+        async for item in items.filter(key__in=keys):
+            by_key[item.key] = item
+        for key in keys:
+            if key not in by_key:
+                return Response(
+                    {"error": f"unknown or unpublished catalog key: {key}"},
+                    status=400)
+        results = [CatalogSerializer(by_key[key]).data for key in keys]
         return _list_response(results, None)
