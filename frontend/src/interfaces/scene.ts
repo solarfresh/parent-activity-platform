@@ -73,7 +73,7 @@ export type StageMode = "warm" | "cool" | "magic" | "garden";
 
 export interface KitchenSceneProps {
   /** Saturated stage palette selected by the scene's stage-mode
-   *  vocabulary id; unknown modes fall back to the warm kitchen. */
+   *  catalog id; unknown modes fall back to the warm kitchen. */
   mode?: StageMode;
 }
 
@@ -82,7 +82,7 @@ export type KitchenSceneEmits = Record<never, never>;
 
 export interface GardenSceneProps {
   /** Stage palette mood; the garden decor itself comes from the
-   *  scene's backgroundId vocabulary (issue #56), so an unknown or
+   *  scene's backgroundId catalog (issue #56), so an unknown or
    *  non-garden mode only tints the garden, never replaces it. */
   mode?: StageMode;
 }
