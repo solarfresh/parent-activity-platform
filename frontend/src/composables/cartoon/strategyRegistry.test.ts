@@ -73,7 +73,7 @@ describe("seekFeedbackStrategies (US-080 T06)", () => {
 
 describe("choiceBatchingStrategies (US-080 T07b)", () => {
   function option(id: string): ChoiceOptionSegmentData {
-    return { id, pictureId: id, name: id, next: "done" };
+    return { id, kind: "item", itemId: id, name: id, text: id, next: "done" };
   }
 
   it("all: one batch with every option, in data order", () => {
@@ -87,8 +87,10 @@ describe("choiceBatchingStrategies (US-080 T07b)", () => {
     const carded = zhuyinSymbols.filter((s) => s.cardKey);
     const options = carded.map((s) => ({
       id: s.glyph,
-      pictureId: s.cardKey!,
+      kind: "item" as const,
+      itemId: s.cardKey!,
       name: s.glyph,
+      text: s.glyph,
       next: "done",
     }));
     const strategy = choiceBatchingStrategies["zhuyin-grouped"];

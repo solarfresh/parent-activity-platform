@@ -11,8 +11,8 @@ import type { ChoiceCandidate } from "@/interfaces/flow";
  *  segment's shape: no batches, no 換一批; no panel title,
  *  no parent panel. */
 const candidates: ChoiceCandidate[] = [
-  { optionId: "bake", name: "蛋塔", pictureUrl: "/media/tart.webp" },
-  { optionId: "chill", name: "奶酪", pictureUrl: "/media/panna.webp" },
+  { optionId: "bake", name: "杯子", text: "ㄅ", pictureUrl: "/media/cup.webp" },
+  { optionId: "chill", name: "門", text: "ㄇ", pictureUrl: "/media/door.webp" },
 ];
 
 function mountView(props: Record<string, unknown> = {}) {
@@ -49,16 +49,22 @@ describe("ChoiceSegmentView (US-080 T07b)", () => {
   it("the panel lists the candidates under the segment's own title and reports option ids", async () => {
     const wrapper = mountView({
       panelOpen: true,
-      panelTitle: "家長指定：點一個做法",
+      panelTitle: "家長指定：點一個注音符號",
     });
     expect(wrapper.find(".layered-parent-title").text()).toBe(
-      "家長指定：點一個做法",
+      "家長指定：點一個注音符號",
     );
     const items = wrapper.findAll(".layered-parent-candidate");
-    expect(items.map((i) => i.text())).toEqual(["蛋塔", "奶酪"]);
-    expect(items[0].find("img").attributes("src")).toBe(
-      "/media/tart.webp",
-    );
+    // US-105: the panel is a text surface — the display text
+    // leads, the name is a small label, and no picture renders
+    // here (pictures stay on the stage).
+    expect(
+      items.map((i) => i.find(".layered-parent-text").text()),
+    ).toEqual(["ㄅ", "ㄇ"]);
+    expect(
+      items.map((i) => i.find(".layered-parent-name").text()),
+    ).toEqual(["杯子", "門"]);
+    expect(items[0].find("img").exists()).toBe(false);
     await items[1].trigger("click");
     expect(wrapper.emitted("parentPick")).toEqual([["chill"]]);
   });

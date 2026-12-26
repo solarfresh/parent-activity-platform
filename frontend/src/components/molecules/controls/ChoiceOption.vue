@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from "vue";
+
 import PropPicture from "@/components/molecules/props/PropPicture.vue";
 import ZhuyinText from "@/components/molecules/track/ZhuyinText.vue";
 import type {
@@ -19,6 +21,13 @@ const props = withDefaults(defineProps<ChoiceOptionProps>(), {
 });
 const emit = defineEmits<ChoiceOptionEmits>();
 
+/** The picture this option shows (US-105): its item's picture
+ *  for an item option, the decorative picture for a text
+ *  option; a picture-less option renders no picture area. */
+const pictureId = computed(
+  () => props.option.itemId ?? props.option.pictureId,
+);
+
 function onTap() {
   if (props.state !== "available") return;
   emit("select", props.option.id);
@@ -35,8 +44,12 @@ function onTap() {
     :aria-pressed="state === 'selected'"
     @click="onTap"
   >
-    <span class="choice-option__picture" aria-hidden="true">
-      <PropPicture :picture-id="option.pictureId" />
+    <span
+      v-if="pictureId"
+      class="choice-option__picture"
+      aria-hidden="true"
+    >
+      <PropPicture :picture-id="pictureId" />
     </span>
     <span v-if="option.zhuyin" class="choice-option__zhuyin">
       <ZhuyinText :text="option.zhuyin" />

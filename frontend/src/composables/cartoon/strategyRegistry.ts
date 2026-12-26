@@ -1,5 +1,4 @@
-import { catalogKeyOrSelf } from "@/state/catalog";
-import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
+import { zhuyinSymbolByGlyph } from "@/constants/zhuyinSymbols";
 import { dealZhuyinBatches } from "@/services/zhuyinBatches";
 import type {
   ChoiceOptionSegmentData,
@@ -90,22 +89,22 @@ export const choiceBatchingStrategies: Record<
   },
   /** The US-069 pick-a-symbol deal (D06): a random three at
    *  a time, shape- and sound-similar symbols never in the
-   *  same batch. Options whose picture is not a zhuyin anchor
-   *  card take no part in this deal. */
+   *  same batch. The deal keys on the option's display text —
+   *  the glyph itself (US-105) — not on its picture. Options
+   *  whose text is not a zhuyin glyph take no part in this
+   *  deal. */
   "zhuyin-grouped": {
     batches: true,
     deal: (options) => {
-      const optionByCardKey = new Map(
-        options.map((o) => [catalogKeyOrSelf(o.pictureId), o]),
+      const optionByGlyph = new Map(
+        options.map((o) => [o.text, o]),
       );
       const symbols = options
-        .map((o) =>
-          zhuyinSymbolByCardKey.get(catalogKeyOrSelf(o.pictureId)),
-        )
+        .map((o) => zhuyinSymbolByGlyph.get(o.text))
         .filter((symbol) => symbol !== undefined);
       return dealZhuyinBatches(symbols).map((batch) =>
         batch
-          .map((symbol) => optionByCardKey.get(symbol.cardKey!))
+          .map((symbol) => optionByGlyph.get(symbol.glyph))
           .filter((option) => option !== undefined),
       );
     },
