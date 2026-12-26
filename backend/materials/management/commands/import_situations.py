@@ -4,15 +4,51 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from materials.models import LearningSituation
+from materials.models import CatalogItem, LearningSituation
 from materials.serializers import LearningSituationWriteSerializer
-from materials.utils import upsert_catalog_item
+from materials.utils import store_catalog_media, upsert_catalog_item
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
     CatalogSeedSerializer,
 )
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "situations.json"
+
+
+def _import_media(media_dir):
+    """Store the package's media files on their catalog items.
+
+    The package carries media next to the seed file as
+    ``media/<catalog key>/<name>.<ext>`` (US-097 D05: files enter
+    through the import package). Every key is resolved before
+    anything is stored: an unknown key fails the whole import with
+    the offending keys and files named, never a silent skip. A
+    package without a media directory imports as before.
+    """
+    if not media_dir.is_dir():
+        return 0
+    plan = []
+    unknown = []
+    for key_dir in sorted(media_dir.iterdir()):
+        if not key_dir.is_dir():
+            continue
+        item = CatalogItem.objects.filter(key=key_dir.name).first()
+        for media_file in sorted(key_dir.iterdir()):
+            if not media_file.is_file():
+                continue
+            if item is None:
+                unknown.append(f"{key_dir.name}/{media_file.name}")
+            else:
+                plan.append((item, media_file))
+    if unknown:
+        raise CommandError(
+            "media files reference unknown catalog keys: "
+            + ", ".join(unknown))
+    for item, media_file in plan:
+        store_catalog_media(
+            item, media_file.stem,
+            media_file.read_bytes(), media_file.suffix)
+    return len(plan)
 
 
 class Command(BaseCommand):
@@ -67,6 +103,15 @@ class Command(BaseCommand):
                         f"situations item {label!r} field {field!r}: "
                         f"{errors[0]}")
                 serializer.save(id=item["id"])
+            # Media last, inside the same transaction: the files
+            # belong to catalog items this batch (or an earlier one)
+            # wrote, and an unknown key must roll the whole import
+            # back like any other seed error. Files already written
+            # to storage by a rolled-back batch are content-addressed,
+            # so they stay harmless and are reused by the next import.
+            media_count = _import_media(
+                Path(options["path"]).parent / "media")
         self.stdout.write(self.style.SUCCESS(
             f"Imported {len(catalog_items)} catalog items, "
-            f"{len(situation_items)} situations."))
+            f"{len(situation_items)} situations, "
+            f"{media_count} media files."))

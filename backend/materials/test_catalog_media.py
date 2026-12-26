@@ -4,14 +4,19 @@ Media files are content-addressed: the storage path embeds the
 sha256 of the content, so the URL a client caches against changes
 exactly when the file changes. These tests pin the store function's
 contract — idempotent re-stores, one row per (item, name), changed
-content moving the row to a new path — at the storage layer; import
-(T03) and serving (T04) add their cases to this file later.
+content moving the row to a new path — at the storage layer, and the
+import-package behaviour (T03) below it; serving (T04) adds its
+cases to this file later.
 """
 
 import hashlib
+import json
 import tempfile
+from pathlib import Path
 
 from django.core.files.storage import default_storage
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 
 from .models import CatalogItem, CatalogMedia
@@ -63,3 +68,54 @@ class CatalogMediaStoreTests(TestCase):
             store_catalog_media(self.item, "image", b"data", "")
         with self.assertRaises(ValueError):
             store_catalog_media(self.item, "image", b"data", ".")
+
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class CatalogMediaImportTests(TestCase):
+    """The import package carries media as media/<key>/<name>.<ext>
+    next to the seed file (US-097 T03)."""
+
+    CATALOG_ITEM = {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "key": "prop-cup", "kind": "prop", "name": "杯子",
+        "status": "published", "data": {},
+    }
+
+    def import_package(self, media_files=None):
+        tmp = tempfile.mkdtemp()
+        seed_path = Path(tmp) / "situations.json"
+        seed_path.write_text(json.dumps(
+            {"catalog": [self.CATALOG_ITEM], "situations": []},
+            ensure_ascii=False), encoding="utf-8")
+        for relative, content in (media_files or {}).items():
+            target = Path(tmp) / "media" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        call_command("import_situations", path=str(seed_path))
+
+    def test_import_stores_media_on_the_catalog_item(self):
+        self.import_package({"prop-cup/image.webp": b"pic-bytes"})
+        media = CatalogMedia.objects.get()
+        self.assertEqual(media.catalog_item.key, "prop-cup")
+        self.assertEqual(media.name, "image")
+        self.assertEqual(
+            media.content_hash, hashlib.sha256(b"pic-bytes").hexdigest())
+        self.assertTrue(default_storage.exists(media.file.name))
+
+    def test_import_without_media_directory_imports_as_before(self):
+        self.import_package()
+        self.assertEqual(CatalogItem.objects.count(), 1)
+        self.assertEqual(CatalogMedia.objects.count(), 0)
+
+    def test_import_with_unknown_media_key_fails_and_writes_nothing(self):
+        with self.assertRaises(CommandError) as caught:
+            self.import_package({"no-such-key/image.webp": b"pic"})
+        self.assertIn("no-such-key", str(caught.exception))
+        # The whole batch rolls back, like any other seed error.
+        self.assertEqual(CatalogItem.objects.count(), 0)
+        self.assertEqual(CatalogMedia.objects.count(), 0)
+
+    def test_importing_the_same_package_twice_keeps_one_media_row(self):
+        self.import_package({"prop-cup/image.webp": b"pic-bytes"})
+        self.import_package({"prop-cup/image.webp": b"pic-bytes"})
+        self.assertEqual(CatalogMedia.objects.count(), 1)
