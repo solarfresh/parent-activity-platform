@@ -12,7 +12,7 @@ from django.test import TestCase
 
 from iam.auth import create_api_key
 from .serializers import LearningSituationWriteSerializer
-from .models import LearningSituation, LearningSituationVocabularyReference, Event, Location, VocabularyItem
+from .models import LearningSituation, LearningSituationCatalogReference, Event, Location, CatalogItem
 from .script_validation import ScriptValidationError, extract_references
 
 SEED_PATH = Path(__file__).parent / "data" / "situations.json"
@@ -56,13 +56,13 @@ class LearningSituationImportTests(TestCase):
         self.assertEqual(situation.revision, 1)
         self.assertEqual(situation.format_version, "1")
         self.assertEqual(situation.location.name, "家")
-        indexed = {(ref.vocabulary.kind, str(ref.vocabulary.id))
-                   for ref in situation.vocabulary_references.select_related("vocabulary")}
+        indexed = {(ref.catalog.kind, str(ref.catalog.id))
+                   for ref in situation.catalog_references.select_related("catalog_item")}
         self.assertEqual(indexed, extract_references(situation.script))
         # Spot-check each reference kind the seed script actually uses,
         # by display name (ids are UUIDs).
-        indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
-                         for ref in situation.vocabulary_references.select_related("vocabulary")}
+        indexed_names = {(ref.catalog.kind, ref.catalog.name)
+                         for ref in situation.catalog_references.select_related("catalog_item")}
         for key in [("prop", "烤箱"), ("prop", "蛋塔"), ("character", "兔媽媽"),
                     ("background", "花園"), ("stageMode", "魔法"),
                     ("stageMode", "涼爽"), ("effect", "口號"),
@@ -87,8 +87,8 @@ class LearningSituationImportTests(TestCase):
         text = "".join(s.get("text", "") + s.get("prompt", "") for s in segments)
         self.assertGreaterEqual(text.count("先看一看，再問一問"), 6)
         self.assertIn("朋友累了，陪他休息", text)
-        indexed_names = {(ref.vocabulary.kind, ref.vocabulary.name)
-                         for ref in situation.vocabulary_references.select_related("vocabulary")}
+        indexed_names = {(ref.catalog.kind, ref.catalog.name)
+                         for ref in situation.catalog_references.select_related("catalog_item")}
         for key in [("character", "小熊"), ("character", "小貓"),
                     ("background", "公園"), ("prop", "球"),
                     ("action", "拍手"), ("action", "坐下")]:
@@ -103,7 +103,7 @@ class LearningSituationImportTests(TestCase):
         call_command("import_situations")
         situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
         self.assertEqual(situation.revision, 1)
-        self.assertEqual(LearningSituationVocabularyReference.objects.filter(situation=situation).count(),
+        self.assertEqual(LearningSituationCatalogReference.objects.filter(situation=situation).count(),
                          len(extract_references(situation.script)))
 
     def test_seed_script_restores_prototype_completeness(self):
@@ -124,7 +124,7 @@ class LearningSituationImportTests(TestCase):
         practices = [s for s in segments if s["type"] == "practice"]
         self.assertEqual(len(practices), 9)
         seed = json.loads(SEED_PATH.read_text(encoding="utf-8"))
-        word_ids = {item["name"]: item["id"] for item in seed["vocabulary"]
+        word_ids = {item["name"]: item["id"] for item in seed["catalog"]
                     if item["kind"] == "word"}
         self.assertEqual(
             by_id["s07-want-word"]["word"],
@@ -143,7 +143,7 @@ class LearningSituationImportTests(TestCase):
         # R4b: dedicated pictures replace the borrowed ones, choice
         # cards carry large zhuyin, and the finished snack is one
         # prop whose kind/sauce parameters follow the records.
-        prop_ids = {item["name"]: item["id"] for item in seed["vocabulary"]
+        prop_ids = {item["name"]: item["id"] for item in seed["catalog"]
                     if item["kind"] == "prop"}
         self.assertEqual(
             [o["pictureId"] for o in by_id["s01-outfit"]["options"]],
@@ -269,7 +269,7 @@ class LearningSituationImportTests(TestCase):
             for segment in scene["segments"]
             for option in segment.get("options") or []))
 
-    def test_unknown_vocabulary_id_rejected_not_written(self):
+    def test_unknown_catalog_id_rejected_not_written(self):
         call_command("import_locations")
         call_command("import_events")
         call_command("import_situations")
@@ -312,7 +312,7 @@ class LearningSituationImportTests(TestCase):
 
     def test_seed_script_document_uses_camelcase_keys_only(self):
         # T04c: one naming set across the API and the script
-        # document. Every key in the seed envelope, vocabulary and
+        # document. Every key in the seed envelope, catalog and
         # script documents is camelCase (record keys and option ids
         # are values, not keys, and may stay readable kebab-case).
         data = json.loads(SEED_PATH.read_text(encoding="utf-8"))
@@ -332,7 +332,7 @@ class LearningSituationImportTests(TestCase):
         self.assertEqual(snake_keys, [])
         for item in data["situations"]:
             self.assertEqual(item["formatVersion"], "1")
-        kinds = {item["kind"] for item in data["vocabulary"]}
+        kinds = {item["kind"] for item in data["catalog"]}
         self.assertIn("stageMode", kinds)
         self.assertNotIn("stage_mode", kinds)
 
@@ -426,29 +426,29 @@ class LearningSituationApiTests(TestCase):
         self.assertEqual(self.get(f"/api/v1/situations/{draft_id}").status_code, 404)
         self.assertEqual(self.get(f"/api/v1/situations/{review_id}").status_code, 404)
 
-    def test_vocabulary_kind_filter(self):
-        data = self.get("/api/v1/vocabulary?kind=prop", self.raw_key).json()
+    def test_catalog_kind_filter(self):
+        data = self.get("/api/v1/catalog?kind=prop", self.raw_key).json()
         names = {item["name"] for item in data["results"]}
         self.assertIn("蛋塔", names)
         self.assertIn("烤箱", names)
         for item in data["results"]:
             uuid.UUID(item["id"])
         self.assertTrue(all(item["kind"] == "prop" for item in data["results"]))
-        words = self.get("/api/v1/vocabulary?kind=word", self.raw_key).json()
+        words = self.get("/api/v1/catalog?kind=word", self.raw_key).json()
         self.assertEqual(
             {item["name"] for item in words["results"]},
             {"媽", "塔", "糖", "奶", "烤", "冰", "莓", "擺", "麥", "紅"})
 
-    def test_vocabulary_unknown_kind_400(self):
-        response = self.get("/api/v1/vocabulary?kind=nope", self.raw_key)
+    def test_catalog_unknown_kind_400(self):
+        response = self.get("/api/v1/catalog?kind=nope", self.raw_key)
         self.assertEqual(response.status_code, 400)
 
-    def test_vocabulary_catalog_is_public(self):
+    def test_catalog_is_public(self):
         # US-078 D06 supersedes the earlier key gate: the catalog
-        # serves published vocabulary only and is public, with or
+        # serves published catalog only and is public, with or
         # without a (wrong) family key.
-        self.assertEqual(self.get("/api/v1/vocabulary").status_code, 200)
-        self.assertEqual(self.get("/api/v1/vocabulary", "pap_wrong").status_code, 200)
+        self.assertEqual(self.get("/api/v1/catalog").status_code, 200)
+        self.assertEqual(self.get("/api/v1/catalog", "pap_wrong").status_code, 200)
 
     def test_unknown_situation_404(self):
         self.assertEqual(self.get("/api/v1/situations/nope").status_code, 404)
@@ -462,11 +462,11 @@ class InvitationCardFieldTests(TestCase):
     def setUp(self):
         self.location = Location.objects.create(
             name="學校", world_id=uuid.uuid4())
-        self.sender = VocabularyItem.objects.create(
-            kind=VocabularyItem.Kind.CHARACTER, key="character-test-cat",
+        self.sender = CatalogItem.objects.create(
+            kind=CatalogItem.Kind.CHARACTER, key="character-test-cat",
             name="小貓同學")
-        self.prop = VocabularyItem.objects.create(
-            kind=VocabularyItem.Kind.PROP, key="prop-test-card-box",
+        self.prop = CatalogItem.objects.create(
+            kind=CatalogItem.Kind.PROP, key="prop-test-card-box",
             name="卡盒")
 
     def make_situation(self, **kwargs):
@@ -493,7 +493,7 @@ class InvitationCardFieldTests(TestCase):
         self.assertEqual(
             list(self.prop.represented_situations.all()), [situation])
 
-    def test_referenced_vocabulary_cannot_be_deleted(self):
+    def test_referenced_catalog_cannot_be_deleted(self):
         self.make_situation(sender=self.sender,
                             representative_prop=self.prop)
         with self.assertRaises(ProtectedError):
@@ -520,8 +520,8 @@ class InvitationCardSeedTests(TestCase):
             path = handle.name
         call_command("import_situations", path=path)
 
-    def vocabulary_id(self, data, kind, name):
-        return next(item["id"] for item in data["vocabulary"]
+    def catalog_id(self, data, kind, name):
+        return next(item["id"] for item in data["catalog"]
                     if item["kind"] == kind and item["name"] == name)
 
     def test_seed_without_card_fields_imports_empty(self):
@@ -535,9 +535,9 @@ class InvitationCardSeedTests(TestCase):
     def test_seed_card_fields_import_and_bump_revision_on_change(self):
         def add_card(data):
             situation = data["situations"][0]
-            situation["sender"] = self.vocabulary_id(
+            situation["sender"] = self.catalog_id(
                 data, "character", "兔媽媽")
-            situation["representativeProp"] = self.vocabulary_id(
+            situation["representativeProp"] = self.catalog_id(
                 data, "prop", "蛋塔")
             situation["invitationText"] = "來幫我做點心，好嗎？"
         self.import_seed(add_card)
@@ -570,7 +570,7 @@ class InvitationCardSeedTests(TestCase):
 
     def test_seed_wrong_kind_sender_rejected_not_written(self):
         def prop_sender(data):
-            data["situations"][0]["sender"] = self.vocabulary_id(
+            data["situations"][0]["sender"] = self.catalog_id(
                 data, "prop", "蛋塔")
         with self.assertRaises(CommandError) as caught:
             self.import_seed(prop_sender)
@@ -615,10 +615,10 @@ class InvitationCardApiTests(TestCase):
 
     def test_summary_returns_card_fields(self):
         situation = LearningSituation.objects.get(title="小兔子做點心給媽媽")
-        sender = VocabularyItem.objects.get(
-            kind=VocabularyItem.Kind.CHARACTER, name="兔媽媽")
-        prop = VocabularyItem.objects.get(
-            kind=VocabularyItem.Kind.PROP, name="蛋塔")
+        sender = CatalogItem.objects.get(
+            kind=CatalogItem.Kind.CHARACTER, name="兔媽媽")
+        prop = CatalogItem.objects.get(
+            kind=CatalogItem.Kind.PROP, name="蛋塔")
         situation.sender = sender
         situation.representative_prop = prop
         situation.invitation_text = "來幫我做點心，好嗎？"
@@ -662,10 +662,10 @@ class InvitationCardSeedToApiTests(TestCase):
         def add_card(data):
             situation = data["situations"][0]
             declared["sender"] = next(
-                item["id"] for item in data["vocabulary"]
+                item["id"] for item in data["catalog"]
                 if item["kind"] == "character" and item["name"] == "兔媽媽")
             declared["representativeProp"] = next(
-                item["id"] for item in data["vocabulary"]
+                item["id"] for item in data["catalog"]
                 if item["kind"] == "prop" and item["name"] == "蛋塔")
             situation["sender"] = declared["sender"]
             situation["representativeProp"] = declared["representativeProp"]

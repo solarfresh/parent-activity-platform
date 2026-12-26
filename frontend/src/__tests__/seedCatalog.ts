@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { setVocabularyCatalog } from "@/state/vocabularyCatalog";
+import { setCatalogEntries } from "@/state/catalog";
 
 /**
- * Seed vocabulary catalog for DOM-environment tests (the flow
+ * Seed catalog catalog for DOM-environment tests (the flow
  * test utils read the same file through import.meta.url, which
  * jsdom rewrites). Sets the catalog from the real seed and
  * exports seed UUIDs by the member names tests use.
@@ -15,14 +15,14 @@ const seed = JSON.parse(
     "utf-8",
   ),
 ) as {
-  vocabulary: { id: string; key: string; kind: string; name: string }[];
+  catalog: { id: string; key: string; kind: string; name: string }[];
 };
 
-setVocabularyCatalog(seed.vocabulary);
-const byKey = new Map(seed.vocabulary.map((item) => [item.key, item.id]));
+setCatalogEntries(seed.catalog);
+const byKey = new Map(seed.catalog.map((item) => [item.key, item.id]));
 function seedId(key: string): string {
   const id = byKey.get(key);
-  if (!id) throw new Error(`seed vocabulary has no key "${key}"`);
+  if (!id) throw new Error(`seed catalog has no key "${key}"`);
   return id;
 }
 

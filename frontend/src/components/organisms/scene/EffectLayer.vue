@@ -2,8 +2,8 @@
 import { computed } from "vue";
 
 import type { ResolvedEffect } from "@/interfaces/flow";
-import { effectKeys as effectIds } from "@/constants/vocabularyKeys";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { effectKeys as effectIds } from "@/constants/catalogKeys";
+import { catalogKeyOrSelf } from "@/state/catalog";
 
 /**
  * Effect layer (R5): renders the current segment's effect list
@@ -11,9 +11,9 @@ import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
  * (with parameters) on the segment, the flow resolves them, and
  * this layer draws whatever the script asked for. Components do
  * not invent their own effects, so a later situation reuses the
- * same vocabulary by writing the same ids.
+ * same catalog by writing the same ids.
  *
- * Known ids (UUIDs bound to names in vocabularyKeys): slogan
+ * Known ids (UUIDs bound to names in catalogKeys): slogan
  * (big text from `params.text`, the reveal chant), hearts,
  * confetti, snow, heat. Particles are
  * deterministic (position/delay derived from the index) so the
@@ -32,11 +32,11 @@ const props = defineProps<{
 const slogan = computed(
   () =>
     props.effects.find(
-      (effect) => vocabularyKeyOrSelf(effect.id) === effectIds.slogan,
+      (effect) => catalogKeyOrSelf(effect.id) === effectIds.slogan,
     )?.params.text,
 );
 const has = (key: string) =>
-  props.effects.some((effect) => vocabularyKeyOrSelf(effect.id) === key);
+  props.effects.some((effect) => catalogKeyOrSelf(effect.id) === key);
 
 interface Particle {
   style: Record<string, string>;

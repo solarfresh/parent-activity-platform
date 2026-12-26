@@ -4,7 +4,7 @@ import { computed } from "vue";
 import type { KitchenSceneProps, StageMode } from "@/interfaces/scene";
 
 /** Saturated storybook stage (R4a): the scene's stage-mode
- *  vocabulary id selects the palette — warm kitchen, cool blue,
+ *  catalog id selects the palette — warm kitchen, cool blue,
  *  magic purple, garden green — while bunting, window, shelf jars
  *  and counter stay as shared decor. Presentation only; dimming
  *  for practice focus is the stage overlay's job. */

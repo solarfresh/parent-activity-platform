@@ -3,9 +3,9 @@ import { computed } from "vue";
 import { getPropPicture } from "./propPictures";
 
 /**
- * Prop illustration by vocabulary id (R4 first batch): script data
+ * Prop illustration by catalog id (R4 first batch): script data
  * references a prop picture by stable id (the same ids later key
- * the DB vocabulary table), and this component renders the drawing
+ * the DB catalog table), and this component renders the drawing
  * registered for that id in propPictures.ts. Style follows the
  * transformation prototype: thick dark-brown outlines, saturated
  * storybook colours, drop shadow. The component is generic —
@@ -20,7 +20,7 @@ import { getPropPicture } from "./propPictures";
  * drawing component.
  */
 const props = defineProps<{
-  /** Prop UUID vocabulary id (propIds: eggTart, oven). Kept as string:
+  /** Prop UUID catalog id (propIds: eggTart, oven). Kept as string:
    *  script ids come from data and unknown ids get a placeholder. */
   pictureId: string;
   /** Resolved prop parameters (D06), forwarded to the drawing as

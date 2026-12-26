@@ -1,11 +1,11 @@
 import cardBoxPicture from "@/assets/school/card-box.webp";
 import mimiWavePicture from "@/assets/character/mimi/wave.webp";
-import { characterKeys as characterIds, propKeys as propIds } from "@/constants/vocabularyKeys";
-import { vocabularyKeyOrSelf } from "@/state/vocabularyCatalog";
+import { characterKeys as characterIds, propKeys as propIds } from "@/constants/catalogKeys";
+import { catalogKeyOrSelf } from "@/state/catalog";
 
 /**
  * Invitation-card picture registry (US-066 T05): sender and
- * representative-prop artwork keyed by vocabulary UUID, the same
+ * representative-prop artwork keyed by catalog UUID, the same
  * registration pattern as situationPictures. A sender or prop
  * without artwork yet falls back to the generic card picture
  * instead of disappearing, so publishing a situation never waits
@@ -25,10 +25,10 @@ const propPictures: Record<string, string> = {
 
 export function senderPictureFor(senderId: string | null): string | null {
   if (senderId === null) return null;
-  return senderPictures[vocabularyKeyOrSelf(senderId)] ?? null;
+  return senderPictures[catalogKeyOrSelf(senderId)] ?? null;
 }
 
 export function propPictureFor(propId: string | null): string | null {
   if (propId === null) return null;
-  return propPictures[vocabularyKeyOrSelf(propId)] ?? null;
+  return propPictures[catalogKeyOrSelf(propId)] ?? null;
 }
