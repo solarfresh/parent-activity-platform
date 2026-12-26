@@ -67,14 +67,18 @@ function syntheticScript(): ScriptData {
             options: [
               {
                 id: "bake",
-                pictureId: propIds.oven,
+                kind: "item",
+                itemId: propIds.oven,
                 name: "烤",
+                text: "烤",
                 next: "b-inherit",
               },
               {
                 id: "chill",
-                pictureId: propIds.refrigerator,
+                kind: "item",
+                itemId: propIds.refrigerator,
                 name: "冰",
+                text: "冰",
                 next: "b-inherit",
               },
             ],
@@ -146,11 +150,14 @@ describe("load-time validation", () => {
     expect(load(script)).toThrow(/no-such-word/);
   });
 
-  it("rejects an unknown option pictureId, naming it", () => {
+  it("rejects an unknown option itemId, naming it", () => {
     const script = syntheticScript();
     const choice = script.scenes[0].segments[0];
     if (choice.type === "choice") {
-      choice.options[0].pictureId = "no-such-picture";
+      const firstOption = choice.options[0];
+      if (firstOption.kind === "item") {
+        firstOption.itemId = "no-such-picture";
+      }
     }
     expect(load(script)).toThrow(/no-such-picture/);
   });
@@ -176,11 +183,14 @@ describe("load-time validation", () => {
     ).not.toThrow();
   });
 
-  it("rejects an unknown option pictureId when called directly", () => {
+  it("rejects an unknown option itemId when called directly", () => {
     const script = syntheticScript();
     const choice = script.scenes[0].segments[0];
     if (choice.type === "choice") {
-      choice.options[0].pictureId = "no-such-picture";
+      const firstOption = choice.options[0];
+      if (firstOption.kind === "item") {
+        firstOption.itemId = "no-such-picture";
+      }
     }
     expect(() =>
       validateScript(script, propPictureIds, sceneBackgroundIds),
@@ -192,7 +202,10 @@ describe("load-time validation", () => {
     script.scenes[0].backgroundId = "no-such-background";
     const choice = script.scenes[0].segments[0];
     if (choice.type === "choice") {
-      choice.options[0].pictureId = "no-such-picture";
+      const firstOption = choice.options[0];
+      if (firstOption.kind === "item") {
+        firstOption.itemId = "no-such-picture";
+      }
     }
     let message = "";
     try {

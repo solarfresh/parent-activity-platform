@@ -75,11 +75,13 @@ const choiceSegment: ChoiceSegment = {
     text: "沒有其他卡片了，從這幾張挑一張吧！",
   },
   options: [
-    { id: "cup", pictureId: zhuyinCardIds.cup, name: "杯子", next: "s3-seek" },
-    { id: "door", pictureId: zhuyinCardIds.door, name: "門", next: "s3-seek" },
+    { id: "cup", kind: "item", itemId: zhuyinCardIds.cup, text: "ㄅ", name: "杯子", next: "s3-seek" },
+    { id: "door", kind: "item", itemId: zhuyinCardIds.door, text: "ㄇ", name: "門", next: "s3-seek" },
     {
       id: "sprout",
-      pictureId: zhuyinCardIds.sprout,
+      kind: "item",
+      itemId: zhuyinCardIds.sprout,
+      text: "ㄚ",
       name: "芽",
       next: "s3-seek",
     },
