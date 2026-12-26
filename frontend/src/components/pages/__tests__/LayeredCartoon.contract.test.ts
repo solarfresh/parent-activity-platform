@@ -64,6 +64,8 @@ const choiceSegment: ChoiceSegment = {
   type: "choice",
   speaker: characterIds.cat,
   prompt: "你想先認識哪一張？",
+  batchingStrategy: "zhuyin-grouped",
+  parentPanelTitle: "家長指定：點一個注音符號",
   recordAs: "symbol",
   exhaustedLine: {
     speaker: characterIds.cat,

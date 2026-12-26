@@ -171,6 +171,8 @@ function script(start = "s1-mimi"): ScriptData {
             type: "choice",
             speaker: characterIds.cat,
             prompt: "你想先認識哪一張？",
+            batchingStrategy: "zhuyin-grouped",
+            parentPanelTitle: "家長指定：點一個注音符號",
             audio: "mimi-courtyard-meet-card",
             leadIn: {
               speaker: characterIds.rabbit,
@@ -322,22 +324,20 @@ describe("LayeredCartoon (US-069 S2 pick a symbol)", () => {
     expect(wrapper.findAll(".layered-card")).toHaveLength(3);
   });
 
-  it("parent picker lists all 37 glyphs and picks through the same choice", async () => {
+  it("parent picker lists every candidate and picks through the same choice", async () => {
     const wrapper = mount(LayeredCartoon, { props: { script: script("s2-pick") } });
     await passLeadIn(wrapper);
     const open = wrapper
       .findAll("button")
       .find((b) => b.text() === "家長指定");
     await open!.trigger("click");
-    const glyphs = wrapper.findAll(".layered-parent-glyph");
-    expect(glyphs).toHaveLength(37);
-    const door = glyphs.find((g) => g.text() === "ㄇ");
-    expect(door!.element.tagName).toBe("BUTTON");
-    const notYet = glyphs.find((g) => g.text() === "ㄆ");
-    expect(notYet!.element.tagName).toBe("SPAN");
-    await vi.waitFor(() => {
-      expect((door!.element as HTMLButtonElement).disabled).toBe(false);
-    });
+    expect(wrapper.find(".layered-parent-title").text()).toBe(
+      "家長指定：點一個注音符號",
+    );
+    const candidates = wrapper.findAll(".layered-parent-candidate");
+    expect(candidates).toHaveLength(3);
+    const door = candidates.find((c) => c.text() === "門");
+    expect(door).toBeDefined();
     await door!.trigger("click");
     expect(wrapper.find(".seek-glyph-card").text()).toBe("ㄇ");
   });
