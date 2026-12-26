@@ -5,7 +5,7 @@ import cardPicture from "@/assets/school/invitation-card.webp";
 import {
   propPictureFor,
   senderPictureFor,
-} from "@/components/organisms/map/invitationCardPictures";
+} from "@/components/molecules/invitationCardPictures";
 import type { LearningSituationSummary } from "@/interfaces/map";
 
 /**
