@@ -4,8 +4,19 @@ import { nextTick } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
+import { lineAudioUrl } from "@/constants/lineAudio";
 import type { ScriptData, SeekSegment } from "@/interfaces/flow";
 import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
+
+/** The recording resolver, spied through the real
+ *  implementation (US-093): behavior is unchanged, but tests
+ *  can now see which lines consult the recording registry —
+ *  a line without an audio key must never pay for it. */
+vi.mock("@/constants/lineAudio", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("@/constants/lineAudio")>();
+  return { ...actual, lineAudioUrl: vi.fn(actual.lineAudioUrl) };
+});
 
 /** Speech is faked with manually finished lines: jsdom recordings
  *  fail instantly, which would cascade the S3 line sequence
@@ -749,4 +760,94 @@ describe("LayeredCartoon (US-090 reaction segments)", () => {
   // records — waits on US-089 (BranchRule evaluation in the
   // layered core); the text half is covered above.
   it.skip("a reaction with a branch-rule next continues by the records (US-089)", () => {});
+});
+
+describe("LayeredCartoon (US-093 recording as an optional capability)", () => {
+  const resolver = vi.mocked(lineAudioUrl);
+
+  beforeEach(() => {
+    resolver.mockClear();
+  });
+
+  /** A script whose lines carry no audio at all — the shape
+   *  a converted episode (US-074) starts with. */
+  function silentScript(): ScriptData {
+    return {
+      id: "519de1cb-f535-4e70-8858-f7eecbdc55f6",
+      title: "無錄音測試",
+      presentation: "layered",
+      start: "l1-open",
+      words: {},
+      scenes: [
+        {
+          id: "room",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [characterIds.rabbit, characterIds.cat],
+          layers: [
+            { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 22, y: 66, height: 52 },
+            { kind: "character", id: characterIds.cat, pose: "hold-box", x: 62, y: 62, height: 58 },
+          ],
+          segments: [
+            { id: "l1-open", type: "line", speaker: characterIds.rabbit, text: "我們來做點心。", next: "r1-react" },
+            { id: "r1-react", type: "reaction", speaker: characterIds.cat, text: "好啊，我最喜歡了！", next: "e1-end" },
+            { id: "e1-end", type: "ending", speaker: characterIds.rabbit, text: "下次再一起玩。" },
+          ],
+        },
+      ],
+    };
+  }
+
+  it("a line with an audio key consults the resolver and plays its recording", async () => {
+    mount(LayeredCartoon, { props: { script: script() } });
+    await nextTick();
+    expect(resolver).toHaveBeenCalledWith(
+      "mimi-courtyard-wind-scattered",
+    );
+  });
+
+  it("lines and reactions without audio never touch the recording registry", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: silentScript() },
+    });
+    await finishNextLine(); // l1-open (computer voice)
+    await new Promise((r) => setTimeout(r, 600)); // chain beat
+    await nextTick();
+    expect(wrapper.text()).toContain("好啊，我最喜歡了！");
+    await finishNextLine(); // r1-react (computer voice)
+    await new Promise((r) => setTimeout(r, 600));
+    await nextTick();
+    expect(wrapper.text()).toContain("下次再一起玩。");
+    expect(resolver).not.toHaveBeenCalled();
+  });
+
+  it("an unregistered audio key is reported loudly and the line still plays by voice", async () => {
+    const errors = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    const data = silentScript();
+    const first = data.scenes[0].segments[0];
+    if (first.type === "line") first.audio = "no-such-recording";
+    const wrapper = mount(LayeredCartoon, { props: { script: data } });
+    await nextTick();
+    expect(errors.mock.calls.flat().join(" ")).toContain(
+      "未登記的台詞音檔：no-such-recording",
+    );
+    await finishNextLine();
+    await new Promise((r) => setTimeout(r, 600));
+    await nextTick();
+    expect(wrapper.text()).toContain("好啊，我最喜歡了！");
+    errors.mockRestore();
+  });
+
+  it("the resolver returns the URL for a registered key and undefined for an unknown one", () => {
+    expect(lineAudioUrl("mimi-courtyard-wind-scattered")).toContain(
+      ".mp3",
+    );
+    const errors = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    expect(lineAudioUrl("no-such-recording")).toBeUndefined();
+    errors.mockRestore();
+  });
 });
