@@ -1,3 +1,4 @@
+import mimetypes
 from pathlib import Path
 
 import environ
@@ -59,6 +60,14 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # and would not change these URLs.
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# django.views.static.serve labels responses from Python's
+# mimetypes table, whose built-in map has no .webp — a system
+# without /etc/mime.types (e.g. the python:*-slim image) serves
+# every catalog picture as application/octet-stream, which
+# browsers download instead of rendering in <img>. The service
+# declares the media types it serves itself instead of depending
+# on the deployment environment's mime database.
+mimetypes.add_type("image/webp", ".webp", True)
 ROOT_URLCONF = "config.urls"
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", default="")
 GOOGLE_CLIENT_SECRET = env("GOOGLE_CLIENT_SECRET", default="")
