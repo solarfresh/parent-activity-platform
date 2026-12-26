@@ -18,7 +18,9 @@ const seed = JSON.parse(
   catalog: { id: string; key: string; kind: string; name: string }[];
 };
 
-setCatalogEntries(seed.catalog);
+// Seed JSON predates catalog media; entries carry an empty
+// media set, as an API item without media files would.
+setCatalogEntries(seed.catalog.map((item) => ({ ...item, media: {} })));
 const byKey = new Map(seed.catalog.map((item) => [item.key, item.id]));
 function seedId(key: string): string {
   const id = byKey.get(key);
