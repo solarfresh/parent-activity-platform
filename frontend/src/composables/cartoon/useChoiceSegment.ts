@@ -3,12 +3,11 @@ import { computed, onBeforeUnmount, ref } from "vue";
 import { catalogKeyOrSelf } from "@/state/catalog";
 import { pictureUrl } from "@/state/mediaPictures";
 import { choiceBatchingStrategies } from "@/composables/cartoon/strategyRegistry";
+import type { ChoiceCandidate, ChoiceSegment } from "@/interfaces/flow";
 import type {
-  ChoiceCandidate,
-  ChoiceSegment,
-  ScriptScene,
-  ScriptSegment,
-} from "@/interfaces/flow";
+  ChoiceSegmentHost,
+  PlaybackLine,
+} from "@/interfaces/playback";
 
 /** Choice module constants (US-080 T04): the choice segment's
  *  own timing and layout values live with the module, not
@@ -25,47 +24,6 @@ export const CHOICE_CONSTANTS = {
    *  cap in services/zhuyinBatches. */
   batchSize: 3,
 } as const;
-
-/** A line the choice module asks the player core to play on
- *  the bubble (a segment's lead-in, reshuffle or exhausted
- *  line). Playback itself — speech, the line-generation guard —
- *  stays with the core's playback head. */
-export interface ChoicePlaybackLine {
-  speakerId: string;
-  text: string;
-  audioKey?: string;
-}
-
-interface LocatedLike {
-  scene: ScriptScene;
-  segment: ScriptSegment;
-}
-
-/** What the player core lends the choice module. The module
- *  meets the core only at the manual's three hooks (US-080
- *  T07a): enter() when the core hands it the segment, the
- *  endSegment notice when it finishes, and leave() when the
- *  core takes the segment away. Inside those hooks the module
- *  owns the choice segment's state and handlers; records and
- *  advancement belong to the core and are only ever requested
- *  through the end notice — the module never navigates or
- *  writes records itself. */
-export interface ChoiceSegmentHost {
-  current: () => LocatedLike | null;
-  playSideLine: (line: ChoicePlaybackLine, after?: () => void) => void;
-  /** Speak the current segment's prompt; the module calls
-   *  this once a lead-in finishes. */
-  speakPrompt: () => void;
-  /** The end notice carries facts only — which option was
-   *  picked, under which record key. Where the flow goes next
-   *  is the core's business: it reads the continuation from
-   *  the segment data itself (a plain next advances; a branch
-   *  rule is evaluated by the core, US-089). */
-  endSegment: (end: { recordAs: string; optionId: string }) => void;
-  /** Whether a side line is currently on the bubble; option
-   *  cards stay untappable while one plays. */
-  sideLineActive: () => boolean;
-}
 
 /** Load-time data check for one choice segment: the segment
  *  must name a known batching strategy, and a segment whose
