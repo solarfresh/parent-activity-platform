@@ -24,9 +24,20 @@ def _import_media(media_dir):
     anything is stored: an unknown key fails the whole import with
     the offending keys and files named, never a silent skip. A
     package without a media directory imports as before.
+
+    Media descriptions ride in ``media/labels.json`` as
+    ``{"<catalog key>/<name>": "<label>"}`` (US-079 T02): a file
+    with an entry is stored with that label, a file without one
+    gets none — labels are optional for every media kind, so a
+    missing entry or a missing labels.json never fails the import,
+    and entries that match no file are ignored.
     """
     if not media_dir.is_dir():
         return 0
+    labels = {}
+    labels_path = media_dir / "labels.json"
+    if labels_path.is_file():
+        labels = json.loads(labels_path.read_text(encoding="utf-8"))
     plan = []
     unknown = []
     for key_dir in sorted(media_dir.iterdir()):
@@ -47,7 +58,8 @@ def _import_media(media_dir):
     for item, media_file in plan:
         store_catalog_media(
             item, media_file.stem,
-            media_file.read_bytes(), media_file.suffix)
+            media_file.read_bytes(), media_file.suffix,
+            label=labels.get(f"{item.key}/{media_file.stem}"))
     return len(plan)
 
 
