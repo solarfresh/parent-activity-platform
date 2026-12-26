@@ -20,16 +20,18 @@ import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue"
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
 import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
-import { pictureUrl } from "@/state/mediaPictures";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
 import {
+  carriedPictureUrl,
+  imageRef,
   imageRefById,
   layerPictureRef,
   layerPictureUrl,
   recordingUrl,
   singlePicture,
+  singlePictureCarried,
   singlePictureById,
-} from "@/services/playbackMedia";
+} from "@/services/catalogMedia";
 import { preloadImageUrls } from "@/services/imagePreload";
 import type {
   ChoiceSegment,
@@ -82,23 +84,23 @@ const located = computed<Map<string, LocatedSegment>>(() => {
 });
 
 const layerError = computed<string | null>(() => {
+  const carried = (ref: { key: string; name: string }) =>
+    catalogHasMedia(ref.key, ref.name);
   for (const scene of props.script.scenes) {
-    if (!catalogHasMedia(catalogKeyOrSelf(scene.backgroundId), "image")) {
+    if (!carried(imageRefById(scene.backgroundId))) {
       return `未登記的圖層背景：${scene.backgroundId}`;
     }
     for (const layer of scene.layers ?? []) {
-      if (layer.kind === "character") {
-        if (!catalogHasMedia(catalogKeyOrSelf(layer.id), layer.pose ?? "")) {
-          return `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`;
-        }
-      } else if (!catalogHasMedia(catalogKeyOrSelf(layer.id), "image")) {
-        return `未登記的圖層圖片：${layer.id}`;
+      if (!carried(layerPictureRef(layer))) {
+        return layer.kind === "character"
+          ? `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`
+          : `未登記的圖層圖片：${layer.id}`;
       }
     }
     for (const segment of scene.segments) {
       if (segment.type === "choice") {
         for (const option of segment.options) {
-          if (!catalogHasMedia(catalogKeyOrSelf(option.pictureId), "image")) {
+          if (!carried(imageRefById(option.pictureId))) {
             return `未登記的選項圖片：${option.pictureId}`;
           }
           if (
@@ -256,7 +258,7 @@ const {
     }
     return null;
   },
-  pictureRegistered: (key) => catalogHasMedia(key, "image"),
+  pictureRegistered: (key) => singlePictureCarried(key),
   pictureFor: (key) => singlePicture(key),
   // The seek module's end notice (US-080 T07a): it carries
   // facts only — the core clears the named record and returns
@@ -626,25 +628,24 @@ onBeforeUnmount(() => {
  *  preloaded — the load validation has already reported it. */
 function scriptPictureUrls(): string[] {
   const urls = new Set<string>();
-  const addPicture = (key: string, name: string) => {
-    if (catalogHasMedia(key, name)) urls.add(pictureUrl(key, name));
+  const addRef = (ref: { key: string; name: string }) => {
+    const url = carriedPictureUrl(ref);
+    if (url) urls.add(url);
   };
   for (const scene of props.script.scenes) {
-    const background = imageRefById(scene.backgroundId);
-    addPicture(background.key, background.name);
+    addRef(imageRefById(scene.backgroundId));
     for (const layer of scene.layers ?? []) {
-      const ref = layerPictureRef(layer);
-      addPicture(ref.key, ref.name);
+      addRef(layerPictureRef(layer));
     }
   }
   for (const { segment } of located.value.values()) {
     if (segment.type !== "choice") continue;
     for (const option of segment.options) {
-      addPicture(catalogKeyOrSelf(option.pictureId), "image");
+      addRef(imageRefById(option.pictureId));
       const symbol = zhuyinSymbolByCardKey.get(
         catalogKeyOrSelf(option.pictureId),
       );
-      if (symbol?.seek) addPicture(symbol.seek.pictureKey, "image");
+      if (symbol?.seek) addRef(imageRef(symbol.seek.pictureKey));
     }
   }
   return [...urls];
