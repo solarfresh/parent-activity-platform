@@ -193,6 +193,7 @@ describe("seek module contract", () => {
           ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
           : null,
       pictureRegistered: () => true,
+      pictureFor: (key: string) => ({ src: `/media/${key}.webp`, label: key }),
       endSegment,
     } satisfies SeekSegmentHost;
     const seek = mountComposable(() => useSeekSegment(host));

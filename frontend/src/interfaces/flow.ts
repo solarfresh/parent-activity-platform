@@ -261,6 +261,26 @@ export interface ChoiceCandidate {
   pictureUrl: string;
 }
 
+/** A seek segment's presentation, neutralised: the picture
+ *  to search and where the target hides in it, as geometry
+ *  and resolved URLs. The seek module builds this from
+ *  whatever data its usage keeps; the seek view renders it
+ *  without knowing what is being looked for — the reference
+ *  card and the revealed mark are the usage's own, supplied
+ *  through the view's slots. */
+export interface SeekPresentation {
+  picture: { src: string; label: string };
+  /** Hotspot rectangle, percent of the picture box. */
+  hotspot: { x: number; y: number; w: number; h: number };
+  /** Spoken description of the hotspot for assistive tech. */
+  hotspotLabel: string;
+  /** Where the found mark floats up, percent of the picture
+   *  box, with its stretch. */
+  reveal: { x: number; y: number; scaleX: number; scaleY: number };
+  glow: boolean;
+  found: boolean;
+}
+
 export interface SeekSegment extends SegmentBase {
   type: "seek";
   speaker: SpeakerId;
