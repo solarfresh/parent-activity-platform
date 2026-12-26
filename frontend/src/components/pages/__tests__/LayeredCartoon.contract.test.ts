@@ -5,10 +5,12 @@ import { describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
 import { useChoiceSegment } from "@/composables/cartoon/useChoiceSegment";
+import { useReactionSegment } from "@/composables/cartoon/useReactionSegment";
 import { useSeekSegment } from "@/composables/cartoon/useSeekSegment";
 import type {
   ChoiceSegmentHost,
   PlaybackLine,
+  ReactionSegmentHost,
   SeekSegmentHost,
 } from "@/interfaces/playback";
 import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
@@ -16,6 +18,7 @@ import {
   LAYERED_PLAYER_SEGMENT_TYPES,
   SEGMENT_TYPES,
   type ChoiceSegment,
+  type ReactionSegment,
   type ScriptData,
   type SeekSegment,
 } from "@/interfaces/flow";
@@ -50,6 +53,7 @@ describe("segment-type checklist (flow.ts)", () => {
       "choice",
       "ending",
       "line",
+      "reaction",
       "seek",
     ]);
     for (const type of LAYERED_PLAYER_SEGMENT_TYPES) {
@@ -270,6 +274,95 @@ describe("seek module contract", () => {
     expect(seek.swapSpeaking.value).toBe(true);
     seek.leave();
     expect(seek.swapSpeaking.value).toBe(false);
+  });
+});
+
+describe("reaction module contract", () => {
+  const reactionSegment: ReactionSegment = {
+    id: "r1",
+    type: "reaction",
+    speaker: characterIds.cat,
+    text: "好！你想要{want}！",
+    next: "r2",
+  };
+
+  function reactionHost(
+    records: Record<string, string>,
+    labels: Record<string, string>,
+    setLine: (line: PlaybackLine) => void,
+  ): ReactionSegmentHost {
+    return {
+      current: () => ({
+        scene: {
+          id: "room",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [],
+          segments: [reactionSegment],
+        },
+        segment: reactionSegment,
+      }),
+      records: () => records,
+      recordLabels: () => labels,
+      setLine,
+    };
+  }
+
+  it("enter resolves the text against the records and hands the core the line", () => {
+    const setLine = vi.fn();
+    const reaction = useReactionSegment(
+      reactionHost({ want: "egg-tart" }, { want: "蛋塔" }, setLine),
+    );
+    reaction.enter();
+    expect(setLine).toHaveBeenCalledTimes(1);
+    expect(setLine.mock.calls[0][0]).toMatchObject({
+      speakerId: characterIds.cat,
+      text: "好！你想要蛋塔！",
+    });
+    // Leave is safe to call at any point (nothing of the
+    // module's own is in progress).
+    expect(() => reaction.leave()).not.toThrow();
+  });
+
+  // Discriminating test (US-090 brief): a reaction exists
+  // because of the records — change the prior record and
+  // the reaction's text must change. A line segment given
+  // the same treatment would not move; that difference is
+  // the line/reaction boundary.
+  it("the same segment resolves differently under different records", () => {
+    const tart = vi.fn();
+    useReactionSegment(
+      reactionHost({ want: "egg-tart" }, { want: "蛋塔" }, tart),
+    ).enter();
+    const pudding = vi.fn();
+    useReactionSegment(
+      reactionHost({ want: "pudding" }, { want: "奶酪" }, pudding),
+    ).enter();
+    expect(tart.mock.calls[0][0].text).toBe("好！你想要蛋塔！");
+    expect(pudding.mock.calls[0][0].text).toBe("好！你想要奶酪！");
+  });
+
+  it("an audio key on the segment rides along on the line", () => {
+    const setLine = vi.fn();
+    const withAudio: ReactionSegment = {
+      ...reactionSegment,
+      audio: "mimi-reaction-want",
+    };
+    const host = reactionHost({}, {}, setLine);
+    host.current = () => ({
+      scene: {
+        id: "room",
+        backgroundId: backgroundIds.courtyardTree,
+        stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+        characters: [],
+        segments: [withAudio],
+      },
+      segment: withAudio,
+    });
+    useReactionSegment(host).enter();
+    expect(setLine.mock.calls[0][0].audioKey).toBe(
+      "mimi-reaction-want",
+    );
   });
 });
 

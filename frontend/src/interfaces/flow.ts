@@ -332,6 +332,13 @@ export interface ReactionSegment extends SegmentBase {
   type: "reaction";
   speaker: SpeakerId;
   text: string;
+  /** Optional pre-generated recording key, like a line's
+   *  (US-090/US-093 joint brief, Q01): additive under
+   *  formatVersion 1 — a reaction without one is spoken by
+   *  computer voice. Reactions carrying zhuyin content need
+   *  the recorded path because computer-voice tones are
+   *  unresolved (US-028). */
+  audio?: string;
   action?: string;
   next: NextTarget;
 }
@@ -376,6 +383,7 @@ export const LAYERED_PLAYER_SEGMENT_TYPES = [
   "line",
   "choice",
   "seek",
+  "reaction",
   "ending",
 ] as const satisfies readonly ScriptSegment["type"][];
 

@@ -10,6 +10,7 @@ import {
   useChoiceSegment,
 } from "@/composables/cartoon/useChoiceSegment";
 import ChoiceSegmentView from "@/components/organisms/cartoon/ChoiceSegmentView.vue";
+import { useReactionSegment } from "@/composables/cartoon/useReactionSegment";
 import { useSeekSegment } from "@/composables/cartoon/useSeekSegment";
 import type {
   LocatedSegment,
@@ -115,6 +116,11 @@ const current = computed<LocatedSegment | null>(
 );
 const lineDone = ref(false);
 const records = ref<Record<string, string>>({});
+/** The label each record fills `{key}` placeholders with —
+ *  the chosen option's name, written alongside the record
+ *  itself (US-090; the component player tracks the same
+ *  pair). */
+const recordLabels = ref<Record<string, string>>({});
 
 const segmentText = computed<string>(() => {
   const segment = current.value?.segment;
@@ -181,6 +187,12 @@ const {
     const segment = current.value?.segment;
     if (segment?.type !== "choice") return;
     const option = segment.options.find((o) => o.id === optionId);
+    if (option) {
+      recordLabels.value = {
+        ...recordLabels.value,
+        [recordAs]: option.name,
+      };
+    }
     if (option && typeof option.next === "string") goTo(option.next);
   },
   sideLineActive: () => moduleLine.value !== null,
@@ -246,6 +258,9 @@ const {
     const rest = { ...records.value };
     delete rest[clearRecordKey];
     records.value = rest;
+    const restLabels = { ...recordLabels.value };
+    delete restLabels[clearRecordKey];
+    recordLabels.value = restLabels;
     const target = [...located.value.values()].find(
       ({ segment: candidate }) =>
         candidate.type === "choice" && candidate.recordAs === clearRecordKey,
@@ -259,6 +274,20 @@ const {
     goTo(target.segment.id);
   },
 });
+
+/** The reaction module (US-090): at enter it resolves its
+ *  segment's text against the records and hands the core
+ *  the finished line; the playback head speaks it with the
+ *  ordinary line machinery in speakSegment. */
+const { enter: enterReaction, leave: leaveReaction } =
+  useReactionSegment({
+    current: () => current.value,
+    records: () => records.value,
+    recordLabels: () => recordLabels.value,
+    setLine: (line) => {
+      moduleLine.value = line;
+    },
+  });
 
 /** The picture the child picked, derived from the records —
  *  the single source of truth for a pick. The ending segment
@@ -293,7 +322,12 @@ const isPickedEnding = computed(
 
 const showContinue = computed(() => {
   const item = current.value;
-  if (!item || item.segment.type !== "line" || !lineDone.value) return false;
+  if (
+    !item ||
+    (item.segment.type !== "line" && item.segment.type !== "reaction") ||
+    !lineDone.value
+  )
+    return false;
   const next =
     typeof item.segment.next === "string"
       ? located.value.get(item.segment.next)
@@ -385,6 +419,24 @@ function speakSegment() {
     // nothing to speak for a seek segment.
     return;
   }
+  if (segment.type === "reaction") {
+    // The reaction module resolved its line at enter and
+    // handed it over (moduleLine); the playback head speaks
+    // it with the ordinary line machinery, so a reaction
+    // advances and waits at scene borders exactly like a
+    // line (US-090).
+    if (!moduleLine.value) {
+      lineDone.value = true;
+      return;
+    }
+    const line = moduleLine.value;
+    const url = line.audioKey ? lineAudio[line.audioKey] : undefined;
+    if (line.audioKey && !url) {
+      console.error(`未登記的台詞音檔：${line.audioKey}`);
+    }
+    speakText(line.text, url, segment);
+    return;
+  }
   if (segment.type === "choice" && leadInPending.value) {
     // The lead-in goes first (the choice module plays it once
     // the cards land); the prompt waits for it to finish.
@@ -430,8 +482,9 @@ function speakText(
     }
     // Lines connect by themselves inside a scene: a finished line
     // hands over to the next segment after a short beat. Crossing
-    // scenes and choices wait for the child's tap.
-    if (segment.type === "line") {
+    // scenes and choices wait for the child's tap. A reaction's
+    // line follows the same rule (US-090).
+    if (segment.type === "line" || segment.type === "reaction") {
       const next =
         typeof segment.next === "string"
           ? located.value.get(segment.next)
@@ -475,6 +528,7 @@ function goTo(id: string) {
   const outgoing = current.value?.segment;
   if (outgoing?.type === "seek") leaveSeek();
   if (outgoing?.type === "choice") leaveChoice();
+  if (outgoing?.type === "reaction") leaveReaction();
   currentId.value = id;
   moduleLine.value = null;
   enterCurrent();
@@ -489,6 +543,7 @@ function enterCurrent() {
   const segment = current.value?.segment;
   if (segment?.type === "choice") enterChoice();
   else if (segment?.type === "seek") enterSeek();
+  else if (segment?.type === "reaction") enterReaction();
 }
 
 /** Bubble tap replay: replay only the line currently on the

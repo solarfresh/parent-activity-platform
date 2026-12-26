@@ -50,6 +50,23 @@ export interface ChoiceSegmentHost {
   sideLineActive: () => boolean;
 }
 
+/** What the player core lends the reaction module. The
+ *  module's whole job is resolution: at enter it fills its
+ *  segment's text from the records and hands the finished
+ *  line to the core, whose line machinery (bubble, speech,
+ *  continuation, replay) plays it exactly like a line
+ *  segment's own line. */
+export interface ReactionSegmentHost {
+  current: () => LocatedSegment | null;
+  records: () => Record<string, string>;
+  /** The label each record key fills `{key}` placeholders
+   *  with — the chosen option's name. */
+  recordLabels: () => Record<string, string>;
+  /** Hand the resolved line to the core, which holds module
+   *  lines and plays this one as the segment's line. */
+  setLine: (line: PlaybackLine) => void;
+}
+
 /** Seek segment phases (US-069 S3). The seek segment runs
  *  its own line sequence — reaction, intro, wrong-tap
  *  feedback, found, guide — so the bubble follows the
