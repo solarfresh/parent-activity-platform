@@ -184,6 +184,40 @@ class CatalogItem(models.Model):
         ordering = ["kind", "name"]
 
 
+class CatalogMedia(models.Model):
+    """One media file (picture or audio) attached to a catalog item
+    under a name (US-097 media foundation).
+
+    An item carries a set of named media: single-picture items use
+    one fixed name, characters use one entry per pose name — the same
+    mapping the frontend picture registries used, with the storage
+    location moved to the backend (D04). ``file`` holds a
+    content-addressed path (see materials.utils.store_catalog_media):
+    the path embeds the sha256 of the file content, so a changed file
+    gets a new URL and an unchanged file keeps its URL (D03, A13 D06).
+    One row per (item, name); replacing the content updates the row.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    catalog_item = models.ForeignKey(
+        CatalogItem, on_delete=models.CASCADE, related_name="media_files")
+    name = models.SlugField(max_length=128)
+    # The path is assigned by store_catalog_media, never by the
+    # field's own upload naming, so upload_to stays empty.
+    file = models.FileField()
+    content_hash = models.CharField(max_length=64)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["catalog_item", "name"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["catalog_item", "name"],
+                name="unique_catalog_media_name"),
+        ]
+
+
 class LearningSituationCatalogReference(models.Model):
     """Reference index: which catalog items a situation's script uses.
 
