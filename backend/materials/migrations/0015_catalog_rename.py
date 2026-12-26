@@ -2,6 +2,12 @@
 # holds every kind of reusable entry (word / prop / background / character /
 # effect / action / stageMode), not just words, so the vocabulary name was
 # misleading. Identifiers only — no data rows or key values change.
+#
+# Operation order matters: the old UniqueConstraint names the field
+# "vocabulary", so it must be removed before the AlterField below —
+# on SQLite an AlterField remakes the table from the current state,
+# and rendering the still-present constraint would look up the
+# already-renamed field and fail with FieldDoesNotExist.
 from django.db import migrations, models
 import django.db.models.deletion
 
@@ -26,6 +32,10 @@ class Migration(migrations.Migration):
             old_name="vocabulary",
             new_name="catalog_item",
         ),
+        migrations.RemoveConstraint(
+            model_name="learningsituationcatalogreference",
+            name="unique_situation_vocabulary_ref",
+        ),
         migrations.AlterField(
             model_name="learningsituationcatalogreference",
             name="situation",
@@ -34,10 +44,6 @@ class Migration(migrations.Migration):
                 related_name="catalog_references",
                 to="materials.learningsituation",
             ),
-        ),
-        migrations.RemoveConstraint(
-            model_name="learningsituationcatalogreference",
-            name="unique_situation_vocabulary_ref",
         ),
         migrations.AddConstraint(
             model_name="learningsituationcatalogreference",
