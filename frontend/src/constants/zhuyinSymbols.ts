@@ -663,9 +663,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-fishbowl",
     seek: {
       word: "魚缸",
-      hotspot: { x: 13, y: 44, w: 57, h: 49 },
+      hotspot: { x: 11, y: 44, w: 61, h: 49 },
       reveal: { x: 43, y: 64 },
-      revealScaleX: 2.35,
+      revealScaleX: 2.51,
       revealScaleY: 2.38,
       pictureKey: "prop-zhuyin-card-fishbowl",
       reactionText: "魚缸！小魚在裡面游來游去！",
