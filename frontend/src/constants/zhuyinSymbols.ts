@@ -252,10 +252,10 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-muscle",
     seek: {
       word: "肌肉",
-      hotspot: { x: 26, y: 29, w: 48, h: 57 },
-      reveal: { x: 52, y: 54 },
+      hotspot: { x: 26, y: 29, w: 48, h: 32 },
+      reveal: { x: 52, y: 43 },
       revealScaleX: 2.45,
-      revealScaleY: 2.65,
+      revealScaleY: 1.49,
       pictureKey: "prop-zhuyin-card-muscle",
       reactionText: "肌肉！他在秀肌肉，我也來秀一下！",
       reactionAudio: "mimi-courtyard-seek-muscle-reaction",
