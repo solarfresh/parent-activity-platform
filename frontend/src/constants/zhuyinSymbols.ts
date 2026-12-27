@@ -499,9 +499,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-fishtail",
     seek: {
       word: "魚尾",
-      hotspot: { x: 64, y: 66, w: 21, h: 12 },
-      reveal: { x: 75, y: 71 },
-      revealScaleX: 0.81,
+      hotspot: { x: 37, y: 66, w: 48, h: 12 },
+      reveal: { x: 62, y: 71 },
+      revealScaleX: 1.84,
       revealScaleY: 0.62,
       pictureKey: "prop-zhuyin-card-fishtail",
       reactionText: "魚的尾巴！游水的時候擺來擺去！",
