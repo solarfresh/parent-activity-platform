@@ -516,10 +516,10 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-waist",
     seek: {
       word: "插腰",
-      hotspot: { x: 33, y: 40, w: 25, h: 36 },
-      reveal: { x: 45, y: 55 },
+      hotspot: { x: 33, y: 47, w: 25, h: 29 },
+      reveal: { x: 45, y: 59 },
       revealScaleX: 0.98,
-      revealScaleY: 1.63,
+      revealScaleY: 1.31,
       pictureKey: "prop-zhuyin-card-waist",
       reactionText: "插腰！一手插腰，一手舉高高，我也來！",
       reactionAudio: "mimi-courtyard-seek-waist-reaction",
