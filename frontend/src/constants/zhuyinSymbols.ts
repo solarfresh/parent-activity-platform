@@ -84,7 +84,7 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-grandma",
     seek: {
       word: "婆婆",
-      hotspot: { x: 23, y: 33, w: 53, h: 52 },
+      hotspot: { x: 24, y: 33, w: 53, h: 52 },
       reveal: { x: 50, y: 50 },
       revealScaleX: 3.04,
       revealScaleY: 2.8,
