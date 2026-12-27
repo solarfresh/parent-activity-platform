@@ -42,7 +42,7 @@ const revealedGlyphFontSize = `calc(min(100vw, 177.78dvh) * ${SEEK_CONSTANTS.rev
   border: none;
   padding: 0;
   cursor: pointer;
-  font-family: "Noto Serif TC", "Noto Serif CJK TC", serif;
+  font-family: "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
   font-weight: 900;
   color: #a5482d;
   font-size: v-bind(revealedGlyphFontSize);
