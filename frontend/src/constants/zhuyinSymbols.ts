@@ -366,10 +366,10 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-thumbs-up",
     seek: {
       word: "讚",
-      hotspot: { x: 35, y: 30, w: 35, h: 51 },
-      reveal: { x: 52, y: 50 },
+      hotspot: { x: 35, y: 30, w: 35, h: 26 },
+      reveal: { x: 52, y: 40 },
       revealScaleX: 1.43,
-      revealScaleY: 2.56,
+      revealScaleY: 1.30,
       pictureKey: "prop-zhuyin-card-thumbs-up",
       reactionText: "讚！他比讚，說我好棒！",
       reactionAudio: "mimi-courtyard-seek-thumbs-up-reaction",
