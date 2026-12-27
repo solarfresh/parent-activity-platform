@@ -136,9 +136,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-knife",
     seek: {
       word: "刀",
-      hotspot: { x: 27, y: 25, w: 41, h: 59 },
-      reveal: { x: 49, y: 51 },
-      revealScaleX: 1.63,
+      hotspot: { x: 32, y: 25, w: 36, h: 59 },
+      reveal: { x: 52, y: 51 },
+      revealScaleX: 1.43,
       revealScaleY: 2.68,
       pictureKey: "prop-zhuyin-card-knife",
       reactionText: "刀子！切水果的刀子，亮亮的！",
