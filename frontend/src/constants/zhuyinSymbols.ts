@@ -152,10 +152,10 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-soccer",
     seek: {
       word: "足球",
-      hotspot: { x: 26, y: 34, w: 46, h: 51 },
-      reveal: { x: 49, y: 56 },
+      hotspot: { x: 26, y: 46, w: 46, h: 39 },
+      reveal: { x: 49, y: 63 },
       revealScaleX: 1.75,
-      revealScaleY: 2.26,
+      revealScaleY: 1.73,
       pictureKey: "prop-zhuyin-card-soccer",
       reactionText: "足球！我踢一下，它就滾好遠！",
       reactionAudio: "mimi-courtyard-seek-soccer-reaction",
