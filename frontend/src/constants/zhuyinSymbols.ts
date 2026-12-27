@@ -598,8 +598,8 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-bee",
     seek: {
       word: "蜜蜂",
-      hotspot: { x: 20, y: 43, w: 45, h: 26 },
-      reveal: { x: 42, y: 54 },
+      hotspot: { x: 17, y: 54, w: 45, h: 26 },
+      reveal: { x: 39, y: 65 },
       revealScaleX: 1.76,
       revealScaleY: 1.27,
       pictureKey: "prop-zhuyin-card-bee",
