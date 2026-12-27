@@ -533,10 +533,10 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     cardKey: "prop-zhuyin-card-hand",
     seek: {
       word: "手",
-      hotspot: { x: 13, y: 47, w: 29, h: 26 },
-      reveal: { x: 28, y: 57 },
+      hotspot: { x: 13, y: 47, w: 29, h: 34 },
+      reveal: { x: 28, y: 60 },
       revealScaleX: 1.14,
-      revealScaleY: 1.29,
+      revealScaleY: 1.69,
       pictureKey: "prop-zhuyin-card-hand",
       reactionText: "手！拍拍手，我們一起拍手！",
       reactionAudio: "mimi-courtyard-seek-hand-reaction",
