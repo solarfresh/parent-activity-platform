@@ -630,9 +630,9 @@ export const zhuyinSymbols: ZhuyinSymbol[] = [
     seek: {
       word: "牙刷",
       hotspot: { x: 12, y: 57, w: 76, h: 18 },
-      reveal: { x: 50, y: 58 },
+      reveal: { x: 50, y: 59 },
       revealScaleX: 3.19,
-      revealScaleY: 1.6,
+      revealScaleY: 4.57,
       pictureKey: "prop-zhuyin-card-toothbrush",
       reactionText: "牙刷！我每天刷牙，牙齒亮晶晶！",
       reactionAudio: "mimi-courtyard-seek-toothbrush-reaction",
