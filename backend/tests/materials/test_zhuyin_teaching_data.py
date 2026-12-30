@@ -1,8 +1,8 @@
 """US-087 T01: zhuyin teaching data in the seed catalog.
 
-The 37 symbols' teaching data moved from the frontend constant
-zhuyinSymbols.ts into each anchor card item's ``data["zhuyin"]``
-(tracker D01/D05). The seed import validates the whole section
+The 37 symbols' teaching data moved from the former frontend
+constant into each anchor card item's ``data["zhuyin"]``
+(tracker D01/D05; the constant was removed in T03). The seed import validates the whole section
 before writing (materials.utils.zhuyin_teaching_data): the full
 37-glyph set, order as a permutation of 1..37, similarity groups
 referencing existing glyphs symmetrically, and complete seek data.
