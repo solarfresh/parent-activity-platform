@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { zhuyinSymbols } from "@/constants/zhuyinSymbols";
+import { zhuyinSymbols } from "@/__tests__/seedCatalog";
 import {
   dealZhuyinBatches,
   planZhuyinBatches,

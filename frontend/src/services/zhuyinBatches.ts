@@ -1,4 +1,4 @@
-import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
+import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
 
 /**
  * Batching for the pick-a-symbol scene (US-069 D06): the pool of

@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { seedMediaByKey } from "@/__tests__/seedMedia";
-import { setCatalogEntries } from "@/state/catalog";
+import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
+import { zhuyinSymbolForCardKey } from "@/services/zhuyinData";
+import { catalogEntries, setCatalogEntries } from "@/state/catalog";
 
 /**
  * Seed catalog catalog for DOM-environment tests (the flow
@@ -16,7 +18,13 @@ const seed = JSON.parse(
     "utf-8",
   ),
 ) as {
-  catalog: { id: string; key: string; kind: string; name: string }[];
+  catalog: {
+    id: string;
+    key: string;
+    kind: string;
+    name: string;
+    data: Record<string, unknown>;
+  }[];
 };
 
 // Media comes from the seed import package, mirroring what
@@ -58,3 +66,10 @@ export const zhuyinCardIds = {
   door: seedId("prop-zhuyin-card-door"),
   sprout: seedId("prop-zhuyin-card-sprout"),
 };
+
+/** Every zhuyin symbol the seed catalog carries, derived from
+ *  the entries' teaching data through the production path
+ *  (US-087) — the test-side pool the zhuyin tests deal from. */
+export const zhuyinSymbols: ZhuyinSymbol[] = catalogEntries()
+  .map((entry) => zhuyinSymbolForCardKey(entry.key))
+  .filter((symbol) => symbol !== null);

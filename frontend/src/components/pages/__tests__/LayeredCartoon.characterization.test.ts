@@ -4,7 +4,6 @@ import { nextTick } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
-import { zhuyinSymbols } from "@/constants/zhuyinSymbols";
 import type { ScriptData } from "@/interfaces/flow";
 import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
 import { readFileSync } from "node:fs";
@@ -109,13 +108,27 @@ const seedCatalogEntries = (
       resolve(process.cwd(), "../backend/materials/data/situations.json"),
       "utf-8",
     ),
-  ) as { catalog: { id: string; key: string }[] }
+  ) as {
+    catalog: {
+      id: string;
+      key: string;
+      data: { zhuyin?: { glyph: string } };
+    }[];
+  }
 ).catalog;
 function cardId(key: string): string {
   const item = seedCatalogEntries.find((v) => v.key === key);
   if (!item) throw new Error(`seed catalog has no key "${key}"`);
   return item.id;
 }
+
+/** Glyph per anchor card key, from the seed items' teaching
+ *  data (US-087) — the same data the player derives at runtime. */
+const glyphByCardKey = new Map(
+  seedCatalogEntries
+    .filter((item) => item.data.zhuyin)
+    .map((item) => [item.key, item.data.zhuyin!.glyph]),
+);
 
 function script(start = "s1-mimi"): ScriptData {
   return {
@@ -276,7 +289,7 @@ function sixOptionScript(): ScriptData {
     id: card.id,
     kind: "item" as const,
     itemId: cardId(card.key),
-    text: zhuyinSymbols.find((s) => s.cardKey === card.key)?.glyph ?? "",
+    text: glyphByCardKey.get(card.key) ?? "",
     name: card.name,
     next: "s3-seek",
   }));
@@ -287,12 +300,10 @@ function sixOptionScript(): ScriptData {
  *  card images render with an empty alt, and the catalog media
  *  URL carries the card key (…/prop-zhuyin-card-cup/image/…). */
 const glyphByCardSlug = new Map(
-  zhuyinSymbols
-    .filter((symbol) => symbol.cardKey)
-    .map((symbol) => [
-      symbol.cardKey!.replace("prop-zhuyin-card-", ""),
-      symbol.glyph,
-    ]),
+  [...glyphByCardKey].map(([cardKey, glyph]) => [
+    cardKey.replace("prop-zhuyin-card-", ""),
+    glyph,
+  ]),
 );
 
 function dealtGlyphs(wrapper: {

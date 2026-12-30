@@ -1,4 +1,4 @@
-import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
+import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
 import type { ScriptScene, ScriptSegment } from "@/interfaces/flow";
 
 /** Player contracts between the layered player's core and

@@ -20,7 +20,7 @@ import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue"
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
 import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
-import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
+import { zhuyinSymbolForCardKey } from "@/services/zhuyinData";
 import {
   carriedPictureUrl,
   imageRef,
@@ -304,11 +304,11 @@ const {
       if (option) {
         // US-105: the seek resolves through the option's item
         // directly — no more picture -> card key reverse lookup.
+        // US-087: the symbol is derived from the item's catalog
+        // data; an item that carries no zhuyin teaching data is
+        // not a zhuyin card and resolves to null, as before.
         if (option.kind !== "item") return null;
-        return (
-          zhuyinSymbolByCardKey.get(catalogKeyOrSelf(option.itemId)) ??
-          null
-        );
+        return zhuyinSymbolForCardKey(catalogKeyOrSelf(option.itemId));
       }
     }
     return null;
@@ -702,10 +702,10 @@ function scriptPictureUrls(): string[] {
       const pictureId = choiceOptionPictureId(option);
       if (pictureId) addRef(imageRefById(pictureId));
       if (option.kind === "item") {
-        const symbol = zhuyinSymbolByCardKey.get(
+        const symbol = zhuyinSymbolForCardKey(
           catalogKeyOrSelf(option.itemId),
         );
-        if (symbol?.seek) addRef(imageRef(symbol.seek.pictureKey));
+        if (symbol?.seek) addRef(imageRef(symbol.cardKey));
       }
     }
   }

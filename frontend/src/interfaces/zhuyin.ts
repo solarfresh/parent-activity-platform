@@ -1,0 +1,55 @@
+/**
+ * The zhuyin teaching-data shapes (US-087): what one symbol's
+ * anchor card carries in its catalog item data (the `zhuyin`
+ * field of the item's data, written by the backend seed and
+ * checked by the backend validator at import). The frontend
+ * derives these from catalog entries at the point of use
+ * (services/zhuyinData); it does not keep a second copy of the
+ * curriculum data.
+ */
+export interface ZhuyinSymbol {
+  glyph: string;
+  /** Catalog key of the symbol's anchor card — the item the
+   *  teaching data was read from. */
+  cardKey: string;
+  /** Glyphs too shape-similar to share a batch with this one. */
+  shapeSimilar: string[];
+  /** Glyphs too sound-similar to share a batch with this one. */
+  soundSimilar: string[];
+  /** S3 seek-the-symbol teaching data (US-069), when the
+   *  symbol's anchor artwork has been measured and its lines
+   *  recorded. */
+  seek?: ZhuyinSeekData;
+}
+
+/** Teaching data for the S3 seek segment: the anchor word,
+ *  where the symbol hides in the anchor artwork, and the
+ *  per-symbol recordings. The hotspot and reveal point are
+ *  properties of the artwork, so they live with the symbol,
+ *  not in any one script; coordinates are percent of the card
+ *  (x/y the hotspot's top-left, reveal the point the floated
+ *  glyph centres on). The reaction line is per-symbol content
+ *  — Mimi reacts to the anchor object itself — written and
+ *  recorded symbol by symbol, never templated (design decision
+ *  2026-12-24). The artwork itself is the anchor card item's
+ *  "image" media, so no picture key rides along here: readers
+ *  use the symbol's cardKey. */
+export interface ZhuyinSeekData {
+  word: string;
+  hotspot: { x: number; y: number; w: number; h: number };
+  reveal: { x: number; y: number };
+  /** Optional stretch for the revealed glyph, for anchor parts
+   *  whose shape differs from the glyph's natural proportions
+   *  (the cup handle for ㄅ, the whole door outline for ㄇ);
+   *  1 or omitted is natural. Values are computed from the
+   *  font's ink box (see measure-zhuyin-glyph.py) so the ink,
+   *  not the em box, fills the hotspot. */
+  revealScaleX?: number;
+  revealScaleY?: number;
+  reactionText: string;
+  reactionAudio: string;
+  introAudio: string;
+  foundAudio: string;
+  guideAudio: string;
+  symbolAudio: string;
+}

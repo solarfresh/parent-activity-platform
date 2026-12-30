@@ -286,8 +286,9 @@ export interface PracticeSegment extends SegmentBase {
  *  part of the artwork whose shape matches the glyph. The shared
  *  sentence patterns live here as templates with {glyph} and
  *  {word} placeholders; the per-symbol data (anchor word, hotspot,
- *  reaction line, recordings) lives in constants/zhuyinSymbols.ts
- *  because it belongs to the artwork, not to one script. Wrong
+ *  reaction line, recordings) lives in the anchor card's catalog
+ *  data (US-087) because it belongs to the artwork, not to one
+ *  script. Wrong
  *  taps are feedback inside the segment (first tap: try-again
  *  line; second: the hotspot glows and the hint line plays), never
  *  branches in the data. */

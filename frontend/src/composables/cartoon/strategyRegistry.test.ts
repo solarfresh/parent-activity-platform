@@ -4,7 +4,7 @@ import {
   choiceBatchingStrategies,
   seekFeedbackStrategies,
 } from "@/composables/cartoon/strategyRegistry";
-import { zhuyinSymbols } from "@/constants/zhuyinSymbols";
+import { zhuyinSymbols } from "@/__tests__/seedCatalog";
 import type {
   ChoiceOptionSegmentData,
   SeekSegment,
