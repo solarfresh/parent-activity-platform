@@ -13,7 +13,7 @@ import type {
   ReactionSegmentHost,
   SeekSegmentHost,
 } from "@/interfaces/playback";
-import { zhuyinSymbolByCardKey } from "@/constants/zhuyinSymbols";
+import { zhuyinSymbolForCardKey } from "@/services/zhuyinData";
 import {
   LAYERED_PLAYER_SEGMENT_TYPES,
   SEGMENT_TYPES,
@@ -200,7 +200,7 @@ describe("seek module contract", () => {
       records: () => ({ symbol: "cup" }),
       symbolForOption: (optionId: string) =>
         optionId === "cup"
-          ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
+          ? zhuyinSymbolForCardKey("prop-zhuyin-card-cup")
           : null,
       pictureRegistered: () => true,
       pictureFor: (key: string) => ({ src: `/media/${key}.webp`, label: key }),
@@ -257,7 +257,7 @@ describe("seek module contract", () => {
       records: () => ({ symbol: "cup" }),
       symbolForOption: (optionId: string) =>
         optionId === "cup"
-          ? (zhuyinSymbolByCardKey.get("prop-zhuyin-card-cup") ?? null)
+          ? zhuyinSymbolForCardKey("prop-zhuyin-card-cup")
           : null,
       pictureRegistered: () => true,
       pictureFor: (key: string) => ({ src: `/media/${key}.webp`, label: key }),

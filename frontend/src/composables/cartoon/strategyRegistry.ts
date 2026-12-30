@@ -1,5 +1,5 @@
-import { zhuyinSymbolByGlyph } from "@/constants/zhuyinSymbols";
 import { dealZhuyinBatches } from "@/services/zhuyinBatches";
+import { zhuyinSymbolByGlyph } from "@/services/zhuyinData";
 import type {
   ChoiceOptionSegmentData,
   SeekSegment,
@@ -90,9 +90,10 @@ export const choiceBatchingStrategies: Record<
   /** The US-069 pick-a-symbol deal (D06): a random three at
    *  a time, shape- and sound-similar symbols never in the
    *  same batch. The deal keys on the option's display text —
-   *  the glyph itself (US-105) — not on its picture. Options
-   *  whose text is not a zhuyin glyph take no part in this
-   *  deal. */
+   *  the glyph itself (US-105) — not on its picture, and the
+   *  symbols are derived from the catalog entries' teaching
+   *  data at deal time (US-087). Options whose text is not a
+   *  zhuyin glyph take no part in this deal. */
   "zhuyin-grouped": {
     batches: true,
     deal: (options) => {
@@ -100,8 +101,8 @@ export const choiceBatchingStrategies: Record<
         options.map((o) => [o.text, o]),
       );
       const symbols = options
-        .map((o) => zhuyinSymbolByGlyph.get(o.text))
-        .filter((symbol) => symbol !== undefined);
+        .map((o) => zhuyinSymbolByGlyph(o.text))
+        .filter((symbol) => symbol !== null);
       return dealZhuyinBatches(symbols).map((batch) =>
         batch
           .map((symbol) => optionByGlyph.get(symbol.glyph))

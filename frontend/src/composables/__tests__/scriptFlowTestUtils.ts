@@ -37,7 +37,13 @@ const seed = JSON.parse(
   ),
 ) as {
   situations: { script: ScriptData }[];
-  catalog: { id: string; key: string; kind: string; name: string }[];
+  catalog: {
+    id: string;
+    key: string;
+    kind: string;
+    name: string;
+    data: Record<string, unknown>;
+  }[];
 };
 
 // Tests resolve script catalog ids through the real seed

@@ -22,6 +22,7 @@ describe("media lookups", () => {
         key: "prop-cup",
         kind: "prop",
         name: "杯子",
+        data: {},
         media: {
           image: {
             url: "media/catalog/prop-cup/image/abc.webp",
@@ -38,6 +39,7 @@ describe("media lookups", () => {
         key: "prop-empty",
         kind: "prop",
         name: "空道具",
+        data: {},
         media: {},
       },
     ]);

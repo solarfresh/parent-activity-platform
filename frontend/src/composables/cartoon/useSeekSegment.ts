@@ -1,8 +1,8 @@
 import { computed, ref } from "vue";
 
 import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
-import type { ZhuyinSymbol } from "@/constants/zhuyinSymbols";
 import type { SeekPresentation, SeekSegment } from "@/interfaces/flow";
+import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
 import type {
   PlaybackLine,
   SeekPhase,
@@ -67,8 +67,8 @@ export function useSeekSegment(host: SeekSegmentHost) {
     if (!picked.seek) {
       return `符號 ${picked.glyph} 還沒有 S3 尋找資料（熱區與錄音）`;
     }
-    if (!host.pictureRegistered(picked.seek.pictureKey)) {
-      return `未登記的卡圖：${picked.seek.pictureKey}`;
+    if (!host.pictureRegistered(picked.cardKey)) {
+      return `未登記的卡圖：${picked.cardKey}`;
     }
     if (!segment.feedbackStrategy) {
       return `seek 段落 ${segment.id} 未帶點錯回饋策略（feedbackStrategy）`;
@@ -89,7 +89,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
     if (!picked?.seek) return null;
     const seek = picked.seek;
     return {
-      picture: host.pictureFor(seek.pictureKey),
+      picture: host.pictureFor(picked.cardKey),
       hotspot: { ...seek.hotspot },
       hotspotLabel: `符號藏在${seek.word}的這裡`,
       reveal: {

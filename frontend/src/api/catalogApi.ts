@@ -29,6 +29,21 @@ export async function fetchCatalogEntries(): Promise<CatalogEntry[]> {
         );
       }
     }
+    // Data (US-087): the item's free-form data object, which
+    // the backend always sends (empty when the item carries
+    // none). The entry point checks only that it is a plain
+    // object — readable shape, per D09; what the fields inside
+    // mean is each derivation's own check at the point of use,
+    // and content correctness is the backend validator's job.
+    if (
+      typeof item.data !== "object" || item.data === null ||
+      Array.isArray(item.data)
+    ) {
+      throw new CodedError(
+        "api.invalid-shape",
+        `catalog catalog item ${index} field "data" is not an object`,
+      );
+    }
     // Media (US-097, shape extended by US-079 D08): an object
     // from media name to {url, label} that the backend always
     // sends (empty when the item has no media; label is the

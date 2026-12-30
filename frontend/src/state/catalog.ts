@@ -10,6 +10,12 @@
  * value holding the file URL and the media's optional label
  * (US-079 D08); the media lookups in state/mediaPictures and
  * state/mediaAudio resolve through the accessors below.
+ *
+ * Entries carry the item's data object as the backend serves
+ * it (US-087): the query surface is the whole item — look an
+ * item up by key and read the fields of its data you need.
+ * Domain derivations over data live with the behaviour that
+ * owns them (e.g. services/zhuyinData), not in this state.
  */
 export interface CatalogMediaValue {
   url: string;
@@ -22,23 +28,43 @@ export interface CatalogEntry {
   kind: string;
   name: string;
   media: Record<string, CatalogMediaValue>;
+  data: Record<string, unknown>;
 }
 
 const keyById = new Map<string, string>();
 const idByKey = new Map<string, string>();
+const entryByKey = new Map<string, CatalogEntry>();
 const mediaByKey = new Map<string, Record<string, CatalogMediaValue>>();
 let heldEntries: readonly CatalogEntry[] = [];
 
 export function setCatalogEntries(entries: readonly CatalogEntry[]): void {
   keyById.clear();
   idByKey.clear();
+  entryByKey.clear();
   mediaByKey.clear();
   heldEntries = entries;
   for (const entry of entries) {
     keyById.set(entry.id, entry.key);
     idByKey.set(entry.key, entry.id);
+    entryByKey.set(entry.key, entry);
     mediaByKey.set(entry.key, entry.media);
   }
+}
+
+/** The whole catalog item for a key, data included. An
+ *  unknown key is a data error and throws naming the key,
+ *  like every lookup here. */
+export function catalogEntryOf(key: string): CatalogEntry {
+  const entry = entryByKey.get(key);
+  if (!entry) throw new Error(`unknown catalog key "${key}"`);
+  return entry;
+}
+
+/** Every held catalog entry, in load order — the scan surface
+ *  for derivations that resolve by a data field rather than
+ *  by key (e.g. a zhuyin glyph). */
+export function catalogEntries(): readonly CatalogEntry[] {
+  return heldEntries;
 }
 
 export function catalogKeyOf(id: string): string {
