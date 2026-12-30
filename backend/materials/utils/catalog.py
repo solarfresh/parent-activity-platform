@@ -11,7 +11,7 @@ import json
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 
-from .models import CatalogItem, CatalogMedia
+from materials.models import CatalogItem, CatalogMedia
 
 
 def content_hash_for(kind, name, data):

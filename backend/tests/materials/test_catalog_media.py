@@ -274,7 +274,7 @@ class SeedPackageAudioMediaTests(TestCase):
     """US-098 T02: the seed package carries every line recording on
     its speaker's character item (placement 甲案: all recordings hang
     on the speaker, media name = the full line key), so the catalog
-    API can hand the player a URL for each of the 195 keys the
+    API can hand the player a URL for each of the 232 keys the
     frontend registry used to compile in."""
 
     def setUp(self):
@@ -306,7 +306,7 @@ class SeedPackageAudioMediaTests(TestCase):
             len(self.audio_names(key))
             for key in ("character-mimi", "character-buzto")
         )
-        self.assertEqual(total, 195)
+        self.assertEqual(total, 232)
 
     def test_sample_recordings_resolve_to_stored_mp3_urls(self):
         samples = (
