@@ -7,6 +7,10 @@ from django.db import transaction
 from materials.models import CatalogItem, LearningSituation
 from materials.serializers import LearningSituationWriteSerializer
 from materials.utils import store_catalog_media, upsert_catalog_item
+
+from materials.utils.zhuyin_teaching_data import (
+    validate_zhuyin_teaching_data,
+)
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
     CatalogSeedSerializer,
@@ -86,6 +90,15 @@ class Command(BaseCommand):
         # Any failure rolls the whole batch back.
         catalog_items = CatalogSeedSerializer.section_items(data)
         situation_items = LearningSituationSeedSerializer.section_items(data)
+        # Zhuyin teaching data is validated as a whole section before
+        # the transaction opens: its checks are cross-item (the full
+        # 37-glyph set, order permutation, symmetric similarity
+        # groups — US-087 D05), so they cannot ride the per-item
+        # serializer validation inside the batch.
+        try:
+            validate_zhuyin_teaching_data(catalog_items)
+        except ValueError as error:
+            raise CommandError(str(error)) from error
         with transaction.atomic():
             seen_ids = set()
             seen_keys = set()
