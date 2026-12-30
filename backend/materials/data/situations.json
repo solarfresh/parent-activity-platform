@@ -618,7 +618,37 @@
    "kind": "prop",
    "name": "注音卡-杯子",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄅ",
+     "order": 1,
+     "shapeSimilar": [
+      "ㄉ"
+     ],
+     "soundSimilar": [],
+     "seek": {
+      "word": "杯子",
+      "hotspot": {
+       "x": 64,
+       "y": 37,
+       "w": 26,
+       "h": 34
+      },
+      "reveal": {
+       "x": 77,
+       "y": 52
+      },
+      "revealScaleX": 1.19,
+      "revealScaleY": 1.57,
+      "reactionText": "哇！杯子！這是我最喜歡的杯子！",
+      "reactionAudio": "mimi-courtyard-seek-cup-reaction",
+      "introAudio": "mimi-courtyard-seek-cup-intro",
+      "foundAudio": "mimi-courtyard-seek-cup-found",
+      "guideAudio": "buzto-courtyard-seek-cup-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-b"
+     }
+    }
+   }
   },
   {
    "id": "48ed7c6e-5c57-436a-9c2a-e75f4639bdf1",
@@ -626,7 +656,35 @@
    "kind": "prop",
    "name": "注音卡-門",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄇ",
+     "order": 3,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "門",
+      "hotspot": {
+       "x": 24,
+       "y": 29,
+       "w": 54,
+       "h": 58
+      },
+      "reveal": {
+       "x": 51,
+       "y": 53
+      },
+      "revealScaleX": 2.32,
+      "revealScaleY": 2.94,
+      "reactionText": "門！是我每天上學會經過的門！",
+      "reactionAudio": "mimi-courtyard-seek-door-reaction",
+      "introAudio": "mimi-courtyard-seek-door-intro",
+      "foundAudio": "mimi-courtyard-seek-door-found",
+      "guideAudio": "buzto-courtyard-seek-door-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-m"
+     }
+    }
+   }
   },
   {
    "id": "b1c3df4f-226a-4e1e-af95-0806db14bc15",
@@ -634,7 +692,35 @@
    "kind": "prop",
    "name": "注音卡-芽",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄚ",
+     "order": 22,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "芽",
+      "hotspot": {
+       "x": 26,
+       "y": 30,
+       "w": 48,
+       "h": 34
+      },
+      "reveal": {
+       "x": 50,
+       "y": 45
+      },
+      "revealScaleX": 1.92,
+      "revealScaleY": 1.63,
+      "reactionText": "芽！是我種的小芽，它長大了！",
+      "reactionAudio": "mimi-courtyard-seek-sprout-reaction",
+      "introAudio": "mimi-courtyard-seek-sprout-intro",
+      "foundAudio": "mimi-courtyard-seek-sprout-found",
+      "guideAudio": "buzto-courtyard-seek-sprout-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-a"
+     }
+    }
+   }
   },
   {
    "id": "a4550396-1e04-41fc-aae3-76dee23bfe8d",
@@ -666,7 +752,35 @@
    "kind": "prop",
    "name": "注音卡-婆婆",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄆ",
+     "order": 2,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "婆婆",
+      "hotspot": {
+       "x": 24,
+       "y": 33,
+       "w": 53,
+       "h": 52
+      },
+      "reveal": {
+       "x": 54,
+       "y": 56
+      },
+      "revealScaleX": 2.24,
+      "revealScaleY": 2.35,
+      "reactionText": "婆婆！婆婆騎著掃把，飛得好高！",
+      "reactionAudio": "mimi-courtyard-seek-grandma-reaction",
+      "introAudio": "mimi-courtyard-seek-grandma-intro",
+      "foundAudio": "mimi-courtyard-seek-grandma-found",
+      "guideAudio": "buzto-courtyard-seek-grandma-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-p"
+     }
+    }
+   }
   },
   {
    "id": "4af1a7c3-b561-4d39-842c-3d65d08c2f39",
@@ -674,7 +788,35 @@
    "kind": "prop",
    "name": "注音卡-水杯",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄈ",
+     "order": 4,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "水杯",
+      "hotspot": {
+       "x": 11,
+       "y": 49,
+       "w": 36,
+       "h": 29
+      },
+      "reveal": {
+       "x": 28,
+       "y": 61
+      },
+      "revealScaleX": 1.45,
+      "revealScaleY": 1.49,
+      "reactionText": "啊！水杯打翻了，水流出來了！",
+      "reactionAudio": "mimi-courtyard-seek-spilled-cup-reaction",
+      "introAudio": "mimi-courtyard-seek-spilled-cup-intro",
+      "foundAudio": "mimi-courtyard-seek-spilled-cup-found",
+      "guideAudio": "buzto-courtyard-seek-spilled-cup-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-f"
+     }
+    }
+   }
   },
   {
    "id": "1449d268-affc-4b6a-8765-0e71b5cc7651",
@@ -682,7 +824,37 @@
    "kind": "prop",
    "name": "注音卡-刀",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄉ",
+     "order": 5,
+     "shapeSimilar": [
+      "ㄅ"
+     ],
+     "soundSimilar": [],
+     "seek": {
+      "word": "刀",
+      "hotspot": {
+       "x": 32,
+       "y": 45,
+       "w": 36,
+       "h": 39
+      },
+      "reveal": {
+       "x": 52,
+       "y": 62
+      },
+      "revealScaleX": 1.43,
+      "revealScaleY": 1.77,
+      "reactionText": "刀子！切水果的刀子，亮亮的！",
+      "reactionAudio": "mimi-courtyard-seek-knife-reaction",
+      "introAudio": "mimi-courtyard-seek-knife-intro",
+      "foundAudio": "mimi-courtyard-seek-knife-found",
+      "guideAudio": "buzto-courtyard-seek-knife-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-d"
+     }
+    }
+   }
   },
   {
    "id": "b765a460-aca5-4108-8012-0d6228152a26",
@@ -690,7 +862,35 @@
    "kind": "prop",
    "name": "注音卡-足球",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄊ",
+     "order": 6,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "足球",
+      "hotspot": {
+       "x": 26,
+       "y": 46,
+       "w": 46,
+       "h": 39
+      },
+      "reveal": {
+       "x": 49,
+       "y": 63
+      },
+      "revealScaleX": 1.75,
+      "revealScaleY": 1.73,
+      "reactionText": "足球！我踢一下，它就滾好遠！",
+      "reactionAudio": "mimi-courtyard-seek-soccer-reaction",
+      "introAudio": "mimi-courtyard-seek-soccer-intro",
+      "foundAudio": "mimi-courtyard-seek-soccer-found",
+      "guideAudio": "buzto-courtyard-seek-soccer-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-t"
+     }
+    }
+   }
   },
   {
    "id": "d99cbe51-ae18-4396-beac-8a465aec6529",
@@ -698,7 +898,37 @@
    "kind": "prop",
    "name": "注音卡-鳥",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄋ",
+     "order": 7,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄌ"
+     ],
+     "seek": {
+      "word": "鳥",
+      "hotspot": {
+       "x": 12,
+       "y": 28,
+       "w": 57,
+       "h": 54
+      },
+      "reveal": {
+       "x": 39,
+       "y": 51
+      },
+      "revealScaleX": 2.42,
+      "revealScaleY": 2.62,
+      "reactionText": "小鳥！它每天都在大樹上唱歌！",
+      "reactionAudio": "mimi-courtyard-seek-bird-reaction",
+      "introAudio": "mimi-courtyard-seek-bird-intro",
+      "foundAudio": "mimi-courtyard-seek-bird-found",
+      "guideAudio": "buzto-courtyard-seek-bird-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-n"
+     }
+    }
+   }
   },
   {
    "id": "3eb768b7-812b-4df4-9d92-f907e4c25a29",
@@ -706,7 +936,37 @@
    "kind": "prop",
    "name": "注音卡-麋鹿",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄌ",
+     "order": 8,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄋ"
+     ],
+     "seek": {
+      "word": "麋鹿",
+      "hotspot": {
+       "x": 17,
+       "y": 38,
+       "w": 58,
+       "h": 49
+      },
+      "reveal": {
+       "x": 48,
+       "y": 60
+      },
+      "revealScaleX": 2.24,
+      "revealScaleY": 2.23,
+      "reactionText": "麋鹿！它的角好大，像樹枝一樣！",
+      "reactionAudio": "mimi-courtyard-seek-moose-reaction",
+      "introAudio": "mimi-courtyard-seek-moose-intro",
+      "foundAudio": "mimi-courtyard-seek-moose-found",
+      "guideAudio": "buzto-courtyard-seek-moose-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-l"
+     }
+    }
+   }
   },
   {
    "id": "2c4646da-23d6-4272-a68c-1750eadb6d25",
@@ -714,7 +974,35 @@
    "kind": "prop",
    "name": "注音卡-鼓",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄍ",
+     "order": 9,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "鼓",
+      "hotspot": {
+       "x": 41,
+       "y": 29,
+       "w": 21,
+       "h": 28
+      },
+      "reveal": {
+       "x": 52,
+       "y": 41
+      },
+      "revealScaleX": 0.85,
+      "revealScaleY": 1.27,
+      "reactionText": "鼓！咚咚咚，我最喜歡敲鼓了！",
+      "reactionAudio": "mimi-courtyard-seek-drum-reaction",
+      "introAudio": "mimi-courtyard-seek-drum-intro",
+      "foundAudio": "mimi-courtyard-seek-drum-found",
+      "guideAudio": "buzto-courtyard-seek-drum-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-g"
+     }
+    }
+   }
   },
   {
    "id": "10a5d516-817d-48a3-b7fb-10977f540c4f",
@@ -722,7 +1010,35 @@
    "kind": "prop",
    "name": "注音卡-望遠鏡",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄎ",
+     "order": 10,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "望遠鏡",
+      "hotspot": {
+       "x": 5,
+       "y": 40,
+       "w": 89,
+       "h": 36
+      },
+      "reveal": {
+       "x": 49,
+       "y": 55
+      },
+      "revealScaleX": 3.44,
+      "revealScaleY": 1.78,
+      "reactionText": "望遠鏡！可以看好遠好遠！",
+      "reactionAudio": "mimi-courtyard-seek-binoculars-reaction",
+      "introAudio": "mimi-courtyard-seek-binoculars-intro",
+      "foundAudio": "mimi-courtyard-seek-binoculars-found",
+      "guideAudio": "buzto-courtyard-seek-binoculars-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-k"
+     }
+    }
+   }
   },
   {
    "id": "86e8a021-a35d-492e-969c-4cbdd1e43431",
@@ -730,7 +1046,35 @@
    "kind": "prop",
    "name": "注音卡-珍珠奶茶",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄏ",
+     "order": 11,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "珍珠奶茶",
+      "hotspot": {
+       "x": 49,
+       "y": 30,
+       "w": 31,
+       "h": 22
+      },
+      "reveal": {
+       "x": 66,
+       "y": 38
+      },
+      "revealScaleX": 1.14,
+      "revealScaleY": 1.1,
+      "reactionText": "珍珠奶茶！用吸管吸，珍珠就跑上來了！",
+      "reactionAudio": "mimi-courtyard-seek-bubble-tea-reaction",
+      "introAudio": "mimi-courtyard-seek-bubble-tea-intro",
+      "foundAudio": "mimi-courtyard-seek-bubble-tea-found",
+      "guideAudio": "buzto-courtyard-seek-bubble-tea-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-h"
+     }
+    }
+   }
   },
   {
    "id": "155249c3-241e-4a90-9d7c-2e63d9fb7c82",
@@ -738,7 +1082,37 @@
    "kind": "prop",
    "name": "注音卡-肌肉",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄐ",
+     "order": 12,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄑ"
+     ],
+     "seek": {
+      "word": "肌肉",
+      "hotspot": {
+       "x": 26,
+       "y": 29,
+       "w": 31,
+       "h": 32
+      },
+      "reveal": {
+       "x": 43,
+       "y": 43
+      },
+      "revealScaleX": 1.58,
+      "revealScaleY": 1.49,
+      "reactionText": "肌肉！他在秀肌肉，我也來秀一下！",
+      "reactionAudio": "mimi-courtyard-seek-muscle-reaction",
+      "introAudio": "mimi-courtyard-seek-muscle-intro",
+      "foundAudio": "mimi-courtyard-seek-muscle-found",
+      "guideAudio": "buzto-courtyard-seek-muscle-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-j"
+     }
+    }
+   }
   },
   {
    "id": "2c61ae04-1e15-40fb-8c3a-4ff787ea0135",
@@ -746,7 +1120,37 @@
    "kind": "prop",
    "name": "注音卡-企鵝",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄑ",
+     "order": 13,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄐ"
+     ],
+     "seek": {
+      "word": "企鵝",
+      "hotspot": {
+       "x": 10,
+       "y": 35,
+       "w": 52,
+       "h": 37
+      },
+      "reveal": {
+       "x": 36,
+       "y": 51
+      },
+      "revealScaleX": 3.14,
+      "revealScaleY": 1.69,
+      "reactionText": "企鵝！它的嘴巴尖尖的！",
+      "reactionAudio": "mimi-courtyard-seek-penguin-reaction",
+      "introAudio": "mimi-courtyard-seek-penguin-intro",
+      "foundAudio": "mimi-courtyard-seek-penguin-found",
+      "guideAudio": "buzto-courtyard-seek-penguin-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-q"
+     }
+    }
+   }
   },
   {
    "id": "ac676523-bfd6-4b27-8edf-9f86242b86b9",
@@ -754,7 +1158,35 @@
    "kind": "prop",
    "name": "注音卡-吸塵器",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄒ",
+     "order": 14,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "吸塵器",
+      "hotspot": {
+       "x": 36,
+       "y": 31,
+       "w": 28,
+       "h": 44
+      },
+      "reveal": {
+       "x": 50,
+       "y": 49
+      },
+      "revealScaleX": 1.09,
+      "revealScaleY": 2.21,
+      "reactionText": "吸塵器！灰塵都被它吸走了！",
+      "reactionAudio": "mimi-courtyard-seek-vacuum-reaction",
+      "introAudio": "mimi-courtyard-seek-vacuum-intro",
+      "foundAudio": "mimi-courtyard-seek-vacuum-found",
+      "guideAudio": "buzto-courtyard-seek-vacuum-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-x"
+     }
+    }
+   }
   },
   {
    "id": "9bc63b2d-2913-41b7-bcdf-70f1ac687f17",
@@ -762,7 +1194,37 @@
    "kind": "prop",
    "name": "注音卡-仙人掌",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄓ",
+     "order": 15,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄗ"
+     ],
+     "seek": {
+      "word": "仙人掌",
+      "hotspot": {
+       "x": 31,
+       "y": 42,
+       "w": 38,
+       "h": 36
+      },
+      "reveal": {
+       "x": 50,
+       "y": 58
+      },
+      "revealScaleX": 1.41,
+      "revealScaleY": 1.76,
+      "reactionText": "仙人掌！它住在沙漠，身上刺刺的！",
+      "reactionAudio": "mimi-courtyard-seek-cactus-reaction",
+      "introAudio": "mimi-courtyard-seek-cactus-intro",
+      "foundAudio": "mimi-courtyard-seek-cactus-found",
+      "guideAudio": "buzto-courtyard-seek-cactus-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-zh"
+     }
+    }
+   }
   },
   {
    "id": "84d57870-bc9d-4bc3-905d-7d7a5456a2b0",
@@ -770,7 +1232,37 @@
    "kind": "prop",
    "name": "注音卡-唱歌",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄔ",
+     "order": 16,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄘ"
+     ],
+     "seek": {
+      "word": "唱歌",
+      "hotspot": {
+       "x": 35,
+       "y": 25,
+       "w": 26,
+       "h": 50
+      },
+      "reveal": {
+       "x": 48,
+       "y": 48
+      },
+      "revealScaleX": 1.05,
+      "revealScaleY": 2.23,
+      "reactionText": "唱歌！他拿著麥克風，我也會唱！",
+      "reactionAudio": "mimi-courtyard-seek-singing-reaction",
+      "introAudio": "mimi-courtyard-seek-singing-intro",
+      "foundAudio": "mimi-courtyard-seek-singing-found",
+      "guideAudio": "buzto-courtyard-seek-singing-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ch"
+     }
+    }
+   }
   },
   {
    "id": "d73bf9c2-e831-41ff-a567-c52dd0c35595",
@@ -778,7 +1270,37 @@
    "kind": "prop",
    "name": "注音卡-蛇",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄕ",
+     "order": 17,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄙ"
+     ],
+     "seek": {
+      "word": "蛇",
+      "hotspot": {
+       "x": 41,
+       "y": 27,
+       "w": 33,
+       "h": 30
+      },
+      "reveal": {
+       "x": 59,
+       "y": 39
+      },
+      "revealScaleX": 1.23,
+      "revealScaleY": 1.41,
+      "reactionText": "蛇！它爬起來扭來扭去的！",
+      "reactionAudio": "mimi-courtyard-seek-snake-reaction",
+      "introAudio": "mimi-courtyard-seek-snake-intro",
+      "foundAudio": "mimi-courtyard-seek-snake-found",
+      "guideAudio": "buzto-courtyard-seek-snake-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-sh"
+     }
+    }
+   }
   },
   {
    "id": "035c35b3-1206-4353-a724-6ccc8e848f29",
@@ -786,7 +1308,35 @@
    "kind": "prop",
    "name": "注音卡-日曆",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄖ",
+     "order": 18,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "日曆",
+      "hotspot": {
+       "x": 21,
+       "y": 32,
+       "w": 52,
+       "h": 52
+      },
+      "reveal": {
+       "x": 49,
+       "y": 53
+      },
+      "revealScaleX": 2.08,
+      "revealScaleY": 2.53,
+      "reactionText": "日曆！上面記著我的生日！",
+      "reactionAudio": "mimi-courtyard-seek-calendar-reaction",
+      "introAudio": "mimi-courtyard-seek-calendar-intro",
+      "foundAudio": "mimi-courtyard-seek-calendar-found",
+      "guideAudio": "buzto-courtyard-seek-calendar-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-r"
+     }
+    }
+   }
   },
   {
    "id": "3a0e8f69-9e89-45d0-96fb-0f7c2ef3451b",
@@ -794,7 +1344,37 @@
    "kind": "prop",
    "name": "注音卡-讚",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄗ",
+     "order": 19,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄓ"
+     ],
+     "seek": {
+      "word": "讚",
+      "hotspot": {
+       "x": 35,
+       "y": 30,
+       "w": 35,
+       "h": 26
+      },
+      "reveal": {
+       "x": 52,
+       "y": 40
+      },
+      "revealScaleX": 1.43,
+      "revealScaleY": 1.3,
+      "reactionText": "讚！他比讚，說我好棒！",
+      "reactionAudio": "mimi-courtyard-seek-thumbs-up-reaction",
+      "introAudio": "mimi-courtyard-seek-thumbs-up-intro",
+      "foundAudio": "mimi-courtyard-seek-thumbs-up-found",
+      "guideAudio": "buzto-courtyard-seek-thumbs-up-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-z"
+     }
+    }
+   }
   },
   {
    "id": "dc340e41-4f95-4be1-a0ae-4efa87e3b274",
@@ -802,7 +1382,37 @@
    "kind": "prop",
    "name": "注音卡-草莓",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄘ",
+     "order": 20,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄔ"
+     ],
+     "seek": {
+      "word": "草莓",
+      "hotspot": {
+       "x": 24,
+       "y": 33,
+       "w": 52,
+       "h": 42
+      },
+      "reveal": {
+       "x": 50,
+       "y": 51
+      },
+      "revealScaleX": 1.97,
+      "revealScaleY": 1.88,
+      "reactionText": "草莓！紅通通，聞起來香香的！",
+      "reactionAudio": "mimi-courtyard-seek-strawberry-reaction",
+      "introAudio": "mimi-courtyard-seek-strawberry-intro",
+      "foundAudio": "mimi-courtyard-seek-strawberry-found",
+      "guideAudio": "buzto-courtyard-seek-strawberry-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-c"
+     }
+    }
+   }
   },
   {
    "id": "846c9e10-bf4b-442f-8209-408c184ca288",
@@ -810,7 +1420,37 @@
    "kind": "prop",
    "name": "注音卡-傘",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄙ",
+     "order": 21,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄕ"
+     ],
+     "seek": {
+      "word": "傘",
+      "hotspot": {
+       "x": 30,
+       "y": 28,
+       "w": 48,
+       "h": 39
+      },
+      "reveal": {
+       "x": 53,
+       "y": 45
+      },
+      "revealScaleX": 1.83,
+      "revealScaleY": 1.85,
+      "reactionText": "雨傘！下雨的時候它保護我！",
+      "reactionAudio": "mimi-courtyard-seek-umbrella-reaction",
+      "introAudio": "mimi-courtyard-seek-umbrella-intro",
+      "foundAudio": "mimi-courtyard-seek-umbrella-found",
+      "guideAudio": "buzto-courtyard-seek-umbrella-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-s"
+     }
+    }
+   }
   },
   {
    "id": "d2feb878-2be1-438e-9644-491591e7d5c9",
@@ -818,7 +1458,35 @@
    "kind": "prop",
    "name": "注音卡-鳥窩",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄛ",
+     "order": 23,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "鳥窩",
+      "hotspot": {
+       "x": 32,
+       "y": 45,
+       "w": 35,
+       "h": 26
+      },
+      "reveal": {
+       "x": 50,
+       "y": 55
+      },
+      "revealScaleX": 1.42,
+      "revealScaleY": 1.4,
+      "reactionText": "鳥窩！是小鳥在樹上的家！",
+      "reactionAudio": "mimi-courtyard-seek-nest-reaction",
+      "introAudio": "mimi-courtyard-seek-nest-intro",
+      "foundAudio": "mimi-courtyard-seek-nest-found",
+      "guideAudio": "buzto-courtyard-seek-nest-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-o"
+     }
+    }
+   }
   },
   {
    "id": "3c12a9d4-dfff-4764-9626-7915ddf06e6a",
@@ -826,7 +1494,35 @@
    "kind": "prop",
    "name": "注音卡-鵝",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄜ",
+     "order": 24,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "鵝",
+      "hotspot": {
+       "x": 28,
+       "y": 37,
+       "w": 43,
+       "h": 47
+      },
+      "reveal": {
+       "x": 50,
+       "y": 58
+      },
+      "revealScaleX": 1.7,
+      "revealScaleY": 2.31,
+      "reactionText": "鵝！它張開翅膀，我也要飛高高！",
+      "reactionAudio": "mimi-courtyard-seek-goose-reaction",
+      "introAudio": "mimi-courtyard-seek-goose-intro",
+      "foundAudio": "mimi-courtyard-seek-goose-found",
+      "guideAudio": "buzto-courtyard-seek-goose-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-e"
+     }
+    }
+   }
   },
   {
    "id": "c5d22ac4-1972-4f34-89ba-56a7eddde673",
@@ -834,7 +1530,35 @@
    "kind": "prop",
    "name": "注音卡-鞋",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄝ",
+     "order": 25,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "鞋",
+      "hotspot": {
+       "x": 18,
+       "y": 40,
+       "w": 28,
+       "h": 47
+      },
+      "reveal": {
+       "x": 32,
+       "y": 60
+      },
+      "revealScaleX": 1.05,
+      "revealScaleY": 2.29,
+      "reactionText": "鞋子！穿上它跑起來快快的！",
+      "reactionAudio": "mimi-courtyard-seek-shoe-reaction",
+      "introAudio": "mimi-courtyard-seek-shoe-intro",
+      "foundAudio": "mimi-courtyard-seek-shoe-found",
+      "guideAudio": "buzto-courtyard-seek-shoe-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ye"
+     }
+    }
+   }
   },
   {
    "id": "101c2d1b-95b3-4baf-b035-68726b30c1e0",
@@ -842,7 +1566,35 @@
    "kind": "prop",
    "name": "注音卡-拜拜",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄞ",
+     "order": 26,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "拜拜",
+      "hotspot": {
+       "x": 37,
+       "y": 64,
+       "w": 25,
+       "h": 18
+      },
+      "reveal": {
+       "x": 50,
+       "y": 72
+      },
+      "revealScaleX": 0.96,
+      "revealScaleY": 0.86,
+      "reactionText": "拜拜！老爺爺跪著拜拜，我也要學！",
+      "reactionAudio": "mimi-courtyard-seek-praying-reaction",
+      "introAudio": "mimi-courtyard-seek-praying-intro",
+      "foundAudio": "mimi-courtyard-seek-praying-found",
+      "guideAudio": "buzto-courtyard-seek-praying-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ai"
+     }
+    }
+   }
   },
   {
    "id": "a9e3c8c6-4df8-47df-8992-ad7c3dd738af",
@@ -850,7 +1602,35 @@
    "kind": "prop",
    "name": "注音卡-魚尾",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄟ",
+     "order": 27,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "魚尾",
+      "hotspot": {
+       "x": 49,
+       "y": 66,
+       "w": 36,
+       "h": 12
+      },
+      "reveal": {
+       "x": 67,
+       "y": 71
+      },
+      "revealScaleX": 1.38,
+      "revealScaleY": 0.62,
+      "reactionText": "魚的尾巴！游水的時候擺來擺去！",
+      "reactionAudio": "mimi-courtyard-seek-fishtail-reaction",
+      "introAudio": "mimi-courtyard-seek-fishtail-intro",
+      "foundAudio": "mimi-courtyard-seek-fishtail-found",
+      "guideAudio": "buzto-courtyard-seek-fishtail-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ei"
+     }
+    }
+   }
   },
   {
    "id": "06b91e7f-e5b4-4acb-8a80-ab6615ff0f65",
@@ -858,7 +1638,35 @@
    "kind": "prop",
    "name": "注音卡-插腰",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄠ",
+     "order": 28,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "插腰",
+      "hotspot": {
+       "x": 33,
+       "y": 47,
+       "w": 25,
+       "h": 29
+      },
+      "reveal": {
+       "x": 45,
+       "y": 59
+      },
+      "revealScaleX": 0.98,
+      "revealScaleY": 1.31,
+      "reactionText": "插腰！一手插腰，一手舉高高，我也來！",
+      "reactionAudio": "mimi-courtyard-seek-waist-reaction",
+      "introAudio": "mimi-courtyard-seek-waist-intro",
+      "foundAudio": "mimi-courtyard-seek-waist-found",
+      "guideAudio": "buzto-courtyard-seek-waist-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ao"
+     }
+    }
+   }
   },
   {
    "id": "1821355a-4267-44d4-97e6-bcbd249e93b6",
@@ -866,7 +1674,35 @@
    "kind": "prop",
    "name": "注音卡-手",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄡ",
+     "order": 29,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "手",
+      "hotspot": {
+       "x": 13,
+       "y": 57,
+       "w": 29,
+       "h": 34
+      },
+      "reveal": {
+       "x": 28,
+       "y": 70
+      },
+      "revealScaleX": 1.14,
+      "revealScaleY": 1.69,
+      "reactionText": "手！拍拍手，我們一起拍手！",
+      "reactionAudio": "mimi-courtyard-seek-hand-reaction",
+      "introAudio": "mimi-courtyard-seek-hand-intro",
+      "foundAudio": "mimi-courtyard-seek-hand-found",
+      "guideAudio": "buzto-courtyard-seek-hand-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ou"
+     }
+    }
+   }
   },
   {
    "id": "fdbda181-8ee5-4c78-a952-4af293e16e17",
@@ -874,7 +1710,37 @@
    "kind": "prop",
    "name": "注音卡-安全帽",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄢ",
+     "order": 30,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄤ"
+     ],
+     "seek": {
+      "word": "安全帽",
+      "hotspot": {
+       "x": 17,
+       "y": 47,
+       "w": 41,
+       "h": 25
+      },
+      "reveal": {
+       "x": 36,
+       "y": 57
+      },
+      "revealScaleX": 1.72,
+      "revealScaleY": 1.2,
+      "reactionText": "安全帽！戴起來保護我的頭！",
+      "reactionAudio": "mimi-courtyard-seek-helmet-reaction",
+      "introAudio": "mimi-courtyard-seek-helmet-intro",
+      "foundAudio": "mimi-courtyard-seek-helmet-found",
+      "guideAudio": "buzto-courtyard-seek-helmet-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-an"
+     }
+    }
+   }
   },
   {
    "id": "afcbb12c-0b7a-4e40-96e2-c4d61e9d8fd7",
@@ -882,7 +1748,37 @@
    "kind": "prop",
    "name": "注音卡-伸展",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄣ",
+     "order": 31,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄥ"
+     ],
+     "seek": {
+      "word": "伸展",
+      "hotspot": {
+       "x": 40,
+       "y": 50,
+       "w": 36,
+       "h": 33
+      },
+      "reveal": {
+       "x": 57,
+       "y": 64
+      },
+      "revealScaleX": 1.48,
+      "revealScaleY": 1.54,
+      "reactionText": "伸展！把手腳伸得長長的，好舒服！",
+      "reactionAudio": "mimi-courtyard-seek-stretch-reaction",
+      "introAudio": "mimi-courtyard-seek-stretch-intro",
+      "foundAudio": "mimi-courtyard-seek-stretch-found",
+      "guideAudio": "buzto-courtyard-seek-stretch-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-en"
+     }
+    }
+   }
   },
   {
    "id": "9e07e640-5818-49df-8286-635a57b18117",
@@ -890,7 +1786,37 @@
    "kind": "prop",
    "name": "注音卡-楊桃",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄤ",
+     "order": 32,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄢ"
+     ],
+     "seek": {
+      "word": "楊桃",
+      "hotspot": {
+       "x": 34,
+       "y": 46,
+       "w": 40,
+       "h": 32
+      },
+      "reveal": {
+       "x": 54,
+       "y": 60
+      },
+      "revealScaleX": 1.46,
+      "revealScaleY": 1.48,
+      "reactionText": "楊桃！切開來像星星！",
+      "reactionAudio": "mimi-courtyard-seek-starfruit-reaction",
+      "introAudio": "mimi-courtyard-seek-starfruit-intro",
+      "foundAudio": "mimi-courtyard-seek-starfruit-found",
+      "guideAudio": "buzto-courtyard-seek-starfruit-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-ang"
+     }
+    }
+   }
   },
   {
    "id": "b8489b5c-ec42-4a2f-b198-ab55a11c28e9",
@@ -898,7 +1824,37 @@
    "kind": "prop",
    "name": "注音卡-蜜蜂",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄥ",
+     "order": 33,
+     "shapeSimilar": [],
+     "soundSimilar": [
+      "ㄣ"
+     ],
+     "seek": {
+      "word": "蜜蜂",
+      "hotspot": {
+       "x": 17,
+       "y": 54,
+       "w": 45,
+       "h": 26
+      },
+      "reveal": {
+       "x": 39,
+       "y": 65
+      },
+      "revealScaleX": 1.76,
+      "revealScaleY": 1.27,
+      "reactionText": "蜜蜂！它嗡嗡嗡，在花上面飛！",
+      "reactionAudio": "mimi-courtyard-seek-bee-reaction",
+      "introAudio": "mimi-courtyard-seek-bee-intro",
+      "foundAudio": "mimi-courtyard-seek-bee-found",
+      "guideAudio": "buzto-courtyard-seek-bee-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-eng"
+     }
+    }
+   }
   },
   {
    "id": "10720f2b-ea7d-4117-b363-a80d3e2dff2b",
@@ -906,7 +1862,35 @@
    "kind": "prop",
    "name": "注音卡-耳朵",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄦ",
+     "order": 34,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "耳朵",
+      "hotspot": {
+       "x": 33,
+       "y": 44,
+       "w": 35,
+       "h": 35
+      },
+      "reveal": {
+       "x": 51,
+       "y": 59
+      },
+      "revealScaleX": 1.25,
+      "revealScaleY": 1.64,
+      "reactionText": "耳朵！我聽到你說話了！",
+      "reactionAudio": "mimi-courtyard-seek-ears-reaction",
+      "introAudio": "mimi-courtyard-seek-ears-intro",
+      "foundAudio": "mimi-courtyard-seek-ears-found",
+      "guideAudio": "buzto-courtyard-seek-ears-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-er"
+     }
+    }
+   }
   },
   {
    "id": "7f2f23a5-365d-460f-ad95-b0a0f098133e",
@@ -914,7 +1898,35 @@
    "kind": "prop",
    "name": "注音卡-牙刷",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄧ",
+     "order": 35,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "牙刷",
+      "hotspot": {
+       "x": 12,
+       "y": 57,
+       "w": 76,
+       "h": 18
+      },
+      "reveal": {
+       "x": 50,
+       "y": 59
+      },
+      "revealScaleX": 3.19,
+      "revealScaleY": 4.57,
+      "reactionText": "牙刷！我每天刷牙，牙齒亮晶晶！",
+      "reactionAudio": "mimi-courtyard-seek-toothbrush-reaction",
+      "introAudio": "mimi-courtyard-seek-toothbrush-intro",
+      "foundAudio": "mimi-courtyard-seek-toothbrush-found",
+      "guideAudio": "buzto-courtyard-seek-toothbrush-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-yi"
+     }
+    }
+   }
   },
   {
    "id": "f3a1ea88-c7e2-4318-b2c2-d8450f8eab98",
@@ -922,7 +1934,35 @@
    "kind": "prop",
    "name": "注音卡-烏龜",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄨ",
+     "order": 36,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "烏龜",
+      "hotspot": {
+       "x": 12,
+       "y": 42,
+       "w": 72,
+       "h": 41
+      },
+      "reveal": {
+       "x": 47,
+       "y": 60
+      },
+      "revealScaleX": 2.78,
+      "revealScaleY": 1.94,
+      "reactionText": "烏龜！它慢慢走，我陪它慢慢走！",
+      "reactionAudio": "mimi-courtyard-seek-turtle-reaction",
+      "introAudio": "mimi-courtyard-seek-turtle-intro",
+      "foundAudio": "mimi-courtyard-seek-turtle-found",
+      "guideAudio": "buzto-courtyard-seek-turtle-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-wu"
+     }
+    }
+   }
   },
   {
    "id": "634ecd39-723a-422b-b967-d564252d7101",
@@ -930,7 +1970,35 @@
    "kind": "prop",
    "name": "注音卡-魚缸",
    "status": "published",
-   "data": {}
+   "data": {
+    "zhuyin": {
+     "glyph": "ㄩ",
+     "order": 37,
+     "shapeSimilar": [],
+     "soundSimilar": [],
+     "seek": {
+      "word": "魚缸",
+      "hotspot": {
+       "x": 11,
+       "y": 44,
+       "w": 61,
+       "h": 49
+      },
+      "reveal": {
+       "x": 43,
+       "y": 64
+      },
+      "revealScaleX": 2.51,
+      "revealScaleY": 2.38,
+      "reactionText": "魚缸！小魚在裡面游來游去！",
+      "reactionAudio": "mimi-courtyard-seek-fishbowl-reaction",
+      "introAudio": "mimi-courtyard-seek-fishbowl-intro",
+      "foundAudio": "mimi-courtyard-seek-fishbowl-found",
+      "guideAudio": "buzto-courtyard-seek-fishbowl-tap-replay",
+      "symbolAudio": "mimi-zhuyin-symbol-yu"
+     }
+    }
+   }
   }
  ],
  "situations": [
