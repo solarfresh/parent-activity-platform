@@ -166,6 +166,13 @@ class CatalogItem(models.Model):
     kind = models.CharField(max_length=16, choices=Kind.choices)
     name = models.CharField(max_length=128)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.DRAFT)
+    # Prop definitions take effect only once published: content changes must
+    # go through publishing and are picked up on the next load after
+    # publishing; there is no mid-playback update mechanism — within a single
+    # playback the definition stays fixed, state changes occur only inside
+    # that playback and reset on replay, so no state continuation across a
+    # mid-playback definition change needs to be handled. Revisit if a mid-
+    # playback update mechanism is introduced (architecture issue A20-4).
     data = models.JSONField(default=dict)
     # Content version for the catalog cache contract (A13 / US-088):
     # starts at 1 and is bumped by the catalog write path only
