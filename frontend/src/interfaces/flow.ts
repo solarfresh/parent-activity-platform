@@ -454,6 +454,11 @@ export interface ScriptScene {
   characters: SpeakerId[];
   /** Parent-facing progress step label for this scene. */
   stepLabel?: string;
+  /** Framing scale: the multiplier converting world-unit sizes
+   *  (a prop's baseHeight) into stage-relative presented sizes
+   *  for this scene. Omitted means the scene's layers size
+   *  themselves directly, as every current scene does. */
+  framingScale?: number;
   /** Story events this scene holds; missing means none. */
   eventIds?: string[];
   /** Raster layers for the layered player; present only on
