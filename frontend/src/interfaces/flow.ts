@@ -328,14 +328,8 @@ export interface SeekPresentation {
 export interface SeekSegment extends SegmentBase {
   type: "seek";
   speaker: SpeakerId;
-  /** Speaker of the after-found guide line (Buzto, per design:
-   *  Mimi invites and seeks along; operating hints are Buzto's). */
-  guideSpeaker: SpeakerId;
   /** Record key holding the choice option id picked earlier. */
   fromRecord: string;
-  introTemplate: string;
-  foundTemplate: string;
-  guideTemplate: string;
   wrongOnceText: string;
   wrongOnceAudio?: string;
   wrongTwiceText: string;

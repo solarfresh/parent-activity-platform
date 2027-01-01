@@ -25,7 +25,14 @@ export interface LocatedSegment {
 export interface PlaybackLine {
   speakerId: string;
   text: string;
+  /** Recording key on the speaker's catalog item, resolved by
+   *  the core through the catalog media service. */
   audioKey?: string;
+  /** A recording URL the module already resolved (US-112 T03):
+   *  lines read through the dialogue line module carry their
+   *  item's own audio URL. The core prefers this over audioKey;
+   *  with neither, the line is spoken by the computer voice. */
+  audioUrl?: string | null;
 }
 
 /** What the player core lends the choice module. Inside the

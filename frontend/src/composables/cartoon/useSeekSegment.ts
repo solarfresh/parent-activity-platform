@@ -1,6 +1,7 @@
 import { computed, ref } from "vue";
 
 import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
+import { dialogueLine } from "@/services/dialogueLines";
 import type { SeekPresentation, SeekSegment } from "@/interfaces/flow";
 import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
 import type {
@@ -29,6 +30,19 @@ export const SEEK_CONSTANTS = {
   /** Floated glyph size after a find, ratio of stage width. */
   revealedGlyphFontRatio: 0.072,
 } as const;
+
+/** A seek line read through the dialogue line module (US-112
+ *  T03): the card names the line's dialogue item, and the item
+ *  carries the speaker, the text and the recording — the seek
+ *  module never reads the item's data itself. */
+function seekLine(key: string): PlaybackLine {
+  const line = dialogueLine(key);
+  return {
+    speakerId: line.speakerKey,
+    text: line.text,
+    audioUrl: line.audioUrl,
+  };
+}
 
 export function useSeekSegment(host: SeekSegmentHost) {
   const phase = ref<SeekPhase>("reaction");
@@ -110,14 +124,6 @@ export function useSeekSegment(host: SeekSegmentHost) {
     return !!segment?.swapLine && phase.value === "done";
   });
 
-  function fillTemplate(template: string): string {
-    const picked = symbol.value;
-    if (!picked?.seek) return template;
-    return template
-      .replaceAll("{glyph}", picked.glyph)
-      .replaceAll("{word}", picked.seek.anchorWord);
-  }
-
   function play(nextLine: PlaybackLine, after?: () => void) {
     host.playLine(nextLine, after);
   }
@@ -130,35 +136,16 @@ export function useSeekSegment(host: SeekSegmentHost) {
     wrongs.value = 0;
     glow.value = false;
     found.value = false;
-    play(
-      {
-        speakerId: segment.speaker,
-        text: seek.reactionText,
-        audioKey: seek.reactionAudio,
-      },
-      () => {
-        phase.value = "intro";
-        play(
-          {
-            speakerId: segment.speaker,
-            text: fillTemplate(segment.introTemplate),
-            audioKey: seek.introAudio,
-          },
-          () => {
-            phase.value = "seeking";
-          },
-        );
-      },
-    );
+    play(seekLine(seek.reaction), () => {
+      phase.value = "intro";
+      play(seekLine(seek.intro), () => {
+        phase.value = "seeking";
+      });
+    });
   }
 
   function introLine(): PlaybackLine {
-    const segment = currentSeekSegment()!;
-    return {
-      speakerId: segment.speaker,
-      text: fillTemplate(segment.introTemplate),
-      audioKey: symbol.value!.seek!.introAudio,
-    };
+    return seekLine(symbol.value!.seek!.intro);
   }
 
   function tapWrong() {
@@ -192,26 +179,12 @@ export function useSeekSegment(host: SeekSegmentHost) {
     const seek = symbol.value!.seek!;
     found.value = true;
     phase.value = "found";
-    play(
-      {
-        speakerId: segment.speaker,
-        text: fillTemplate(segment.foundTemplate),
-        audioKey: seek.foundAudio,
-      },
-      () => {
-        phase.value = "guide";
-        play(
-          {
-            speakerId: segment.guideSpeaker,
-            text: fillTemplate(segment.guideTemplate),
-            audioKey: seek.guideAudio,
-          },
-          () => {
-            phase.value = "done";
-          },
-        );
-      },
-    );
+    play(seekLine(seek.found), () => {
+      phase.value = "guide";
+      play(seekLine(seek.guide), () => {
+        phase.value = "done";
+      });
+    });
   }
 
   function replaySymbol() {
