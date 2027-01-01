@@ -479,6 +479,28 @@ export interface Derivation {
   labels?: Record<string, string>;
 }
 
+/** One slot of an association record's mapping table: the slot
+ *  key (episode-defined, unique within the record), the prop
+ *  placed in it, and its placement order. */
+export interface ScriptAssociationMappingEntry {
+  slot: string;
+  propId: string;
+  order: number;
+}
+
+/** A script-by-item association record (A20-3): data bound to
+ *  the whole script about one main item, keyed in ScriptData by
+ *  that item's catalog id. The one standard field so far is the
+ *  mapping table — the first case is the house blueprint in
+ *  《波波來了》: which block goes into which slot, in which
+ *  order. Identities the table assigns (which block is the roof
+ *  block) are derived from it at the point of use, never stored
+ *  separately; per-appearance data (position, size scale, initial
+ *  state) is scene layer data, not an association. */
+export interface ScriptAssociation {
+  mapping: ScriptAssociationMappingEntry[];
+}
+
 /** One situation as the player eats it: scenes of segments, a word
  *  table, and declared derivations. All catalog is referenced
  *  by id so the shape can move to backend DB tables unchanged. */
@@ -493,6 +515,9 @@ export interface ScriptData {
   /** Word table, by word id. */
   words: Record<string, WordEntry>;
   derivations?: Derivation[];
+  /** Association records, by main item id; present only when the
+   *  episode gives an item script-level settings. */
+  associations?: Record<string, ScriptAssociation>;
   scenes: ScriptScene[];
 }
 
