@@ -104,6 +104,10 @@ def validate_zhuyin_teaching_data(catalog_items):
 
     ``catalog_items`` is the seed's raw catalog section (a list of
     item dicts). Batches without any zhuyin data pass silently.
+
+    Every anchor card must carry its anchor word at
+    ``data["anchorWord"]`` (a non-empty string), and no other catalog
+    item in the batch may carry that field.
     """
     zhuyin_items = []
     for raw in catalog_items:
@@ -132,11 +136,10 @@ def validate_zhuyin_teaching_data(catalog_items):
             problems.append(f"{key}: duplicate zhuyin.glyph {glyph!r}")
             continue
         by_glyph[glyph] = zhuyin
-        if "anchorWord" in raw["data"]:
-            anchor_word = raw["data"]["anchorWord"]
-            if not isinstance(anchor_word, str) or not anchor_word:
-                problems.append(
-                    f"{key}: anchorWord must be a non-empty string")
+        anchor_word = raw["data"].get("anchorWord")
+        if not isinstance(anchor_word, str) or not anchor_word:
+            problems.append(
+                f"{key}: anchorWord must be a non-empty string")
         order = zhuyin.get("order")
         if not isinstance(order, int) or isinstance(order, bool):
             problems.append(
@@ -169,6 +172,16 @@ def validate_zhuyin_teaching_data(catalog_items):
         for field in ("shapeSimilar", "soundSimilar"):
             _check_similarity(
                 problems, key, glyph, field, zhuyin.get(field), by_glyph)
+
+    zhuyin_identities = {id(raw) for raw in zhuyin_items}
+    for raw in catalog_items:
+        if id(raw) in zhuyin_identities:
+            continue
+        data = raw.get("data")
+        if isinstance(data, dict) and "anchorWord" in data:
+            key = raw.get("key") or "<no key>"
+            problems.append(
+                f"{key}: anchorWord is only allowed on anchor cards")
 
     if problems:
         raise ValueError(

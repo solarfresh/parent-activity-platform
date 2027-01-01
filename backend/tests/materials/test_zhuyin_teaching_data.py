@@ -130,6 +130,24 @@ class ZhuyinValidatorTests(SimpleTestCase):
         self.assertIn(CUP, message)
         self.assertIn("hotspot", message)
 
+    def test_missing_anchor_word_fails(self):
+        catalog = self.catalog()
+        del card(catalog, CUP)["data"]["anchorWord"]
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("anchorWord", message)
+
+    def test_anchor_word_on_non_anchor_item_fails(self):
+        catalog = self.catalog()
+        card(catalog, "character-mimi")["data"]["anchorWord"] = "杯子"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn("character-mimi", message)
+        self.assertIn("anchorWord", message)
+
     def test_empty_anchor_word_fails(self):
         catalog = self.catalog()
         card(catalog, CUP)["data"]["anchorWord"] = ""
