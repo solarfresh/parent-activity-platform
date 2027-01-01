@@ -627,7 +627,6 @@
      ],
      "soundSimilar": [],
      "seek": {
-      "word": "杯子",
       "hotspot": {
        "x": 64,
        "y": 37,
@@ -640,14 +639,14 @@
       },
       "revealScaleX": 1.19,
       "revealScaleY": 1.57,
-      "reactionText": "哇！杯子！這是我最喜歡的杯子！",
-      "reactionAudio": "mimi-courtyard-seek-cup-reaction",
-      "introAudio": "mimi-courtyard-seek-cup-intro",
-      "foundAudio": "mimi-courtyard-seek-cup-found",
-      "guideAudio": "buzto-courtyard-seek-cup-tap-replay",
+      "reaction": "dialogue-mimi-seek-cup-reaction",
+      "intro": "dialogue-mimi-seek-cup-intro",
+      "found": "dialogue-mimi-seek-cup-found",
+      "guide": "dialogue-buzto-seek-cup-guide",
       "symbolAudio": "mimi-zhuyin-symbol-b"
      }
-    }
+    },
+    "anchorWord": "杯子"
    }
   },
   {
@@ -663,7 +662,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "門",
       "hotspot": {
        "x": 24,
        "y": 29,
@@ -676,14 +674,14 @@
       },
       "revealScaleX": 2.32,
       "revealScaleY": 2.94,
-      "reactionText": "門！是我每天上學會經過的門！",
-      "reactionAudio": "mimi-courtyard-seek-door-reaction",
-      "introAudio": "mimi-courtyard-seek-door-intro",
-      "foundAudio": "mimi-courtyard-seek-door-found",
-      "guideAudio": "buzto-courtyard-seek-door-tap-replay",
+      "reaction": "dialogue-mimi-seek-door-reaction",
+      "intro": "dialogue-mimi-seek-door-intro",
+      "found": "dialogue-mimi-seek-door-found",
+      "guide": "dialogue-buzto-seek-door-guide",
       "symbolAudio": "mimi-zhuyin-symbol-m"
      }
-    }
+    },
+    "anchorWord": "門"
    }
   },
   {
@@ -699,7 +697,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "芽",
       "hotspot": {
        "x": 26,
        "y": 30,
@@ -712,14 +709,14 @@
       },
       "revealScaleX": 1.92,
       "revealScaleY": 1.63,
-      "reactionText": "芽！是我種的小芽，它長大了！",
-      "reactionAudio": "mimi-courtyard-seek-sprout-reaction",
-      "introAudio": "mimi-courtyard-seek-sprout-intro",
-      "foundAudio": "mimi-courtyard-seek-sprout-found",
-      "guideAudio": "buzto-courtyard-seek-sprout-tap-replay",
+      "reaction": "dialogue-mimi-seek-sprout-reaction",
+      "intro": "dialogue-mimi-seek-sprout-intro",
+      "found": "dialogue-mimi-seek-sprout-found",
+      "guide": "dialogue-buzto-seek-sprout-guide",
       "symbolAudio": "mimi-zhuyin-symbol-a"
      }
-    }
+    },
+    "anchorWord": "芽"
    }
   },
   {
@@ -759,7 +756,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "婆婆",
       "hotspot": {
        "x": 24,
        "y": 33,
@@ -772,14 +768,14 @@
       },
       "revealScaleX": 2.24,
       "revealScaleY": 2.35,
-      "reactionText": "婆婆！婆婆騎著掃把，飛得好高！",
-      "reactionAudio": "mimi-courtyard-seek-grandma-reaction",
-      "introAudio": "mimi-courtyard-seek-grandma-intro",
-      "foundAudio": "mimi-courtyard-seek-grandma-found",
-      "guideAudio": "buzto-courtyard-seek-grandma-tap-replay",
+      "reaction": "dialogue-mimi-seek-grandma-reaction",
+      "intro": "dialogue-mimi-seek-grandma-intro",
+      "found": "dialogue-mimi-seek-grandma-found",
+      "guide": "dialogue-buzto-seek-grandma-guide",
       "symbolAudio": "mimi-zhuyin-symbol-p"
      }
-    }
+    },
+    "anchorWord": "婆婆"
    }
   },
   {
@@ -795,7 +791,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "水杯",
       "hotspot": {
        "x": 11,
        "y": 49,
@@ -808,14 +803,14 @@
       },
       "revealScaleX": 1.45,
       "revealScaleY": 1.49,
-      "reactionText": "啊！水杯打翻了，水流出來了！",
-      "reactionAudio": "mimi-courtyard-seek-spilled-cup-reaction",
-      "introAudio": "mimi-courtyard-seek-spilled-cup-intro",
-      "foundAudio": "mimi-courtyard-seek-spilled-cup-found",
-      "guideAudio": "buzto-courtyard-seek-spilled-cup-tap-replay",
+      "reaction": "dialogue-mimi-seek-spilled-cup-reaction",
+      "intro": "dialogue-mimi-seek-spilled-cup-intro",
+      "found": "dialogue-mimi-seek-spilled-cup-found",
+      "guide": "dialogue-buzto-seek-spilled-cup-guide",
       "symbolAudio": "mimi-zhuyin-symbol-f"
      }
-    }
+    },
+    "anchorWord": "水杯"
    }
   },
   {
@@ -833,7 +828,6 @@
      ],
      "soundSimilar": [],
      "seek": {
-      "word": "刀",
       "hotspot": {
        "x": 32,
        "y": 45,
@@ -846,14 +840,14 @@
       },
       "revealScaleX": 1.43,
       "revealScaleY": 1.77,
-      "reactionText": "刀子！切水果的刀子，亮亮的！",
-      "reactionAudio": "mimi-courtyard-seek-knife-reaction",
-      "introAudio": "mimi-courtyard-seek-knife-intro",
-      "foundAudio": "mimi-courtyard-seek-knife-found",
-      "guideAudio": "buzto-courtyard-seek-knife-tap-replay",
+      "reaction": "dialogue-mimi-seek-knife-reaction",
+      "intro": "dialogue-mimi-seek-knife-intro",
+      "found": "dialogue-mimi-seek-knife-found",
+      "guide": "dialogue-buzto-seek-knife-guide",
       "symbolAudio": "mimi-zhuyin-symbol-d"
      }
-    }
+    },
+    "anchorWord": "刀"
    }
   },
   {
@@ -869,7 +863,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "足球",
       "hotspot": {
        "x": 26,
        "y": 46,
@@ -882,14 +875,14 @@
       },
       "revealScaleX": 1.75,
       "revealScaleY": 1.73,
-      "reactionText": "足球！我踢一下，它就滾好遠！",
-      "reactionAudio": "mimi-courtyard-seek-soccer-reaction",
-      "introAudio": "mimi-courtyard-seek-soccer-intro",
-      "foundAudio": "mimi-courtyard-seek-soccer-found",
-      "guideAudio": "buzto-courtyard-seek-soccer-tap-replay",
+      "reaction": "dialogue-mimi-seek-soccer-reaction",
+      "intro": "dialogue-mimi-seek-soccer-intro",
+      "found": "dialogue-mimi-seek-soccer-found",
+      "guide": "dialogue-buzto-seek-soccer-guide",
       "symbolAudio": "mimi-zhuyin-symbol-t"
      }
-    }
+    },
+    "anchorWord": "足球"
    }
   },
   {
@@ -907,7 +900,6 @@
       "ㄌ"
      ],
      "seek": {
-      "word": "鳥",
       "hotspot": {
        "x": 12,
        "y": 28,
@@ -920,14 +912,14 @@
       },
       "revealScaleX": 2.42,
       "revealScaleY": 2.62,
-      "reactionText": "小鳥！它每天都在大樹上唱歌！",
-      "reactionAudio": "mimi-courtyard-seek-bird-reaction",
-      "introAudio": "mimi-courtyard-seek-bird-intro",
-      "foundAudio": "mimi-courtyard-seek-bird-found",
-      "guideAudio": "buzto-courtyard-seek-bird-tap-replay",
+      "reaction": "dialogue-mimi-seek-bird-reaction",
+      "intro": "dialogue-mimi-seek-bird-intro",
+      "found": "dialogue-mimi-seek-bird-found",
+      "guide": "dialogue-buzto-seek-bird-guide",
       "symbolAudio": "mimi-zhuyin-symbol-n"
      }
-    }
+    },
+    "anchorWord": "鳥"
    }
   },
   {
@@ -945,7 +937,6 @@
       "ㄋ"
      ],
      "seek": {
-      "word": "麋鹿",
       "hotspot": {
        "x": 17,
        "y": 38,
@@ -958,14 +949,14 @@
       },
       "revealScaleX": 2.24,
       "revealScaleY": 2.23,
-      "reactionText": "麋鹿！它的角好大，像樹枝一樣！",
-      "reactionAudio": "mimi-courtyard-seek-moose-reaction",
-      "introAudio": "mimi-courtyard-seek-moose-intro",
-      "foundAudio": "mimi-courtyard-seek-moose-found",
-      "guideAudio": "buzto-courtyard-seek-moose-tap-replay",
+      "reaction": "dialogue-mimi-seek-moose-reaction",
+      "intro": "dialogue-mimi-seek-moose-intro",
+      "found": "dialogue-mimi-seek-moose-found",
+      "guide": "dialogue-buzto-seek-moose-guide",
       "symbolAudio": "mimi-zhuyin-symbol-l"
      }
-    }
+    },
+    "anchorWord": "麋鹿"
    }
   },
   {
@@ -981,7 +972,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鼓",
       "hotspot": {
        "x": 41,
        "y": 29,
@@ -994,14 +984,14 @@
       },
       "revealScaleX": 0.85,
       "revealScaleY": 1.27,
-      "reactionText": "鼓！咚咚咚，我最喜歡敲鼓了！",
-      "reactionAudio": "mimi-courtyard-seek-drum-reaction",
-      "introAudio": "mimi-courtyard-seek-drum-intro",
-      "foundAudio": "mimi-courtyard-seek-drum-found",
-      "guideAudio": "buzto-courtyard-seek-drum-tap-replay",
+      "reaction": "dialogue-mimi-seek-drum-reaction",
+      "intro": "dialogue-mimi-seek-drum-intro",
+      "found": "dialogue-mimi-seek-drum-found",
+      "guide": "dialogue-buzto-seek-drum-guide",
       "symbolAudio": "mimi-zhuyin-symbol-g"
      }
-    }
+    },
+    "anchorWord": "鼓"
    }
   },
   {
@@ -1017,7 +1007,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "望遠鏡",
       "hotspot": {
        "x": 5,
        "y": 40,
@@ -1030,14 +1019,14 @@
       },
       "revealScaleX": 3.44,
       "revealScaleY": 1.78,
-      "reactionText": "望遠鏡！可以看好遠好遠！",
-      "reactionAudio": "mimi-courtyard-seek-binoculars-reaction",
-      "introAudio": "mimi-courtyard-seek-binoculars-intro",
-      "foundAudio": "mimi-courtyard-seek-binoculars-found",
-      "guideAudio": "buzto-courtyard-seek-binoculars-tap-replay",
+      "reaction": "dialogue-mimi-seek-binoculars-reaction",
+      "intro": "dialogue-mimi-seek-binoculars-intro",
+      "found": "dialogue-mimi-seek-binoculars-found",
+      "guide": "dialogue-buzto-seek-binoculars-guide",
       "symbolAudio": "mimi-zhuyin-symbol-k"
      }
-    }
+    },
+    "anchorWord": "望遠鏡"
    }
   },
   {
@@ -1053,7 +1042,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "珍珠奶茶",
       "hotspot": {
        "x": 49,
        "y": 30,
@@ -1066,14 +1054,14 @@
       },
       "revealScaleX": 1.14,
       "revealScaleY": 1.1,
-      "reactionText": "珍珠奶茶！用吸管吸，珍珠就跑上來了！",
-      "reactionAudio": "mimi-courtyard-seek-bubble-tea-reaction",
-      "introAudio": "mimi-courtyard-seek-bubble-tea-intro",
-      "foundAudio": "mimi-courtyard-seek-bubble-tea-found",
-      "guideAudio": "buzto-courtyard-seek-bubble-tea-tap-replay",
+      "reaction": "dialogue-mimi-seek-bubble-tea-reaction",
+      "intro": "dialogue-mimi-seek-bubble-tea-intro",
+      "found": "dialogue-mimi-seek-bubble-tea-found",
+      "guide": "dialogue-buzto-seek-bubble-tea-guide",
       "symbolAudio": "mimi-zhuyin-symbol-h"
      }
-    }
+    },
+    "anchorWord": "珍珠奶茶"
    }
   },
   {
@@ -1091,7 +1079,6 @@
       "ㄑ"
      ],
      "seek": {
-      "word": "肌肉",
       "hotspot": {
        "x": 26,
        "y": 29,
@@ -1104,14 +1091,14 @@
       },
       "revealScaleX": 1.58,
       "revealScaleY": 1.49,
-      "reactionText": "肌肉！他在秀肌肉，我也來秀一下！",
-      "reactionAudio": "mimi-courtyard-seek-muscle-reaction",
-      "introAudio": "mimi-courtyard-seek-muscle-intro",
-      "foundAudio": "mimi-courtyard-seek-muscle-found",
-      "guideAudio": "buzto-courtyard-seek-muscle-tap-replay",
+      "reaction": "dialogue-mimi-seek-muscle-reaction",
+      "intro": "dialogue-mimi-seek-muscle-intro",
+      "found": "dialogue-mimi-seek-muscle-found",
+      "guide": "dialogue-buzto-seek-muscle-guide",
       "symbolAudio": "mimi-zhuyin-symbol-j"
      }
-    }
+    },
+    "anchorWord": "肌肉"
    }
   },
   {
@@ -1129,7 +1116,6 @@
       "ㄐ"
      ],
      "seek": {
-      "word": "企鵝",
       "hotspot": {
        "x": 10,
        "y": 35,
@@ -1142,14 +1128,14 @@
       },
       "revealScaleX": 3.14,
       "revealScaleY": 1.69,
-      "reactionText": "企鵝！它的嘴巴尖尖的！",
-      "reactionAudio": "mimi-courtyard-seek-penguin-reaction",
-      "introAudio": "mimi-courtyard-seek-penguin-intro",
-      "foundAudio": "mimi-courtyard-seek-penguin-found",
-      "guideAudio": "buzto-courtyard-seek-penguin-tap-replay",
+      "reaction": "dialogue-mimi-seek-penguin-reaction",
+      "intro": "dialogue-mimi-seek-penguin-intro",
+      "found": "dialogue-mimi-seek-penguin-found",
+      "guide": "dialogue-buzto-seek-penguin-guide",
       "symbolAudio": "mimi-zhuyin-symbol-q"
      }
-    }
+    },
+    "anchorWord": "企鵝"
    }
   },
   {
@@ -1165,7 +1151,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "吸塵器",
       "hotspot": {
        "x": 36,
        "y": 31,
@@ -1178,14 +1163,14 @@
       },
       "revealScaleX": 1.09,
       "revealScaleY": 2.21,
-      "reactionText": "吸塵器！灰塵都被它吸走了！",
-      "reactionAudio": "mimi-courtyard-seek-vacuum-reaction",
-      "introAudio": "mimi-courtyard-seek-vacuum-intro",
-      "foundAudio": "mimi-courtyard-seek-vacuum-found",
-      "guideAudio": "buzto-courtyard-seek-vacuum-tap-replay",
+      "reaction": "dialogue-mimi-seek-vacuum-reaction",
+      "intro": "dialogue-mimi-seek-vacuum-intro",
+      "found": "dialogue-mimi-seek-vacuum-found",
+      "guide": "dialogue-buzto-seek-vacuum-guide",
       "symbolAudio": "mimi-zhuyin-symbol-x"
      }
-    }
+    },
+    "anchorWord": "吸塵器"
    }
   },
   {
@@ -1203,7 +1188,6 @@
       "ㄗ"
      ],
      "seek": {
-      "word": "仙人掌",
       "hotspot": {
        "x": 31,
        "y": 42,
@@ -1216,14 +1200,14 @@
       },
       "revealScaleX": 1.41,
       "revealScaleY": 1.76,
-      "reactionText": "仙人掌！它住在沙漠，身上刺刺的！",
-      "reactionAudio": "mimi-courtyard-seek-cactus-reaction",
-      "introAudio": "mimi-courtyard-seek-cactus-intro",
-      "foundAudio": "mimi-courtyard-seek-cactus-found",
-      "guideAudio": "buzto-courtyard-seek-cactus-tap-replay",
+      "reaction": "dialogue-mimi-seek-cactus-reaction",
+      "intro": "dialogue-mimi-seek-cactus-intro",
+      "found": "dialogue-mimi-seek-cactus-found",
+      "guide": "dialogue-buzto-seek-cactus-guide",
       "symbolAudio": "mimi-zhuyin-symbol-zh"
      }
-    }
+    },
+    "anchorWord": "仙人掌"
    }
   },
   {
@@ -1241,7 +1225,6 @@
       "ㄘ"
      ],
      "seek": {
-      "word": "唱歌",
       "hotspot": {
        "x": 35,
        "y": 25,
@@ -1254,14 +1237,14 @@
       },
       "revealScaleX": 1.05,
       "revealScaleY": 2.23,
-      "reactionText": "唱歌！他拿著麥克風，我也會唱！",
-      "reactionAudio": "mimi-courtyard-seek-singing-reaction",
-      "introAudio": "mimi-courtyard-seek-singing-intro",
-      "foundAudio": "mimi-courtyard-seek-singing-found",
-      "guideAudio": "buzto-courtyard-seek-singing-tap-replay",
+      "reaction": "dialogue-mimi-seek-singing-reaction",
+      "intro": "dialogue-mimi-seek-singing-intro",
+      "found": "dialogue-mimi-seek-singing-found",
+      "guide": "dialogue-buzto-seek-singing-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ch"
      }
-    }
+    },
+    "anchorWord": "唱歌"
    }
   },
   {
@@ -1279,7 +1262,6 @@
       "ㄙ"
      ],
      "seek": {
-      "word": "蛇",
       "hotspot": {
        "x": 41,
        "y": 27,
@@ -1292,14 +1274,14 @@
       },
       "revealScaleX": 1.23,
       "revealScaleY": 1.41,
-      "reactionText": "蛇！它爬起來扭來扭去的！",
-      "reactionAudio": "mimi-courtyard-seek-snake-reaction",
-      "introAudio": "mimi-courtyard-seek-snake-intro",
-      "foundAudio": "mimi-courtyard-seek-snake-found",
-      "guideAudio": "buzto-courtyard-seek-snake-tap-replay",
+      "reaction": "dialogue-mimi-seek-snake-reaction",
+      "intro": "dialogue-mimi-seek-snake-intro",
+      "found": "dialogue-mimi-seek-snake-found",
+      "guide": "dialogue-buzto-seek-snake-guide",
       "symbolAudio": "mimi-zhuyin-symbol-sh"
      }
-    }
+    },
+    "anchorWord": "蛇"
    }
   },
   {
@@ -1315,7 +1297,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "日曆",
       "hotspot": {
        "x": 21,
        "y": 32,
@@ -1328,14 +1309,14 @@
       },
       "revealScaleX": 2.08,
       "revealScaleY": 2.53,
-      "reactionText": "日曆！上面記著我的生日！",
-      "reactionAudio": "mimi-courtyard-seek-calendar-reaction",
-      "introAudio": "mimi-courtyard-seek-calendar-intro",
-      "foundAudio": "mimi-courtyard-seek-calendar-found",
-      "guideAudio": "buzto-courtyard-seek-calendar-tap-replay",
+      "reaction": "dialogue-mimi-seek-calendar-reaction",
+      "intro": "dialogue-mimi-seek-calendar-intro",
+      "found": "dialogue-mimi-seek-calendar-found",
+      "guide": "dialogue-buzto-seek-calendar-guide",
       "symbolAudio": "mimi-zhuyin-symbol-r"
      }
-    }
+    },
+    "anchorWord": "日曆"
    }
   },
   {
@@ -1353,7 +1334,6 @@
       "ㄓ"
      ],
      "seek": {
-      "word": "讚",
       "hotspot": {
        "x": 35,
        "y": 30,
@@ -1366,14 +1346,14 @@
       },
       "revealScaleX": 1.43,
       "revealScaleY": 1.3,
-      "reactionText": "讚！他比讚，說我好棒！",
-      "reactionAudio": "mimi-courtyard-seek-thumbs-up-reaction",
-      "introAudio": "mimi-courtyard-seek-thumbs-up-intro",
-      "foundAudio": "mimi-courtyard-seek-thumbs-up-found",
-      "guideAudio": "buzto-courtyard-seek-thumbs-up-tap-replay",
+      "reaction": "dialogue-mimi-seek-thumbs-up-reaction",
+      "intro": "dialogue-mimi-seek-thumbs-up-intro",
+      "found": "dialogue-mimi-seek-thumbs-up-found",
+      "guide": "dialogue-buzto-seek-thumbs-up-guide",
       "symbolAudio": "mimi-zhuyin-symbol-z"
      }
-    }
+    },
+    "anchorWord": "讚"
    }
   },
   {
@@ -1391,7 +1371,6 @@
       "ㄔ"
      ],
      "seek": {
-      "word": "草莓",
       "hotspot": {
        "x": 24,
        "y": 33,
@@ -1404,14 +1383,14 @@
       },
       "revealScaleX": 1.97,
       "revealScaleY": 1.88,
-      "reactionText": "草莓！紅通通，聞起來香香的！",
-      "reactionAudio": "mimi-courtyard-seek-strawberry-reaction",
-      "introAudio": "mimi-courtyard-seek-strawberry-intro",
-      "foundAudio": "mimi-courtyard-seek-strawberry-found",
-      "guideAudio": "buzto-courtyard-seek-strawberry-tap-replay",
+      "reaction": "dialogue-mimi-seek-strawberry-reaction",
+      "intro": "dialogue-mimi-seek-strawberry-intro",
+      "found": "dialogue-mimi-seek-strawberry-found",
+      "guide": "dialogue-buzto-seek-strawberry-guide",
       "symbolAudio": "mimi-zhuyin-symbol-c"
      }
-    }
+    },
+    "anchorWord": "草莓"
    }
   },
   {
@@ -1429,7 +1408,6 @@
       "ㄕ"
      ],
      "seek": {
-      "word": "傘",
       "hotspot": {
        "x": 30,
        "y": 28,
@@ -1442,14 +1420,14 @@
       },
       "revealScaleX": 1.83,
       "revealScaleY": 1.85,
-      "reactionText": "雨傘！下雨的時候它保護我！",
-      "reactionAudio": "mimi-courtyard-seek-umbrella-reaction",
-      "introAudio": "mimi-courtyard-seek-umbrella-intro",
-      "foundAudio": "mimi-courtyard-seek-umbrella-found",
-      "guideAudio": "buzto-courtyard-seek-umbrella-tap-replay",
+      "reaction": "dialogue-mimi-seek-umbrella-reaction",
+      "intro": "dialogue-mimi-seek-umbrella-intro",
+      "found": "dialogue-mimi-seek-umbrella-found",
+      "guide": "dialogue-buzto-seek-umbrella-guide",
       "symbolAudio": "mimi-zhuyin-symbol-s"
      }
-    }
+    },
+    "anchorWord": "傘"
    }
   },
   {
@@ -1465,7 +1443,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鳥窩",
       "hotspot": {
        "x": 32,
        "y": 45,
@@ -1478,14 +1455,14 @@
       },
       "revealScaleX": 1.42,
       "revealScaleY": 1.4,
-      "reactionText": "鳥窩！是小鳥在樹上的家！",
-      "reactionAudio": "mimi-courtyard-seek-nest-reaction",
-      "introAudio": "mimi-courtyard-seek-nest-intro",
-      "foundAudio": "mimi-courtyard-seek-nest-found",
-      "guideAudio": "buzto-courtyard-seek-nest-tap-replay",
+      "reaction": "dialogue-mimi-seek-nest-reaction",
+      "intro": "dialogue-mimi-seek-nest-intro",
+      "found": "dialogue-mimi-seek-nest-found",
+      "guide": "dialogue-buzto-seek-nest-guide",
       "symbolAudio": "mimi-zhuyin-symbol-o"
      }
-    }
+    },
+    "anchorWord": "鳥窩"
    }
   },
   {
@@ -1501,7 +1478,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鵝",
       "hotspot": {
        "x": 28,
        "y": 37,
@@ -1514,14 +1490,14 @@
       },
       "revealScaleX": 1.7,
       "revealScaleY": 2.31,
-      "reactionText": "鵝！它張開翅膀，我也要飛高高！",
-      "reactionAudio": "mimi-courtyard-seek-goose-reaction",
-      "introAudio": "mimi-courtyard-seek-goose-intro",
-      "foundAudio": "mimi-courtyard-seek-goose-found",
-      "guideAudio": "buzto-courtyard-seek-goose-tap-replay",
+      "reaction": "dialogue-mimi-seek-goose-reaction",
+      "intro": "dialogue-mimi-seek-goose-intro",
+      "found": "dialogue-mimi-seek-goose-found",
+      "guide": "dialogue-buzto-seek-goose-guide",
       "symbolAudio": "mimi-zhuyin-symbol-e"
      }
-    }
+    },
+    "anchorWord": "鵝"
    }
   },
   {
@@ -1537,7 +1513,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鞋",
       "hotspot": {
        "x": 18,
        "y": 40,
@@ -1550,14 +1525,14 @@
       },
       "revealScaleX": 1.05,
       "revealScaleY": 2.29,
-      "reactionText": "鞋子！穿上它跑起來快快的！",
-      "reactionAudio": "mimi-courtyard-seek-shoe-reaction",
-      "introAudio": "mimi-courtyard-seek-shoe-intro",
-      "foundAudio": "mimi-courtyard-seek-shoe-found",
-      "guideAudio": "buzto-courtyard-seek-shoe-tap-replay",
+      "reaction": "dialogue-mimi-seek-shoe-reaction",
+      "intro": "dialogue-mimi-seek-shoe-intro",
+      "found": "dialogue-mimi-seek-shoe-found",
+      "guide": "dialogue-buzto-seek-shoe-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ye"
      }
-    }
+    },
+    "anchorWord": "鞋"
    }
   },
   {
@@ -1573,7 +1548,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "拜拜",
       "hotspot": {
        "x": 37,
        "y": 64,
@@ -1586,14 +1560,14 @@
       },
       "revealScaleX": 0.96,
       "revealScaleY": 0.86,
-      "reactionText": "拜拜！老爺爺跪著拜拜，我也要學！",
-      "reactionAudio": "mimi-courtyard-seek-praying-reaction",
-      "introAudio": "mimi-courtyard-seek-praying-intro",
-      "foundAudio": "mimi-courtyard-seek-praying-found",
-      "guideAudio": "buzto-courtyard-seek-praying-tap-replay",
+      "reaction": "dialogue-mimi-seek-praying-reaction",
+      "intro": "dialogue-mimi-seek-praying-intro",
+      "found": "dialogue-mimi-seek-praying-found",
+      "guide": "dialogue-buzto-seek-praying-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ai"
      }
-    }
+    },
+    "anchorWord": "拜拜"
    }
   },
   {
@@ -1609,7 +1583,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "魚尾",
       "hotspot": {
        "x": 49,
        "y": 66,
@@ -1622,14 +1595,14 @@
       },
       "revealScaleX": 1.38,
       "revealScaleY": 0.62,
-      "reactionText": "魚的尾巴！游水的時候擺來擺去！",
-      "reactionAudio": "mimi-courtyard-seek-fishtail-reaction",
-      "introAudio": "mimi-courtyard-seek-fishtail-intro",
-      "foundAudio": "mimi-courtyard-seek-fishtail-found",
-      "guideAudio": "buzto-courtyard-seek-fishtail-tap-replay",
+      "reaction": "dialogue-mimi-seek-fishtail-reaction",
+      "intro": "dialogue-mimi-seek-fishtail-intro",
+      "found": "dialogue-mimi-seek-fishtail-found",
+      "guide": "dialogue-buzto-seek-fishtail-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ei"
      }
-    }
+    },
+    "anchorWord": "魚尾"
    }
   },
   {
@@ -1645,7 +1618,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "插腰",
       "hotspot": {
        "x": 33,
        "y": 47,
@@ -1658,14 +1630,14 @@
       },
       "revealScaleX": 0.98,
       "revealScaleY": 1.31,
-      "reactionText": "插腰！一手插腰，一手舉高高，我也來！",
-      "reactionAudio": "mimi-courtyard-seek-waist-reaction",
-      "introAudio": "mimi-courtyard-seek-waist-intro",
-      "foundAudio": "mimi-courtyard-seek-waist-found",
-      "guideAudio": "buzto-courtyard-seek-waist-tap-replay",
+      "reaction": "dialogue-mimi-seek-waist-reaction",
+      "intro": "dialogue-mimi-seek-waist-intro",
+      "found": "dialogue-mimi-seek-waist-found",
+      "guide": "dialogue-buzto-seek-waist-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ao"
      }
-    }
+    },
+    "anchorWord": "插腰"
    }
   },
   {
@@ -1681,7 +1653,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "手",
       "hotspot": {
        "x": 13,
        "y": 57,
@@ -1694,14 +1665,14 @@
       },
       "revealScaleX": 1.14,
       "revealScaleY": 1.69,
-      "reactionText": "手！拍拍手，我們一起拍手！",
-      "reactionAudio": "mimi-courtyard-seek-hand-reaction",
-      "introAudio": "mimi-courtyard-seek-hand-intro",
-      "foundAudio": "mimi-courtyard-seek-hand-found",
-      "guideAudio": "buzto-courtyard-seek-hand-tap-replay",
+      "reaction": "dialogue-mimi-seek-hand-reaction",
+      "intro": "dialogue-mimi-seek-hand-intro",
+      "found": "dialogue-mimi-seek-hand-found",
+      "guide": "dialogue-buzto-seek-hand-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ou"
      }
-    }
+    },
+    "anchorWord": "手"
    }
   },
   {
@@ -1719,7 +1690,6 @@
       "ㄤ"
      ],
      "seek": {
-      "word": "安全帽",
       "hotspot": {
        "x": 17,
        "y": 47,
@@ -1732,14 +1702,14 @@
       },
       "revealScaleX": 1.72,
       "revealScaleY": 1.2,
-      "reactionText": "安全帽！戴起來保護我的頭！",
-      "reactionAudio": "mimi-courtyard-seek-helmet-reaction",
-      "introAudio": "mimi-courtyard-seek-helmet-intro",
-      "foundAudio": "mimi-courtyard-seek-helmet-found",
-      "guideAudio": "buzto-courtyard-seek-helmet-tap-replay",
+      "reaction": "dialogue-mimi-seek-helmet-reaction",
+      "intro": "dialogue-mimi-seek-helmet-intro",
+      "found": "dialogue-mimi-seek-helmet-found",
+      "guide": "dialogue-buzto-seek-helmet-guide",
       "symbolAudio": "mimi-zhuyin-symbol-an"
      }
-    }
+    },
+    "anchorWord": "安全帽"
    }
   },
   {
@@ -1757,7 +1727,6 @@
       "ㄥ"
      ],
      "seek": {
-      "word": "伸展",
       "hotspot": {
        "x": 40,
        "y": 50,
@@ -1770,14 +1739,14 @@
       },
       "revealScaleX": 1.48,
       "revealScaleY": 1.54,
-      "reactionText": "伸展！把手腳伸得長長的，好舒服！",
-      "reactionAudio": "mimi-courtyard-seek-stretch-reaction",
-      "introAudio": "mimi-courtyard-seek-stretch-intro",
-      "foundAudio": "mimi-courtyard-seek-stretch-found",
-      "guideAudio": "buzto-courtyard-seek-stretch-tap-replay",
+      "reaction": "dialogue-mimi-seek-stretch-reaction",
+      "intro": "dialogue-mimi-seek-stretch-intro",
+      "found": "dialogue-mimi-seek-stretch-found",
+      "guide": "dialogue-buzto-seek-stretch-guide",
       "symbolAudio": "mimi-zhuyin-symbol-en"
      }
-    }
+    },
+    "anchorWord": "伸展"
    }
   },
   {
@@ -1795,7 +1764,6 @@
       "ㄢ"
      ],
      "seek": {
-      "word": "楊桃",
       "hotspot": {
        "x": 34,
        "y": 46,
@@ -1808,14 +1776,14 @@
       },
       "revealScaleX": 1.46,
       "revealScaleY": 1.48,
-      "reactionText": "楊桃！切開來像星星！",
-      "reactionAudio": "mimi-courtyard-seek-starfruit-reaction",
-      "introAudio": "mimi-courtyard-seek-starfruit-intro",
-      "foundAudio": "mimi-courtyard-seek-starfruit-found",
-      "guideAudio": "buzto-courtyard-seek-starfruit-tap-replay",
+      "reaction": "dialogue-mimi-seek-starfruit-reaction",
+      "intro": "dialogue-mimi-seek-starfruit-intro",
+      "found": "dialogue-mimi-seek-starfruit-found",
+      "guide": "dialogue-buzto-seek-starfruit-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ang"
      }
-    }
+    },
+    "anchorWord": "楊桃"
    }
   },
   {
@@ -1833,7 +1801,6 @@
       "ㄣ"
      ],
      "seek": {
-      "word": "蜜蜂",
       "hotspot": {
        "x": 17,
        "y": 54,
@@ -1846,14 +1813,14 @@
       },
       "revealScaleX": 1.76,
       "revealScaleY": 1.27,
-      "reactionText": "蜜蜂！它嗡嗡嗡，在花上面飛！",
-      "reactionAudio": "mimi-courtyard-seek-bee-reaction",
-      "introAudio": "mimi-courtyard-seek-bee-intro",
-      "foundAudio": "mimi-courtyard-seek-bee-found",
-      "guideAudio": "buzto-courtyard-seek-bee-tap-replay",
+      "reaction": "dialogue-mimi-seek-bee-reaction",
+      "intro": "dialogue-mimi-seek-bee-intro",
+      "found": "dialogue-mimi-seek-bee-found",
+      "guide": "dialogue-buzto-seek-bee-guide",
       "symbolAudio": "mimi-zhuyin-symbol-eng"
      }
-    }
+    },
+    "anchorWord": "蜜蜂"
    }
   },
   {
@@ -1869,7 +1836,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "耳朵",
       "hotspot": {
        "x": 33,
        "y": 44,
@@ -1882,14 +1848,14 @@
       },
       "revealScaleX": 1.25,
       "revealScaleY": 1.64,
-      "reactionText": "耳朵！我聽到你說話了！",
-      "reactionAudio": "mimi-courtyard-seek-ears-reaction",
-      "introAudio": "mimi-courtyard-seek-ears-intro",
-      "foundAudio": "mimi-courtyard-seek-ears-found",
-      "guideAudio": "buzto-courtyard-seek-ears-tap-replay",
+      "reaction": "dialogue-mimi-seek-ears-reaction",
+      "intro": "dialogue-mimi-seek-ears-intro",
+      "found": "dialogue-mimi-seek-ears-found",
+      "guide": "dialogue-buzto-seek-ears-guide",
       "symbolAudio": "mimi-zhuyin-symbol-er"
      }
-    }
+    },
+    "anchorWord": "耳朵"
    }
   },
   {
@@ -1905,7 +1871,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "牙刷",
       "hotspot": {
        "x": 12,
        "y": 57,
@@ -1918,14 +1883,14 @@
       },
       "revealScaleX": 3.19,
       "revealScaleY": 4.57,
-      "reactionText": "牙刷！我每天刷牙，牙齒亮晶晶！",
-      "reactionAudio": "mimi-courtyard-seek-toothbrush-reaction",
-      "introAudio": "mimi-courtyard-seek-toothbrush-intro",
-      "foundAudio": "mimi-courtyard-seek-toothbrush-found",
-      "guideAudio": "buzto-courtyard-seek-toothbrush-tap-replay",
+      "reaction": "dialogue-mimi-seek-toothbrush-reaction",
+      "intro": "dialogue-mimi-seek-toothbrush-intro",
+      "found": "dialogue-mimi-seek-toothbrush-found",
+      "guide": "dialogue-buzto-seek-toothbrush-guide",
       "symbolAudio": "mimi-zhuyin-symbol-yi"
      }
-    }
+    },
+    "anchorWord": "牙刷"
    }
   },
   {
@@ -1941,7 +1906,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "烏龜",
       "hotspot": {
        "x": 12,
        "y": 42,
@@ -1954,14 +1918,14 @@
       },
       "revealScaleX": 2.78,
       "revealScaleY": 1.94,
-      "reactionText": "烏龜！它慢慢走，我陪它慢慢走！",
-      "reactionAudio": "mimi-courtyard-seek-turtle-reaction",
-      "introAudio": "mimi-courtyard-seek-turtle-intro",
-      "foundAudio": "mimi-courtyard-seek-turtle-found",
-      "guideAudio": "buzto-courtyard-seek-turtle-tap-replay",
+      "reaction": "dialogue-mimi-seek-turtle-reaction",
+      "intro": "dialogue-mimi-seek-turtle-intro",
+      "found": "dialogue-mimi-seek-turtle-found",
+      "guide": "dialogue-buzto-seek-turtle-guide",
       "symbolAudio": "mimi-zhuyin-symbol-wu"
      }
-    }
+    },
+    "anchorWord": "烏龜"
    }
   },
   {
@@ -1977,7 +1941,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "魚缸",
       "hotspot": {
        "x": 11,
        "y": 44,
@@ -1990,13 +1953,1937 @@
       },
       "revealScaleX": 2.51,
       "revealScaleY": 2.38,
-      "reactionText": "魚缸！小魚在裡面游來游去！",
-      "reactionAudio": "mimi-courtyard-seek-fishbowl-reaction",
-      "introAudio": "mimi-courtyard-seek-fishbowl-intro",
-      "foundAudio": "mimi-courtyard-seek-fishbowl-found",
-      "guideAudio": "buzto-courtyard-seek-fishbowl-tap-replay",
+      "reaction": "dialogue-mimi-seek-fishbowl-reaction",
+      "intro": "dialogue-mimi-seek-fishbowl-intro",
+      "found": "dialogue-mimi-seek-fishbowl-found",
+      "guide": "dialogue-buzto-seek-fishbowl-guide",
       "symbolAudio": "mimi-zhuyin-symbol-yu"
      }
+    },
+    "anchorWord": "魚缸"
+   }
+  },
+  {
+   "id": "7c1ac9e6-768e-57b4-ae3e-3a27babb51f8",
+   "key": "dialogue-mimi-seek-cup-reaction",
+   "kind": "dialogue",
+   "name": "哇！杯子！這是我最喜歡的杯子！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "哇！杯子！這是我最喜歡的杯子！"
+    }
+   }
+  },
+  {
+   "id": "08c70410-25a5-57b1-a8fe-bdcb2dacfa85",
+   "key": "dialogue-mimi-seek-cup-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄅ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄅ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "63096184-032a-5bda-b481-421350656089",
+   "key": "dialogue-mimi-seek-cup-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄅ，杯子的ㄅ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄅ，杯子的ㄅ！"
+    }
+   }
+  },
+  {
+   "id": "4b05d387-8155-5a6e-b94e-1fa097552ee0",
+   "key": "dialogue-buzto-seek-cup-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄅ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄅ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "13e906c7-1776-5d62-9506-899246ca99c6",
+   "key": "dialogue-mimi-seek-grandma-reaction",
+   "kind": "dialogue",
+   "name": "婆婆！婆婆騎著掃把，飛得好高！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "婆婆！婆婆騎著掃把，飛得好高！"
+    }
+   }
+  },
+  {
+   "id": "4dc94345-bf74-57d5-a4e2-c42d12cb570e",
+   "key": "dialogue-mimi-seek-grandma-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄆ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄆ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "54d04c43-2e36-5a53-99e7-d27f8217f139",
+   "key": "dialogue-mimi-seek-grandma-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄆ，婆婆的ㄆ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄆ，婆婆的ㄆ！"
+    }
+   }
+  },
+  {
+   "id": "28cb2d22-fe41-599a-948e-0341e339d83d",
+   "key": "dialogue-buzto-seek-grandma-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄆ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄆ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "b9174ada-66ef-5d6f-aef0-2b55a0216aaa",
+   "key": "dialogue-mimi-seek-door-reaction",
+   "kind": "dialogue",
+   "name": "門！是我每天上學會經過的門！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "門！是我每天上學會經過的門！"
+    }
+   }
+  },
+  {
+   "id": "22f8a856-19d9-52c9-b834-549799fbbcb4",
+   "key": "dialogue-mimi-seek-door-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄇ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄇ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "4a7569ea-c1e3-5b3c-af2f-a3aa9cd4bd8b",
+   "key": "dialogue-mimi-seek-door-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄇ，門的ㄇ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄇ，門的ㄇ！"
+    }
+   }
+  },
+  {
+   "id": "67681d70-9b46-50d2-b246-0b0524f68ca2",
+   "key": "dialogue-buzto-seek-door-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄇ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄇ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "e0eab617-b790-5fe9-b658-d9dc4ba75142",
+   "key": "dialogue-mimi-seek-spilled-cup-reaction",
+   "kind": "dialogue",
+   "name": "啊！水杯打翻了，水流出來了！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "啊！水杯打翻了，水流出來了！"
+    }
+   }
+  },
+  {
+   "id": "d8ba9d2c-f8a3-5814-a210-6cd97fe4adaf",
+   "key": "dialogue-mimi-seek-spilled-cup-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄈ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄈ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "e8b3d91a-f32a-52e1-8461-bba6261db32a",
+   "key": "dialogue-mimi-seek-spilled-cup-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄈ，水杯的ㄈ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄈ，水杯的ㄈ！"
+    }
+   }
+  },
+  {
+   "id": "498d5d82-7ef8-573a-8760-29f330549965",
+   "key": "dialogue-buzto-seek-spilled-cup-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄈ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄈ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "5b5eee7f-a0dc-5e15-b0f4-135e872c2e77",
+   "key": "dialogue-mimi-seek-knife-reaction",
+   "kind": "dialogue",
+   "name": "刀子！切水果的刀子，亮亮的！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "刀子！切水果的刀子，亮亮的！"
+    }
+   }
+  },
+  {
+   "id": "aa091275-7f7d-55ad-88b2-6712d29c99ea",
+   "key": "dialogue-mimi-seek-knife-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄉ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄉ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "d03f02af-d23c-5a4c-a332-ad4351d05bf6",
+   "key": "dialogue-mimi-seek-knife-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄉ，刀的ㄉ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄉ，刀的ㄉ！"
+    }
+   }
+  },
+  {
+   "id": "fc156827-bbb5-50a7-a2e5-7151289f9a85",
+   "key": "dialogue-buzto-seek-knife-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄉ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄉ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "1792d2c9-b19c-57f6-a56d-b6cf362ca392",
+   "key": "dialogue-mimi-seek-soccer-reaction",
+   "kind": "dialogue",
+   "name": "足球！我踢一下，它就滾好遠！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "足球！我踢一下，它就滾好遠！"
+    }
+   }
+  },
+  {
+   "id": "c4ade0d6-884c-5212-baa4-fa23196ad5db",
+   "key": "dialogue-mimi-seek-soccer-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄊ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄊ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "bb1ddad2-797e-553d-85b4-3e3fc7f6905c",
+   "key": "dialogue-mimi-seek-soccer-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄊ，足球的ㄊ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄊ，足球的ㄊ！"
+    }
+   }
+  },
+  {
+   "id": "7b81472c-9a73-5c39-8cca-09525e8400d9",
+   "key": "dialogue-buzto-seek-soccer-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄊ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄊ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "b8fd0d4d-9702-5848-bdef-32924e82968f",
+   "key": "dialogue-mimi-seek-bird-reaction",
+   "kind": "dialogue",
+   "name": "小鳥！它每天都在大樹上唱歌！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "小鳥！它每天都在大樹上唱歌！"
+    }
+   }
+  },
+  {
+   "id": "bd2722ca-157b-52fb-84d4-564d74aa1784",
+   "key": "dialogue-mimi-seek-bird-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄋ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄋ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "c6a54ba0-f64c-58f6-b649-b2d4f83538da",
+   "key": "dialogue-mimi-seek-bird-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄋ，鳥的ㄋ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄋ，鳥的ㄋ！"
+    }
+   }
+  },
+  {
+   "id": "3c0bad83-961b-542e-ad74-b5b2e3f65328",
+   "key": "dialogue-buzto-seek-bird-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄋ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄋ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "b0292728-cbb0-5c12-98ad-17748122699e",
+   "key": "dialogue-mimi-seek-moose-reaction",
+   "kind": "dialogue",
+   "name": "麋鹿！它的角好大，像樹枝一樣！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "麋鹿！它的角好大，像樹枝一樣！"
+    }
+   }
+  },
+  {
+   "id": "a2462b12-e251-5aa5-a351-c8bc6c92f580",
+   "key": "dialogue-mimi-seek-moose-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄌ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄌ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "6ac43b2c-7352-5f90-a669-c09cbe222339",
+   "key": "dialogue-mimi-seek-moose-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄌ，麋鹿的ㄌ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄌ，麋鹿的ㄌ！"
+    }
+   }
+  },
+  {
+   "id": "17d4ec12-b835-5391-9358-8d7714fb4bca",
+   "key": "dialogue-buzto-seek-moose-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄌ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄌ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "ce84453e-3bc4-503d-acf3-2e87ade3c2a7",
+   "key": "dialogue-mimi-seek-drum-reaction",
+   "kind": "dialogue",
+   "name": "鼓！咚咚咚，我最喜歡敲鼓了！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "鼓！咚咚咚，我最喜歡敲鼓了！"
+    }
+   }
+  },
+  {
+   "id": "f69ee444-533f-55bb-8a76-7dd005465df7",
+   "key": "dialogue-mimi-seek-drum-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄍ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄍ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "16e47b63-bd5b-558e-94a0-fa632b369ae9",
+   "key": "dialogue-mimi-seek-drum-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄍ，鼓的ㄍ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄍ，鼓的ㄍ！"
+    }
+   }
+  },
+  {
+   "id": "300dc392-d341-53c4-8fa2-de2db8c46d51",
+   "key": "dialogue-buzto-seek-drum-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄍ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄍ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "03bb5069-fcaa-5920-a3b2-000915b7ff42",
+   "key": "dialogue-mimi-seek-binoculars-reaction",
+   "kind": "dialogue",
+   "name": "望遠鏡！可以看好遠好遠！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "望遠鏡！可以看好遠好遠！"
+    }
+   }
+  },
+  {
+   "id": "14ad767d-16f9-5e37-af17-9fce2ac2a55a",
+   "key": "dialogue-mimi-seek-binoculars-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄎ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄎ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "2c081193-50d6-5308-a8cf-bf860bfe4a98",
+   "key": "dialogue-mimi-seek-binoculars-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄎ，望遠鏡的ㄎ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄎ，望遠鏡的ㄎ！"
+    }
+   }
+  },
+  {
+   "id": "d17cca47-d3b4-525d-a436-fa55b99617cb",
+   "key": "dialogue-buzto-seek-binoculars-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄎ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄎ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "1b48b441-bebc-559a-9fbb-45d766b44810",
+   "key": "dialogue-mimi-seek-bubble-tea-reaction",
+   "kind": "dialogue",
+   "name": "珍珠奶茶！用吸管吸，珍珠就跑上來了！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "珍珠奶茶！用吸管吸，珍珠就跑上來了！"
+    }
+   }
+  },
+  {
+   "id": "49c0683d-44d6-52d8-b768-d038e41760a4",
+   "key": "dialogue-mimi-seek-bubble-tea-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄏ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄏ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "6b0dc439-f630-5eb7-8e7e-a8363967f3df",
+   "key": "dialogue-mimi-seek-bubble-tea-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄏ，珍珠奶茶的ㄏ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄏ，珍珠奶茶的ㄏ！"
+    }
+   }
+  },
+  {
+   "id": "2d96d234-37f3-5cff-8523-b6d824181ed3",
+   "key": "dialogue-buzto-seek-bubble-tea-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄏ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄏ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "92318e4b-8cdf-5f36-8a78-101b888128bd",
+   "key": "dialogue-mimi-seek-muscle-reaction",
+   "kind": "dialogue",
+   "name": "肌肉！他在秀肌肉，我也來秀一下！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "肌肉！他在秀肌肉，我也來秀一下！"
+    }
+   }
+  },
+  {
+   "id": "65a9c4f1-744e-560f-829b-8082a7d687d4",
+   "key": "dialogue-mimi-seek-muscle-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄐ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄐ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "11c0b8dd-f1dd-54b0-aebe-89d600e9320f",
+   "key": "dialogue-mimi-seek-muscle-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄐ，肌肉的ㄐ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄐ，肌肉的ㄐ！"
+    }
+   }
+  },
+  {
+   "id": "841446d8-ccd6-5821-a2f1-12e103fcae8d",
+   "key": "dialogue-buzto-seek-muscle-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄐ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄐ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "4590d859-d906-5ee3-9c78-656aefb87ef6",
+   "key": "dialogue-mimi-seek-penguin-reaction",
+   "kind": "dialogue",
+   "name": "企鵝！它的嘴巴尖尖的！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "企鵝！它的嘴巴尖尖的！"
+    }
+   }
+  },
+  {
+   "id": "e64f9aab-a386-5c17-a9b2-390589438e9b",
+   "key": "dialogue-mimi-seek-penguin-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄑ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄑ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "ba789802-dcb9-5567-bd40-61f264e2b8b6",
+   "key": "dialogue-mimi-seek-penguin-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄑ，企鵝的ㄑ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄑ，企鵝的ㄑ！"
+    }
+   }
+  },
+  {
+   "id": "641c9846-a538-5884-b617-63ddc7c6c218",
+   "key": "dialogue-buzto-seek-penguin-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄑ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄑ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "8a949e85-d4f9-5842-bd83-a2dd00b0404f",
+   "key": "dialogue-mimi-seek-vacuum-reaction",
+   "kind": "dialogue",
+   "name": "吸塵器！灰塵都被它吸走了！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "吸塵器！灰塵都被它吸走了！"
+    }
+   }
+  },
+  {
+   "id": "60dfa19e-136a-55eb-b2d1-302f204390a5",
+   "key": "dialogue-mimi-seek-vacuum-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄒ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄒ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "4a8eed32-402e-5209-ab58-da164323b407",
+   "key": "dialogue-mimi-seek-vacuum-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄒ，吸塵器的ㄒ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄒ，吸塵器的ㄒ！"
+    }
+   }
+  },
+  {
+   "id": "ea93d1a7-d079-5d85-868a-e1d04b4598a9",
+   "key": "dialogue-buzto-seek-vacuum-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄒ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄒ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "b8320d71-43e8-54b9-bd49-f534dc7ba17c",
+   "key": "dialogue-mimi-seek-cactus-reaction",
+   "kind": "dialogue",
+   "name": "仙人掌！它住在沙漠，身上刺刺的！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "仙人掌！它住在沙漠，身上刺刺的！"
+    }
+   }
+  },
+  {
+   "id": "aecde8ec-4765-5742-8901-150787491995",
+   "key": "dialogue-mimi-seek-cactus-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄓ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄓ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "3229eb74-cf2a-50c5-8b12-777cee5809b9",
+   "key": "dialogue-mimi-seek-cactus-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄓ，仙人掌的ㄓ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄓ，仙人掌的ㄓ！"
+    }
+   }
+  },
+  {
+   "id": "bf825210-bc03-57c5-9cd9-b5819db07c07",
+   "key": "dialogue-buzto-seek-cactus-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄓ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄓ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "8825d776-78e4-566c-8caa-b398eea765f0",
+   "key": "dialogue-mimi-seek-singing-reaction",
+   "kind": "dialogue",
+   "name": "唱歌！他拿著麥克風，我也會唱！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "唱歌！他拿著麥克風，我也會唱！"
+    }
+   }
+  },
+  {
+   "id": "9d2507c0-88d6-5af2-ab69-5bb46a744cd1",
+   "key": "dialogue-mimi-seek-singing-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄔ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄔ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "46838363-f287-5c76-91b2-c06e100993fb",
+   "key": "dialogue-mimi-seek-singing-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄔ，唱歌的ㄔ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄔ，唱歌的ㄔ！"
+    }
+   }
+  },
+  {
+   "id": "02570142-b81b-50c9-9e35-2068c631fb68",
+   "key": "dialogue-buzto-seek-singing-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄔ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄔ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "24af3612-57b9-55b4-b9be-90b188400d10",
+   "key": "dialogue-mimi-seek-snake-reaction",
+   "kind": "dialogue",
+   "name": "蛇！它爬起來扭來扭去的！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "蛇！它爬起來扭來扭去的！"
+    }
+   }
+  },
+  {
+   "id": "a3733afb-4740-5e32-b9ca-0a3577fa5a90",
+   "key": "dialogue-mimi-seek-snake-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄕ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄕ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "136f1e6e-f55e-56ff-b289-1cbb2a00329a",
+   "key": "dialogue-mimi-seek-snake-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄕ，蛇的ㄕ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄕ，蛇的ㄕ！"
+    }
+   }
+  },
+  {
+   "id": "a2141d30-5038-554c-9446-3d50c61b3e83",
+   "key": "dialogue-buzto-seek-snake-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄕ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄕ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "293b0d95-21f0-55fe-8249-19c34acacb63",
+   "key": "dialogue-mimi-seek-calendar-reaction",
+   "kind": "dialogue",
+   "name": "日曆！上面記著我的生日！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "日曆！上面記著我的生日！"
+    }
+   }
+  },
+  {
+   "id": "d977b70a-cdcc-5a60-8ec5-68e988f47918",
+   "key": "dialogue-mimi-seek-calendar-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄖ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄖ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "6703a074-cdbc-5d29-abb0-3bbeff0fcb18",
+   "key": "dialogue-mimi-seek-calendar-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄖ，日曆的ㄖ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄖ，日曆的ㄖ！"
+    }
+   }
+  },
+  {
+   "id": "6e2077f3-37f2-5b40-ae50-4942d7cef119",
+   "key": "dialogue-buzto-seek-calendar-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄖ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄖ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "2c16ee42-ce15-5e2c-9619-5ecc1a8c8612",
+   "key": "dialogue-mimi-seek-thumbs-up-reaction",
+   "kind": "dialogue",
+   "name": "讚！他比讚，說我好棒！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "讚！他比讚，說我好棒！"
+    }
+   }
+  },
+  {
+   "id": "b1906592-f1bc-5970-a510-efe481e1c37f",
+   "key": "dialogue-mimi-seek-thumbs-up-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄗ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄗ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "6f29e655-9085-58fd-ac0d-0e99831141bc",
+   "key": "dialogue-mimi-seek-thumbs-up-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄗ，讚的ㄗ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄗ，讚的ㄗ！"
+    }
+   }
+  },
+  {
+   "id": "cb70765b-10ae-5a97-9dda-8d41d534577c",
+   "key": "dialogue-buzto-seek-thumbs-up-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄗ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄗ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "c60cc646-1a9c-5243-98fa-f3c04da8ce9a",
+   "key": "dialogue-mimi-seek-strawberry-reaction",
+   "kind": "dialogue",
+   "name": "草莓！紅通通，聞起來香香的！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "草莓！紅通通，聞起來香香的！"
+    }
+   }
+  },
+  {
+   "id": "9259f22f-0263-567b-950e-26ab327d181d",
+   "key": "dialogue-mimi-seek-strawberry-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄘ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄘ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "a81160f7-c470-5ece-8817-35718d5df62d",
+   "key": "dialogue-mimi-seek-strawberry-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄘ，草莓的ㄘ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄘ，草莓的ㄘ！"
+    }
+   }
+  },
+  {
+   "id": "3b1d5c41-fb99-558f-b050-c8c9de131ec0",
+   "key": "dialogue-buzto-seek-strawberry-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄘ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄘ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "0506dcb3-73ad-5fd2-909c-10ec0c52c457",
+   "key": "dialogue-mimi-seek-umbrella-reaction",
+   "kind": "dialogue",
+   "name": "雨傘！下雨的時候它保護我！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "雨傘！下雨的時候它保護我！"
+    }
+   }
+  },
+  {
+   "id": "afb799d5-7121-5880-a51e-4a016b9b573b",
+   "key": "dialogue-mimi-seek-umbrella-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄙ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄙ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "0d17c07b-b079-50bf-8a10-9f07c48409f1",
+   "key": "dialogue-mimi-seek-umbrella-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄙ，傘的ㄙ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄙ，傘的ㄙ！"
+    }
+   }
+  },
+  {
+   "id": "c1d47915-1782-5b26-835c-bf50ed2e9304",
+   "key": "dialogue-buzto-seek-umbrella-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄙ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄙ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "47530983-3865-5a06-bf97-ed56297e7eb8",
+   "key": "dialogue-mimi-seek-sprout-reaction",
+   "kind": "dialogue",
+   "name": "芽！是我種的小芽，它長大了！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "芽！是我種的小芽，它長大了！"
+    }
+   }
+  },
+  {
+   "id": "0c319688-f198-581f-9657-138917b4513c",
+   "key": "dialogue-mimi-seek-sprout-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄚ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄚ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "8410dcb3-e8f0-5af0-b0ec-16fc68271fef",
+   "key": "dialogue-mimi-seek-sprout-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄚ，芽的ㄚ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄚ，芽的ㄚ！"
+    }
+   }
+  },
+  {
+   "id": "9a7d288e-1a7d-58ae-b2b4-899ab75144a0",
+   "key": "dialogue-buzto-seek-sprout-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄚ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄚ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "6132de6d-cf1f-5f05-88bc-e73573d8e40b",
+   "key": "dialogue-mimi-seek-nest-reaction",
+   "kind": "dialogue",
+   "name": "鳥窩！是小鳥在樹上的家！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "鳥窩！是小鳥在樹上的家！"
+    }
+   }
+  },
+  {
+   "id": "e42a360c-65ee-5bdd-8d3e-29c3fc9fb309",
+   "key": "dialogue-mimi-seek-nest-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄛ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄛ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "d17c9c7d-f309-58c4-8b39-159453d40785",
+   "key": "dialogue-mimi-seek-nest-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄛ，鳥窩的ㄛ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄛ，鳥窩的ㄛ！"
+    }
+   }
+  },
+  {
+   "id": "19a9f520-ac81-58bc-97de-6d4bb510f97f",
+   "key": "dialogue-buzto-seek-nest-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄛ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄛ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "174c4a4d-88cc-5ca1-91bf-73dd810e2508",
+   "key": "dialogue-mimi-seek-goose-reaction",
+   "kind": "dialogue",
+   "name": "鵝！它張開翅膀，我也要飛高高！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "鵝！它張開翅膀，我也要飛高高！"
+    }
+   }
+  },
+  {
+   "id": "1afa6929-5325-59bf-84de-5fd2c9550b8e",
+   "key": "dialogue-mimi-seek-goose-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄜ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄜ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "0a11301a-18a2-55b1-aa8b-dcd60dde6aa2",
+   "key": "dialogue-mimi-seek-goose-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄜ，鵝的ㄜ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄜ，鵝的ㄜ！"
+    }
+   }
+  },
+  {
+   "id": "36641177-c396-51f4-b771-ed68b9a28c00",
+   "key": "dialogue-buzto-seek-goose-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄜ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄜ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "1a6ee42f-bc95-59de-99b0-b53d7b1b48db",
+   "key": "dialogue-mimi-seek-shoe-reaction",
+   "kind": "dialogue",
+   "name": "鞋子！穿上它跑起來快快的！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "鞋子！穿上它跑起來快快的！"
+    }
+   }
+  },
+  {
+   "id": "8c26b1bd-e5b0-5c16-bbd6-88aeb2b00b30",
+   "key": "dialogue-mimi-seek-shoe-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄝ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄝ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "ac96ceb6-ddfc-54b5-a5f5-02c26ef4a2b5",
+   "key": "dialogue-mimi-seek-shoe-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄝ，鞋的ㄝ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄝ，鞋的ㄝ！"
+    }
+   }
+  },
+  {
+   "id": "613fe719-7a3f-54a4-ab56-3117350fc80d",
+   "key": "dialogue-buzto-seek-shoe-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄝ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄝ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "2bb914b7-4c18-568c-9340-7b06a66fa705",
+   "key": "dialogue-mimi-seek-praying-reaction",
+   "kind": "dialogue",
+   "name": "拜拜！老爺爺跪著拜拜，我也要學！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "拜拜！老爺爺跪著拜拜，我也要學！"
+    }
+   }
+  },
+  {
+   "id": "829ea8f8-732b-5774-a276-15a7af634446",
+   "key": "dialogue-mimi-seek-praying-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄞ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄞ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "a506d30e-ce61-5971-8b4b-d3ec8b6cee94",
+   "key": "dialogue-mimi-seek-praying-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄞ，拜拜的ㄞ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄞ，拜拜的ㄞ！"
+    }
+   }
+  },
+  {
+   "id": "90027942-dc39-5def-8b8a-ccae63bc1222",
+   "key": "dialogue-buzto-seek-praying-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄞ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄞ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "8ff0abc3-1d30-5438-a99d-1388d58d8e72",
+   "key": "dialogue-mimi-seek-fishtail-reaction",
+   "kind": "dialogue",
+   "name": "魚的尾巴！游水的時候擺來擺去！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "魚的尾巴！游水的時候擺來擺去！"
+    }
+   }
+  },
+  {
+   "id": "f0f5d6fc-c0e2-5172-a807-dd194dc2a9b3",
+   "key": "dialogue-mimi-seek-fishtail-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄟ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄟ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "121335aa-53fd-5566-9891-66a333d61e73",
+   "key": "dialogue-mimi-seek-fishtail-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄟ，魚尾的ㄟ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄟ，魚尾的ㄟ！"
+    }
+   }
+  },
+  {
+   "id": "1af32be8-551a-527b-ac97-8c112714c224",
+   "key": "dialogue-buzto-seek-fishtail-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄟ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄟ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "fb3ac5e4-e1f7-5030-bb29-a74b51182ae4",
+   "key": "dialogue-mimi-seek-waist-reaction",
+   "kind": "dialogue",
+   "name": "插腰！一手插腰，一手舉高高，我也來！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "插腰！一手插腰，一手舉高高，我也來！"
+    }
+   }
+  },
+  {
+   "id": "17db5a5f-c16b-5b7a-b2df-99d5bdae5a7d",
+   "key": "dialogue-mimi-seek-waist-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄠ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄠ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "79c2ac3c-03d3-5be5-97a5-eb20b0d63640",
+   "key": "dialogue-mimi-seek-waist-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄠ，插腰的ㄠ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄠ，插腰的ㄠ！"
+    }
+   }
+  },
+  {
+   "id": "6f853661-5f2e-5139-8bae-cbad290f3368",
+   "key": "dialogue-buzto-seek-waist-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄠ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄠ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "fd5ad1fe-296c-5690-b543-d60dc49efd13",
+   "key": "dialogue-mimi-seek-hand-reaction",
+   "kind": "dialogue",
+   "name": "手！拍拍手，我們一起拍手！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "手！拍拍手，我們一起拍手！"
+    }
+   }
+  },
+  {
+   "id": "016a31ca-2a8c-5f5f-8a39-685ebac05000",
+   "key": "dialogue-mimi-seek-hand-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄡ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄡ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "3e3b8e4f-8131-55f7-9c46-c8af2da56173",
+   "key": "dialogue-mimi-seek-hand-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄡ，手的ㄡ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄡ，手的ㄡ！"
+    }
+   }
+  },
+  {
+   "id": "f72e544a-ae9d-56a5-9e26-196eb4a62156",
+   "key": "dialogue-buzto-seek-hand-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄡ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄡ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "8e8f19d0-d08b-5283-9fa3-fe25ab19adbb",
+   "key": "dialogue-mimi-seek-helmet-reaction",
+   "kind": "dialogue",
+   "name": "安全帽！戴起來保護我的頭！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "安全帽！戴起來保護我的頭！"
+    }
+   }
+  },
+  {
+   "id": "fdc12019-b77b-5671-810a-ae4b8008ceba",
+   "key": "dialogue-mimi-seek-helmet-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄢ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄢ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "20f9ae1c-52b5-512b-b2b5-af56eea66c87",
+   "key": "dialogue-mimi-seek-helmet-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄢ，安全帽的ㄢ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄢ，安全帽的ㄢ！"
+    }
+   }
+  },
+  {
+   "id": "81721cc3-8758-51f0-aca7-1191b4f4c6dc",
+   "key": "dialogue-buzto-seek-helmet-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄢ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄢ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "21a347d7-3c7d-566d-a5ab-b9fed608922f",
+   "key": "dialogue-mimi-seek-stretch-reaction",
+   "kind": "dialogue",
+   "name": "伸展！把手腳伸得長長的，好舒服！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "伸展！把手腳伸得長長的，好舒服！"
+    }
+   }
+  },
+  {
+   "id": "8a1f79ac-15be-50cc-a266-6480dd80534c",
+   "key": "dialogue-mimi-seek-stretch-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄣ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄣ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "8c290925-1859-5cd0-a176-36e0fa718119",
+   "key": "dialogue-mimi-seek-stretch-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄣ，伸展的ㄣ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄣ，伸展的ㄣ！"
+    }
+   }
+  },
+  {
+   "id": "a73b9a61-ebcf-5f23-8832-ca50c4c8a3a7",
+   "key": "dialogue-buzto-seek-stretch-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄣ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄣ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "056a88aa-9640-5c6c-bc0b-e69c85f09cad",
+   "key": "dialogue-mimi-seek-starfruit-reaction",
+   "kind": "dialogue",
+   "name": "楊桃！切開來像星星！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "楊桃！切開來像星星！"
+    }
+   }
+  },
+  {
+   "id": "18909a71-0017-5665-9d6b-2c096bcef598",
+   "key": "dialogue-mimi-seek-starfruit-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄤ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄤ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "2cf63444-2f21-5c83-8615-0f39ab88449d",
+   "key": "dialogue-mimi-seek-starfruit-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄤ，楊桃的ㄤ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄤ，楊桃的ㄤ！"
+    }
+   }
+  },
+  {
+   "id": "a5d20486-ae81-5471-9460-47b6da033fc4",
+   "key": "dialogue-buzto-seek-starfruit-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄤ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄤ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "39f347a0-0123-5cc6-9b07-abe5c6ba4189",
+   "key": "dialogue-mimi-seek-bee-reaction",
+   "kind": "dialogue",
+   "name": "蜜蜂！它嗡嗡嗡，在花上面飛！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "蜜蜂！它嗡嗡嗡，在花上面飛！"
+    }
+   }
+  },
+  {
+   "id": "319db7c9-d833-577e-8cd6-46f4899ca529",
+   "key": "dialogue-mimi-seek-bee-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄥ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄥ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "ddb432d6-40d5-58fa-99d8-1ea0a7818ed6",
+   "key": "dialogue-mimi-seek-bee-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄥ，蜜蜂的ㄥ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄥ，蜜蜂的ㄥ！"
+    }
+   }
+  },
+  {
+   "id": "4f5f73e8-560c-5c2a-a288-8c9bc1a3bd97",
+   "key": "dialogue-buzto-seek-bee-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄥ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄥ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "d5d15464-e16b-5820-bc49-a02e6fecf9b2",
+   "key": "dialogue-mimi-seek-ears-reaction",
+   "kind": "dialogue",
+   "name": "耳朵！我聽到你說話了！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "耳朵！我聽到你說話了！"
+    }
+   }
+  },
+  {
+   "id": "b4cb8053-808b-5d23-8e73-ff3ab60cf015",
+   "key": "dialogue-mimi-seek-ears-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄦ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄦ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "d4f0b854-c805-5520-b4b0-0426874d7a07",
+   "key": "dialogue-mimi-seek-ears-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄦ，耳朵的ㄦ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄦ，耳朵的ㄦ！"
+    }
+   }
+  },
+  {
+   "id": "bc12c37a-6e9f-5423-bcfc-34df5b754cf0",
+   "key": "dialogue-buzto-seek-ears-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄦ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄦ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "3c41c5c6-f3df-5e50-91fe-4e3762d908de",
+   "key": "dialogue-mimi-seek-toothbrush-reaction",
+   "kind": "dialogue",
+   "name": "牙刷！我每天刷牙，牙齒亮晶晶！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "牙刷！我每天刷牙，牙齒亮晶晶！"
+    }
+   }
+  },
+  {
+   "id": "d98a3996-b6b2-55f7-ac55-f7478000417b",
+   "key": "dialogue-mimi-seek-toothbrush-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄧ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄧ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "eb4106d7-3b79-500c-9dd6-beaeca7874ab",
+   "key": "dialogue-mimi-seek-toothbrush-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄧ，牙刷的ㄧ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄧ，牙刷的ㄧ！"
+    }
+   }
+  },
+  {
+   "id": "b9070d15-b65c-5c6d-8ead-8157242b75b7",
+   "key": "dialogue-buzto-seek-toothbrush-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄧ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄧ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "6c157440-fc08-5a57-82df-aeec9295087e",
+   "key": "dialogue-mimi-seek-turtle-reaction",
+   "kind": "dialogue",
+   "name": "烏龜！它慢慢走，我陪它慢慢走！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "烏龜！它慢慢走，我陪它慢慢走！"
+    }
+   }
+  },
+  {
+   "id": "258e50bf-6db6-59a6-a09c-8a12f93d1830",
+   "key": "dialogue-mimi-seek-turtle-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄨ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄨ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "962073d8-9742-560d-8de4-c109a558130d",
+   "key": "dialogue-mimi-seek-turtle-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄨ，烏龜的ㄨ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄨ，烏龜的ㄨ！"
+    }
+   }
+  },
+  {
+   "id": "65af4c6d-7444-5260-a9d8-4ea0fdb8016c",
+   "key": "dialogue-buzto-seek-turtle-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄨ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄨ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "a28f9b86-65f2-507e-bbdb-60960be99bff",
+   "key": "dialogue-mimi-seek-fishbowl-reaction",
+   "kind": "dialogue",
+   "name": "魚缸！小魚在裡面游來游去！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "魚缸！小魚在裡面游來游去！"
+    }
+   }
+  },
+  {
+   "id": "5127da32-94f7-59b6-aef2-0f670f01e60b",
+   "key": "dialogue-mimi-seek-fishbowl-intro",
+   "kind": "dialogue",
+   "name": "我跟你說喔，ㄩ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "我跟你說喔，ㄩ 就躲在這張卡裡面。你找得到它躲在哪裡嗎？"
+    }
+   }
+  },
+  {
+   "id": "0e47361d-c8e0-5fa1-ac34-44be31f3c7c7",
+   "key": "dialogue-mimi-seek-fishbowl-found",
+   "kind": "dialogue",
+   "name": "找到啦！ㄩ，魚缸的ㄩ！",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "找到啦！ㄩ，魚缸的ㄩ！"
+    }
+   }
+  },
+  {
+   "id": "a046e415-e964-516c-9f06-d106c07e61ec",
+   "key": "dialogue-buzto-seek-fishbowl-guide",
+   "kind": "dialogue",
+   "name": "點一點 ㄩ，還可以再聽一次喔。",
+   "status": "published",
+   "data": {
+    "dialogue": {
+     "speaker": "character-buzto",
+     "text": "點一點 ㄩ，還可以再聽一次喔。"
     }
    }
   }

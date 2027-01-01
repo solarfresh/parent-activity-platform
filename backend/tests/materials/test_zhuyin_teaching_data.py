@@ -38,16 +38,14 @@ EXPECTED_CUP_ZHUYIN = {
     "shapeSimilar": ["ㄉ"],
     "soundSimilar": [],
     "seek": {
-        "word": "杯子",
         "hotspot": {"x": 64, "y": 37, "w": 26, "h": 34},
         "reveal": {"x": 77, "y": 52},
         "revealScaleX": 1.19,
         "revealScaleY": 1.57,
-        "reactionText": "哇！杯子！這是我最喜歡的杯子！",
-        "reactionAudio": "mimi-courtyard-seek-cup-reaction",
-        "introAudio": "mimi-courtyard-seek-cup-intro",
-        "foundAudio": "mimi-courtyard-seek-cup-found",
-        "guideAudio": "buzto-courtyard-seek-cup-tap-replay",
+        "reaction": "dialogue-mimi-seek-cup-reaction",
+        "intro": "dialogue-mimi-seek-cup-intro",
+        "found": "dialogue-mimi-seek-cup-found",
+        "guide": "dialogue-buzto-seek-cup-guide",
         "symbolAudio": "mimi-zhuyin-symbol-b",
     },
 }
@@ -132,12 +130,19 @@ class ZhuyinValidatorTests(SimpleTestCase):
         self.assertIn(CUP, message)
         self.assertIn("hotspot", message)
 
-    def test_empty_reaction_text_fails(self):
+    def test_empty_anchor_word_fails(self):
         catalog = self.catalog()
-        zhuyin(catalog, CUP)["seek"]["reactionText"] = ""
+        card(catalog, CUP)["data"]["anchorWord"] = ""
         with self.assertRaises(ValueError) as caught:
             validate_zhuyin_teaching_data(catalog)
-        self.assertIn("reactionText", str(caught.exception))
+        self.assertIn("anchorWord", str(caught.exception))
+
+    def test_empty_seek_line_key_fails(self):
+        catalog = self.catalog()
+        zhuyin(catalog, CUP)["seek"]["reaction"] = ""
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        self.assertIn("reaction", str(caught.exception))
 
     def test_hotspot_zero_width_fails(self):
         catalog = self.catalog()
@@ -156,12 +161,12 @@ class ZhuyinValidatorTests(SimpleTestCase):
     def test_problems_are_collected_not_first_only(self):
         catalog = self.catalog()
         card(catalog, DOOR)["data"] = {}
-        zhuyin(catalog, CUP)["seek"]["reactionText"] = ""
+        zhuyin(catalog, CUP)["seek"]["reaction"] = ""
         with self.assertRaises(ValueError) as caught:
             validate_zhuyin_teaching_data(catalog)
         message = str(caught.exception)
         self.assertIn("missing glyphs: ㄇ", message)
-        self.assertIn("reactionText", message)
+        self.assertIn("reaction", message)
 
 
 class ZhuyinSeedImportTests(TestCase):

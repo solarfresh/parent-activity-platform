@@ -275,7 +275,11 @@ class SeedPackageAudioMediaTests(TestCase):
     its speaker's character item (placement 甲案: all recordings hang
     on the speaker, media name = the full line key), so the catalog
     API can hand the player a URL for each of the 232 keys the
-    frontend registry used to compile in."""
+    frontend registry used to compile in.
+
+    US-111 T01 moved the 148 seek lines off the characters: each is
+    now a dialogue item carrying its recording as ``audio`` media, so
+    the character items keep the remaining 84 recordings."""
 
     def setUp(self):
         call_command("import_locations")
@@ -306,15 +310,21 @@ class SeedPackageAudioMediaTests(TestCase):
             len(self.audio_names(key))
             for key in ("character-mimi", "character-buzto")
         )
-        self.assertEqual(total, 232)
+        self.assertEqual(total, 84)
+
+    def test_seek_recordings_live_on_dialogue_items(self):
+        dialogue = CatalogItem.objects.filter(kind="dialogue")
+        self.assertEqual(dialogue.count(), 148)
+        for item in dialogue:
+            self.assertEqual(self.audio_names(item.key), {"audio"})
 
     def test_sample_recordings_resolve_to_stored_mp3_urls(self):
         samples = (
             ("character-mimi", "mimi-courtyard-wind-scattered"),
-            ("character-mimi", "mimi-courtyard-seek-cup-found"),
+            ("dialogue-mimi-seek-cup-found", "audio"),
             ("character-mimi", "mimi-zhuyin-symbol-b"),
             ("character-buzto", "buzto-courtyard-swap-card"),
-            ("character-buzto", "buzto-courtyard-seek-cup-tap-replay"),
+            ("dialogue-buzto-seek-cup-guide", "audio"),
         )
         for item_key, name in samples:
             item = CatalogItem.objects.get(key=item_key)
