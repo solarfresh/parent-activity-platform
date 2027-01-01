@@ -40,8 +40,6 @@ EXPECTED_CUP_ZHUYIN = {
     "seek": {
         "hotspot": {"x": 64, "y": 37, "w": 26, "h": 34},
         "reveal": {"x": 77, "y": 52},
-        "revealScaleX": 1.19,
-        "revealScaleY": 1.57,
         "reaction": "dialogue-mimi-seek-cup-reaction",
         "intro": "dialogue-mimi-seek-cup-intro",
         "found": "dialogue-mimi-seek-cup-found",

@@ -2,6 +2,7 @@ import { computed, ref } from "vue";
 
 import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
 import { dialogueLine } from "@/services/dialogueLines";
+import { revealScale } from "@/services/revealScale";
 import type { SeekPresentation, SeekSegment } from "@/interfaces/flow";
 import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
 import type {
@@ -29,6 +30,23 @@ export const SEEK_CONSTANTS = {
   glyphFontRatio: 0.16,
   /** Floated glyph size after a find, ratio of stage width. */
   revealedGlyphFontRatio: 0.072,
+} as const;
+
+/** The revealed glyph's 1em box as a fraction of the seek card,
+ *  per axis — the layout constants the reveal-scale derivation
+ *  (services/revealScale) divides by, derived from the constants
+ *  above the same way the production measurement script derived
+ *  them: the stage is 16:9 and the card keeps the artwork's 4:5
+ *  aspect, so the em box is the font ratio over the card's stage
+ *  height on the tall axis and that times 5/4 on the wide axis. */
+const EM_IN_CARD = {
+  height:
+    SEEK_CONSTANTS.revealedGlyphFontRatio /
+    ((SEEK_CONSTANTS.cardHeightPct / 100) * (9 / 16)),
+  width:
+    (SEEK_CONSTANTS.revealedGlyphFontRatio /
+      ((SEEK_CONSTANTS.cardHeightPct / 100) * (9 / 16))) *
+    (5 / 4),
 } as const;
 
 /** A seek line read through the dialogue line module (US-112
@@ -68,6 +86,25 @@ export function useSeekSegment(host: SeekSegmentHost) {
     return host.symbolForOption(optionId);
   });
 
+  /** The picked card's reveal scale, derived at the point of
+   *  use from its hotspot and the glyph's ink box (US-109 T03);
+   *  a derivation failure is a data error like any other here —
+   *  it surfaces through `error` below and the presentation
+   *  withholds itself, never a unit-scale fallback. */
+  let scaleError: string | null = null;
+  const scale = computed<{ scaleX: number; scaleY: number } | null>(() => {
+    const picked = symbol.value;
+    if (!picked?.seek) return null;
+    try {
+      scaleError = null;
+      return revealScale(picked.glyph, picked.seek, EM_IN_CARD);
+    } catch (caught) {
+      scaleError =
+        caught instanceof Error ? caught.message : String(caught);
+      return null;
+    }
+  });
+
   /** A picked card without seek data or without its artwork is
    *  a data error and fails loudly, naming the card — there is
    *  no fallback card or hotspot (owner rule). */
@@ -90,6 +127,9 @@ export function useSeekSegment(host: SeekSegmentHost) {
     if (!seekFeedbackStrategies[segment.feedbackStrategy]) {
       return `未知的點錯回饋策略：${segment.feedbackStrategy}`;
     }
+    if (!scale.value) {
+      return `符號 ${picked.glyph} 的浮出倍率無法衍生：${scaleError ?? "未知錯誤"}`;
+    }
     return null;
   });
 
@@ -100,7 +140,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
    *  reaches the view through its slots, not through here. */
   const presentation = computed<SeekPresentation | null>(() => {
     const picked = symbol.value;
-    if (!picked?.seek) return null;
+    if (!picked?.seek || !scale.value) return null;
     const seek = picked.seek;
     return {
       picture: host.pictureFor(picked.cardKey),
@@ -109,8 +149,8 @@ export function useSeekSegment(host: SeekSegmentHost) {
       reveal: {
         x: seek.reveal.x,
         y: seek.reveal.y,
-        scaleX: seek.revealScaleX ?? 1,
-        scaleY: seek.revealScaleY ?? 1,
+        scaleX: scale.value.scaleX,
+        scaleY: scale.value.scaleY,
       },
       glow: glow.value,
       found: found.value,

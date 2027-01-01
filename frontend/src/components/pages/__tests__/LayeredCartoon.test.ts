@@ -13,6 +13,14 @@ import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCata
  *  unchanged, but tests can now see which lines consult the
  *  catalog for a recording — a line without an audio key must
  *  never pay for it. */
+// jsdom has no canvas 2d, so the ink measurer cannot run here;
+// it is stubbed with one fixed box. These tests assert the seek
+// flow, not scale values — the derivation's numbers are pinned
+// by services/revealScale's golden test (US-109 T03).
+vi.mock("@/services/glyphInk", () => ({
+  glyphInkBox: () => ({ width: 0.8, height: 0.85 }),
+}));
+
 vi.mock("@/state/mediaAudio", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@/state/mediaAudio")>();

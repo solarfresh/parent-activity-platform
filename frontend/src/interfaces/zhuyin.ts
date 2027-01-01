@@ -38,12 +38,13 @@ export interface ZhuyinSeekData {
   anchorWord: string;
   hotspot: { x: number; y: number; w: number; h: number };
   reveal: { x: number; y: number };
-  /** Optional stretch for the revealed glyph, for anchor parts
-   *  whose shape differs from the glyph's natural proportions
-   *  (the cup handle for ㄅ, the whole door outline for ㄇ);
-   *  1 or omitted is natural. Values are computed from the
-   *  font's ink box (see measure-zhuyin-glyph.py) so the ink,
-   *  not the em box, fills the hotspot. */
+  /** Hand-tuned override for the revealed glyph's stretch, per
+   *  axis. The scale itself is derived at playback — hotspot
+   *  size divided by the glyph's ink box in the player's font
+   *  (services/revealScale) — so the ink, not the em box, fills
+   *  the hotspot; a stored value is written only when a card's
+   *  tuned result deliberately departs from that derivation,
+   *  and it wins over the derived value for its axis. */
   revealScaleX?: number;
   revealScaleY?: number;
   /** The card's four seek lines as dialogue item keys (US-111
