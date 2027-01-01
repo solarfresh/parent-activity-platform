@@ -40,9 +40,11 @@ class SeekDialogueSeedTests(SimpleTestCase):
                      if "zhuyin" in (item.get("data") or {})]
 
     def test_dialogue_item_count_and_speakers(self):
-        self.assertEqual(len(self.dialogue), 148)
-        speakers = [item["data"]["dialogue"]["speaker"]
-                    for item in self.dialogue]
+        # Seek lines only; the S4 hint lines (US-112 T02) are pinned by
+        # their own contrast test and carry no recordings yet.
+        seek = [item for item in self.dialogue if "-seek-" in item["key"]]
+        self.assertEqual(len(seek), 148)
+        speakers = [item["data"]["dialogue"]["speaker"] for item in seek]
         self.assertEqual(speakers.count("character-mimi"), 111)
         self.assertEqual(speakers.count("character-buzto"), 37)
 
@@ -66,6 +68,8 @@ class SeekDialogueSeedTests(SimpleTestCase):
     def test_labels_match_texts_and_files_exist(self):
         labels = load_labels()
         for item in self.dialogue:
+            if "-seek-" not in item["key"]:
+                continue
             text = item["data"]["dialogue"]["text"]
             self.assertEqual(labels[f"{item['key']}/audio"], text)
             media_file = DATA_DIR / "media" / item["key"] / "audio.mp3"

@@ -313,7 +313,11 @@ class SeedPackageAudioMediaTests(TestCase):
         self.assertEqual(total, 84)
 
     def test_seek_recordings_live_on_dialogue_items(self):
-        dialogue = CatalogItem.objects.filter(kind="dialogue")
+        # Seek lines only: the S4 hint items (US-112 T02) are dialogue
+        # items too, but their recordings land with the S4 tracker's
+        # T03, so they carry no audio media yet.
+        dialogue = CatalogItem.objects.filter(
+            kind="dialogue", key__contains="-seek-")
         self.assertEqual(dialogue.count(), 148)
         for item in dialogue:
             self.assertEqual(self.audio_names(item.key), {"audio"})

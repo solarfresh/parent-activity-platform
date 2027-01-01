@@ -48,6 +48,7 @@ EXPECTED_CUP_ZHUYIN = {
         "guide": "dialogue-buzto-seek-cup-guide",
         "symbolAudio": "mimi-zhuyin-symbol-b",
     },
+    "hint": "dialogue-mimi-hint-cup",
 }
 
 
@@ -121,6 +122,50 @@ class ZhuyinValidatorTests(SimpleTestCase):
         message = str(caught.exception)
         self.assertIn(CUP, message)
         self.assertIn("reaction", message)
+
+    def test_hint_unknown_reference_fails(self):
+        catalog = self.catalog()
+        zhuyin(catalog, CUP)["hint"] = "dialogue-mimi-hint-cpu"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("hint", message)
+
+    def test_hint_wrong_kind_fails(self):
+        catalog = self.catalog()
+        zhuyin(catalog, CUP)["hint"] = "character-mimi"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("hint", message)
+
+    def test_hint_wrong_speaker_fails(self):
+        catalog = self.catalog()
+        zhuyin(catalog, CUP)["hint"] = "dialogue-buzto-seek-cup-guide"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("hint", message)
+
+    def test_hint_empty_fails(self):
+        catalog = self.catalog()
+        zhuyin(catalog, CUP)["hint"] = ""
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("hint", message)
+
+    def test_hint_absent_passes(self):
+        catalog = self.catalog()
+        for item in catalog:
+            data = item.get("data") or {}
+            if "zhuyin" in data:
+                data["zhuyin"].pop("hint", None)
+        validate_zhuyin_teaching_data(catalog)
 
     def test_duplicate_glyph_fails(self):
         catalog = self.catalog()
