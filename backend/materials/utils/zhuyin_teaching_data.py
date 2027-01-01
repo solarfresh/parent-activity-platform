@@ -4,8 +4,8 @@ The 37 zhuyin symbols' teaching data lives in the seed catalog, one
 block per anchor card item under ``data["zhuyin"]`` (tracker D01/D05):
 the symbol's glyph, its position in the standard order, the shape- and
 sound-similar glyph groups used for batching, and the seek segment's
-data (anchor word, hotspot, reveal point and stretch, reaction line
-and the five recording keys).
+data (anchor word, hotspot, reveal point and stretch, the four
+dialogue item keys for the seek lines and the symbol recording key).
 
 This validator guards the seed write path. The seed import calls it
 on the whole catalog section before anything is written, because the
@@ -19,19 +19,18 @@ set: a partial teaching set is a broken teaching model, not a smaller
 one.
 
 Every problem found is collected and reported together, each naming
-the catalog item key and the field at fault. Audio keys are checked
-for presence only: they name recordings served through the catalog
-media layer, not catalog items in this seed, so existence is that
-layer's contract, not this validator's.
+the catalog item key and the field at fault. The symbol audio key is
+checked for presence only: it names a recording served through the
+catalog media layer, not a catalog item in this seed. The four seek
+line fields name dialogue catalog items by key; this validator checks
+their presence and shape, while their existence as dialogue items in
+the same batch is the dialogue-aware check's contract.
 """
 
 STANDARD_GLYPHS = tuple("ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ"
                         "ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ")
 
-_AUDIO_FIELDS = (
-    "reactionAudio", "introAudio", "foundAudio", "guideAudio",
-    "symbolAudio",
-)
+_SEEK_LINE_FIELDS = ("reaction", "intro", "found", "guide")
 
 
 def _is_number(value):
@@ -73,13 +72,13 @@ def _check_seek(problems, key, seek):
             if not _is_number(value) or value <= 0:
                 problems.append(
                     f"{label}.{field} must be a positive number")
-    reaction = seek.get("reactionText")
-    if not isinstance(reaction, str) or not reaction:
-        problems.append(f"{label}.reactionText must be a non-empty string")
-    for field in _AUDIO_FIELDS:
+    for field in _SEEK_LINE_FIELDS:
         value = seek.get(field)
         if not isinstance(value, str) or not value:
             problems.append(f"{label}.{field} must be a non-empty string")
+    symbol_audio = seek.get("symbolAudio")
+    if not isinstance(symbol_audio, str) or not symbol_audio:
+        problems.append(f"{label}.symbolAudio must be a non-empty string")
 
 
 def _check_similarity(problems, key, glyph, field, values, by_glyph):
