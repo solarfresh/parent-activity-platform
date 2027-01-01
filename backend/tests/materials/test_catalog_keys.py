@@ -37,6 +37,26 @@ class CatalogKeysApiTests(TransactionTestCase):
         self.assertIn("data", entries[0])
         self.assertIn("media", entries[0])
 
+    async def test_dialogue_item_is_returned_with_its_data(self):
+        speaker = await make_item("character-buzto", kind="character")
+        await CatalogItem.objects.acreate(
+            kind="dialogue", key="dialogue-test-line",
+            name="dialogue-test-line", status="published", version=1,
+            data={"dialogue": {"speaker": str(speaker.id),
+                               "text": "再聽一次。"}})
+        entries = await self.results("?keys=dialogue-test-line")
+        self.assertEqual(entries[0]["kind"], "dialogue")
+        self.assertEqual(entries[0]["data"],
+                         {"dialogue": {"speaker": str(speaker.id),
+                                       "text": "再聽一次。"}})
+
+    async def test_kind_filter_accepts_dialogue(self):
+        await make_item("dialogue-one", kind="dialogue")
+        await make_item("prop-other")
+        entries = await self.results("?kind=dialogue")
+        self.assertEqual([entry["key"] for entry in entries],
+                         ["dialogue-one"])
+
     async def test_multiple_keys_follow_request_order(self):
         await make_item("prop-apple")
         await make_item("prop-zebra")

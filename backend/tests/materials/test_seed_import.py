@@ -154,6 +154,25 @@ class LearningSituationSeedValidationTests(SeedImportTestCase):
         self.assertIn("kind", str(caught.exception))
         self.assertEqual(CatalogItem.objects.count(), 0)
 
+    def test_dialogue_catalog_item_imports_with_its_shape(self):
+        data = load_seed("situations.json")
+        speaker = next(item for item in data["catalog"]
+                       if item["kind"] == "character")
+        data["catalog"].append({
+            "id": "12345678-1234-5678-1234-567812345678",
+            "key": "dialogue-test-line",
+            "kind": "dialogue",
+            "name": "測試台詞",
+            "status": "published",
+            "data": {"dialogue": {"speaker": speaker["id"],
+                                  "text": "再聽一次。"}},
+        })
+        self.import_data("import_situations", data)
+        item = CatalogItem.objects.get(key="dialogue-test-line")
+        self.assertEqual(item.kind, "dialogue")
+        self.assertEqual(item.data, {"dialogue": {"speaker": speaker["id"],
+                                                  "text": "再聽一次。"}})
+
     def test_duplicate_catalog_id_rolls_back_batch(self):
         data = load_seed("situations.json")
         data["catalog"].append(dict(data["catalog"][0]))
