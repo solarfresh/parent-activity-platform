@@ -29,13 +29,13 @@ function entry(
 }
 
 const cupData = {
+  anchorWord: "杯子",
   zhuyin: {
     glyph: "ㄅ",
     order: 1,
     shapeSimilar: ["ㄉ"],
     soundSimilar: [],
     seek: {
-      word: "杯子",
       hotspot: { x: 64, y: 37, w: 26, h: 34 },
       reveal: { x: 77, y: 52 },
       revealScaleX: 1.19,
@@ -74,7 +74,7 @@ describe("zhuyinData derivation", () => {
       shapeSimilar: ["ㄉ"],
       soundSimilar: [],
       seek: {
-        word: "杯子",
+        anchorWord: "杯子",
         hotspot: { x: 64, y: 37, w: 26, h: 34 },
         reveal: { x: 77, y: 52 },
         revealScaleX: 1.19,
@@ -145,12 +145,12 @@ describe("zhuyinData derivation", () => {
   it("throws naming item and field when a seek field is missing", () => {
     setCatalogEntries([
       entry("prop-bad", {
+        anchorWord: "杯子",
         zhuyin: {
           glyph: "ㄅ",
           shapeSimilar: [],
           soundSimilar: [],
           seek: {
-            word: "杯子",
             hotspot: { x: 1, y: 2, w: 3, h: 4 },
             reveal: { x: 5, y: 6 },
             reactionAudio: "reaction",
@@ -164,6 +164,32 @@ describe("zhuyinData derivation", () => {
     ]);
     expect(() => zhuyinSymbolForCardKey("prop-bad")).toThrow(
       'zhuyin teaching data on catalog item "prop-bad": field "seek.reactionText" is not a non-empty string',
+    );
+  });
+
+  it("reads the anchor word from the item level, never from seek.word", () => {
+    setCatalogEntries([
+      entry("prop-bad", {
+        zhuyin: {
+          glyph: "ㄅ",
+          shapeSimilar: [],
+          soundSimilar: [],
+          seek: {
+            word: "杯子",
+            hotspot: { x: 1, y: 2, w: 3, h: 4 },
+            reveal: { x: 5, y: 6 },
+            reactionText: "哇！杯子！",
+            reactionAudio: "reaction",
+            introAudio: "intro",
+            foundAudio: "found",
+            guideAudio: "guide",
+            symbolAudio: "symbol",
+          },
+        },
+      }),
+    ]);
+    expect(() => zhuyinSymbolForCardKey("prop-bad")).toThrow(
+      'zhuyin teaching data on catalog item "prop-bad": field "anchorWord" is not a non-empty string',
     );
   });
 

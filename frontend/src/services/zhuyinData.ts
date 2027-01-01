@@ -82,6 +82,7 @@ function readPoint(
 function readSeek(
   raw: unknown,
   cardKey: string,
+  itemData: Record<string, unknown>,
 ): ZhuyinSeekData | undefined {
   if (raw === undefined) return undefined;
   if (!isRecord(raw)) {
@@ -96,7 +97,7 @@ function readSeek(
   ]);
   const reveal = readPoint(seek, cardKey, "seek.reveal", "reveal", ["x", "y"]);
   const result: ZhuyinSeekData = {
-    word: readString(seek, cardKey, "seek.word", "word"),
+    anchorWord: readString(itemData, cardKey, "anchorWord", "anchorWord"),
     hotspot: {
       x: hotspot.x,
       y: hotspot.y,
@@ -140,7 +141,7 @@ function symbolFromEntry(entry: CatalogEntry): ZhuyinSymbol | null {
     cardKey: entry.key,
     shapeSimilar: readGlyphList(data, entry.key, "shapeSimilar"),
     soundSimilar: readGlyphList(data, entry.key, "soundSimilar"),
-    seek: readSeek(data.seek, entry.key),
+    seek: readSeek(data.seek, entry.key, entry.data),
   };
 }
 

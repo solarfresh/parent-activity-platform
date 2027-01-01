@@ -35,7 +35,7 @@ export interface ZhuyinSymbol {
  *  "image" media, so no picture key rides along here: readers
  *  use the symbol's cardKey. */
 export interface ZhuyinSeekData {
-  word: string;
+  anchorWord: string;
   hotspot: { x: number; y: number; w: number; h: number };
   reveal: { x: number; y: number };
   /** Optional stretch for the revealed glyph, for anchor parts
