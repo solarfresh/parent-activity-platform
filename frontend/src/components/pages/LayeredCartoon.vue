@@ -446,9 +446,11 @@ function playModuleLine(
   const generation = ++lineGeneration;
   moduleLine.value = line;
   lineDone.value = false;
-  const url = line.audioKey
-    ? recordingUrl(line.speakerId, line.audioKey)
-    : undefined;
+  const url =
+    line.audioUrl ??
+    (line.audioKey
+      ? recordingUrl(line.speakerId, line.audioKey)
+      : undefined);
   const settle = (advance: boolean) => {
     lineDone.value = true;
     // toRaw: the ref hands back a reactive proxy of the
@@ -531,9 +533,11 @@ function speakSegment() {
  *  without a key goes straight to computer voice and never
  *  pays for the recording pipeline. */
 function playSegmentLine(line: PlaybackLine, segment: ScriptSegment) {
-  const url = line.audioKey
-    ? recordingUrl(line.speakerId, line.audioKey)
-    : undefined;
+  const url =
+    line.audioUrl ??
+    (line.audioKey
+      ? recordingUrl(line.speakerId, line.audioKey)
+      : undefined);
   speakText(line.text, url, segment);
 }
 

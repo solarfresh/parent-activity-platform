@@ -46,10 +46,13 @@ export interface ZhuyinSeekData {
    *  not the em box, fills the hotspot. */
   revealScaleX?: number;
   revealScaleY?: number;
-  reactionText: string;
-  reactionAudio: string;
-  introAudio: string;
-  foundAudio: string;
-  guideAudio: string;
+  /** The card's four seek lines as dialogue item keys (US-111
+   *  T01): the lines themselves — speaker, text, recording —
+   *  live on those items and are read through the dialogue line
+   *  module; the card only names them. */
+  reaction: string;
+  intro: string;
+  found: string;
+  guide: string;
   symbolAudio: string;
 }

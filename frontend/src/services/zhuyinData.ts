@@ -105,16 +105,10 @@ function readSeek(
       h: hotspot.h,
     },
     reveal: { x: reveal.x, y: reveal.y },
-    reactionText: readString(seek, cardKey, "seek.reactionText", "reactionText"),
-    reactionAudio: readString(
-      seek,
-      cardKey,
-      "seek.reactionAudio",
-      "reactionAudio",
-    ),
-    introAudio: readString(seek, cardKey, "seek.introAudio", "introAudio"),
-    foundAudio: readString(seek, cardKey, "seek.foundAudio", "foundAudio"),
-    guideAudio: readString(seek, cardKey, "seek.guideAudio", "guideAudio"),
+    reaction: readString(seek, cardKey, "seek.reaction", "reaction"),
+    intro: readString(seek, cardKey, "seek.intro", "intro"),
+    found: readString(seek, cardKey, "seek.found", "found"),
+    guide: readString(seek, cardKey, "seek.guide", "guide"),
     symbolAudio: readString(seek, cardKey, "seek.symbolAudio", "symbolAudio"),
   };
   for (const field of ["revealScaleX", "revealScaleY"] as const) {
