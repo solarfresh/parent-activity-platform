@@ -384,7 +384,11 @@ def _association_problems(document):
     use, never stored. A document without associations is
     untouched by these checks; reference existence for the main
     item and the mapped props is the unknown-reference check's,
-    through ``extract_references``."""
+    through ``extract_references``. Storage is the write
+    serializer's side of the seam (US-109 T05): the document this
+    validator sees still carries ``associations``; the serializer
+    splits them into LearningSituationAssociationMapping rows and
+    stores the document without them."""
     problems = []
     associations = document.get("associations")
     if associations is None:

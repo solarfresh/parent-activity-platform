@@ -11,7 +11,7 @@ from rest_framework.response import Response
 
 from iam.auth import api_key_valid
 from .models import (
-    Activity, Combo, LearningSituation, LearningSituationCatalogReference,
+    Activity, Combo, LearningSituation, LearningSituationAssociationMapping, LearningSituationCatalogReference,
     Location, Service, Stage, CatalogItem,
 )
 from .serializers import (
@@ -175,15 +175,20 @@ class LearningSituationScriptView(APIView):
         # situations are not visible.
         situation = await aget_object_or_404(
             LearningSituation, id=id, status=LearningSituation.Status.PUBLISHED)
-        # Prefetch the reference index (ordered by catalog key) so the
-        # output serializer reads loaded relations only.
+        # Prefetch the reference index (ordered by catalog key) and
+        # the association mapping rows so the output serializer reads
+        # loaded relations only.
         await aprefetch_related_objects(
             [situation],
             Prefetch(
                 "catalog_references",
                 queryset=LearningSituationCatalogReference.objects
                 .select_related("catalog_item")
-                .order_by("catalog_item__key")))
+                .order_by("catalog_item__key")),
+            Prefetch(
+                "association_mappings",
+                queryset=LearningSituationAssociationMapping.objects
+                .select_related("main_catalog_item", "member_catalog_item")))
         return Response(LearningSituationScriptSerializer(situation).data)
 
 

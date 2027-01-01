@@ -243,7 +243,9 @@ class LearningSituationCatalogReference(models.Model):
     Derived data extracted from the script document at import/write time;
     the document stays the single source of truth. It answers "which
     situations use the oven" and "who references this item" before deletion
-    without scanning every document.
+    without scanning every document. Association references are extracted
+    from the written document the same way; the association rows
+    themselves live in LearningSituationAssociationMapping (A20-3).
     """
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -255,6 +257,58 @@ class LearningSituationCatalogReference(models.Model):
         ordering = ["situation", "catalog_item"]
         constraints = [
             models.UniqueConstraint(fields=["situation", "catalog_item"], name="unique_situation_catalog_ref"),
+        ]
+
+
+class LearningSituationAssociationMapping(models.Model):
+    """One slot assignment in a script's association mapping table
+    (A20-3, storage redone by US-109 T05).
+
+    An association is a relationship between a script and its
+    props — the main prop a record hangs on and the member props
+    placed into its slots — and ``slot`` / ``sort_order`` are the
+    relationship's own attributes, so the relationship is stored
+    as rows here rather than inside the script document: one row
+    per slot. The write serializer splits the document's
+    ``associations`` into these rows and stores the document
+    without them; the script serializer assembles them back into
+    the document shape on read, so the wire format never changes.
+
+    Derived facts are never rows: which slot is the special one
+    (the roof tip) derives from the table, and a half-built
+    opening state derives from the blueprint plus the count
+    placed. A member prop may fill several slots of one table,
+    so no uniqueness constraint covers it. Both prop references
+    are PROTECT — a prop in use by a blueprint cannot be silently
+    deleted out from under it — and the kind restriction (both
+    ends are props) is enforced with named errors on the write
+    path; ``limit_choices_to`` only documents the intent.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    situation = models.ForeignKey(
+        LearningSituation, on_delete=models.CASCADE,
+        related_name="association_mappings")
+    main_catalog_item = models.ForeignKey(
+        "CatalogItem", on_delete=models.PROTECT,
+        limit_choices_to={"kind": "prop"},
+        related_name="association_mappings_as_main")
+    slot = models.CharField(max_length=64)
+    member_catalog_item = models.ForeignKey(
+        "CatalogItem", on_delete=models.PROTECT,
+        limit_choices_to={"kind": "prop"},
+        related_name="association_mappings_as_member")
+    sort_order = models.PositiveIntegerField()
+
+    class Meta:
+        ordering = ["situation", "main_catalog_item", "sort_order"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["situation", "main_catalog_item", "slot"],
+                name="unique_association_slot"),
+            models.UniqueConstraint(
+                fields=["situation", "main_catalog_item", "sort_order"],
+                name="unique_association_sort_order"),
         ]
 
 
