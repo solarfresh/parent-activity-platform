@@ -91,7 +91,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
     return {
       picture: host.pictureFor(picked.cardKey),
       hotspot: { ...seek.hotspot },
-      hotspotLabel: `符號藏在${seek.word}的這裡`,
+      hotspotLabel: `符號藏在${seek.anchorWord}的這裡`,
       reveal: {
         x: seek.reveal.x,
         y: seek.reveal.y,
@@ -115,7 +115,7 @@ export function useSeekSegment(host: SeekSegmentHost) {
     if (!picked?.seek) return template;
     return template
       .replaceAll("{glyph}", picked.glyph)
-      .replaceAll("{word}", picked.seek.word);
+      .replaceAll("{word}", picked.seek.anchorWord);
   }
 
   function play(nextLine: PlaybackLine, after?: () => void) {
