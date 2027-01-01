@@ -7,19 +7,31 @@ which order — ten slots, the roof tip last. Unit tests call the
 shared script validator directly; the import tests mutate the
 real seed the same way and check the write path end to end,
 including the reference manifest.
+
+Storage (US-109 T05): the written document's associations are
+split into LearningSituationAssociationMapping rows — the stored
+script carries no associations — and the script response
+assembles them back, so the wire shape is the document the
+writer sent. The storage tests below pin that round trip and
+the table's own constraints.
 """
 
 import json
 import tempfile
+import uuid
 from pathlib import Path
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.db import IntegrityError, transaction
 from django.test import SimpleTestCase, TestCase
 
-from materials.models import LearningSituation
+from materials.models import (
+    CatalogItem, LearningSituation, LearningSituationAssociationMapping,
+    Location)
 from materials.script_validation import (
     ScriptValidationError, validate_script_document)
+from materials.serializers import LearningSituationWriteSerializer
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "materials" / "data"
 
@@ -197,6 +209,18 @@ class AssociationSeedImportTests(TestCase):
         self.assertIn(main_key, manifest_keys)
         for key in member_keys:
             self.assertIn(key, manifest_keys)
+        # Storage (T05): the record lives in mapping rows, the stored
+        # document carries no associations, and the response assembles
+        # the record back exactly as written.
+        self.assertNotIn("associations", situation.script)
+        rows = list(situation.association_mappings.all())
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(rows[0].slot, "wall-1")
+        self.assertEqual(rows[-1].slot, "roof-tip")
+        written = next(
+            s["script"]["associations"] for s in data["situations"]
+            if s["script"]["title"] == "大樹下聽音找卡")
+        self.assertEqual(response.json()["associations"], written)
 
     def test_unknown_mapped_prop_fails_without_writing(self):
         data, _main_key, _member_keys = self.seed_with_blueprint()
@@ -210,3 +234,116 @@ class AssociationSeedImportTests(TestCase):
         with self.assertRaises(CommandError):
             self.import_data(data)
         self.assertEqual(LearningSituation.objects.count(), 0)
+        self.assertEqual(
+            LearningSituationAssociationMapping.objects.count(), 0)
+
+
+class AssociationStorageTests(AssociationSeedImportTests):
+    """Rewrite behaviour of the ER-table storage (US-109 T05): the
+    submitted document is the input truth for the rows."""
+
+    # The parent class's two tests run under their own class; here
+    # only the storage cases below run.
+    test_blueprint_record_imports_and_joins_the_manifest = None
+    test_unknown_mapped_prop_fails_without_writing = None
+
+    def rows(self):
+        situation = LearningSituation.objects.get(title="大樹下聽音找卡")
+        return situation, list(situation.association_mappings.all())
+
+    def test_rewrite_with_a_changed_table_replaces_the_rows(self):
+        data, _main_key, _member_keys = self.seed_with_blueprint()
+        self.import_data(data)
+        situation = next(
+            s for s in data["situations"]
+            if s["script"]["title"] == "大樹下聽音找卡")
+        record = next(iter(
+            situation["script"]["associations"].values()))
+        record["mapping"] = record["mapping"][:9]
+        self.import_data(data)
+        _situation, rows = self.rows()
+        self.assertEqual(len(rows), 9)
+        self.assertEqual(rows[-1].slot, "wall-9")
+
+    def test_rewrite_without_associations_clears_the_rows(self):
+        data, _main_key, _member_keys = self.seed_with_blueprint()
+        self.import_data(data)
+        situation = next(
+            s for s in data["situations"]
+            if s["script"]["title"] == "大樹下聽音找卡")
+        del situation["script"]["associations"]
+        self.import_data(data)
+        stored, rows = self.rows()
+        self.assertEqual(rows, [])
+        response = self.client.get(f"/api/v1/situations/{stored.id}")
+        self.assertNotIn("associations", response.json())
+
+    def test_patch_without_a_script_leaves_the_rows_alone(self):
+        data, _main_key, _member_keys = self.seed_with_blueprint()
+        self.import_data(data)
+        situation, _rows = self.rows()
+        serializer = LearningSituationWriteSerializer(
+            instance=situation, data={"title": "大樹下聽音找卡・改"},
+            partial=True)
+        self.assertTrue(serializer.is_valid(), serializer.errors)
+        serializer.save()
+        rows = list(LearningSituation.objects.get(
+            id=situation.id).association_mappings.all())
+        self.assertEqual(len(rows), 10)
+
+
+class AssociationMappingModelTests(TestCase):
+    """The table's own guarantees (US-109 T05): identity by the two
+    unique keys, member reuse allowed, PROTECT on the props,
+    CASCADE with the situation."""
+
+    def setUp(self):
+        location = Location.objects.create(
+            name="學校", world_id=uuid.uuid4())
+        self.situation = LearningSituation.objects.create(
+            name="蓋房子", title="波波來了", location=location,
+            format_version="1", script={})
+        self.house = CatalogItem.objects.create(
+            key="prop-house-x", kind="prop", name="房子")
+        self.block = CatalogItem.objects.create(
+            key="prop-block-x", kind="prop", name="積木")
+        self.block2 = CatalogItem.objects.create(
+            key="prop-block-y", kind="prop", name="積木二")
+
+    def row(self, slot="wall-1", order=1, member=None):
+        return LearningSituationAssociationMapping.objects.create(
+            situation=self.situation, main_catalog_item=self.house,
+            slot=slot, member_catalog_item=member or self.block,
+            sort_order=order)
+
+    def test_duplicate_slot_is_rejected(self):
+        self.row()
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                self.row(order=2)
+
+    def test_duplicate_order_is_rejected(self):
+        self.row()
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                self.row(slot="wall-2")
+
+    def test_the_same_member_may_fill_several_slots(self):
+        self.row()
+        self.row(slot="wall-2", order=2)
+        self.assertEqual(
+            LearningSituationAssociationMapping.objects.count(), 2)
+
+    def test_a_referenced_prop_cannot_be_deleted(self):
+        self.row()
+        with self.assertRaises(Exception):
+            self.house.delete()
+        with self.assertRaises(Exception):
+            self.block.delete()
+
+    def test_deleting_the_situation_cascades(self):
+        self.row()
+        self.row(slot="wall-2", order=2, member=self.block2)
+        self.situation.delete()
+        self.assertEqual(
+            LearningSituationAssociationMapping.objects.count(), 0)

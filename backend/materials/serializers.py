@@ -22,6 +22,7 @@ from rest_framework import serializers
 from .models import (
     Event,
     LearningSituation,
+    LearningSituationAssociationMapping,
     LearningSituationCatalogReference,
     Location,
     CatalogItem,
@@ -154,6 +155,12 @@ class LearningSituationScriptSerializer(serializers.Serializer):
     (``catalog_references`` with ``catalog_item``, ordered by key);
     per the output-serializer convention at the top of this file, this
     serializer only reads that prefetched relation.
+
+    Associations are the one part not stored in the document
+    (A20-3 / US-109 T05): they live in association mapping rows,
+    and this serializer assembles them back into the document's
+    ``associations`` shape, so the response is the document the
+    writer sent, associations included.
     """
 
     manifest = serializers.SerializerMethodField()
@@ -183,6 +190,18 @@ class LearningSituationScriptSerializer(serializers.Serializer):
 
     def to_representation(self, instance):
         document = dict(instance.script)
+        mappings = instance.association_mappings.all()
+        if mappings:
+            associations = {}
+            for row in mappings:
+                record = associations.setdefault(
+                    str(row.main_catalog_item_id), {"mapping": []})
+                record["mapping"].append({
+                    "slot": row.slot,
+                    "propId": str(row.member_catalog_item_id),
+                    "order": row.sort_order,
+                })
+            document["associations"] = associations
         document["manifest"] = self.get_manifest(instance)
         return document
 
@@ -256,6 +275,17 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
                  "published situation requires a learning goal"})
         self._references = None
         self._catalog = None
+        # Associations travel with the submitted document but are not
+        # stored in it (A20-3 / US-109 T05): save() splits them into
+        # association mapping rows. Only a write that submits a script
+        # re-splits them; a PATCH without a script leaves the rows and
+        # the stored document alone.
+        self._script_submitted = "script" in attrs
+        self._associations = None
+        if self._script_submitted:
+            document = merged("script")
+            if isinstance(document, dict):
+                self._associations = document.get("associations")
         if "script" in attrs or "format_version" in attrs:
             catalog = {(item.kind, str(item.id)): item
                           for item in CatalogItem.objects.all()}
@@ -275,6 +305,13 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
         # ``id`` is accepted for seed import, which writes rows under
         # the seed file's UUIDs; an update keeps its existing id.
         situation_id = kwargs.pop("id", None)
+        if self._script_submitted and self._associations is not None:
+            # The stored document never carries associations; the
+            # rows below are their storage (A20-3 / US-109 T05).
+            self.validated_data["script"] = {
+                key: value
+                for key, value in self.validated_data["script"].items()
+                if key != "associations"}
         with transaction.atomic():
             if self.instance is None:
                 if situation_id is not None:
@@ -297,6 +334,24 @@ class LearningSituationWriteSerializer(serializers.ModelSerializer):
                     LearningSituationCatalogReference.objects.get_or_create(
                         situation=situation,
                         catalog_item=self._catalog[key])
+            if self._script_submitted:
+                # Rebuild this situation's association rows from the
+                # submitted document (validation has already checked
+                # the shape and resolved every reference against
+                # self._catalog). A document without associations
+                # clears the rows: the document is the input truth.
+                LearningSituationAssociationMapping.objects.filter(
+                    situation=situation).delete()
+                for main_id, record in (self._associations or {}).items():
+                    main_item = self._catalog[("prop", main_id)]
+                    for entry in record["mapping"]:
+                        LearningSituationAssociationMapping.objects.create(
+                            situation=situation,
+                            main_catalog_item=main_item,
+                            slot=entry["slot"],
+                            member_catalog_item=self._catalog[
+                                ("prop", entry["propId"])],
+                            sort_order=entry["order"])
         return situation
 
 
