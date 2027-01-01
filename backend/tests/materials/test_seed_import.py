@@ -25,6 +25,17 @@ def load_seed(name):
     return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
 
+def dialogue_seed_item(speaker):
+    return {
+        "id": "12345678-1234-5678-1234-567812345678",
+        "key": "dialogue-test-line",
+        "kind": "dialogue",
+        "name": "測試台詞",
+        "status": "published",
+        "data": {"dialogue": {"speaker": speaker, "text": "再聽一次。"}},
+    }
+
+
 class SeedImportTestCase(TestCase):
     def import_data(self, command, data):
         with tempfile.TemporaryDirectory() as tmp:
@@ -32,6 +43,21 @@ class SeedImportTestCase(TestCase):
             path.write_text(json.dumps(data, ensure_ascii=False),
                             encoding="utf-8")
             call_command(command, path=str(path))
+
+    def import_data_with_media(self, command, data, media_files, labels):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "seed.json").write_text(
+                json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            media_dir = root / "media"
+            media_dir.mkdir()
+            for rel, content in media_files.items():
+                target = media_dir / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(content)
+            (media_dir / "labels.json").write_text(
+                json.dumps(labels, ensure_ascii=False), encoding="utf-8")
+            call_command(command, path=str(root / "seed.json"))
 
 
 class LocationSeedValidationTests(SeedImportTestCase):
@@ -158,20 +184,39 @@ class LearningSituationSeedValidationTests(SeedImportTestCase):
         data = load_seed("situations.json")
         speaker = next(item for item in data["catalog"]
                        if item["kind"] == "character")
-        data["catalog"].append({
-            "id": "12345678-1234-5678-1234-567812345678",
-            "key": "dialogue-test-line",
-            "kind": "dialogue",
-            "name": "測試台詞",
-            "status": "published",
-            "data": {"dialogue": {"speaker": speaker["id"],
-                                  "text": "再聽一次。"}},
-        })
+        # The seed writes the speaker as the character's catalog key;
+        # the stored form is the character item's id (A21).
+        data["catalog"].append(dialogue_seed_item(speaker["key"]))
         self.import_data("import_situations", data)
         item = CatalogItem.objects.get(key="dialogue-test-line")
         self.assertEqual(item.kind, "dialogue")
         self.assertEqual(item.data, {"dialogue": {"speaker": speaker["id"],
                                                   "text": "再聽一次。"}})
+
+    def test_dialogue_item_with_matching_audio_label_imports(self):
+        data = load_seed("situations.json")
+        speaker = next(item for item in data["catalog"]
+                       if item["kind"] == "character")
+        data["catalog"].append(dialogue_seed_item(speaker["key"]))
+        self.import_data_with_media(
+            "import_situations", data,
+            {"dialogue-test-line/audio.mp3": b"fake audio"},
+            {"dialogue-test-line/audio": "再聽一次。"})
+        item = CatalogItem.objects.get(key="dialogue-test-line")
+        media = item.media_files.get(name="audio")
+        self.assertEqual(media.label, "再聽一次。")
+
+    def test_dialogue_audio_label_mismatch_fails_without_writing(self):
+        data = load_seed("situations.json")
+        speaker = next(item for item in data["catalog"]
+                       if item["kind"] == "character")
+        data["catalog"].append(dialogue_seed_item(speaker["key"]))
+        with self.assertRaises(CommandError):
+            self.import_data_with_media(
+                "import_situations", data,
+                {"dialogue-test-line/audio.mp3": b"fake audio"},
+                {"dialogue-test-line/audio": "聽一次。"})
+        self.assertEqual(CatalogItem.objects.count(), 0)
 
     def test_duplicate_catalog_id_rolls_back_batch(self):
         data = load_seed("situations.json")
