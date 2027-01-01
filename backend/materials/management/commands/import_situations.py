@@ -11,6 +11,10 @@ from materials.utils import store_catalog_media, upsert_catalog_item
 from materials.utils.zhuyin_teaching_data import (
     validate_zhuyin_teaching_data,
 )
+from materials.utils.dialogue_data import (
+    resolve_dialogue_speakers,
+    validate_dialogue_data,
+)
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
     CatalogSeedSerializer,
@@ -19,7 +23,32 @@ from materials.seed_serializers import (
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "situations.json"
 
 
-def _import_media(media_dir):
+def _media_index(media_dir):
+    """Read the seed package's media labels and file names.
+
+    Returns (labels, files): labels is the media/labels.json mapping
+    ({} when absent), files the set of "<catalog key>/<media name>"
+    for every file the package carries. The dialogue validator checks
+    audio labels against line text before anything is written, so it
+    needs this index up front; _import_media re-uses the labels.
+    """
+    labels = {}
+    files = set()
+    if not media_dir.is_dir():
+        return labels, files
+    labels_path = media_dir / "labels.json"
+    if labels_path.is_file():
+        labels = json.loads(labels_path.read_text(encoding="utf-8"))
+    for key_dir in sorted(media_dir.iterdir()):
+        if not key_dir.is_dir():
+            continue
+        for media_file in sorted(key_dir.iterdir()):
+            if media_file.is_file():
+                files.add(f"{key_dir.name}/{media_file.stem}")
+    return labels, files
+
+
+def _import_media(media_dir, labels=None):
     """Store the package's media files on their catalog items.
 
     The package carries media next to the seed file as
@@ -38,10 +67,11 @@ def _import_media(media_dir):
     """
     if not media_dir.is_dir():
         return 0
-    labels = {}
-    labels_path = media_dir / "labels.json"
-    if labels_path.is_file():
-        labels = json.loads(labels_path.read_text(encoding="utf-8"))
+    if labels is None:
+        labels = {}
+        labels_path = media_dir / "labels.json"
+        if labels_path.is_file():
+            labels = json.loads(labels_path.read_text(encoding="utf-8"))
     plan = []
     unknown = []
     for key_dir in sorted(media_dir.iterdir()):
@@ -99,6 +129,20 @@ class Command(BaseCommand):
             validate_zhuyin_teaching_data(catalog_items)
         except ValueError as error:
             raise CommandError(str(error)) from error
+        # Dialogue lines are validated as a whole section too, before
+        # the transaction opens (US-110 T02): speaker references are
+        # cross-item, and the audio label check needs the media
+        # package's index, which is read here for that purpose and
+        # re-used by _import_media below. Validation also fixes the
+        # seed form of the speaker (a catalog key) before the stored
+        # form (the item id) is resolved onto the items.
+        media_dir = Path(options["path"]).parent / "media"
+        media_labels, media_files = _media_index(media_dir)
+        try:
+            validate_dialogue_data(catalog_items, media_labels, media_files)
+        except ValueError as error:
+            raise CommandError(str(error)) from error
+        resolve_dialogue_speakers(catalog_items)
         with transaction.atomic():
             seen_ids = set()
             seen_keys = set()
@@ -134,8 +178,7 @@ class Command(BaseCommand):
             # back like any other seed error. Files already written
             # to storage by a rolled-back batch are content-addressed,
             # so they stay harmless and are reused by the next import.
-            media_count = _import_media(
-                Path(options["path"]).parent / "media")
+            media_count = _import_media(media_dir, media_labels)
         self.stdout.write(self.style.SUCCESS(
             f"Imported {len(catalog_items)} catalog items, "
             f"{len(situation_items)} situations, "
