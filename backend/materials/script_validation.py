@@ -38,6 +38,17 @@ the choice segment that wrote it and collects that choice's options as
 the possible set (A14 / US-088 D11), so the manifest a script ships
 with already holds every item such a segment can land on. US-101's
 publication validation shares this same backtracking rule.
+
+Dialogue items (kind "dialogue", A21 / US-110) are not referenced
+from script documents: no document position names one, so this
+extractor never yields a dialogue pair and the manifest never
+lists one. The references that will point at dialogue items live
+inside catalog data itself (``data.zhuyin.seek`` in US-111,
+``data.zhuyin.hint`` in US-112) and are existence-checked by the
+seed validators that own those fields, not here; a dialogue item's
+own ``speaker`` reference is likewise checked in its seed batch
+(US-110 T02). Loading completeness for dialogue items is the
+catalog endpoint's keys mode, which serves them like any kind.
 """
 
 SUPPORTED_FORMAT_VERSIONS = {"1"}
