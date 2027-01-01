@@ -93,6 +93,21 @@ export function singlePictureCarried(key: string): boolean {
   return catalogHasMedia(key, "image");
 }
 
+/** The recording a catalog item carries under the one fixed
+ *  name "audio" — a dialogue item's own line recording, the
+ *  audio counterpart of singlePicture. */
+export function singleAudio(key: string): string {
+  return audioUrl(key, "audio");
+}
+
+/** Whether a keyed item carries its fixed-name "audio"
+ *  recording at all: a dialogue item may be created before
+ *  its recording lands, so presence is a question consumers
+ *  ask before resolving. */
+export function singleAudioCarried(key: string): boolean {
+  return catalogHasMedia(key, "audio");
+}
+
 /**
  * Invitation-card pictures (moved here from the molecules
  * helper, US-098 T03 — resolution is uniform through this
