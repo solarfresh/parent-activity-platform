@@ -149,6 +149,8 @@ def validate_zhuyin_teaching_data(catalog_items):
         return
 
     problems = []
+    # Seek line fields reference dialogue items by key, so index the
+    # whole batch by key before checking any single card.
     by_key = {}
     for raw in catalog_items:
         item_key = raw.get("key")
