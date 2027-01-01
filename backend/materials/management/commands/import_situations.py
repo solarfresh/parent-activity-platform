@@ -15,6 +15,7 @@ from materials.utils.dialogue_data import (
     resolve_dialogue_speakers,
     validate_dialogue_data,
 )
+from materials.utils.word_data import validate_word_data
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
     CatalogSeedSerializer,
@@ -143,6 +144,14 @@ class Command(BaseCommand):
         except ValueError as error:
             raise CommandError(str(error)) from error
         resolve_dialogue_speakers(catalog_items)
+        # Word composition is validated as a whole section too
+        # (US-107 T02): pictureId references are cross-item, and the
+        # data.word shape gets its single formal definition here
+        # rather than in the per-item serializer.
+        try:
+            validate_word_data(catalog_items)
+        except ValueError as error:
+            raise CommandError(str(error)) from error
         with transaction.atomic():
             seen_ids = set()
             seen_keys = set()
