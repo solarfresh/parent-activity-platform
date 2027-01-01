@@ -10,8 +10,9 @@ real segment. A document that fails validation is rejected whole; nothing
 is written.
 
 The document shape is the player's ScriptData (frontend
-``interfaces/flow.ts``, R2a): ``start``, ``words``, ``derivations`` and
-``scenes`` of segments. Catalog references are (kind, id) pairs:
+``interfaces/flow.ts``, R2a): ``start``, ``words``, ``derivations``,
+``associations`` and ``scenes`` of segments. Catalog references are
+(kind, id) pairs:
 
 - scene ``backgroundId`` -> background, ``stageMode`` -> stageMode,
   ``characters`` -> character
@@ -23,6 +24,8 @@ The document shape is the player's ScriptData (frontend
   ``picture`` -> prop
 - word-table entry ``pictureId`` -> prop; practice word references
   (fixed ``wordId`` and record-mapped values) -> word
+- association record keys -> prop (the main item the record hangs
+  on) and mapping entry ``propId`` -> prop (A20-3 / US-109)
 - derivation outcome ids (``map`` values) -> prop
 - scene ``eventIds`` -> story events (missing means no events)
 - choice option ``unlockEventIds`` -> story events the option unlocks
@@ -186,6 +189,14 @@ def extract_references(document):
     for entry in (document.get("words") or {}).values():
         if isinstance(entry, dict):
             add("prop", entry.get("pictureId"))
+    associations = document.get("associations")
+    if isinstance(associations, dict):
+        for main_id, record in associations.items():
+            add("prop", main_id)
+            if isinstance(record, dict):
+                for entry in record.get("mapping") or []:
+                    if isinstance(entry, dict):
+                        add("prop", entry.get("propId"))
     for derivation in document.get("derivations") or []:
         if isinstance(derivation, dict):
             for outcome in (derivation.get("map") or {}).values():
@@ -359,6 +370,70 @@ def _event_problems(document, event_ids):
     return problems
 
 
+def _association_problems(document):
+    """Association records (A20-3 / US-109 T01): the optional
+    top-level ``associations`` object, keyed by the main item's
+    catalog id — data bound to the whole script about one item
+    (the first case is the house blueprint of 《波波來了》: which
+    block goes into which slot, in which order). The one standard
+    field so far is the mapping table: each entry names a slot
+    key (episode-defined, unique within the record), the prop
+    placed in it, and its placement order (a positive integer,
+    unique within the table). Identities the table assigns (which
+    block is the roof block) are derived from it at the point of
+    use, never stored. A document without associations is
+    untouched by these checks; reference existence for the main
+    item and the mapped props is the unknown-reference check's,
+    through ``extract_references``."""
+    problems = []
+    associations = document.get("associations")
+    if associations is None:
+        return problems
+    if not isinstance(associations, dict):
+        return ["associations must be an object keyed by catalog item id"]
+    for main_id, record in associations.items():
+        label = f"association for item {main_id!r}"
+        if not isinstance(record, dict):
+            problems.append(f"{label} must be an object")
+            continue
+        mapping = record.get("mapping")
+        if not isinstance(mapping, list):
+            problems.append(f"{label} must carry a mapping list")
+            continue
+        slots = set()
+        orders = set()
+        for entry in mapping:
+            if not isinstance(entry, dict):
+                problems.append(f"{label} mapping entries must be objects")
+                continue
+            slot = entry.get("slot")
+            if not (isinstance(slot, str) and slot):
+                problems.append(
+                    f"{label} mapping entry is missing a slot key")
+            elif slot in slots:
+                problems.append(
+                    f"{label} mapping slot is repeated: {slot!r}")
+            else:
+                slots.add(slot)
+            if not (isinstance(entry.get("propId"), str)
+                    and entry.get("propId")):
+                problems.append(
+                    f"{label} mapping entry for slot {slot!r} "
+                    f"is missing a propId")
+            order = entry.get("order")
+            if not isinstance(order, int) or isinstance(order, bool) \
+                    or order < 1:
+                problems.append(
+                    f"{label} mapping entry for slot {slot!r} "
+                    f"order must be a positive integer")
+            elif order in orders:
+                problems.append(
+                    f"{label} mapping order is repeated: {order}")
+            else:
+                orders.add(order)
+    return problems
+
+
 def _unknown_reference_problems(references, catalog_keys):
     """Extracted references that no catalog item provides."""
     return [
@@ -384,6 +459,7 @@ def validate_script_document(document, format_version, catalog_keys, event_ids=N
     problems.extend(_segment_graph_problems(document))
     problems.extend(_event_problems(document, event_ids))
     problems.extend(_choice_option_problems(document))
+    problems.extend(_association_problems(document))
 
     references = extract_references(document)
     problems.extend(_unknown_reference_problems(references, catalog_keys))
