@@ -4,8 +4,10 @@ The 37 zhuyin symbols' teaching data lives in the seed catalog, one
 block per anchor card item under ``data["zhuyin"]`` (tracker D01/D05):
 the symbol's glyph, its position in the standard order, the shape- and
 sound-similar glyph groups used for batching, and the seek segment's
-data (anchor word, hotspot, reveal point and stretch, the four
-dialogue item keys for the seek lines and the symbol recording key).
+data (hotspot, reveal point and stretch, the four dialogue item keys
+for the seek lines and the symbol recording key). The anchor word
+lives on the item itself as ``data["pinyin"]``, outside the seek
+block.
 
 This validator guards the seed write path. The seed import calls it
 on the whole catalog section before anything is written, because the
@@ -59,9 +61,6 @@ def _check_seek(problems, key, seek):
     if not isinstance(seek, dict):
         problems.append(f"{label} must be an object")
         return
-    word = seek.get("word")
-    if not isinstance(word, str) or not word:
-        problems.append(f"{label}.word must be a non-empty string")
     _check_point(problems, f"{label}.hotspot", seek.get("hotspot"),
                  ("x", "y", "w", "h"), positive=("w", "h"))
     _check_point(problems, f"{label}.reveal", seek.get("reveal"),
@@ -133,6 +132,11 @@ def validate_zhuyin_teaching_data(catalog_items):
             problems.append(f"{key}: duplicate zhuyin.glyph {glyph!r}")
             continue
         by_glyph[glyph] = zhuyin
+        if "pinyin" in raw["data"]:
+            pinyin = raw["data"]["pinyin"]
+            if not isinstance(pinyin, str) or not pinyin:
+                problems.append(
+                    f"{key}: pinyin must be a non-empty string")
         order = zhuyin.get("order")
         if not isinstance(order, int) or isinstance(order, bool):
             problems.append(

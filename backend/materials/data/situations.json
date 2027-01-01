@@ -627,7 +627,6 @@
      ],
      "soundSimilar": [],
      "seek": {
-      "word": "杯子",
       "hotspot": {
        "x": 64,
        "y": 37,
@@ -646,7 +645,8 @@
       "guide": "dialogue-buzto-seek-cup-guide",
       "symbolAudio": "mimi-zhuyin-symbol-b"
      }
-    }
+    },
+    "pinyin": "杯子"
    }
   },
   {
@@ -662,7 +662,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "門",
       "hotspot": {
        "x": 24,
        "y": 29,
@@ -681,7 +680,8 @@
       "guide": "dialogue-buzto-seek-door-guide",
       "symbolAudio": "mimi-zhuyin-symbol-m"
      }
-    }
+    },
+    "pinyin": "門"
    }
   },
   {
@@ -697,7 +697,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "芽",
       "hotspot": {
        "x": 26,
        "y": 30,
@@ -716,7 +715,8 @@
       "guide": "dialogue-buzto-seek-sprout-guide",
       "symbolAudio": "mimi-zhuyin-symbol-a"
      }
-    }
+    },
+    "pinyin": "芽"
    }
   },
   {
@@ -756,7 +756,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "婆婆",
       "hotspot": {
        "x": 24,
        "y": 33,
@@ -775,7 +774,8 @@
       "guide": "dialogue-buzto-seek-grandma-guide",
       "symbolAudio": "mimi-zhuyin-symbol-p"
      }
-    }
+    },
+    "pinyin": "婆婆"
    }
   },
   {
@@ -791,7 +791,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "水杯",
       "hotspot": {
        "x": 11,
        "y": 49,
@@ -810,7 +809,8 @@
       "guide": "dialogue-buzto-seek-spilled-cup-guide",
       "symbolAudio": "mimi-zhuyin-symbol-f"
      }
-    }
+    },
+    "pinyin": "水杯"
    }
   },
   {
@@ -828,7 +828,6 @@
      ],
      "soundSimilar": [],
      "seek": {
-      "word": "刀",
       "hotspot": {
        "x": 32,
        "y": 45,
@@ -847,7 +846,8 @@
       "guide": "dialogue-buzto-seek-knife-guide",
       "symbolAudio": "mimi-zhuyin-symbol-d"
      }
-    }
+    },
+    "pinyin": "刀"
    }
   },
   {
@@ -863,7 +863,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "足球",
       "hotspot": {
        "x": 26,
        "y": 46,
@@ -882,7 +881,8 @@
       "guide": "dialogue-buzto-seek-soccer-guide",
       "symbolAudio": "mimi-zhuyin-symbol-t"
      }
-    }
+    },
+    "pinyin": "足球"
    }
   },
   {
@@ -900,7 +900,6 @@
       "ㄌ"
      ],
      "seek": {
-      "word": "鳥",
       "hotspot": {
        "x": 12,
        "y": 28,
@@ -919,7 +918,8 @@
       "guide": "dialogue-buzto-seek-bird-guide",
       "symbolAudio": "mimi-zhuyin-symbol-n"
      }
-    }
+    },
+    "pinyin": "鳥"
    }
   },
   {
@@ -937,7 +937,6 @@
       "ㄋ"
      ],
      "seek": {
-      "word": "麋鹿",
       "hotspot": {
        "x": 17,
        "y": 38,
@@ -956,7 +955,8 @@
       "guide": "dialogue-buzto-seek-moose-guide",
       "symbolAudio": "mimi-zhuyin-symbol-l"
      }
-    }
+    },
+    "pinyin": "麋鹿"
    }
   },
   {
@@ -972,7 +972,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鼓",
       "hotspot": {
        "x": 41,
        "y": 29,
@@ -991,7 +990,8 @@
       "guide": "dialogue-buzto-seek-drum-guide",
       "symbolAudio": "mimi-zhuyin-symbol-g"
      }
-    }
+    },
+    "pinyin": "鼓"
    }
   },
   {
@@ -1007,7 +1007,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "望遠鏡",
       "hotspot": {
        "x": 5,
        "y": 40,
@@ -1026,7 +1025,8 @@
       "guide": "dialogue-buzto-seek-binoculars-guide",
       "symbolAudio": "mimi-zhuyin-symbol-k"
      }
-    }
+    },
+    "pinyin": "望遠鏡"
    }
   },
   {
@@ -1042,7 +1042,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "珍珠奶茶",
       "hotspot": {
        "x": 49,
        "y": 30,
@@ -1061,7 +1060,8 @@
       "guide": "dialogue-buzto-seek-bubble-tea-guide",
       "symbolAudio": "mimi-zhuyin-symbol-h"
      }
-    }
+    },
+    "pinyin": "珍珠奶茶"
    }
   },
   {
@@ -1079,7 +1079,6 @@
       "ㄑ"
      ],
      "seek": {
-      "word": "肌肉",
       "hotspot": {
        "x": 26,
        "y": 29,
@@ -1098,7 +1097,8 @@
       "guide": "dialogue-buzto-seek-muscle-guide",
       "symbolAudio": "mimi-zhuyin-symbol-j"
      }
-    }
+    },
+    "pinyin": "肌肉"
    }
   },
   {
@@ -1116,7 +1116,6 @@
       "ㄐ"
      ],
      "seek": {
-      "word": "企鵝",
       "hotspot": {
        "x": 10,
        "y": 35,
@@ -1135,7 +1134,8 @@
       "guide": "dialogue-buzto-seek-penguin-guide",
       "symbolAudio": "mimi-zhuyin-symbol-q"
      }
-    }
+    },
+    "pinyin": "企鵝"
    }
   },
   {
@@ -1151,7 +1151,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "吸塵器",
       "hotspot": {
        "x": 36,
        "y": 31,
@@ -1170,7 +1169,8 @@
       "guide": "dialogue-buzto-seek-vacuum-guide",
       "symbolAudio": "mimi-zhuyin-symbol-x"
      }
-    }
+    },
+    "pinyin": "吸塵器"
    }
   },
   {
@@ -1188,7 +1188,6 @@
       "ㄗ"
      ],
      "seek": {
-      "word": "仙人掌",
       "hotspot": {
        "x": 31,
        "y": 42,
@@ -1207,7 +1206,8 @@
       "guide": "dialogue-buzto-seek-cactus-guide",
       "symbolAudio": "mimi-zhuyin-symbol-zh"
      }
-    }
+    },
+    "pinyin": "仙人掌"
    }
   },
   {
@@ -1225,7 +1225,6 @@
       "ㄘ"
      ],
      "seek": {
-      "word": "唱歌",
       "hotspot": {
        "x": 35,
        "y": 25,
@@ -1244,7 +1243,8 @@
       "guide": "dialogue-buzto-seek-singing-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ch"
      }
-    }
+    },
+    "pinyin": "唱歌"
    }
   },
   {
@@ -1262,7 +1262,6 @@
       "ㄙ"
      ],
      "seek": {
-      "word": "蛇",
       "hotspot": {
        "x": 41,
        "y": 27,
@@ -1281,7 +1280,8 @@
       "guide": "dialogue-buzto-seek-snake-guide",
       "symbolAudio": "mimi-zhuyin-symbol-sh"
      }
-    }
+    },
+    "pinyin": "蛇"
    }
   },
   {
@@ -1297,7 +1297,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "日曆",
       "hotspot": {
        "x": 21,
        "y": 32,
@@ -1316,7 +1315,8 @@
       "guide": "dialogue-buzto-seek-calendar-guide",
       "symbolAudio": "mimi-zhuyin-symbol-r"
      }
-    }
+    },
+    "pinyin": "日曆"
    }
   },
   {
@@ -1334,7 +1334,6 @@
       "ㄓ"
      ],
      "seek": {
-      "word": "讚",
       "hotspot": {
        "x": 35,
        "y": 30,
@@ -1353,7 +1352,8 @@
       "guide": "dialogue-buzto-seek-thumbs-up-guide",
       "symbolAudio": "mimi-zhuyin-symbol-z"
      }
-    }
+    },
+    "pinyin": "讚"
    }
   },
   {
@@ -1371,7 +1371,6 @@
       "ㄔ"
      ],
      "seek": {
-      "word": "草莓",
       "hotspot": {
        "x": 24,
        "y": 33,
@@ -1390,7 +1389,8 @@
       "guide": "dialogue-buzto-seek-strawberry-guide",
       "symbolAudio": "mimi-zhuyin-symbol-c"
      }
-    }
+    },
+    "pinyin": "草莓"
    }
   },
   {
@@ -1408,7 +1408,6 @@
       "ㄕ"
      ],
      "seek": {
-      "word": "傘",
       "hotspot": {
        "x": 30,
        "y": 28,
@@ -1427,7 +1426,8 @@
       "guide": "dialogue-buzto-seek-umbrella-guide",
       "symbolAudio": "mimi-zhuyin-symbol-s"
      }
-    }
+    },
+    "pinyin": "傘"
    }
   },
   {
@@ -1443,7 +1443,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鳥窩",
       "hotspot": {
        "x": 32,
        "y": 45,
@@ -1462,7 +1461,8 @@
       "guide": "dialogue-buzto-seek-nest-guide",
       "symbolAudio": "mimi-zhuyin-symbol-o"
      }
-    }
+    },
+    "pinyin": "鳥窩"
    }
   },
   {
@@ -1478,7 +1478,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鵝",
       "hotspot": {
        "x": 28,
        "y": 37,
@@ -1497,7 +1496,8 @@
       "guide": "dialogue-buzto-seek-goose-guide",
       "symbolAudio": "mimi-zhuyin-symbol-e"
      }
-    }
+    },
+    "pinyin": "鵝"
    }
   },
   {
@@ -1513,7 +1513,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "鞋",
       "hotspot": {
        "x": 18,
        "y": 40,
@@ -1532,7 +1531,8 @@
       "guide": "dialogue-buzto-seek-shoe-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ye"
      }
-    }
+    },
+    "pinyin": "鞋"
    }
   },
   {
@@ -1548,7 +1548,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "拜拜",
       "hotspot": {
        "x": 37,
        "y": 64,
@@ -1567,7 +1566,8 @@
       "guide": "dialogue-buzto-seek-praying-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ai"
      }
-    }
+    },
+    "pinyin": "拜拜"
    }
   },
   {
@@ -1583,7 +1583,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "魚尾",
       "hotspot": {
        "x": 49,
        "y": 66,
@@ -1602,7 +1601,8 @@
       "guide": "dialogue-buzto-seek-fishtail-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ei"
      }
-    }
+    },
+    "pinyin": "魚尾"
    }
   },
   {
@@ -1618,7 +1618,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "插腰",
       "hotspot": {
        "x": 33,
        "y": 47,
@@ -1637,7 +1636,8 @@
       "guide": "dialogue-buzto-seek-waist-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ao"
      }
-    }
+    },
+    "pinyin": "插腰"
    }
   },
   {
@@ -1653,7 +1653,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "手",
       "hotspot": {
        "x": 13,
        "y": 57,
@@ -1672,7 +1671,8 @@
       "guide": "dialogue-buzto-seek-hand-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ou"
      }
-    }
+    },
+    "pinyin": "手"
    }
   },
   {
@@ -1690,7 +1690,6 @@
       "ㄤ"
      ],
      "seek": {
-      "word": "安全帽",
       "hotspot": {
        "x": 17,
        "y": 47,
@@ -1709,7 +1708,8 @@
       "guide": "dialogue-buzto-seek-helmet-guide",
       "symbolAudio": "mimi-zhuyin-symbol-an"
      }
-    }
+    },
+    "pinyin": "安全帽"
    }
   },
   {
@@ -1727,7 +1727,6 @@
       "ㄥ"
      ],
      "seek": {
-      "word": "伸展",
       "hotspot": {
        "x": 40,
        "y": 50,
@@ -1746,7 +1745,8 @@
       "guide": "dialogue-buzto-seek-stretch-guide",
       "symbolAudio": "mimi-zhuyin-symbol-en"
      }
-    }
+    },
+    "pinyin": "伸展"
    }
   },
   {
@@ -1764,7 +1764,6 @@
       "ㄢ"
      ],
      "seek": {
-      "word": "楊桃",
       "hotspot": {
        "x": 34,
        "y": 46,
@@ -1783,7 +1782,8 @@
       "guide": "dialogue-buzto-seek-starfruit-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ang"
      }
-    }
+    },
+    "pinyin": "楊桃"
    }
   },
   {
@@ -1801,7 +1801,6 @@
       "ㄣ"
      ],
      "seek": {
-      "word": "蜜蜂",
       "hotspot": {
        "x": 17,
        "y": 54,
@@ -1820,7 +1819,8 @@
       "guide": "dialogue-buzto-seek-bee-guide",
       "symbolAudio": "mimi-zhuyin-symbol-eng"
      }
-    }
+    },
+    "pinyin": "蜜蜂"
    }
   },
   {
@@ -1836,7 +1836,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "耳朵",
       "hotspot": {
        "x": 33,
        "y": 44,
@@ -1855,7 +1854,8 @@
       "guide": "dialogue-buzto-seek-ears-guide",
       "symbolAudio": "mimi-zhuyin-symbol-er"
      }
-    }
+    },
+    "pinyin": "耳朵"
    }
   },
   {
@@ -1871,7 +1871,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "牙刷",
       "hotspot": {
        "x": 12,
        "y": 57,
@@ -1890,7 +1889,8 @@
       "guide": "dialogue-buzto-seek-toothbrush-guide",
       "symbolAudio": "mimi-zhuyin-symbol-yi"
      }
-    }
+    },
+    "pinyin": "牙刷"
    }
   },
   {
@@ -1906,7 +1906,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "烏龜",
       "hotspot": {
        "x": 12,
        "y": 42,
@@ -1925,7 +1924,8 @@
       "guide": "dialogue-buzto-seek-turtle-guide",
       "symbolAudio": "mimi-zhuyin-symbol-wu"
      }
-    }
+    },
+    "pinyin": "烏龜"
    }
   },
   {
@@ -1941,7 +1941,6 @@
      "shapeSimilar": [],
      "soundSimilar": [],
      "seek": {
-      "word": "魚缸",
       "hotspot": {
        "x": 11,
        "y": 44,
@@ -1960,7 +1959,8 @@
       "guide": "dialogue-buzto-seek-fishbowl-guide",
       "symbolAudio": "mimi-zhuyin-symbol-yu"
      }
-    }
+    },
+    "pinyin": "魚缸"
    }
   },
   {

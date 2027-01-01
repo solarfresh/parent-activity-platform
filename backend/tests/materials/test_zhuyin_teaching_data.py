@@ -38,7 +38,6 @@ EXPECTED_CUP_ZHUYIN = {
     "shapeSimilar": ["ㄉ"],
     "soundSimilar": [],
     "seek": {
-        "word": "杯子",
         "hotspot": {"x": 64, "y": 37, "w": 26, "h": 34},
         "reveal": {"x": 77, "y": 52},
         "revealScaleX": 1.19,
@@ -130,6 +129,13 @@ class ZhuyinValidatorTests(SimpleTestCase):
         message = str(caught.exception)
         self.assertIn(CUP, message)
         self.assertIn("hotspot", message)
+
+    def test_empty_pinyin_fails(self):
+        catalog = self.catalog()
+        card(catalog, CUP)["data"]["pinyin"] = ""
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        self.assertIn("pinyin", str(caught.exception))
 
     def test_empty_seek_line_key_fails(self):
         catalog = self.catalog()

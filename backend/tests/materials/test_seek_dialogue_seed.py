@@ -84,6 +84,20 @@ class SeekDialogueSeedTests(SimpleTestCase):
              if "-seek-" in name and name.endswith("tap-replay.mp3")],
             [])
 
+    def test_anchor_words_live_in_data_pinyin(self):
+        # US-108 T01: the anchor word moved out of the seek block to
+        # the item-level data.pinyin field; only anchor cards carry it.
+        for card in self.cards:
+            self.assertNotIn("word", card["data"]["zhuyin"]["seek"])
+            self.assertTrue(card["data"]["pinyin"])
+        self.assertEqual(self.by_key["prop-zhuyin-card-cup"]
+                         ["data"]["pinyin"], "杯子")
+        self.assertEqual(self.by_key["prop-zhuyin-card-grandma"]
+                         ["data"]["pinyin"], "婆婆")
+        for item in self.catalog:
+            if item not in self.cards:
+                self.assertNotIn("pinyin", item.get("data") or {})
+
     def test_cup_lines_carry_the_decided_texts(self):
         expected = {
             "dialogue-mimi-seek-cup-reaction":
