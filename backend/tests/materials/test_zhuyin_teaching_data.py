@@ -130,12 +130,12 @@ class ZhuyinValidatorTests(SimpleTestCase):
         self.assertIn(CUP, message)
         self.assertIn("hotspot", message)
 
-    def test_empty_pinyin_fails(self):
+    def test_empty_anchor_word_fails(self):
         catalog = self.catalog()
-        card(catalog, CUP)["data"]["pinyin"] = ""
+        card(catalog, CUP)["data"]["anchorWord"] = ""
         with self.assertRaises(ValueError) as caught:
             validate_zhuyin_teaching_data(catalog)
-        self.assertIn("pinyin", str(caught.exception))
+        self.assertIn("anchorWord", str(caught.exception))
 
     def test_empty_seek_line_key_fails(self):
         catalog = self.catalog()

@@ -6,7 +6,7 @@ the symbol's glyph, its position in the standard order, the shape- and
 sound-similar glyph groups used for batching, and the seek segment's
 data (hotspot, reveal point and stretch, the four dialogue item keys
 for the seek lines and the symbol recording key). The anchor word
-lives on the item itself as ``data["pinyin"]``, outside the seek
+lives on the item itself as ``data["anchorWord"]``, outside the seek
 block.
 
 This validator guards the seed write path. The seed import calls it
@@ -132,11 +132,11 @@ def validate_zhuyin_teaching_data(catalog_items):
             problems.append(f"{key}: duplicate zhuyin.glyph {glyph!r}")
             continue
         by_glyph[glyph] = zhuyin
-        if "pinyin" in raw["data"]:
-            pinyin = raw["data"]["pinyin"]
-            if not isinstance(pinyin, str) or not pinyin:
+        if "anchorWord" in raw["data"]:
+            anchor_word = raw["data"]["anchorWord"]
+            if not isinstance(anchor_word, str) or not anchor_word:
                 problems.append(
-                    f"{key}: pinyin must be a non-empty string")
+                    f"{key}: anchorWord must be a non-empty string")
         order = zhuyin.get("order")
         if not isinstance(order, int) or isinstance(order, bool):
             problems.append(

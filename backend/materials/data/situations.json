@@ -646,7 +646,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-b"
      }
     },
-    "pinyin": "杯子"
+    "anchorWord": "杯子"
    }
   },
   {
@@ -681,7 +681,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-m"
      }
     },
-    "pinyin": "門"
+    "anchorWord": "門"
    }
   },
   {
@@ -716,7 +716,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-a"
      }
     },
-    "pinyin": "芽"
+    "anchorWord": "芽"
    }
   },
   {
@@ -775,7 +775,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-p"
      }
     },
-    "pinyin": "婆婆"
+    "anchorWord": "婆婆"
    }
   },
   {
@@ -810,7 +810,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-f"
      }
     },
-    "pinyin": "水杯"
+    "anchorWord": "水杯"
    }
   },
   {
@@ -847,7 +847,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-d"
      }
     },
-    "pinyin": "刀"
+    "anchorWord": "刀"
    }
   },
   {
@@ -882,7 +882,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-t"
      }
     },
-    "pinyin": "足球"
+    "anchorWord": "足球"
    }
   },
   {
@@ -919,7 +919,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-n"
      }
     },
-    "pinyin": "鳥"
+    "anchorWord": "鳥"
    }
   },
   {
@@ -956,7 +956,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-l"
      }
     },
-    "pinyin": "麋鹿"
+    "anchorWord": "麋鹿"
    }
   },
   {
@@ -991,7 +991,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-g"
      }
     },
-    "pinyin": "鼓"
+    "anchorWord": "鼓"
    }
   },
   {
@@ -1026,7 +1026,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-k"
      }
     },
-    "pinyin": "望遠鏡"
+    "anchorWord": "望遠鏡"
    }
   },
   {
@@ -1061,7 +1061,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-h"
      }
     },
-    "pinyin": "珍珠奶茶"
+    "anchorWord": "珍珠奶茶"
    }
   },
   {
@@ -1098,7 +1098,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-j"
      }
     },
-    "pinyin": "肌肉"
+    "anchorWord": "肌肉"
    }
   },
   {
@@ -1135,7 +1135,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-q"
      }
     },
-    "pinyin": "企鵝"
+    "anchorWord": "企鵝"
    }
   },
   {
@@ -1170,7 +1170,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-x"
      }
     },
-    "pinyin": "吸塵器"
+    "anchorWord": "吸塵器"
    }
   },
   {
@@ -1207,7 +1207,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-zh"
      }
     },
-    "pinyin": "仙人掌"
+    "anchorWord": "仙人掌"
    }
   },
   {
@@ -1244,7 +1244,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ch"
      }
     },
-    "pinyin": "唱歌"
+    "anchorWord": "唱歌"
    }
   },
   {
@@ -1281,7 +1281,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-sh"
      }
     },
-    "pinyin": "蛇"
+    "anchorWord": "蛇"
    }
   },
   {
@@ -1316,7 +1316,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-r"
      }
     },
-    "pinyin": "日曆"
+    "anchorWord": "日曆"
    }
   },
   {
@@ -1353,7 +1353,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-z"
      }
     },
-    "pinyin": "讚"
+    "anchorWord": "讚"
    }
   },
   {
@@ -1390,7 +1390,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-c"
      }
     },
-    "pinyin": "草莓"
+    "anchorWord": "草莓"
    }
   },
   {
@@ -1427,7 +1427,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-s"
      }
     },
-    "pinyin": "傘"
+    "anchorWord": "傘"
    }
   },
   {
@@ -1462,7 +1462,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-o"
      }
     },
-    "pinyin": "鳥窩"
+    "anchorWord": "鳥窩"
    }
   },
   {
@@ -1497,7 +1497,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-e"
      }
     },
-    "pinyin": "鵝"
+    "anchorWord": "鵝"
    }
   },
   {
@@ -1532,7 +1532,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ye"
      }
     },
-    "pinyin": "鞋"
+    "anchorWord": "鞋"
    }
   },
   {
@@ -1567,7 +1567,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ai"
      }
     },
-    "pinyin": "拜拜"
+    "anchorWord": "拜拜"
    }
   },
   {
@@ -1602,7 +1602,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ei"
      }
     },
-    "pinyin": "魚尾"
+    "anchorWord": "魚尾"
    }
   },
   {
@@ -1637,7 +1637,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ao"
      }
     },
-    "pinyin": "插腰"
+    "anchorWord": "插腰"
    }
   },
   {
@@ -1672,7 +1672,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ou"
      }
     },
-    "pinyin": "手"
+    "anchorWord": "手"
    }
   },
   {
@@ -1709,7 +1709,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-an"
      }
     },
-    "pinyin": "安全帽"
+    "anchorWord": "安全帽"
    }
   },
   {
@@ -1746,7 +1746,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-en"
      }
     },
-    "pinyin": "伸展"
+    "anchorWord": "伸展"
    }
   },
   {
@@ -1783,7 +1783,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-ang"
      }
     },
-    "pinyin": "楊桃"
+    "anchorWord": "楊桃"
    }
   },
   {
@@ -1820,7 +1820,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-eng"
      }
     },
-    "pinyin": "蜜蜂"
+    "anchorWord": "蜜蜂"
    }
   },
   {
@@ -1855,7 +1855,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-er"
      }
     },
-    "pinyin": "耳朵"
+    "anchorWord": "耳朵"
    }
   },
   {
@@ -1890,7 +1890,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-yi"
      }
     },
-    "pinyin": "牙刷"
+    "anchorWord": "牙刷"
    }
   },
   {
@@ -1925,7 +1925,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-wu"
      }
     },
-    "pinyin": "烏龜"
+    "anchorWord": "烏龜"
    }
   },
   {
@@ -1960,7 +1960,7 @@
       "symbolAudio": "mimi-zhuyin-symbol-yu"
      }
     },
-    "pinyin": "魚缸"
+    "anchorWord": "魚缸"
    }
   },
   {
