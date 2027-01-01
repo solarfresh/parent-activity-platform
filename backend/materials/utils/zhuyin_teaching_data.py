@@ -28,7 +28,11 @@ line fields name dialogue catalog items by key; this validator checks
 that each reference resolves to a dialogue item in the same batch
 whose speaker matches the field (the seek lines are Mimi's, the guide
 line is Buzto's). The referenced items' own shape is the dialogue
-validator's contract.
+validator's contract. A card may also carry ``data["zhuyin"]["hint"]``,
+the key of its S4 hint line (a dialogue item spoken by Mimi). The hint
+is optional — a card without one is left alone — but when present it
+must be a non-empty key resolving to a dialogue item spoken by Mimi,
+checked the same way as the seek line references.
 """
 
 STANDARD_GLYPHS = tuple("ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ"
@@ -111,6 +115,35 @@ def _check_seek(problems, key, seek, by_key):
         problems.append(f"{label}.symbolAudio must be a non-empty string")
 
 
+def _check_hint(problems, key, zhuyin, by_key):
+    if "hint" not in zhuyin:
+        return
+    label = f"{key}: zhuyin.hint"
+    value = zhuyin.get("hint")
+    if not isinstance(value, str) or not value:
+        problems.append(f"{label} must be a non-empty string")
+        return
+    target = by_key.get(value)
+    if target is None:
+        problems.append(
+            f"{label} references unknown catalog item {value!r}")
+        return
+    if target.get("kind") != "dialogue":
+        problems.append(
+            f"{label} must reference a dialogue item, "
+            f"got kind {target.get('kind')!r}")
+        return
+    target_data = target.get("data")
+    dialogue = (target_data.get("dialogue")
+                if isinstance(target_data, dict) else None)
+    speaker = dialogue.get("speaker") if isinstance(dialogue, dict) \
+        else None
+    if speaker != "character-mimi":
+        problems.append(
+            f"{label} must reference a dialogue item "
+            f"spoken by character-mimi, got {speaker!r}")
+
+
 def _check_similarity(problems, key, glyph, field, values, by_glyph):
     label = f"{key}: zhuyin.{field}"
     if not isinstance(values, list) or not all(
@@ -189,6 +222,7 @@ def validate_zhuyin_teaching_data(catalog_items):
         else:
             orders[order] = key
         _check_seek(problems, key, zhuyin.get("seek"), by_key)
+        _check_hint(problems, key, zhuyin, by_key)
 
     missing = [g for g in STANDARD_GLYPHS if g not in by_glyph]
     if missing:

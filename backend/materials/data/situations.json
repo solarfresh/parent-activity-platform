@@ -644,7 +644,8 @@
       "found": "dialogue-mimi-seek-cup-found",
       "guide": "dialogue-buzto-seek-cup-guide",
       "symbolAudio": "mimi-zhuyin-symbol-b"
-     }
+     },
+     "hint": "dialogue-mimi-hint-cup"
     },
     "anchorWord": "杯子"
    }
@@ -679,7 +680,8 @@
       "found": "dialogue-mimi-seek-door-found",
       "guide": "dialogue-buzto-seek-door-guide",
       "symbolAudio": "mimi-zhuyin-symbol-m"
-     }
+     },
+     "hint": "dialogue-mimi-hint-door"
     },
     "anchorWord": "門"
    }
@@ -714,7 +716,8 @@
       "found": "dialogue-mimi-seek-sprout-found",
       "guide": "dialogue-buzto-seek-sprout-guide",
       "symbolAudio": "mimi-zhuyin-symbol-a"
-     }
+     },
+     "hint": "dialogue-mimi-hint-sprout"
     },
     "anchorWord": "芽"
    }
@@ -773,7 +776,8 @@
       "found": "dialogue-mimi-seek-grandma-found",
       "guide": "dialogue-buzto-seek-grandma-guide",
       "symbolAudio": "mimi-zhuyin-symbol-p"
-     }
+     },
+     "hint": "dialogue-mimi-hint-grandma"
     },
     "anchorWord": "婆婆"
    }
@@ -808,7 +812,8 @@
       "found": "dialogue-mimi-seek-spilled-cup-found",
       "guide": "dialogue-buzto-seek-spilled-cup-guide",
       "symbolAudio": "mimi-zhuyin-symbol-f"
-     }
+     },
+     "hint": "dialogue-mimi-hint-spilled-cup"
     },
     "anchorWord": "水杯"
    }
@@ -845,7 +850,8 @@
       "found": "dialogue-mimi-seek-knife-found",
       "guide": "dialogue-buzto-seek-knife-guide",
       "symbolAudio": "mimi-zhuyin-symbol-d"
-     }
+     },
+     "hint": "dialogue-mimi-hint-knife"
     },
     "anchorWord": "刀"
    }
@@ -880,7 +886,8 @@
       "found": "dialogue-mimi-seek-soccer-found",
       "guide": "dialogue-buzto-seek-soccer-guide",
       "symbolAudio": "mimi-zhuyin-symbol-t"
-     }
+     },
+     "hint": "dialogue-mimi-hint-soccer"
     },
     "anchorWord": "足球"
    }
@@ -917,7 +924,8 @@
       "found": "dialogue-mimi-seek-bird-found",
       "guide": "dialogue-buzto-seek-bird-guide",
       "symbolAudio": "mimi-zhuyin-symbol-n"
-     }
+     },
+     "hint": "dialogue-mimi-hint-bird"
     },
     "anchorWord": "鳥"
    }
@@ -954,7 +962,8 @@
       "found": "dialogue-mimi-seek-moose-found",
       "guide": "dialogue-buzto-seek-moose-guide",
       "symbolAudio": "mimi-zhuyin-symbol-l"
-     }
+     },
+     "hint": "dialogue-mimi-hint-moose"
     },
     "anchorWord": "麋鹿"
    }
@@ -989,7 +998,8 @@
       "found": "dialogue-mimi-seek-drum-found",
       "guide": "dialogue-buzto-seek-drum-guide",
       "symbolAudio": "mimi-zhuyin-symbol-g"
-     }
+     },
+     "hint": "dialogue-mimi-hint-drum"
     },
     "anchorWord": "鼓"
    }
@@ -1024,7 +1034,8 @@
       "found": "dialogue-mimi-seek-binoculars-found",
       "guide": "dialogue-buzto-seek-binoculars-guide",
       "symbolAudio": "mimi-zhuyin-symbol-k"
-     }
+     },
+     "hint": "dialogue-mimi-hint-binoculars"
     },
     "anchorWord": "望遠鏡"
    }
@@ -1059,7 +1070,8 @@
       "found": "dialogue-mimi-seek-bubble-tea-found",
       "guide": "dialogue-buzto-seek-bubble-tea-guide",
       "symbolAudio": "mimi-zhuyin-symbol-h"
-     }
+     },
+     "hint": "dialogue-mimi-hint-bubble-tea"
     },
     "anchorWord": "珍珠奶茶"
    }
@@ -1096,7 +1108,8 @@
       "found": "dialogue-mimi-seek-muscle-found",
       "guide": "dialogue-buzto-seek-muscle-guide",
       "symbolAudio": "mimi-zhuyin-symbol-j"
-     }
+     },
+     "hint": "dialogue-mimi-hint-muscle"
     },
     "anchorWord": "肌肉"
    }
@@ -1133,7 +1146,8 @@
       "found": "dialogue-mimi-seek-penguin-found",
       "guide": "dialogue-buzto-seek-penguin-guide",
       "symbolAudio": "mimi-zhuyin-symbol-q"
-     }
+     },
+     "hint": "dialogue-mimi-hint-penguin"
     },
     "anchorWord": "企鵝"
    }
@@ -1168,7 +1182,8 @@
       "found": "dialogue-mimi-seek-vacuum-found",
       "guide": "dialogue-buzto-seek-vacuum-guide",
       "symbolAudio": "mimi-zhuyin-symbol-x"
-     }
+     },
+     "hint": "dialogue-mimi-hint-vacuum"
     },
     "anchorWord": "吸塵器"
    }
@@ -1205,7 +1220,8 @@
       "found": "dialogue-mimi-seek-cactus-found",
       "guide": "dialogue-buzto-seek-cactus-guide",
       "symbolAudio": "mimi-zhuyin-symbol-zh"
-     }
+     },
+     "hint": "dialogue-mimi-hint-cactus"
     },
     "anchorWord": "仙人掌"
    }
@@ -1242,7 +1258,8 @@
       "found": "dialogue-mimi-seek-singing-found",
       "guide": "dialogue-buzto-seek-singing-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ch"
-     }
+     },
+     "hint": "dialogue-mimi-hint-singing"
     },
     "anchorWord": "唱歌"
    }
@@ -1279,7 +1296,8 @@
       "found": "dialogue-mimi-seek-snake-found",
       "guide": "dialogue-buzto-seek-snake-guide",
       "symbolAudio": "mimi-zhuyin-symbol-sh"
-     }
+     },
+     "hint": "dialogue-mimi-hint-snake"
     },
     "anchorWord": "蛇"
    }
@@ -1314,7 +1332,8 @@
       "found": "dialogue-mimi-seek-calendar-found",
       "guide": "dialogue-buzto-seek-calendar-guide",
       "symbolAudio": "mimi-zhuyin-symbol-r"
-     }
+     },
+     "hint": "dialogue-mimi-hint-calendar"
     },
     "anchorWord": "日曆"
    }
@@ -1351,7 +1370,8 @@
       "found": "dialogue-mimi-seek-thumbs-up-found",
       "guide": "dialogue-buzto-seek-thumbs-up-guide",
       "symbolAudio": "mimi-zhuyin-symbol-z"
-     }
+     },
+     "hint": "dialogue-mimi-hint-thumbs-up"
     },
     "anchorWord": "讚"
    }
@@ -1388,7 +1408,8 @@
       "found": "dialogue-mimi-seek-strawberry-found",
       "guide": "dialogue-buzto-seek-strawberry-guide",
       "symbolAudio": "mimi-zhuyin-symbol-c"
-     }
+     },
+     "hint": "dialogue-mimi-hint-strawberry"
     },
     "anchorWord": "草莓"
    }
@@ -1425,7 +1446,8 @@
       "found": "dialogue-mimi-seek-umbrella-found",
       "guide": "dialogue-buzto-seek-umbrella-guide",
       "symbolAudio": "mimi-zhuyin-symbol-s"
-     }
+     },
+     "hint": "dialogue-mimi-hint-umbrella"
     },
     "anchorWord": "傘"
    }
@@ -1460,7 +1482,8 @@
       "found": "dialogue-mimi-seek-nest-found",
       "guide": "dialogue-buzto-seek-nest-guide",
       "symbolAudio": "mimi-zhuyin-symbol-o"
-     }
+     },
+     "hint": "dialogue-mimi-hint-nest"
     },
     "anchorWord": "鳥窩"
    }
@@ -1495,7 +1518,8 @@
       "found": "dialogue-mimi-seek-goose-found",
       "guide": "dialogue-buzto-seek-goose-guide",
       "symbolAudio": "mimi-zhuyin-symbol-e"
-     }
+     },
+     "hint": "dialogue-mimi-hint-goose"
     },
     "anchorWord": "鵝"
    }
@@ -1530,7 +1554,8 @@
       "found": "dialogue-mimi-seek-shoe-found",
       "guide": "dialogue-buzto-seek-shoe-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ye"
-     }
+     },
+     "hint": "dialogue-mimi-hint-shoe"
     },
     "anchorWord": "鞋"
    }
@@ -1565,7 +1590,8 @@
       "found": "dialogue-mimi-seek-praying-found",
       "guide": "dialogue-buzto-seek-praying-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ai"
-     }
+     },
+     "hint": "dialogue-mimi-hint-praying"
     },
     "anchorWord": "拜拜"
    }
@@ -1600,7 +1626,8 @@
       "found": "dialogue-mimi-seek-fishtail-found",
       "guide": "dialogue-buzto-seek-fishtail-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ei"
-     }
+     },
+     "hint": "dialogue-mimi-hint-fishtail"
     },
     "anchorWord": "魚尾"
    }
@@ -1635,7 +1662,8 @@
       "found": "dialogue-mimi-seek-waist-found",
       "guide": "dialogue-buzto-seek-waist-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ao"
-     }
+     },
+     "hint": "dialogue-mimi-hint-waist"
     },
     "anchorWord": "插腰"
    }
@@ -1670,7 +1698,8 @@
       "found": "dialogue-mimi-seek-hand-found",
       "guide": "dialogue-buzto-seek-hand-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ou"
-     }
+     },
+     "hint": "dialogue-mimi-hint-hand"
     },
     "anchorWord": "手"
    }
@@ -1707,7 +1736,8 @@
       "found": "dialogue-mimi-seek-helmet-found",
       "guide": "dialogue-buzto-seek-helmet-guide",
       "symbolAudio": "mimi-zhuyin-symbol-an"
-     }
+     },
+     "hint": "dialogue-mimi-hint-helmet"
     },
     "anchorWord": "安全帽"
    }
@@ -1744,7 +1774,8 @@
       "found": "dialogue-mimi-seek-stretch-found",
       "guide": "dialogue-buzto-seek-stretch-guide",
       "symbolAudio": "mimi-zhuyin-symbol-en"
-     }
+     },
+     "hint": "dialogue-mimi-hint-stretch"
     },
     "anchorWord": "伸展"
    }
@@ -1781,7 +1812,8 @@
       "found": "dialogue-mimi-seek-starfruit-found",
       "guide": "dialogue-buzto-seek-starfruit-guide",
       "symbolAudio": "mimi-zhuyin-symbol-ang"
-     }
+     },
+     "hint": "dialogue-mimi-hint-starfruit"
     },
     "anchorWord": "楊桃"
    }
@@ -1818,7 +1850,8 @@
       "found": "dialogue-mimi-seek-bee-found",
       "guide": "dialogue-buzto-seek-bee-guide",
       "symbolAudio": "mimi-zhuyin-symbol-eng"
-     }
+     },
+     "hint": "dialogue-mimi-hint-bee"
     },
     "anchorWord": "蜜蜂"
    }
@@ -1853,7 +1886,8 @@
       "found": "dialogue-mimi-seek-ears-found",
       "guide": "dialogue-buzto-seek-ears-guide",
       "symbolAudio": "mimi-zhuyin-symbol-er"
-     }
+     },
+     "hint": "dialogue-mimi-hint-ears"
     },
     "anchorWord": "耳朵"
    }
@@ -1888,7 +1922,8 @@
       "found": "dialogue-mimi-seek-toothbrush-found",
       "guide": "dialogue-buzto-seek-toothbrush-guide",
       "symbolAudio": "mimi-zhuyin-symbol-yi"
-     }
+     },
+     "hint": "dialogue-mimi-hint-toothbrush"
     },
     "anchorWord": "牙刷"
    }
@@ -1923,7 +1958,8 @@
       "found": "dialogue-mimi-seek-turtle-found",
       "guide": "dialogue-buzto-seek-turtle-guide",
       "symbolAudio": "mimi-zhuyin-symbol-wu"
-     }
+     },
+     "hint": "dialogue-mimi-hint-turtle"
     },
     "anchorWord": "烏龜"
    }
@@ -1958,7 +1994,8 @@
       "found": "dialogue-mimi-seek-fishbowl-found",
       "guide": "dialogue-buzto-seek-fishbowl-guide",
       "symbolAudio": "mimi-zhuyin-symbol-yu"
-     }
+     },
+     "hint": "dialogue-mimi-hint-fishbowl"
     },
     "anchorWord": "魚缸"
    }
@@ -3884,6 +3921,450 @@
     "dialogue": {
      "speaker": "character-buzto",
      "text": "點一點 ㄩ，還可以再聽一次喔。"
+    }
+   }
+  },
+  {
+   "id": "8e1fcc6f-a3c2-5467-97a1-b74fcb147627",
+   "key": "dialogue-mimi-hint-cup",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——先直直往下一點點，再平平往右，彎出一個肚子。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——先直直往下一點點，再平平往右，彎出一個肚子。"
+    }
+   }
+  },
+  {
+   "id": "d3e871d1-74f8-504c-9265-934a3810a9b8",
+   "key": "dialogue-mimi-hint-door",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——直直往下，平平往右，再直直往下，像一扇門。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——直直往下，平平往右，再直直往下，像一扇門。"
+    }
+   }
+  },
+  {
+   "id": "f8dee43e-8b36-58a2-95c6-464f7e675c7c",
+   "key": "dialogue-mimi-hint-sprout",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面分開兩條斜斜的，下面直直一條，像小芽長出兩片葉子。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面分開兩條斜斜的，下面直直一條，像小芽長出兩片葉子。"
+    }
+   }
+  },
+  {
+   "id": "e8a4dc99-9688-51bf-874f-7389b0b62d6e",
+   "key": "dialogue-mimi-hint-grandma",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——先直直往下一點點，再平平往右，下面交叉像剪刀。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——先直直往下一點點，再平平往右，下面交叉像剪刀。"
+    }
+   }
+  },
+  {
+   "id": "8752f588-4de7-554c-be8e-e5bdec0b8e6b",
+   "key": "dialogue-mimi-hint-spilled-cup",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平往右，左邊直直往下，下面彎一彎再平平往右，像杯子倒下來躺著。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平往右，左邊直直往下，下面彎一彎再平平往右，像杯子倒下來躺著。"
+    }
+   }
+  },
+  {
+   "id": "3d9417b0-4be6-5b70-8cf0-cc85564b5cbc",
+   "key": "dialogue-mimi-hint-knife",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——先直直往下一點點，再平平往右，右邊直直往下像一把刀，左邊彎一個大彎。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——先直直往下一點點，再平平往右，右邊直直往下像一把刀，左邊彎一個大彎。"
+    }
+   }
+  },
+  {
+   "id": "dc151104-b001-5ccf-93af-823d3222ddd9",
+   "key": "dialogue-mimi-hint-soccer",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——一條斜斜往下，穿過中間平平的一條，下面平平往右，最後翹起來，像踢球的腳。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——一條斜斜往下，穿過中間平平的一條，下面平平往右，最後翹起來，像踢球的腳。"
+    }
+   }
+  },
+  {
+   "id": "602598d0-ac8b-5058-89e6-cf61e6b0fc34",
+   "key": "dialogue-mimi-hint-bird",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——在小鳥身上溜滑梯：頭上平平過去，斜斜滑下來，彎到尾巴下面。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——在小鳥身上溜滑梯：頭上平平過去，斜斜滑下來，彎到尾巴下面。"
+    }
+   }
+  },
+  {
+   "id": "66b691a2-3a04-5986-8367-c4ea99b902d9",
+   "key": "dialogue-mimi-hint-moose",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——鹿角下先往下再往右，一條大彎斜斜過身體，右邊垂下來像一隻腳。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——鹿角下先往下再往右，一條大彎斜斜過身體，右邊垂下來像一隻腳。"
+    }
+   }
+  },
+  {
+   "id": "c3c35f15-bf74-58b7-af40-084dd7a097cd",
+   "key": "dialogue-mimi-hint-drum",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——斜斜往左下，再斜斜往右下，尖尖在左邊，像他舉著的兩支鼓棒。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——斜斜往左下，再斜斜往右下，尖尖在左邊，像他舉著的兩支鼓棒。"
+    }
+   }
+  },
+  {
+   "id": "6172da2a-4802-5494-8a5e-c5c164be1fa2",
+   "key": "dialogue-mimi-hint-binoculars",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，左邊斜斜往下，再平平往右，往下彎去勾望遠鏡。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，左邊斜斜往下，再平平往右，往下彎去勾望遠鏡。"
+    }
+   }
+  },
+  {
+   "id": "7c50e54b-a2b4-5ac3-a946-896032f4a884",
+   "key": "dialogue-mimi-hint-bubble-tea",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平往右，左邊彎彎往下，像一支吸管插進珍珠奶茶。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平往右，左邊彎彎往下，像一支吸管插進珍珠奶茶。"
+    }
+   }
+  },
+  {
+   "id": "1c6c8262-863e-5935-a985-425676aa4b2d",
+   "key": "dialogue-mimi-hint-muscle",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——左邊直直往下，斜斜往右上，右邊直直一條，像彎起來的手臂。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——左邊直直往下，斜斜往右上，右邊直直一條，像彎起來的手臂。"
+    }
+   }
+  },
+  {
+   "id": "97cb5483-268b-53e4-b1ac-f84ec24c2325",
+   "key": "dialogue-mimi-hint-penguin",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——斜斜往左下，再斜斜往右下，一筆彎成尖尖，像企鵝的嘴巴。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——斜斜往左下，再斜斜往右下，一筆彎成尖尖，像企鵝的嘴巴。"
+    }
+   }
+  },
+  {
+   "id": "794c6556-638d-5be9-bc97-9a6f4f337146",
+   "key": "dialogue-mimi-hint-vacuum",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，中間直直往下，像吸塵器站直直。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，中間直直往下，像吸塵器站直直。"
+    }
+   }
+  },
+  {
+   "id": "411025e5-5716-5738-b4a6-7d0217f4af5d",
+   "key": "dialogue-mimi-hint-cactus",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——三條直直站著，中間最高，下面長長一條平的，像仙人掌舉起手。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——三條直直站著，中間最高，下面長長一條平的，像仙人掌舉起手。"
+    }
+   }
+  },
+  {
+   "id": "d5401a4c-4ae7-55d0-9dfe-76cab880e73f",
+   "key": "dialogue-mimi-hint-singing",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——兩條斜斜往左下，一上一下排排隊，中間直直往下站。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——兩條斜斜往左下，一上一下排排隊，中間直直往下站。"
+    }
+   }
+  },
+  {
+   "id": "5110c43f-72da-505a-a8d2-76f7edf09fc3",
+   "key": "dialogue-mimi-hint-snake",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平往右，右邊往下，再平平往左，彎彎往下像蛇的脖子。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平往右，右邊往下，再平平往左，彎彎往下像蛇的脖子。"
+    }
+   }
+  },
+  {
+   "id": "b7463b89-cde2-5b12-9b9f-3d88754a500f",
+   "key": "dialogue-mimi-hint-calendar",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——外面方方一個大框框，裡面斜斜一條，像日曆被框起來。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——外面方方一個大框框，裡面斜斜一條，像日曆被框起來。"
+    }
+   }
+  },
+  {
+   "id": "49ac73f4-2368-5007-b30c-699102ee59eb",
+   "key": "dialogue-mimi-hint-thumbs-up",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，中間直直往下，右邊短短往下勾回來，像大拇指比讚。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，中間直直往下，右邊短短往下勾回來，像大拇指比讚。"
+    }
+   }
+  },
+  {
+   "id": "c8cacbc3-97a7-5093-b991-1d41e102c1d6",
+   "key": "dialogue-mimi-hint-strawberry",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平長長一條，斜斜往下，再平平往右，斜斜滑到草莓尖尖。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平長長一條，斜斜往下，再平平往右，斜斜滑到草莓尖尖。"
+    }
+   }
+  },
+  {
+   "id": "50f17979-1242-52da-87ba-4f08ec936d8a",
+   "key": "dialogue-mimi-hint-umbrella",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——斜斜往左下一長條，平平往右，右邊垂下一小段，像雨傘的邊。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——斜斜往左下一長條，平平往右，右邊垂下一小段，像雨傘的邊。"
+    }
+   }
+  },
+  {
+   "id": "5c1b227a-a22e-5aac-83b5-6528ff3810c8",
+   "key": "dialogue-mimi-hint-nest",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，中間直直往下一點，下面彎一個大圈，像鳥窩抱著蛋。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，中間直直往下一點，下面彎一個大圈，像鳥窩抱著蛋。"
+    }
+   }
+  },
+  {
+   "id": "a9d6b5f4-cf4f-52d2-8da5-079240a8c0bf",
+   "key": "dialogue-mimi-hint-goose",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——一條直直穿過平平一條，往上冒出來，下面彎大圈像鵝的肚子。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——一條直直穿過平平一條，往上冒出來，下面彎大圈像鵝的肚子。"
+    }
+   }
+  },
+  {
+   "id": "cc8611bb-f057-549d-95f5-02c12893ac05",
+   "key": "dialogue-mimi-hint-shoe",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——平平一條橫過去，左邊往下彎成鞋底，右邊短短一條指著鞋子。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——平平一條橫過去，左邊往下彎成鞋底，右邊短短一條指著鞋子。"
+    }
+   }
+  },
+  {
+   "id": "a75ec080-61cd-52fa-983b-223fdc5d8b1e",
+   "key": "dialogue-mimi-hint-praying",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，左邊斜斜再平平，中間彎彎滑下來，右邊往下，像跪著兩隻腳拜拜。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，左邊斜斜再平平，中間彎彎滑下來，右邊往下，像跪著兩隻腳拜拜。"
+    }
+   }
+  },
+  {
+   "id": "a1630fef-330e-582c-927f-048c4ec45ea1",
+   "key": "dialogue-mimi-hint-fishtail",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——從魚的身體斜斜爬上尾巴，再彎彎滑下來。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——從魚的身體斜斜爬上尾巴，再彎彎滑下來。"
+    }
+   }
+  },
+  {
+   "id": "36ca897f-c034-5507-ba31-943d18db9227",
+   "key": "dialogue-mimi-hint-waist",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面兩條斜斜的，一長一短，下面兩條平平的，右邊垂一小段，像手插腰。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面兩條斜斜的，一長一短，下面兩條平平的，右邊垂一小段，像手插腰。"
+    }
+   }
+  },
+  {
+   "id": "4fd6b4c9-03f2-51b0-a2fa-fae74fb58780",
+   "key": "dialogue-mimi-hint-hand",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，下面兩條交叉，一條直、一條彎。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，下面兩條交叉，一條直、一條彎。"
+    }
+   }
+  },
+  {
+   "id": "c2c4804b-da5c-58a0-83cb-7aa76a5c476a",
+   "key": "dialogue-mimi-hint-helmet",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——上面平平一條，中間平平一條，左邊斜斜連著，右邊長長彎下去。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——上面平平一條，中間平平一條，左邊斜斜連著，右邊長長彎下去。"
+    }
+   }
+  },
+  {
+   "id": "709ffbdd-c8e1-5f25-ab3c-3591febb8e0c",
+   "key": "dialogue-mimi-hint-stretch",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——平平一條，斜斜往下，再斜斜往下，像一道閃電。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——平平一條，斜斜往下，再斜斜往下，像一道閃電。"
+    }
+   }
+  },
+  {
+   "id": "ba0e0f96-a06a-56f4-a75b-a4b02670cb47",
+   "key": "dialogue-mimi-hint-starfruit",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——平平一條橫過去，中間直直往下再彎往右，左邊斜斜往下。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——平平一條橫過去，中間直直往下再彎往右，左邊斜斜往下。"
+    }
+   }
+  },
+  {
+   "id": "654fb888-dd6d-54c4-ab94-76ea8afcfa46",
+   "key": "dialogue-mimi-hint-bee",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——斜斜往左下，下面平平往右，角角尖尖在左邊。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——斜斜往左下，下面平平往右，角角尖尖在左邊。"
+    }
+   }
+  },
+  {
+   "id": "42997111-95f3-5974-8d41-0b55097c502b",
+   "key": "dialogue-mimi-hint-ears",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——左邊彎彎往下，右邊直直往下再平平往右，在兩隻耳朵中間。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——左邊彎彎往下，右邊直直往下再平平往右，在兩隻耳朵中間。"
+    }
+   }
+  },
+  {
+   "id": "0f77c0e0-62bf-56af-8b2f-08522520f732",
+   "key": "dialogue-mimi-hint-toothbrush",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——只有一條，平平往右，像牙刷躺平平。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——只有一條，平平往右，像牙刷躺平平。"
+    }
+   }
+  },
+  {
+   "id": "e9d04e4a-c00c-5e07-b309-40f358456b90",
+   "key": "dialogue-mimi-hint-turtle",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——兩條斜斜交叉，像烏龜肚子上的大叉叉。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——兩條斜斜交叉，像烏龜肚子上的大叉叉。"
+    }
+   }
+  },
+  {
+   "id": "a1b66205-9aae-55c3-911a-f4a7c68e90ff",
+   "key": "dialogue-mimi-hint-fishbowl",
+   "kind": "dialogue",
+   "name": "再聽一次。仔細看——左邊直直往下，下面平平往右，右邊直直往上，是魚缸的框框。",
+   "data": {
+    "dialogue": {
+     "speaker": "character-mimi",
+     "text": "再聽一次。仔細看——左邊直直往下，下面平平往右，右邊直直往上，是魚缸的框框。"
     }
    }
   }
