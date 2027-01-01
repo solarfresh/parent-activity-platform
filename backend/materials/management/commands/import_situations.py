@@ -16,6 +16,7 @@ from materials.utils.dialogue_data import (
     validate_dialogue_data,
 )
 from materials.utils.word_data import validate_word_data
+from materials.utils.prop_data import validate_prop_data
 from materials.seed_serializers import (
     LearningSituationSeedSerializer,
     CatalogSeedSerializer,
@@ -150,6 +151,13 @@ class Command(BaseCommand):
         # rather than in the per-item serializer.
         try:
             validate_word_data(catalog_items)
+        except ValueError as error:
+            raise CommandError(str(error)) from error
+        # Prop proportion data likewise (US-109 T02): baseHeight is
+        # an optional field on prop items, but when present its
+        # shape is defined once, here.
+        try:
+            validate_prop_data(catalog_items)
         except ValueError as error:
             raise CommandError(str(error)) from error
         with transaction.atomic():

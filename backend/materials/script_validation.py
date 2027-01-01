@@ -438,6 +438,28 @@ def _association_problems(document):
     return problems
 
 
+def _scene_framing_problems(document):
+    """Scene framing scale (A20 / US-109 T02): a scene may carry
+    ``framingScale``, the multiplier that converts world-unit
+    sizes (a prop's ``baseHeight``) into stage-relative presented
+    sizes at playback. It is a pure multiplier, so when present
+    it must be a positive number; a scene without it sizes its
+    layers directly, as every current scene does."""
+    problems = []
+    for scene in document.get("scenes") or []:
+        if not isinstance(scene, dict):
+            continue
+        scale = scene.get("framingScale")
+        if scale is None:
+            continue
+        if not isinstance(scale, (int, float)) \
+                or isinstance(scale, bool) or scale <= 0:
+            problems.append(
+                f"scene {scene.get('id')!r} framingScale must be "
+                f"a positive number")
+    return problems
+
+
 def _unknown_reference_problems(references, catalog_keys):
     """Extracted references that no catalog item provides."""
     return [
@@ -464,6 +486,7 @@ def validate_script_document(document, format_version, catalog_keys, event_ids=N
     problems.extend(_event_problems(document, event_ids))
     problems.extend(_choice_option_problems(document))
     problems.extend(_association_problems(document))
+    problems.extend(_scene_framing_problems(document))
 
     references = extract_references(document)
     problems.extend(_unknown_reference_problems(references, catalog_keys))
