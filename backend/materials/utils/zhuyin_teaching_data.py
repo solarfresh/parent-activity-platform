@@ -25,14 +25,23 @@ the catalog item key and the field at fault. The symbol audio key is
 checked for presence only: it names a recording served through the
 catalog media layer, not a catalog item in this seed. The four seek
 line fields name dialogue catalog items by key; this validator checks
-their presence and shape, while their existence as dialogue items in
-the same batch is the dialogue-aware check's contract.
+that each reference resolves to a dialogue item in the same batch
+whose speaker matches the field (the seek lines are Mimi's, the guide
+line is Buzto's). The referenced items' own shape is the dialogue
+validator's contract.
 """
 
 STANDARD_GLYPHS = tuple("ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ"
                         "ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩ")
 
 _SEEK_LINE_FIELDS = ("reaction", "intro", "found", "guide")
+
+_SEEK_LINE_SPEAKERS = {
+    "reaction": "character-mimi",
+    "intro": "character-mimi",
+    "found": "character-mimi",
+    "guide": "character-buzto",
+}
 
 
 def _is_number(value):
@@ -56,7 +65,7 @@ def _check_point(problems, label, point, fields, positive=()):
                 f"{label}.{field} must be in [0, 100], got {value}")
 
 
-def _check_seek(problems, key, seek):
+def _check_seek(problems, key, seek, by_key):
     label = f"{key}: zhuyin.seek"
     if not isinstance(seek, dict):
         problems.append(f"{label} must be an object")
@@ -75,6 +84,28 @@ def _check_seek(problems, key, seek):
         value = seek.get(field)
         if not isinstance(value, str) or not value:
             problems.append(f"{label}.{field} must be a non-empty string")
+            continue
+        target = by_key.get(value)
+        if target is None:
+            problems.append(
+                f"{label}.{field} references unknown catalog item "
+                f"{value!r}")
+            continue
+        if target.get("kind") != "dialogue":
+            problems.append(
+                f"{label}.{field} must reference a dialogue item, "
+                f"got kind {target.get('kind')!r}")
+            continue
+        target_data = target.get("data")
+        dialogue = (target_data.get("dialogue")
+                    if isinstance(target_data, dict) else None)
+        speaker = dialogue.get("speaker") if isinstance(dialogue, dict) \
+            else None
+        expected = _SEEK_LINE_SPEAKERS[field]
+        if speaker != expected:
+            problems.append(
+                f"{label}.{field} must reference a dialogue item "
+                f"spoken by {expected}, got {speaker!r}")
     symbol_audio = seek.get("symbolAudio")
     if not isinstance(symbol_audio, str) or not symbol_audio:
         problems.append(f"{label}.symbolAudio must be a non-empty string")
@@ -118,6 +149,11 @@ def validate_zhuyin_teaching_data(catalog_items):
         return
 
     problems = []
+    by_key = {}
+    for raw in catalog_items:
+        item_key = raw.get("key")
+        if isinstance(item_key, str) and item_key not in by_key:
+            by_key[item_key] = raw
     by_glyph = {}
     orders = {}
     for raw in zhuyin_items:
@@ -150,7 +186,7 @@ def validate_zhuyin_teaching_data(catalog_items):
                 f"{orders[order]}")
         else:
             orders[order] = key
-        _check_seek(problems, key, zhuyin.get("seek"))
+        _check_seek(problems, key, zhuyin.get("seek"), by_key)
 
     missing = [g for g in STANDARD_GLYPHS if g not in by_glyph]
     if missing:

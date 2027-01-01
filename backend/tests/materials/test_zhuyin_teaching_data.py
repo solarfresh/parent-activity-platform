@@ -83,6 +83,45 @@ class ZhuyinValidatorTests(SimpleTestCase):
             validate_zhuyin_teaching_data(catalog)
         self.assertIn("missing glyphs: ㄇ", str(caught.exception))
 
+    def test_seek_line_unknown_reference_fails(self):
+        catalog = self.catalog()
+        card(catalog, CUP)["data"]["zhuyin"]["seek"]["found"] = \
+            "dialogue-mimi-seek-cup-foun"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("found", message)
+
+    def test_seek_line_wrong_kind_fails(self):
+        catalog = self.catalog()
+        card(catalog, CUP)["data"]["zhuyin"]["seek"]["intro"] = \
+            "character-mimi"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("intro", message)
+
+    def test_seek_line_wrong_speaker_fails(self):
+        catalog = self.catalog()
+        card(catalog, CUP)["data"]["zhuyin"]["seek"]["guide"] = \
+            "dialogue-mimi-seek-cup-reaction"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("guide", message)
+
+        catalog = self.catalog()
+        card(catalog, CUP)["data"]["zhuyin"]["seek"]["reaction"] = \
+            "dialogue-buzto-seek-cup-guide"
+        with self.assertRaises(ValueError) as caught:
+            validate_zhuyin_teaching_data(catalog)
+        message = str(caught.exception)
+        self.assertIn(CUP, message)
+        self.assertIn("reaction", message)
+
     def test_duplicate_glyph_fails(self):
         catalog = self.catalog()
         zhuyin(catalog, DOOR)["glyph"] = "ㄅ"
