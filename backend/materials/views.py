@@ -225,7 +225,7 @@ class CatalogListView(APIView):
     it exists.
     """
 
-    @extend_schema(operation_id="catalog_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode"), OpenApiParameter("keys", str, description="Comma-separated catalog keys: return exactly those published items, in request order (US-088 T05)")], responses={200: _envelope("CatalogList", CatalogSerializer), 400: ErrorSerializer})
+    @extend_schema(operation_id="catalog_list", parameters=[OpenApiParameter("kind", str, description="Filter by kind: word/prop/background/character/effect/action/stageMode/dialogue"), OpenApiParameter("keys", str, description="Comma-separated catalog keys: return exactly those published items, in request order (US-088 T05)")], responses={200: _envelope("CatalogList", CatalogSerializer), 400: ErrorSerializer})
     async def get(self, request):
         items = CatalogItem.objects.filter(
             status=CatalogItem.Status.PUBLISHED)

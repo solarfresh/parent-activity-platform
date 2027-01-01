@@ -135,10 +135,12 @@ class CatalogItem(models.Model):
     """One catalog entry referenced by script documents by stable id.
 
     A single table with a ``kind`` column (word / prop / background /
-    character / effect / action / stageMode): a new catalog kind is a
-    new kind value, not a new table. ``data`` holds kind-specific
-    structured content (for props, the drawing-description object of
-    backlog US-023 later). Identity is the UUID primary key alone; two
+    character / effect / action / stageMode / dialogue): a new catalog
+    kind is a new kind value, not a new table. ``data`` holds
+    kind-specific structured content (for props, the drawing-description
+    object of backlog US-023 later). For dialogue items, ``data`` holds
+    a ``dialogue`` object — ``speaker``, the UUID of the character item
+    speaking, and ``text``, the line itself — and nothing else. Identity is the UUID primary key alone; two
     items that used to share a readable id under different kinds (the
     rabbit character and the rabbit prop picture) are distinct UUIDs.
     """
@@ -151,6 +153,7 @@ class CatalogItem(models.Model):
         EFFECT = "effect", "特效"
         ACTION = "action", "動作"
         STAGE_MODE = "stageMode", "舞台模式"
+        DIALOGUE = "dialogue", "台詞"
 
     class Status(models.TextChoices):
         DRAFT = "draft", "草稿"
