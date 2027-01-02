@@ -207,10 +207,48 @@ export interface ChoiceSideLine {
   audio?: string;
 }
 
+/** In-segment answering (A19, US-069 S4 T05): a choice segment
+ *  that carries this declaration keeps picks inside the segment
+ *  instead of ending on the first pick. A pick is judged against
+ *  the round's answer: a wrong pick plays `wrongLine` and exposes
+ *  `wrongEffects` and stays; a correct pick plays `correctLine`,
+ *  exposes `correctEffects` and marks the segment answered; the
+ *  segment ends only when the child picks the continuation the
+ *  view offers, which the view reports through the module's
+ *  finish() — and that finishing pick is the only one recorded.
+ *  In-segment attempts never reach the core records, so
+ *  derivations keep reading only the recorded finishing pick.
+ *  A segment without this declaration behaves exactly as before.
+ *  The answer is the declared `answerOptionId` for a static
+ *  segment; a segment whose rounds deal a fresh answer each
+ *  round (US-069 S4) leaves it unset and its round owner sets
+ *  the answer through the module's setCurrentAnswer instead. */
+export interface ChoiceInSegmentAnswering {
+  /** The correct option id for a static segment. Must name one
+   *  of the segment's options; the load check fails loudly when
+   *  it does not. Omit for per-round answers (setCurrentAnswer). */
+  answerOptionId?: string;
+  /** Line played on a wrong pick; omitted means the wrong pick
+   *  is silent (feedback may ride on effects or on a per-target
+   *  line the round owner plays itself, as in US-069 S4). */
+  wrongLine?: ChoiceSideLine;
+  /** Line played on the correct pick, before the view offers
+   *  the continuation. */
+  correctLine?: ChoiceSideLine;
+  /** Effects the module exposes as the current answer feedback
+   *  after a wrong pick; the presentation layer renders them. */
+  wrongEffects?: EffectRef[];
+  /** Effects exposed after the correct pick. */
+  correctEffects?: EffectRef[];
+}
+
 export interface ChoiceSegment extends SegmentBase {
   type: "choice";
   speaker: SpeakerId;
   prompt: string;
+  /** In-segment answering declaration (A19); its presence is
+   *  the opt-in. See ChoiceInSegmentAnswering. */
+  inSegmentAnswering?: ChoiceInSegmentAnswering;
   /** Pre-generated recording key for the prompt (layered player
    *  line audio registry); omitted means computer voice. */
   audio?: string;

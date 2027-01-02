@@ -6,6 +6,7 @@ import {
   choiceOptionPictureId,
   type ChoiceCandidate,
   type ChoiceSegment,
+  type EffectRef,
 } from "@/interfaces/flow";
 import type {
   ChoiceSegmentHost,
@@ -47,6 +48,13 @@ export function choiceLoadError(segment: ChoiceSegment): string | null {
   if (strategy.batches && !segment.exhaustedLine) {
     return `選卡段落缺換批用完台詞（exhaustedLine）：${segment.id}`;
   }
+  const answering = segment.inSegmentAnswering;
+  if (
+    answering?.answerOptionId &&
+    !segment.options.some((o) => o.id === answering.answerOptionId)
+  ) {
+    return `段內作答段落的答案不在選項中（answerOptionId）：${segment.id}/${answering.answerOptionId}`;
+  }
   return null;
 }
 
@@ -60,6 +68,42 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
   const leadInState = ref<"waiting" | "playing" | "done">("done");
   const reshuffleSpeaking = ref(false);
   let settleTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /** In-segment answering state (A19, US-069 S4 T05), only
+   *  live on segments that declare inSegmentAnswering: the
+   *  current round's answer (the declared answerOptionId, or
+   *  the one the round owner sets with setCurrentAnswer),
+   *  whether the round has been answered, the last wrong pick,
+   *  and the answer feedback effects the presentation layer
+   *  renders. Attempts live here alone — the core records only
+   *  ever see the finishing pick handed over by finish(). */
+  const currentAnswerId = ref<string | null>(null);
+  const inSegmentAnswered = ref(false);
+  const lastWrongOptionId = ref<string | null>(null);
+  const answerEffects = ref<EffectRef[]>([]);
+
+  function resetAnswerState() {
+    const item = host.current();
+    const segment = item?.segment;
+    currentAnswerId.value =
+      segment?.type === "choice"
+        ? (segment.inSegmentAnswering?.answerOptionId ?? null)
+        : null;
+    inSegmentAnswered.value = false;
+    lastWrongOptionId.value = null;
+    answerEffects.value = [];
+  }
+
+  /** Set the current round's answer (per-round segments whose
+   *  answer is dealt, not declared — US-069 S4): a fresh round
+   *  also clears the answered flag, the last wrong pick and
+   *  the previous round's feedback effects. */
+  function setCurrentAnswer(optionId: string) {
+    currentAnswerId.value = optionId;
+    inSegmentAnswered.value = false;
+    lastWrongOptionId.value = null;
+    answerEffects.value = [];
+  }
 
   /** Batches are dealt when the choice segment is entered,
    *  not derived: a batching strategy may deal randomly
@@ -169,6 +213,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     dealForCurrent();
     parentListOpen.value = false;
     reshuffleSpeaking.value = false;
+    resetAnswerState();
     armSettle();
   }
 
@@ -178,22 +223,88 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     if (host.sideLineActive()) return;
     const option = item.segment.options.find((o) => o.id === optionId);
     if (!option) return;
+    const answering = item.segment.inSegmentAnswering;
+    if (!answering) {
+      host.endSegment({
+        recordAs: item.segment.recordAs,
+        optionId: option.id,
+      });
+      return;
+    }
+    // In-segment answering (A19): the pick is judged in the
+    // segment and never ends it. Once the round is answered,
+    // further card picks wait for the continuation (finish)
+    // or the next round (setCurrentAnswer).
+    if (inSegmentAnswered.value) return;
+    if (currentAnswerId.value === null) {
+      console.error(
+        `段內作答段落 ${item.segment.id} 未設定本回合答案（answerOptionId／setCurrentAnswer）`,
+      );
+      return;
+    }
+    if (option.id === currentAnswerId.value) {
+      inSegmentAnswered.value = true;
+      lastWrongOptionId.value = null;
+      answerEffects.value = answering.correctEffects ?? [];
+      const line = answering.correctLine;
+      if (line) {
+        host.playSideLine({
+          speakerId: line.speaker,
+          text: line.text,
+          audioKey: line.audio,
+        });
+      }
+      return;
+    }
+    lastWrongOptionId.value = option.id;
+    answerEffects.value = answering.wrongEffects ?? [];
+    const line = answering.wrongLine;
+    if (line) {
+      host.playSideLine({
+        speakerId: line.speaker,
+        text: line.text,
+        audioKey: line.audio,
+      });
+    }
+  }
+
+  /** End an in-segment answering segment (A19): the child
+   *  picked the continuation the view offered after the correct
+   *  pick. That finishing pick — passed by the view, not
+   *  necessarily a card option — is the only one recorded, via
+   *  the same endSegment notice as any other choice. Calling
+   *  this before the round is answered, or on a segment that
+   *  never declared in-segment answering, is a caller error
+   *  and is reported loudly instead of ending the segment. */
+  function finish(optionId: string) {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return;
+    if (!item.segment.inSegmentAnswering || !inSegmentAnswered.value) {
+      console.error(
+        `段內作答段落 ${item.segment.id} 尚未答對，不能 finish`,
+      );
+      return;
+    }
     host.endSegment({
       recordAs: item.segment.recordAs,
-      optionId: option.id,
+      optionId,
     });
   }
 
   /** Leave hook (the core calls this on every segment change
    *  away from a choice segment): drop what only belongs to
-   *  the segment in progress — the pending card-settle timer
-   *  and a reshuffle line still marked as speaking. The module
-   *  holds no pick state: the pick lives in the core's records
-   *  alone, and anything that presents it derives it from
-   *  there. */
+   *  the segment in progress — the pending card-settle timer,
+   *  a reshuffle line still marked as speaking, and the
+   *  in-segment answering state. Recorded picks are not module
+   *  state: a pick lives in the core's records alone, and
+   *  anything that presents it derives it from there. */
   function leave() {
     clearTimeout(settleTimer);
     reshuffleSpeaking.value = false;
+    currentAnswerId.value = null;
+    inSegmentAnswered.value = false;
+    lastWrongOptionId.value = null;
+    answerEffects.value = [];
   }
 
   function reshuffle() {
@@ -241,6 +352,21 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
   }
 
   function parentPick(optionId: string) {
+    const item = host.current();
+    // On an in-segment answering segment the parent panel is an
+    // override: a parent designate ends the segment at once and
+    // records the designated option, answered or not — the same
+    // direct-pick meaning the panel has everywhere else.
+    if (item?.segment.type === "choice" && item.segment.inSegmentAnswering) {
+      if (host.sideLineActive()) return;
+      const option = item.segment.options.find((o) => o.id === optionId);
+      if (!option) return;
+      host.endSegment({
+        recordAs: item.segment.recordAs,
+        optionId: option.id,
+      });
+      return;
+    }
     pick(optionId);
   }
 
@@ -302,6 +428,9 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     candidates,
     canReshuffle,
     parentPanelTitle,
+    inSegmentAnswered,
+    lastWrongOptionId,
+    answerEffects,
     dealForCurrent,
     armSettle,
     enter,
@@ -309,5 +438,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     pick,
     reshuffle,
     parentPick,
+    setCurrentAnswer,
+    finish,
   };
 }
