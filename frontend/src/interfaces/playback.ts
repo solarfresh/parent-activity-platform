@@ -55,6 +55,14 @@ export interface ChoiceSegmentHost {
   /** Whether a module line is currently on the bubble;
    *  option cards stay untappable while one plays. */
   sideLineActive: () => boolean;
+  /** Play a bare recording by its key on the current
+   *  segment's speaker catalog item (the round prompt of a
+   *  round segment, US-069 S4 T07). Optional in the contract:
+   *  the assembly wiring lands with the round presentation
+   *  (T08); until then the choice module reports a missing
+   *  wiring loudly, naming the segment, instead of playing
+   *  nothing silently. */
+  playRecording?: (audioKey: string) => void;
 }
 
 /** What the player core lends the reaction module. The

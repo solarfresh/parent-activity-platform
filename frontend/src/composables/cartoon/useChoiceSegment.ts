@@ -1,7 +1,11 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
 import { singlePictureById } from "@/services/catalogMedia";
-import { choiceBatchingStrategies } from "@/composables/cartoon/strategyRegistry";
+import {
+  choiceBatchingStrategies,
+  choiceRoundStrategies,
+  type ChoiceRoundStrategy,
+} from "@/composables/cartoon/strategyRegistry";
 import {
   choiceOptionPictureId,
   type ChoiceCandidate,
@@ -55,10 +59,34 @@ export function choiceLoadError(segment: ChoiceSegment): string | null {
   ) {
     return `段內作答段落的答案不在選項中（answerOptionId）：${segment.id}/${answering.answerOptionId}`;
   }
+  if (segment.roundStrategy) {
+    if (!choiceRoundStrategies[segment.roundStrategy]) {
+      return `未知的回合策略：${segment.roundStrategy}（段落 ${segment.id}）`;
+    }
+    if (!answering) {
+      return `回合段落未宣告段內作答（inSegmentAnswering）：${segment.id}`;
+    }
+  } else if (segment.roundLeadIn || segment.afterCorrectLine) {
+    return `段落帶回合台詞但未宣告回合策略（roundStrategy）：${segment.id}`;
+  }
   return null;
 }
 
-export function useChoiceSegment(host: ChoiceSegmentHost) {
+/** The round strategy a segment declares, or null when the
+ *  segment plays no rounds. Load validation has already
+ *  rejected unknown names, so a missing entry here can only
+ *  be an undeclared segment. */
+function roundStrategyOf(
+  segment: ChoiceSegment,
+): ChoiceRoundStrategy | null {
+  if (!segment.roundStrategy) return null;
+  return choiceRoundStrategies[segment.roundStrategy] ?? null;
+}
+
+export function useChoiceSegment(
+  host: ChoiceSegmentHost,
+  rng: () => number = Math.random,
+) {
   const parentListOpen = ref(false);
   const batchIndex = ref(0);
   const cardsSettled = ref(false);
@@ -78,6 +106,13 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
    *  renders. Attempts live here alone — the core records only
    *  ever see the finishing pick handed over by finish(). */
   const currentAnswerId = ref<string | null>(null);
+  /** The current round's target option (round segments,
+   *  US-069 S4 T07): picked by the round strategy at round
+   *  start and the same option currentAnswerId judges by;
+   *  kept separately because the finish notice and the
+   *  presentation name the target itself. Null outside a
+   *  round. */
+  const roundTargetOptionId = ref<string | null>(null);
   const inSegmentAnswered = ref(false);
   const lastWrongOptionId = ref<string | null>(null);
   const answerEffects = ref<EffectRef[]>([]);
@@ -89,6 +124,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
       segment?.type === "choice"
         ? (segment.inSegmentAnswering?.answerOptionId ?? null)
         : null;
+    roundTargetOptionId.value = null;
     inSegmentAnswered.value = false;
     lastWrongOptionId.value = null;
     answerEffects.value = [];
@@ -168,22 +204,149 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
 
   /** The pick scene's cards have landed: a choice with a
    *  lead-in plays it now, and the prompt (and tappable
-   *  cards) follow only once it finishes. */
+   *  cards) follow only once it finishes. A round segment
+   *  starts its first round at that same point instead of
+   *  speaking the segment prompt — the round's own prompt
+   *  sequence (round lead-in, then the prompt recording) is
+   *  the module's, like the seek module's enter sequence. */
   function onCardsSettled() {
     const item = host.current();
-    if (!item || item.segment.type !== "choice" || !item.segment.leadIn) {
+    if (!item || item.segment.type !== "choice") return;
+    const segment = item.segment;
+    const afterLeadIn = () => {
+      if (roundStrategyOf(segment)) startRound();
+      else host.speakPrompt();
+    };
+    if (segment.leadIn && leadInState.value === "waiting") {
+      leadInState.value = "playing";
+      const leadIn = segment.leadIn;
+      host.playSideLine(
+        { speakerId: leadIn.speaker, text: leadIn.text, audioKey: leadIn.audio },
+        () => {
+          leadInState.value = "done";
+          afterLeadIn();
+        },
+      );
       return;
     }
-    if (leadInState.value !== "waiting") return;
-    leadInState.value = "playing";
-    const leadIn = item.segment.leadIn;
-    host.playSideLine(
-      { speakerId: leadIn.speaker, text: leadIn.text, audioKey: leadIn.audio },
-      () => {
-        leadInState.value = "done";
-        host.speakPrompt();
-      },
+    if (roundStrategyOf(segment)) startRound();
+  }
+
+  /** Start a round on the current batch (round segments):
+   *  the strategy picks the target, the target becomes the
+   *  round's answer, and the round prompt plays. Called on
+   *  segment entry (through the settle path) and by
+   *  nextRound; never for a segment without a round
+   *  strategy. */
+  function startRound() {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return;
+    const strategy = roundStrategyOf(item.segment);
+    if (!strategy) return;
+    const batch = visibleOptions.value;
+    if (!batch.length) {
+      console.error(
+        `回合段落 ${item.segment.id} 沒有已發出的選項批次，無法開始回合`,
+      );
+      return;
+    }
+    const target = strategy.pickTarget(batch, rng);
+    roundTargetOptionId.value = target.id;
+    setCurrentAnswer(target.id);
+    playRoundPrompt();
+  }
+
+  /** The round prompt: the round lead-in line when the
+   *  segment carries one, then the target's prompt recording
+   *  through the host. The recording wiring is the
+   *  assembly's (T08); a host without it is reported loudly,
+   *  naming the segment, and the round still stands — the
+   *  child can keep playing and replay once wired. */
+  function playRoundPrompt() {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return;
+    const segment = item.segment;
+    const strategy = roundStrategyOf(segment);
+    const target = segment.options.find(
+      (o) => o.id === roundTargetOptionId.value,
     );
+    if (!strategy || !target) return;
+    const key = strategy.promptRecordingKey(segment, target);
+    const playRecording = () => {
+      if (host.playRecording) {
+        host.playRecording(key);
+      } else {
+        console.error(
+          `回合段落 ${segment.id} 的 host 未接 playRecording，出題錄音無法播放`,
+        );
+      }
+    };
+    const leadIn = segment.roundLeadIn;
+    if (leadIn) {
+      host.playSideLine(
+        { speakerId: leadIn.speaker, text: leadIn.text, audioKey: leadIn.audio },
+        playRecording,
+      );
+    } else {
+      playRecording();
+    }
+  }
+
+  /** Replay the current round's prompt, the same pair as at
+   *  round start (the child's 重聽). Outside a started round
+   *  this is a caller error and is reported loudly. */
+  function replayRoundPrompt() {
+    const item = host.current();
+    if (
+      !item ||
+      item.segment.type !== "choice" ||
+      !roundStrategyOf(item.segment) ||
+      !roundTargetOptionId.value
+    ) {
+      console.error(
+        `段落 ${item?.segment.id ?? "(none)"} 尚未開始回合，不能重播出題`,
+      );
+      return;
+    }
+    playRoundPrompt();
+  }
+
+  /** Advance to the next round (the child's 再練): only
+   *  from the answered state. The next dealt batch becomes
+   *  the round's batch; when the deal runs out, a fresh deal
+   *  starts over — rounds are unlimited. */
+  function nextRound() {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return;
+    if (!roundStrategyOf(item.segment)) {
+      console.error(`段落 ${item.segment.id} 未宣告回合策略，不能開始下一回合`);
+      return;
+    }
+    if (!inSegmentAnswered.value) {
+      console.error(`回合段落 ${item.segment.id} 尚未答對，不能開始下一回合`);
+      return;
+    }
+    if (batchIndex.value + 1 < batches.value.length) {
+      batchIndex.value += 1;
+    } else {
+      dealForCurrent();
+    }
+    startRound();
+  }
+
+  /** End a round segment from the answered state (the
+   *  child's 繼續): the finishing pick recorded is the
+   *  round's target — the card the child actually found —
+   *  through the same finish path as any in-segment
+   *  answering segment. */
+  function finishRound() {
+    const item = host.current();
+    if (!item || item.segment.type !== "choice") return;
+    if (!roundStrategyOf(item.segment) || !roundTargetOptionId.value) {
+      console.error(`段落 ${item.segment.id} 尚未開始回合，不能 finishRound`);
+      return;
+    }
+    finish(roundTargetOptionId.value);
   }
 
   function armSettle() {
@@ -229,6 +392,56 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
         recordAs: item.segment.recordAs,
         optionId: option.id,
       });
+      return;
+    }
+    // Round segments (US-069 S4 T07): the round strategy
+    // supplies the feedback lines — the wrong pick plays the
+    // strategy's line for this round's target (for
+    // zhuyin-listen, the target symbol's hint), the correct
+    // pick plays its correct line and then the segment's
+    // after-correct line, while the child chooses between
+    // another round and finishing. The segment-level
+    // wrongLine/correctLine of the plain answering path do
+    // not apply here.
+    const roundStrategy = roundStrategyOf(item.segment);
+    if (roundStrategy) {
+      if (inSegmentAnswered.value) return;
+      if (currentAnswerId.value === null) {
+        console.error(
+          `回合段落 ${item.segment.id} 尚未開始回合（未設定本回合答案）`,
+        );
+        return;
+      }
+      const target = item.segment.options.find(
+        (o) => o.id === currentAnswerId.value,
+      );
+      if (!target) {
+        console.error(
+          `回合段落 ${item.segment.id} 的本回合答案不在選項中：${currentAnswerId.value}`,
+        );
+        return;
+      }
+      if (option.id === currentAnswerId.value) {
+        inSegmentAnswered.value = true;
+        lastWrongOptionId.value = null;
+        answerEffects.value = answering.correctEffects ?? [];
+        const afterCorrect = item.segment.afterCorrectLine;
+        host.playSideLine(
+          roundStrategy.correctLine(item.segment, target),
+          afterCorrect
+            ? () =>
+                host.playSideLine({
+                  speakerId: afterCorrect.speaker,
+                  text: afterCorrect.text,
+                  audioKey: afterCorrect.audio,
+                })
+            : undefined,
+        );
+        return;
+      }
+      lastWrongOptionId.value = option.id;
+      answerEffects.value = answering.wrongEffects ?? [];
+      host.playSideLine(roundStrategy.wrongLine(item.segment, target));
       return;
     }
     // In-segment answering (A19): the pick is judged in the
@@ -302,6 +515,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     clearTimeout(settleTimer);
     reshuffleSpeaking.value = false;
     currentAnswerId.value = null;
+    roundTargetOptionId.value = null;
     inSegmentAnswered.value = false;
     lastWrongOptionId.value = null;
     answerEffects.value = [];
@@ -392,10 +606,13 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
   });
 
   /** Whether the current segment's strategy deals batches:
-   *  the pick bar offers 換一批 only then. */
+   *  the pick bar offers 換一批 only then. Round segments
+   *  never offer it — their batches advance by rounds, not
+   *  by the reshuffle button. */
   const canReshuffle = computed(() => {
     const item = host.current();
     if (!item || item.segment.type !== "choice") return false;
+    if (item.segment.roundStrategy) return false;
     return (
       choiceBatchingStrategies[item.segment.batchingStrategy]
         ?.batches ?? false
@@ -431,6 +648,7 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     inSegmentAnswered,
     lastWrongOptionId,
     answerEffects,
+    roundTargetOptionId,
     dealForCurrent,
     armSettle,
     enter,
@@ -440,5 +658,8 @@ export function useChoiceSegment(host: ChoiceSegmentHost) {
     parentPick,
     setCurrentAnswer,
     finish,
+    replayRoundPrompt,
+    nextRound,
+    finishRound,
   };
 }
