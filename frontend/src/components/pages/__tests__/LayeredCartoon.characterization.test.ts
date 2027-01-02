@@ -28,6 +28,14 @@ const speakResolvers = vi.hoisted(
 );
 const speakCalls = vi.hoisted(() => [] as Array<true>);
 const cancelCalls = vi.hoisted(() => [] as Array<true>);
+// jsdom has no canvas 2d, so the ink measurer cannot run here;
+// it is stubbed with one fixed box. These tests assert the seek
+// flow, not scale values — the derivation's numbers are pinned
+// by services/revealScale's golden test (US-109 T03).
+vi.mock("@/services/glyphInk", () => ({
+  glyphInkBox: () => ({ width: 0.8, height: 0.85 }),
+}));
+
 vi.mock("@/composables/useSpeech", () => ({
   useSpeech: () => ({
     speak: () => {

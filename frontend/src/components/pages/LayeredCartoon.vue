@@ -33,6 +33,7 @@ import {
   singlePictureById,
 } from "@/services/catalogMedia";
 import { preloadImageUrls } from "@/services/imagePreload";
+import { layerHeight } from "@/services/layerHeight";
 import {
   choiceOptionPictureId,
   type ChoiceSegment,
@@ -176,6 +177,19 @@ const currentId = ref(props.script.start);
 const current = computed<LocatedSegment | null>(
   () => located.value.get(currentId.value) ?? null,
 );
+/** The current scene's layers with presented heights resolved
+ *  (US-109 T03): a layer that omits its height derives it from
+ *  its item's baseHeight and the scene's framingScale through
+ *  services/layerHeight; a layer that writes its height keeps
+ *  it. The templates below render only these. */
+const resolvedLayers = computed(() => {
+  const scene = current.value?.scene;
+  if (!scene) return [];
+  return (scene.layers ?? []).map((layer) => ({
+    ...layer,
+    height: layerHeight(scene, layer),
+  }));
+});
 const lineDone = ref(false);
 const records = ref<Record<string, string>>({});
 /** The label each record fills `{key}` placeholders with —
@@ -738,7 +752,7 @@ onMounted(() => {
     />
     <template v-if="isPickedEnding">
       <img
-        v-for="(layer, i) in (current.scene.layers ?? []).filter(
+        v-for="(layer, i) in resolvedLayers.filter(
           (layer) => !allOptionPictureIds.has(layer.id),
         )"
         :key="`base-${i}`"
@@ -761,7 +775,7 @@ onMounted(() => {
     </template>
     <template v-else>
       <template
-        v-for="(layer, i) in current.scene.layers ?? []"
+        v-for="(layer, i) in resolvedLayers"
         :key="i"
       >
         <button
@@ -827,10 +841,10 @@ onMounted(() => {
       </template>
       <template #reveal>
         <ZhuyinSeekReveal
-          v-if="seekSymbol?.seek"
+          v-if="seekSymbol?.seek && seekPresentation"
           :glyph="seekSymbol.glyph"
-          :scale-x="seekSymbol.seek.revealScaleX ?? 1"
-          :scale-y="seekSymbol.seek.revealScaleY ?? 1"
+          :scale-x="seekPresentation.reveal.scaleX"
+          :scale-y="seekPresentation.reveal.scaleY"
           @replay="replaySeekSymbol"
         />
       </template>

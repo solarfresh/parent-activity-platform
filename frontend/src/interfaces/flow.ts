@@ -439,7 +439,12 @@ export interface SceneLayer {
   pose?: string;
   x: number;
   y: number;
-  height: number;
+  /** Presented height, percent of the stage. Omitted means the
+   *  height is derived at playback from the item's baseHeight
+   *  and the scene's framingScale (A20 / US-109 T03); a layer
+   *  whose item carries no baseHeight still writes it directly,
+   *  as every current layer does. */
+  height?: number;
   rotation?: number;
 }
 
