@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import LayeredCartoon from "@/components/pages/LayeredCartoon.vue";
 import { audioUrl } from "@/state/mediaAudio";
 import type { ScriptData, SeekSegment } from "@/interfaces/flow";
-import { backgroundIds, characterIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
+import { backgroundIds, characterIds, propIds, zhuyinCardIds } from "@/__tests__/seedCatalog";
 
 /** The recording resolver, spied through the real
  *  implementation (US-093, rewired by US-098): behavior is
@@ -915,6 +915,176 @@ describe("LayeredCartoon (US-098 recordings resolved from the catalog)", () => {
     ).toContain(".mp3");
     expect(() => audioUrl("character-mimi", "no-such-recording")).toThrow(
       'catalog item "character-mimi" has no media "no-such-recording"',
+    );
+  });
+});
+
+describe("LayeredCartoon (US-069 S4 T08 round presentation)", () => {
+  const resolver = vi.mocked(audioUrl);
+
+  function roundScript(): ScriptData {
+    return {
+      id: "519de1cb-f535-4e70-8858-f7eecbdc55f6",
+      title: "大樹下聽音找卡",
+      presentation: "layered",
+      start: "s4-pick",
+      words: {},
+      scenes: [
+        {
+          id: "courtyard-practice",
+          backgroundId: backgroundIds.courtyardTree,
+          stageMode: "6c4b8930-7746-5b50-91d9-d472f7fc27cc",
+          characters: [characterIds.rabbit, characterIds.cat],
+          layers: [
+            { kind: "character", id: characterIds.rabbit, pose: "point-right", x: 13, y: 71, height: 44 },
+            { kind: "character", id: characterIds.cat, pose: "ask-front", x: 87, y: 73, height: 40 },
+            { kind: "picture", id: zhuyinCardIds.cup, x: 29, y: 42, height: 40 },
+            { kind: "picture", id: zhuyinCardIds.door, x: 50, y: 42, height: 40 },
+            { kind: "picture", id: zhuyinCardIds.sprout, x: 71, y: 42, height: 40 },
+            { kind: "picture", id: propIds.symbolCardBox, x: 88, y: 86, height: 16 },
+          ],
+          segments: [
+            {
+              id: "s4-pick",
+              type: "choice",
+              speaker: characterIds.cat,
+              prompt: "聽好喔。",
+              batchingStrategy: "all",
+              recordAs: "symbol",
+              leadIn: {
+                speaker: characterIds.cat,
+                text: "坐好囉，我們來聽聲音找卡片。",
+              },
+              roundLeadIn: {
+                speaker: characterIds.cat,
+                text: "聽好喔。",
+              },
+              afterCorrectLine: {
+                speaker: characterIds.cat,
+                text: "還要再找一個嗎？",
+              },
+              inSegmentAnswering: {},
+              roundStrategy: "zhuyin-listen",
+              options: [
+                { id: "cup", kind: "item", itemId: zhuyinCardIds.cup, text: "ㄅ", name: "杯子", next: "s4-done" },
+                { id: "door", kind: "item", itemId: zhuyinCardIds.door, text: "ㄇ", name: "門", next: "s4-done" },
+                { id: "sprout", kind: "item", itemId: zhuyinCardIds.sprout, text: "ㄚ", name: "芽", next: "s4-done" },
+              ],
+            },
+            {
+              id: "s4-done",
+              type: "ending",
+              speaker: characterIds.cat,
+              text: "你聽得很仔細喔，我們繼續走吧。",
+            },
+          ],
+        },
+      ],
+    };
+  }
+
+  /** Settle the cards and finish the opening and round
+   *  lead-in lines until the cards are tappable (the prompt
+   *  recording parks in the speech queue but does not lock
+   *  the cards). */
+  async function passRoundStart(wrapper: ReturnType<typeof mount>) {
+    const firstCard = () =>
+      wrapper.findAll(".layered-card")[0]?.element as
+        | HTMLButtonElement
+        | undefined;
+    for (let i = 0; i < 60; i++) {
+      if (firstCard() && !firstCard()!.disabled) return;
+      const resolve = speakResolvers.shift();
+      if (resolve) {
+        resolve(true);
+        await new Promise((r) => setTimeout(r, 0));
+      } else {
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      await nextTick();
+    }
+    expect(firstCard()?.disabled).toBe(false);
+  }
+
+  beforeEach(() => {
+    resolver.mockClear();
+    // The module's rng is Math.random in the assembly: pin
+    // it so the round target is the batch's first card (cup).
+    vi.spyOn(Math, "random").mockReturnValue(0);
+  });
+
+  it("plays the round prompt recording through the choice host once the round starts", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: roundScript() },
+    });
+    await passRoundStart(wrapper);
+    expect(resolver).toHaveBeenCalledWith(
+      "character-mimi",
+      "mimi-zhuyin-symbol-b",
+    );
+    // Round segments offer the replay control, never 換一批.
+    expect(wrapper.text()).toContain("重聽");
+    expect(wrapper.text()).not.toContain("換一批");
+  });
+
+  it("shakes the wrong card, collects the target into the box, and finish ends the segment", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: roundScript() },
+    });
+    await passRoundStart(wrapper);
+    const cards = () => wrapper.findAll(".layered-card");
+    // door (ㄇ) is wrong while the target is cup (ㄅ): the
+    // hint that plays is the target's, and door's card shakes.
+    await cards()[1].trigger("click");
+    await nextTick();
+    expect(wrapper.text()).toContain("彎出一個肚子");
+    expect(cards()[1].classes()).toContain("layered-card-shake");
+    expect(cards()[0].classes()).not.toContain("layered-card-shake");
+    // Drain parked lines (the round prompt recording is still
+    // parked ahead of the hint) until the hint has finished
+    // and the cards are tappable again.
+    for (let i = 0; i < 12; i++) {
+      const first = cards()[0]?.element as HTMLButtonElement | undefined;
+      if (first && !first.disabled) break;
+      await finishNextLine();
+    }
+    // cup is correct: the reaction and the choice line play,
+    // then the round choices show.
+    await cards()[0].trigger("click");
+    await finishUntil(wrapper, "還要再找一個嗎？");
+    expect(cards()[0].classes()).toContain("layered-card-collected");
+    expect(cards()[0].attributes("style")).toContain("--fly-left: 88%");
+    expect(cards()[0].attributes("style")).toContain("--fly-top: 86%");
+    expect(wrapper.text()).toContain("再來一回合");
+    await finishNextLine(); // the choice line finishes; buttons enable
+    // 繼續 ends the segment through the target's next.
+    const buttons = wrapper.findAll("button");
+    const finishButton = buttons.find((b) => b.text() === "繼續");
+    expect(finishButton).toBeDefined();
+    await finishButton!.trigger("click");
+    await finishUntil(wrapper, "你聽得很仔細喔");
+  });
+
+  it("the replay button replays the round prompt pair", async () => {
+    const wrapper = mount(LayeredCartoon, {
+      props: { script: roundScript() },
+    });
+    await passRoundStart(wrapper);
+    resolver.mockClear();
+    const buttons = wrapper.findAll("button");
+    const replay = buttons.find((b) => b.text() === "重聽");
+    expect(replay).toBeDefined();
+    await replay!.trigger("click");
+    // The round lead-in replays first (a parked line), then
+    // the recording resolves again; drain parked lines until
+    // the resolver has been consulted for it.
+    for (let i = 0; i < 6; i++) {
+      if (resolver.mock.calls.length > 0) break;
+      await finishNextLine();
+    }
+    expect(resolver).toHaveBeenCalledWith(
+      "character-mimi",
+      "mimi-zhuyin-symbol-b",
     );
   });
 });

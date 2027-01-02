@@ -113,6 +113,13 @@ export function useChoiceSegment(
    *  presentation name the target itself. Null outside a
    *  round. */
   const roundTargetOptionId = ref<string | null>(null);
+  /** A running count of wrong picks in this segment (both
+   *  the plain answering path and rounds): the option id
+   *  alone cannot retrigger the presentation's shake
+   *  animation when the same card is picked wrong twice, so
+   *  the assembly watches this sequence number (US-069 S4
+   *  T08). */
+  const lastWrongPickSeq = ref(0);
   const inSegmentAnswered = ref(false);
   const lastWrongOptionId = ref<string | null>(null);
   const answerEffects = ref<EffectRef[]>([]);
@@ -440,6 +447,7 @@ export function useChoiceSegment(
         return;
       }
       lastWrongOptionId.value = option.id;
+      lastWrongPickSeq.value += 1;
       answerEffects.value = answering.wrongEffects ?? [];
       host.playSideLine(roundStrategy.wrongLine(item.segment, target));
       return;
@@ -470,6 +478,7 @@ export function useChoiceSegment(
       return;
     }
     lastWrongOptionId.value = option.id;
+    lastWrongPickSeq.value += 1;
     answerEffects.value = answering.wrongEffects ?? [];
     const line = answering.wrongLine;
     if (line) {
@@ -649,6 +658,7 @@ export function useChoiceSegment(
     lastWrongOptionId,
     answerEffects,
     roundTargetOptionId,
+    lastWrongPickSeq,
     dealForCurrent,
     armSettle,
     enter,

@@ -13,13 +13,23 @@ import type { ChoiceCandidate } from "@/interfaces/flow";
  *  option ids back; it knows nothing about any one script's
  *  content. 換一批 appears only when the segment's batching
  *  strategy deals batches, and the parent panel only when
- *  the segment data carries a panel title. */
+ *  the segment data carries a panel title. The round
+ *  controls (重聽 / 再來一回合 / 繼續) appear only when the
+ *  assembly's round state says so, through the show* props. */
 defineProps<{
   candidates: ChoiceCandidate[];
   panelOpen: boolean;
   panelTitle: string | null;
   canReshuffle: boolean;
   reshuffleDisabled: boolean;
+  /** Round segments (US-069 S4 T08): the replay button
+   *  shows while a round is waiting for its pick, and the
+   *  another-round / continue pair once it is answered. The
+   *  view only reports the taps; what a round is lives in
+   *  the choice module. */
+  showReplay?: boolean;
+  showRoundChoices?: boolean;
+  controlsDisabled?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -27,11 +37,35 @@ const emit = defineEmits<{
   openPanel: [];
   closePanel: [];
   parentPick: [optionId: string];
+  replayRound: [];
+  nextRound: [];
+  finishRound: [];
 }>();
 </script>
 
 <template>
   <div class="layered-pick-bar">
+    <CapsuleButton
+      v-if="showReplay"
+      :disabled="controlsDisabled"
+      @click="emit('replayRound')"
+    >
+      重聽
+    </CapsuleButton>
+    <CapsuleButton
+      v-if="showRoundChoices"
+      :disabled="controlsDisabled"
+      @click="emit('nextRound')"
+    >
+      再來一回合
+    </CapsuleButton>
+    <CapsuleButton
+      v-if="showRoundChoices"
+      :disabled="controlsDisabled"
+      @click="emit('finishRound')"
+    >
+      繼續
+    </CapsuleButton>
     <CapsuleButton
       v-if="canReshuffle"
       :disabled="reshuffleDisabled"

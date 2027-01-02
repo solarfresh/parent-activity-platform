@@ -439,6 +439,16 @@ describe("useChoiceSegment rounds (US-069 S4 T07)", () => {
     );
   });
 
+  it("lastWrongPickSeq increments on every wrong pick, including the same card twice", () => {
+    const { module } = enterRound(roundSegment());
+    module.pick("b");
+    expect(module.lastWrongPickSeq.value).toBe(1);
+    module.pick("b");
+    expect(module.lastWrongPickSeq.value).toBe(2);
+    module.pick("a");
+    expect(module.lastWrongPickSeq.value).toBe(2);
+  });
+
   it("round segments never offer reshuffle; plain batching segments still do", () => {
     const round = enterRound(roundSegment());
     expect(round.module.canReshuffle.value).toBe(false);

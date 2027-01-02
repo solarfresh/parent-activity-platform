@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, toRaw } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, toRaw, watch } from "vue";
 
 import CapsuleButton from "@/components/molecules/controls/CapsuleButton.vue";
 import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
@@ -244,12 +244,19 @@ const {
   candidates,
   canReshuffle,
   parentPanelTitle,
+  inSegmentAnswered,
+  lastWrongOptionId,
+  lastWrongPickSeq,
+  roundTargetOptionId,
   dealForCurrent,
   enter: enterChoice,
   leave: leaveChoice,
   pick,
   reshuffle,
   parentPick,
+  replayRoundPrompt,
+  nextRound,
+  finishRound,
 } = useChoiceSegment({
   current: () => current.value,
   playSideLine: (line, after) => playModuleLine(line, after, false),
@@ -272,12 +279,76 @@ const {
     if (option && typeof option.next === "string") goTo(option.next);
   },
   sideLineActive: () => moduleLine.value !== null,
+  playRecording: (audioKey) => {
+    // Same wiring as the seek host's (US-069 S4 T08): a bare
+    // recording belongs to the current choice segment's
+    // speaker, and the catalog lookup throws naming the item
+    // and key when the data is missing.
+    const segment = current.value?.segment;
+    if (!segment || segment.type !== "choice") {
+      throw new Error("playRecording called outside a choice segment");
+    }
+    const url = recordingUrl(segment.speaker, audioKey);
+    void speech.speak({ kind: "recording", url }).catch(() => {});
+  },
 });
 
 // A script that starts on the choice segment deals during
 // setup, so the first render already shows the batch; later
 // entries deal through the module's enter().
 dealForCurrent();
+
+/** Round presentation (US-069 S4 T08): booleans the choice
+ *  view's round controls key on, derived from the module's
+ *  round state — the view itself knows nothing about rounds. */
+const roundInProgress = computed(
+  () => roundTargetOptionId.value !== null,
+);
+const showRoundReplay = computed(
+  () => roundInProgress.value && !inSegmentAnswered.value,
+);
+const showRoundChoices = computed(
+  () => roundInProgress.value && inSegmentAnswered.value,
+);
+
+/** The card-box layer of the current scene, when the scene
+ *  carries one (by its catalog key): the answered round's
+ *  card flies to the box's layer position. A scene without
+ *  a box collects the card in place — the box is a
+ *  presentation element, not script data the load requires. */
+const cardBoxLayer = computed(
+  () =>
+    (current.value?.scene.layers ?? []).find(
+      (layer) =>
+        layer.kind === "picture" &&
+        catalogKeyOrSelf(layer.id) === "prop-symbol-card-box",
+    ) ?? null,
+);
+
+/** The option a picture layer shows, for the card
+ *  presentation classes below. */
+function layerOptionId(layerId: string): string | null {
+  const segment = current.value?.segment;
+  if (!segment || segment.type !== "choice") return null;
+  return (
+    segment.options.find((o) => choiceOptionPictureId(o) === layerId)
+      ?.id ?? null
+  );
+}
+
+/** The wrong-picked card shakes: the module's wrong-pick
+ *  sequence drives this (the same card picked wrong twice
+ *  shakes twice), the timer clears the class so the next
+ *  wrong pick can hang it again. */
+const shakenOptionId = ref<string | null>(null);
+let shakeTimer: ReturnType<typeof setTimeout> | undefined;
+watch(lastWrongPickSeq, () => {
+  shakenOptionId.value = lastWrongOptionId.value;
+  clearTimeout(shakeTimer);
+  shakeTimer = setTimeout(() => {
+    shakenOptionId.value = null;
+  }, 600);
+});
 
 const {
   phase: seekPhase,
@@ -786,12 +857,31 @@ onMounted(() => {
           "
           type="button"
           class="layered-layer layered-card"
+          :class="{
+            'layered-card-shake': layerOptionId(layer.id) === shakenOptionId,
+            'layered-card-collected':
+              inSegmentAnswered &&
+              layerOptionId(layer.id) === roundTargetOptionId &&
+              !!cardBoxLayer,
+            'layered-card-collected-inplace':
+              inSegmentAnswered &&
+              layerOptionId(layer.id) === roundTargetOptionId &&
+              !cardBoxLayer,
+          }"
           :disabled="!cardsSettled || !!moduleLine"
           :style="{
             left: `${CHOICE_CONSTANTS.cardSlotX[visibleOptions.findIndex((o) => choiceOptionPictureId(o) === layer.id)] ?? layer.x}%`,
             top: `${layer.y}%`,
             height: `${layer.height}%`,
             transform: `translate(-50%, -50%) rotate(${layer.rotation ?? 0}deg)`,
+            ...(inSegmentAnswered &&
+            layerOptionId(layer.id) === roundTargetOptionId &&
+            cardBoxLayer
+              ? {
+                  '--fly-left': `${cardBoxLayer.x}%`,
+                  '--fly-top': `${cardBoxLayer.y}%`,
+                }
+              : {}),
           }"
           @click="
             pick(
@@ -872,10 +962,16 @@ onMounted(() => {
       :panel-title="parentPanelTitle"
       :can-reshuffle="canReshuffle"
       :reshuffle-disabled="reshuffleSpeaking"
+      :show-replay="showRoundReplay"
+      :show-round-choices="showRoundChoices"
+      :controls-disabled="!!moduleLine"
       @reshuffle="reshuffle"
       @open-panel="parentListOpen = true"
       @close-panel="parentListOpen = false"
       @parent-pick="parentPick"
+      @replay-round="replayRoundPrompt"
+      @next-round="nextRound"
+      @finish-round="finishRound"
     />
     <div v-if="showContinue" class="layered-end">
       <CapsuleButton @click="goTo((current.segment as { next: string }).next)">
@@ -943,6 +1039,61 @@ onMounted(() => {
     opacity: 1;
     margin-top: 0;
     scale: 1;
+  }
+}
+
+/* A wrong pick shakes its card (US-069 S4 T08): the class is
+   hung by the assembly for the animation's duration, keyed
+   on the module's wrong-pick sequence so a repeat wrong pick
+   on the same card shakes again. */
+.layered-card-shake {
+  animation: layered-card-shake 0.5s ease-in-out;
+}
+
+@keyframes layered-card-shake {
+  0%,
+  100% {
+    margin-left: 0;
+  }
+  20% {
+    margin-left: -1.2%;
+  }
+  40% {
+    margin-left: 1.2%;
+  }
+  60% {
+    margin-left: -0.9%;
+  }
+  80% {
+    margin-left: 0.9%;
+  }
+}
+
+/* The answered round's card flies into the card box: the
+   assembly sets --fly-left/--fly-top from the box layer's
+   position, and the box-less variant collects the card in
+   place (shrinks and fades where it is). */
+.layered-card-collected {
+  animation: layered-card-collected 0.7s ease-in forwards;
+}
+
+@keyframes layered-card-collected {
+  to {
+    left: var(--fly-left);
+    top: var(--fly-top);
+    scale: 0.25;
+    opacity: 0.35;
+  }
+}
+
+.layered-card-collected-inplace {
+  animation: layered-card-collected-inplace 0.7s ease-in forwards;
+}
+
+@keyframes layered-card-collected-inplace {
+  to {
+    scale: 0.25;
+    opacity: 0.35;
   }
 }
 
