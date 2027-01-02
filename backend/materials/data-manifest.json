@@ -1,0 +1,1411 @@
+{
+ "dataset": "shangyu03/buzto-data",
+ "revision": "89e35e0747de980044470abe0a343b1faacabb99",
+ "files": [
+  {
+   "path": "events.json",
+   "sha256": "53b5fc028755c95399048461196a26324893bd24a7a71e3af414212b72720932",
+   "size": 1280
+  },
+  {
+   "path": "locations.json",
+   "sha256": "3a97ed449aefe8d18b8f8975b6050b5af542cbec067ad004e6127187ddde158c",
+   "size": 528
+  },
+  {
+   "path": "media/background-courtyard-tree/image.webp",
+   "sha256": "52ab8260c0ef80345b5d995b1a1bfb70de78791766ed9a3ad8743dfffddbea8f",
+   "size": 242012
+  },
+  {
+   "path": "media/character-buzto/buzto-courtyard-lets-pick-up.mp3",
+   "sha256": "c9a8e424cbaf68b2bff151d92612a13cc2ae54c1f22028ada5a9083f4da90ae4",
+   "size": 45810
+  },
+  {
+   "path": "media/character-buzto/buzto-courtyard-swap-card.mp3",
+   "sha256": "1b288d8e30ea60be0c5a52e15a289bf63c86b22faf873aefde67b5ef41c9d399",
+   "size": 34943
+  },
+  {
+   "path": "media/character-buzto/buzto-courtyard-three-cards-here.mp3",
+   "sha256": "aac35dfcf84ea15cff91f631e6d6254a509d4df354a23dff036ff2de01e6a6e6",
+   "size": 29928
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-a.mp3",
+   "sha256": "0fd8544ff8808b7f7fecb6db32fb4ae9048c97b05a944cf8396accc22820af8a",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ai.mp3",
+   "sha256": "9271979ed1bddf11cb81dc10f0dd640d1ef1639ed45395733d18133dc49a1705",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-an.mp3",
+   "sha256": "96a366e834e7bb7077255e8941b701c62efe89180f73a8516f4b560b7f18f8f8",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ang.mp3",
+   "sha256": "666e36d44ca33ab65473d57bde84e9c6f60256a98a2724abee4e3a339ec6e2af",
+   "size": 5686
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ao.mp3",
+   "sha256": "b122763a54bc8fcf2b51c7618c9f86a6317f9dc704fc4b1ddda6c08a4a9653f0",
+   "size": 5059
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-b.mp3",
+   "sha256": "eabd671ec6a051c18aba068c5d4bc7381af022c670b12301cba6822991c770ff",
+   "size": 4432
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-c.mp3",
+   "sha256": "3af43ba4f5a69374b78f818ae2f29464f947c1c23acc8441e7059923bc0e05c6",
+   "size": 5268
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ch.mp3",
+   "sha256": "e4b6fdf8ac9f0f1133665ad5afc7987e6e71d0d4178c7a7eed8f2ba457f1fa58",
+   "size": 5895
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-d.mp3",
+   "sha256": "39e70bfbdd1140eb9007655daa36ca648ee79d70707f57c96aaa2831aa066ba6",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-e.mp3",
+   "sha256": "6d197bad5993e2f604ad3db0e282b13b979efe503ce1eeb77a355f93a43d1f13",
+   "size": 4223
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ei.mp3",
+   "sha256": "1714afc472b7e5105148c63c01334ed545205424532d7ec082bed21852885ebf",
+   "size": 4850
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-en.mp3",
+   "sha256": "e81193c2b01a9617a7bb1b8520d71b290cb0378fa79f1e7946b171a01342f808",
+   "size": 4223
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-eng.mp3",
+   "sha256": "c4384dd2bf8738399a6596c15879b15ea59d6aacdb853279b49de9b91ad3c1d2",
+   "size": 5895
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-er.mp3",
+   "sha256": "af6bd667f872d85b581fc3435dee65ed888a6013033fecb6338aa99dd9f802a9",
+   "size": 4432
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-f.mp3",
+   "sha256": "2b54401eb82521430d9c5d463936c7a328643c7310b55b24c60f62b459ef31ea",
+   "size": 5477
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-g.mp3",
+   "sha256": "34c8d94d5452de4797bfd1241c25967689b4c062475deb00dfc5a76108f5a6e1",
+   "size": 4223
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-h.mp3",
+   "sha256": "c4d1311c1c1aa603a148a153a31f79fe5fd900c732e6a113ff1bf5c0db46d629",
+   "size": 4850
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-j.mp3",
+   "sha256": "982dfdca1f61d1a3b1d834be1e52ec4518062709ae7215135a42d3ae3331dc1b",
+   "size": 4223
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-k.mp3",
+   "sha256": "282719e3e60c390b5390cd015a262c113bf0710508e3592d0a7a576f8bccf936",
+   "size": 5477
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-l.mp3",
+   "sha256": "22d6a8caf9eff542355d2b6f567c78ed10276ce9761747ca188125586a364d0d",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-m.mp3",
+   "sha256": "557099965ad039f7d2cc83617eab53eb8e8fcbb463bf280a837bd3f0ae911386",
+   "size": 4850
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-n.mp3",
+   "sha256": "c8f1f6d98939cc899b19909b1c03f80ed2eadccaf6bf89bde8a990a3acf02d29",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-o.mp3",
+   "sha256": "002f37a72814bacaf43d4723335c23eb7392c870d482e470da7a4e772097100e",
+   "size": 4850
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ou.mp3",
+   "sha256": "3ae7bca72c2bce33361c8457289b98ab140abbe15351212ce661ba495352a940",
+   "size": 5477
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-p.mp3",
+   "sha256": "9e895c2d7caef7e5aed7ef5dcc7eadc0f9655c775eaebc6c7b988677dbda010f",
+   "size": 5059
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-q.mp3",
+   "sha256": "6bef66f6e54de2cbd430717e27f7c4d0f9214ad0ef4d89c4ef3ee4601e565483",
+   "size": 5477
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-r.mp3",
+   "sha256": "39e0fd775a9158ca381aa38284acf0bc356d39099453dbdfc9b5364f6acfff05",
+   "size": 5268
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-s.mp3",
+   "sha256": "007509c79229a6fb160c6bf048024ad86839b5fa18214374ed2c15b44e52022f",
+   "size": 6313
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-sh.mp3",
+   "sha256": "4268da12c54eb825de4bb4c78d99984e44f4e014a5a3cd0a5025322e62d7dc89",
+   "size": 5686
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-t.mp3",
+   "sha256": "d9655a14d74b82dd99543901013a81f745feb4c4f90af562e3ec886a3e96f073",
+   "size": 5059
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-wu.mp3",
+   "sha256": "e488edc8a1951f0ec6d8ca5a4ae0fbabb1b98a5c2390eff77d2e555a617a3b7f",
+   "size": 4432
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-x.mp3",
+   "sha256": "8bd760666c7e63e2d5f4e2dc22aa8f3ae14280ac83e0b2a4856cff3437d12062",
+   "size": 5895
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-ye.mp3",
+   "sha256": "cdfe30243aa6fa74fd19e399a8c4d895b23b0476a8a6b364054dfd72a865ca82",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-yi.mp3",
+   "sha256": "849a18d25214c96496fced2601cf2cb5c40cc73ea123337a293cbed3103eb2e3",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-yu.mp3",
+   "sha256": "cd7a0e80269e50afcbb41211794bf7ec2822a1c049dfba30ce64b001f9462c9d",
+   "size": 4850
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-z.mp3",
+   "sha256": "76a4e3ce17819aaf5224cb75ed6994fb46b5fa12fddb1c13c48d54cdf9ed218d",
+   "size": 4432
+  },
+  {
+   "path": "media/character-buzto/buzto-zhuyin-symbol-zh.mp3",
+   "sha256": "b4bdd7f3405aaec97bf3117bf6f5b995113df26068f5d73b22818cabaf874f20",
+   "size": 4641
+  },
+  {
+   "path": "media/character-buzto/point-right.webp",
+   "sha256": "b9049ecb05f420eb0592b204bdc210edcd4cf6806cc6214912249fbc512f7e64",
+   "size": 41266
+  },
+  {
+   "path": "media/character-mimi/ask-front.webp",
+   "sha256": "2f3cee1d8cd74afc66c3124c7dbe2a1013d5714e7a6801278dd972ce461996e6",
+   "size": 89492
+  },
+  {
+   "path": "media/character-mimi/hold-box.webp",
+   "sha256": "0e56d278d90b60d52734769c84f8281f99257050345b157f3dacb044d6dbd795",
+   "size": 53342
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-magic-cards.mp3",
+   "sha256": "e31dedccd27e98f5a86a3b3a162d0084405b89515c031c2ddc87b2c95a607008",
+   "size": 58767
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-meet-card.mp3",
+   "sha256": "d29b2b562ab4967cb11707df977b47e3def837ea9f1df243f9659a2d9aafdf10",
+   "size": 11727
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-no-more-cards.mp3",
+   "sha256": "7070bd6ba9d2b8b434cbbcd7db360f280debbccc06e4294b0a4eff17f85f80f0",
+   "size": 34107
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-reshuffle-look.mp3",
+   "sha256": "428451503beffb7fb90540fd29711964d1b3968633f5377ffab388a1c5c2b96c",
+   "size": 22822
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-seek-glow-hint.mp3",
+   "sha256": "ea73c6b27d779713b5563e7994f539519c8f8884c8912879cfc5f4f6ef314f9c",
+   "size": 13551
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-seek-try-again.mp3",
+   "sha256": "adef3c45200bcbea8a34ced3438684f9595fac28df98b5d69e31b1b3084fddef",
+   "size": 10317
+  },
+  {
+   "path": "media/character-mimi/mimi-courtyard-wind-scattered.mp3",
+   "sha256": "d4d35234dc3fdab3a8b9d2290efa8e47193a9fdd6752a8b645ac72df3b18c74f",
+   "size": 52915
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-a.mp3",
+   "sha256": "d4871e64914a710dbbfe5e61cf9b928287a1313d83072a5d9443ba046bbe8786",
+   "size": 5268
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ai.mp3",
+   "sha256": "3dcf0ef0b7baa6679d0fb6e238a3ec3f534f4a27098527840187ce7d2c08a586",
+   "size": 5895
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-an.mp3",
+   "sha256": "28e5a15cf2425fa3f73f68704cc3378834104a5c0fb595eaf42540fc82b92cc3",
+   "size": 5059
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ang.mp3",
+   "sha256": "d0e846278a68b7c6d54037802ab56b83d7fc8eb85a1797303df0e7da2875108f",
+   "size": 4641
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ao.mp3",
+   "sha256": "6aefd52d268ea7da6598cb9d0991a81d73cf11203312cfaa9147912eece1e80a",
+   "size": 5477
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-b.mp3",
+   "sha256": "fc45edde3ac6b1e1e93e2e70a5f9b1f5543aa6b5eba543a5b527e368088ec42b",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-c.mp3",
+   "sha256": "e907db9133ea0bf3f5fa0aa1d2dcaeac1962e8fe43e011dc03da78e8ec268cc0",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ch.mp3",
+   "sha256": "f16cb111007d7d06e7b0279d76af1929a58639bd5bbc26e29ce34ac392e94301",
+   "size": 4850
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-d.mp3",
+   "sha256": "b0385609b33ee77f320667c8174961daa1af18fbef4c934e1b1e268ea4390eec",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-e.mp3",
+   "sha256": "8067a7c185e0b68c321e3a7aa1166278ad3cadcf4c1b5063da6b505d92d7fa6d",
+   "size": 4641
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ei.mp3",
+   "sha256": "6d87484d30eaecd7e76c3c3b3cb9d8c9f9c95a7bd441ebb84d136de6dbc4d452",
+   "size": 5059
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-en.mp3",
+   "sha256": "ece53a4ddd0e53b6dcb50740ba31018610843db2d420a9a40a73cfe145724617",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-eng.mp3",
+   "sha256": "9bf316a883e424b068b896da0c05864d720d0b40bbcf519ba07bee40d2f9e375",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-er.mp3",
+   "sha256": "3b1b26821d9e6f7d322a7ebec141921b3fab97b250c916de7dd5fb373af18a00",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-f.mp3",
+   "sha256": "b3aa48f0d023907a42bf92b2c7016096888ae5e9434dcd973a650ffb5e72c794",
+   "size": 6731
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-g.mp3",
+   "sha256": "323a554f548a0a99a4df36045ae6edb50578b62ea54999133aa61033cbfcc38a",
+   "size": 4223
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-h.mp3",
+   "sha256": "7e4ed9c80dde4efb79074aef1126608f252820b0c3647b94f2dd2115dc6a319c",
+   "size": 5059
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-j.mp3",
+   "sha256": "040ae2c89dd05b2bbfedec5c3aace6a486423fb0b28a90719994bac58dd619a9",
+   "size": 4223
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-k.mp3",
+   "sha256": "a4873dc295ee14f0ad1e87486aafe136ba007c111aa2f89bab7670a146b03056",
+   "size": 4641
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-l.mp3",
+   "sha256": "84025ccfb4acc73ff8a7d3e2bc109d9c36a60db690e2107d5edac9037177c38b",
+   "size": 5268
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-m.mp3",
+   "sha256": "ab07045d9c74b8013e682fa556f054f85d27e287dd26c54f9ce926b77cf497ae",
+   "size": 6104
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-n.mp3",
+   "sha256": "75a847f5d741cc8f2fcf09b114eed75c8185fb83a118347c4f3e7f7f15a077aa",
+   "size": 5477
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-o.mp3",
+   "sha256": "876af074a14d604191110b4883e0f681d29c258feb07b68c1c73bed5a7da7a35",
+   "size": 5477
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ou.mp3",
+   "sha256": "e6d3480d1b748db46f8c8fb3688976dc96a6d93fe75bf48cb087408d9824fcd6",
+   "size": 4641
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-p.mp3",
+   "sha256": "c44f3e7ec6ad4a88b9ba2315395f0973a098675df6c6e1ece4d1cbf285132944",
+   "size": 4850
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-q.mp3",
+   "sha256": "2566528077e655c0d54e24be5fae235305ee8cead22d7b75b2d4b00a706136f1",
+   "size": 5059
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-r.mp3",
+   "sha256": "8224560d326c963e70679a06ac2651fbfa5544a7a153960535b92f362dd22cf2",
+   "size": 4850
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-s.mp3",
+   "sha256": "bbf26a737f5e5894b33c93b1cc297e9e69a4ccca22ada8db428ffa6f8d30fb01",
+   "size": 5686
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-sh.mp3",
+   "sha256": "20703bfcb86681637db7bdf19f21be7bf407f6962d807f9f04dd13c77169714b",
+   "size": 5268
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-t.mp3",
+   "sha256": "585687edf50deae11ad434cbd380762d13f465fcdbcdb1b6954f8c133409158f",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-wu.mp3",
+   "sha256": "3c9fb5b4b5abe4b3d86a5b35c779edb9a59b8c122516f2ebe644ece6f272e5b8",
+   "size": 4223
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-x.mp3",
+   "sha256": "8834f0d5a81209f0a2d292b0c9e403c84dbfff7eaa360e9a244fa9f5db20d80c",
+   "size": 5477
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-ye.mp3",
+   "sha256": "cee934035397252d656b0cecc0acd6b05b2f1f26f4da7add6a2e8de34d88c17c",
+   "size": 5477
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-yi.mp3",
+   "sha256": "bf8ca3996159350b709bf68da1ca8dbfa328a1b95455b25893148c85fc84de05",
+   "size": 4223
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-yu.mp3",
+   "sha256": "cebdb10026061c30618192bb523688b27470fdb7de933170fc0275d230c81ba2",
+   "size": 5059
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-z.mp3",
+   "sha256": "3935312d19d86097b9c68023aa67c8419bda1615b4e663a92acc4acaf846100a",
+   "size": 4432
+  },
+  {
+   "path": "media/character-mimi/mimi-zhuyin-symbol-zh.mp3",
+   "sha256": "0ee927a198810ce906b536e96b9b0de464cf08a5b47419890f6279a945593111",
+   "size": 4223
+  },
+  {
+   "path": "media/character-mimi/wave.webp",
+   "sha256": "f2974565353ab96cf6a6eec583875deb385481ddd49b7948a4da1ef6d49fac5a",
+   "size": 80348
+  },
+  {
+   "path": "media/dialogue-buzto-seek-bee-guide/audio.mp3",
+   "sha256": "361980d8fb2ff8dd345f2eb35f3735589dd51f6fb2f63ff880a3813614b6cfe0",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-binoculars-guide/audio.mp3",
+   "sha256": "689f2e68f4f4a37661888c7a5a64a36b09e8aa23069db60c758a69677d43ce7a",
+   "size": 36615
+  },
+  {
+   "path": "media/dialogue-buzto-seek-bird-guide/audio.mp3",
+   "sha256": "c4806bb048cc55f4e27c5bb8dfc3026c07f1c55d91ca3dcd6b57db8e6adbd6f9",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-bubble-tea-guide/audio.mp3",
+   "sha256": "53dcf647a3f99089183d31dcdc7634054bbdcfd2183e055616f5e0bb4f17d163",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-buzto-seek-cactus-guide/audio.mp3",
+   "sha256": "71d0b8df0d64c2b12d51858d0463796dffe64285cb28916d84f84b82461e7f15",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-calendar-guide/audio.mp3",
+   "sha256": "c325c8af5e4f0c296db30c59777317d213886617529d4883ae674fd29390c5b7",
+   "size": 36406
+  },
+  {
+   "path": "media/dialogue-buzto-seek-cup-guide/audio.mp3",
+   "sha256": "494114c29a46069e8a11063ab44658946a9a1a96dec1ed40477b622b2a6e0361",
+   "size": 35779
+  },
+  {
+   "path": "media/dialogue-buzto-seek-door-guide/audio.mp3",
+   "sha256": "6a76be061c9b1cf8f7e09948716c2a4ec6f6b14fd2a92867c6ee9fe24d585b73",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-buzto-seek-drum-guide/audio.mp3",
+   "sha256": "f881bb46155836561a4aab666cdfcef82538d716f81eeec519f8eb28b9eac3ab",
+   "size": 35570
+  },
+  {
+   "path": "media/dialogue-buzto-seek-ears-guide/audio.mp3",
+   "sha256": "c6a707788cff4356b67e901d9b5427f7267841d35db3768af6872e1f83945cb1",
+   "size": 35779
+  },
+  {
+   "path": "media/dialogue-buzto-seek-fishbowl-guide/audio.mp3",
+   "sha256": "69147aa6f67d08cd9f819831b3c6e15decd56278593e6ca001b66fe5ab4f72b6",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-buzto-seek-fishtail-guide/audio.mp3",
+   "sha256": "94c9d424dcffc65db9951d9c15a71ba135252deaf94d7e2bc81dbe0b974f6088",
+   "size": 35152
+  },
+  {
+   "path": "media/dialogue-buzto-seek-goose-guide/audio.mp3",
+   "sha256": "4b30938ed6c24a11537f621e0a2a13d7ea2388cd8e6b317035be29597ab2b7af",
+   "size": 35570
+  },
+  {
+   "path": "media/dialogue-buzto-seek-grandma-guide/audio.mp3",
+   "sha256": "4ffa116546eb558e6e32af1ec7b8afb30bc3f35dea8a63ab2a5dc1854b222265",
+   "size": 36406
+  },
+  {
+   "path": "media/dialogue-buzto-seek-hand-guide/audio.mp3",
+   "sha256": "8129c13e0c33842ff84d75c3f9b6a99eadb2acdef16aaaed95e60ecfa8ca7d7d",
+   "size": 36824
+  },
+  {
+   "path": "media/dialogue-buzto-seek-helmet-guide/audio.mp3",
+   "sha256": "84fc0dacc43e791bec022d7ddb3b0e86d8203dafa9301f4df738600227cef03d",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-knife-guide/audio.mp3",
+   "sha256": "971fca373d68ab0da0499daea040772e1c4352103077465db2b458adba777578",
+   "size": 35152
+  },
+  {
+   "path": "media/dialogue-buzto-seek-moose-guide/audio.mp3",
+   "sha256": "3d71f71864f292044b2520fea76eb4e5f5a5c585155cb106f8c7b26abafa2afb",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-muscle-guide/audio.mp3",
+   "sha256": "ff1ce6c18388f9df35119124fb6ce892f4ef725351ef57796894faf12cf60ab1",
+   "size": 35570
+  },
+  {
+   "path": "media/dialogue-buzto-seek-nest-guide/audio.mp3",
+   "sha256": "e5cd90fb326baba574d36cb3111bc9e9a93586ae99bbc2fa25770875a4ff9fe8",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-buzto-seek-penguin-guide/audio.mp3",
+   "sha256": "3298a54822ee5518da4b3eb9220e1009d5a18e161df62dd4a50189f864524d8c",
+   "size": 36824
+  },
+  {
+   "path": "media/dialogue-buzto-seek-praying-guide/audio.mp3",
+   "sha256": "f7896e49e18ad4a6925efa6b963c69cbeb604b53c25b268c41275f3b1e3b2231",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-shoe-guide/audio.mp3",
+   "sha256": "cd991345d86044b2a27fa5b179ef095c26e91ab23520f302e87f388096a6af19",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-singing-guide/audio.mp3",
+   "sha256": "597cf113738cd193af61c7725b39899c021426f51bf8d84971a28d48867ca4b3",
+   "size": 36406
+  },
+  {
+   "path": "media/dialogue-buzto-seek-snake-guide/audio.mp3",
+   "sha256": "5feccafd8975e4288b6701c16f8fb88593e55c1e6235298096d4c377eee227b0",
+   "size": 37033
+  },
+  {
+   "path": "media/dialogue-buzto-seek-soccer-guide/audio.mp3",
+   "sha256": "8b433a5706769e64d1f4f5b709df8f8d1fe0278794c079e0c86c2af3797a8526",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-buzto-seek-spilled-cup-guide/audio.mp3",
+   "sha256": "0b66e23e05db7119832f1e7c4e58cbe86d5dc3388ed96c49ffdfb5f6f16ce2e7",
+   "size": 36615
+  },
+  {
+   "path": "media/dialogue-buzto-seek-sprout-guide/audio.mp3",
+   "sha256": "94e89ab8605f9677987d9f65aac3cf9a0227afbfd17bfaf70945bd81c8059c6e",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-buzto-seek-starfruit-guide/audio.mp3",
+   "sha256": "35fb2e32e6c181ef0649ebb2a98309bde6b8f7e9bb3b5bff7fd9f12cc1e91096",
+   "size": 37033
+  },
+  {
+   "path": "media/dialogue-buzto-seek-strawberry-guide/audio.mp3",
+   "sha256": "ba8c246010007d1630788b947ab7272e6166571962cad8763f3541d526594d8b",
+   "size": 36615
+  },
+  {
+   "path": "media/dialogue-buzto-seek-stretch-guide/audio.mp3",
+   "sha256": "a1a9e67a6023a518277c95c4f456d0987297c1ad91c213d6273102ea94dcd338",
+   "size": 35570
+  },
+  {
+   "path": "media/dialogue-buzto-seek-thumbs-up-guide/audio.mp3",
+   "sha256": "09292c698a729d8ee4cb35faad661e74f7f69f18683d2adc89dadab3e7cabf28",
+   "size": 35779
+  },
+  {
+   "path": "media/dialogue-buzto-seek-toothbrush-guide/audio.mp3",
+   "sha256": "0917675b20dc2344738c174baba8ea16baba4a06d679d995d2bb9e0bc3d36fbf",
+   "size": 35779
+  },
+  {
+   "path": "media/dialogue-buzto-seek-turtle-guide/audio.mp3",
+   "sha256": "e797838a8a7739a705eab328a835f95bd014f77807378d7c08dd55fe0bea29c9",
+   "size": 35779
+  },
+  {
+   "path": "media/dialogue-buzto-seek-umbrella-guide/audio.mp3",
+   "sha256": "dc578890e2835547738db5ff9f53f0b9c11abf711f4a90de8cd95733bb50e2ba",
+   "size": 37451
+  },
+  {
+   "path": "media/dialogue-buzto-seek-vacuum-guide/audio.mp3",
+   "sha256": "559b5271184caa981f1b7b83aa1f5e5c67d6b93a35b6a4cff1a413d0f7efce00",
+   "size": 37033
+  },
+  {
+   "path": "media/dialogue-buzto-seek-waist-guide/audio.mp3",
+   "sha256": "3d1fe3e3aed42f758cc6dece3f14b161f5c7af3b5f6dd310caaef65631aa028b",
+   "size": 36406
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bee-found/audio.mp3",
+   "sha256": "80565dc992eb3a2bcfdf744fc5f87307fb3236744767d71549218d5f06139857",
+   "size": 31390
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bee-intro/audio.mp3",
+   "sha256": "d35a12fb4d3d0efdfded661a778670824b85f38965f5ace8811bf882d7d0ed0b",
+   "size": 61066
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bee-reaction/audio.mp3",
+   "sha256": "0dd21d36b408a5c4545552704df08e3dda11b98d52172b9823fc16bdd4bc88bb",
+   "size": 37242
+  },
+  {
+   "path": "media/dialogue-mimi-seek-binoculars-found/audio.mp3",
+   "sha256": "66938a2fd73ca0528678a60908a91e40963c27a50f7f840a021ccf01fef90494",
+   "size": 35779
+  },
+  {
+   "path": "media/dialogue-mimi-seek-binoculars-intro/audio.mp3",
+   "sha256": "32932f91b80ba18158175117e4d7f16f67fc0355c5ea965a8c624d9d8f4cfd82",
+   "size": 56886
+  },
+  {
+   "path": "media/dialogue-mimi-seek-binoculars-reaction/audio.mp3",
+   "sha256": "6ef9e2c8ec67b8180fd0b95c05e88a626a96172a116b183a3b381a5a79169cd1",
+   "size": 25539
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bird-found/audio.mp3",
+   "sha256": "cc11734cbff73c8940a30a07b6b61a804ea59fab27bab74e2b8eb0539e424e9c",
+   "size": 34943
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bird-intro/audio.mp3",
+   "sha256": "4569f43e4bbb70da43c87b7c99071e677b27a43fcc95b2b11ff2f76bc6aa1563",
+   "size": 60857
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bird-reaction/audio.mp3",
+   "sha256": "a19beed496188ac966227f99474bb8b16e748e2461105b7221c5ca185cf6c2e1",
+   "size": 34734
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bubble-tea-found/audio.mp3",
+   "sha256": "7846d814ab11471ffa95e80d0e4268449317b2e1e2a9a3021c0b0ba051a8d295",
+   "size": 37451
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bubble-tea-intro/audio.mp3",
+   "sha256": "bcdc52910822bd3ba98eaebe04d323974f26b8e8cfd46bc3b09bd64e6411d989",
+   "size": 60648
+  },
+  {
+   "path": "media/dialogue-mimi-seek-bubble-tea-reaction/audio.mp3",
+   "sha256": "d9312a9478137d6ccd0c8ad0aeb1ecee508391ddeb626e9fc0ba49161c42793a",
+   "size": 39541
+  },
+  {
+   "path": "media/dialogue-mimi-seek-cactus-found/audio.mp3",
+   "sha256": "fc80877753475dc46a0442d6ba9c96617b9119f6da50bd57473cbdb380c0173f",
+   "size": 34943
+  },
+  {
+   "path": "media/dialogue-mimi-seek-cactus-intro/audio.mp3",
+   "sha256": "410e4072200e833d7f66ec2465d94dded4d341e78357d78e3f094e6c7b0ff53a",
+   "size": 58558
+  },
+  {
+   "path": "media/dialogue-mimi-seek-cactus-reaction/audio.mp3",
+   "sha256": "8cafe4c41d86183860fad7aad5ec6ca087ab2cecba25fb35db58eb6b5a8a7064",
+   "size": 33480
+  },
+  {
+   "path": "media/dialogue-mimi-seek-calendar-found/audio.mp3",
+   "sha256": "a48a35c54bcd54fc957463475f2577f90beaa1c282febba989981c9f19839201",
+   "size": 31390
+  },
+  {
+   "path": "media/dialogue-mimi-seek-calendar-intro/audio.mp3",
+   "sha256": "6013012f687edb0b6d1b62340ec1a84fdcd4fbae02472fca02f415831933f286",
+   "size": 54378
+  },
+  {
+   "path": "media/dialogue-mimi-seek-calendar-reaction/audio.mp3",
+   "sha256": "f0ab196d3c4f16915ec5c974ca45c62e7165906181a30345d2a5eea6ea9e6d47",
+   "size": 26166
+  },
+  {
+   "path": "media/dialogue-mimi-seek-cup-found/audio.mp3",
+   "sha256": "f47d1745b7b5ccd86b81275ea55adf8162f0386d8afc0ec0672f46c5ef729b89",
+   "size": 30555
+  },
+  {
+   "path": "media/dialogue-mimi-seek-cup-intro/audio.mp3",
+   "sha256": "85181655b5c321fd979f1eea57047a297fdbeb4f81dd6bdc81edd1f23fe252f6",
+   "size": 58767
+  },
+  {
+   "path": "media/dialogue-mimi-seek-cup-reaction/audio.mp3",
+   "sha256": "da234d43a7850ba12ccd11f0a12cc23e0df1b787c6bce2f5f80671cc8baf7700",
+   "size": 33898
+  },
+  {
+   "path": "media/dialogue-mimi-seek-door-found/audio.mp3",
+   "sha256": "7a90a9c1bce3a9b19d793c07f6cba9386811bf4be5367efadc12eb56347a1dd9",
+   "size": 34734
+  },
+  {
+   "path": "media/dialogue-mimi-seek-door-intro/audio.mp3",
+   "sha256": "901653fe8fabe8dede0429f1d980ed591c99b589fcf92a67f694eea475fce4de",
+   "size": 59185
+  },
+  {
+   "path": "media/dialogue-mimi-seek-door-reaction/audio.mp3",
+   "sha256": "4ec21d5dcb18fcc3947bda246f049d4c65d7d8bf44b08cc0ed80ce03be2b5e94",
+   "size": 32017
+  },
+  {
+   "path": "media/dialogue-mimi-seek-drum-found/audio.mp3",
+   "sha256": "bf60cd95e2b6964d178f072895d44f4ada14a0cf359a9440e5baaedbe50331d5",
+   "size": 28047
+  },
+  {
+   "path": "media/dialogue-mimi-seek-drum-intro/audio.mp3",
+   "sha256": "c1efbc9816b61103ad0ca1bc66ad2f7963fd0ed2b837c29011dedcfd36582c11",
+   "size": 63782
+  },
+  {
+   "path": "media/dialogue-mimi-seek-drum-reaction/audio.mp3",
+   "sha256": "06cfd813dba078c3d17d1270706a0222554326fb7fddd64edbfe59e0f3b57d43",
+   "size": 30346
+  },
+  {
+   "path": "media/dialogue-mimi-seek-ears-found/audio.mp3",
+   "sha256": "dd644dc1dbea51bc9cbc2663bdc9e9dde35e4efb0beb92a604fc7ec5b8fb3b12",
+   "size": 32226
+  },
+  {
+   "path": "media/dialogue-mimi-seek-ears-intro/audio.mp3",
+   "sha256": "fa20f316506862c3d0e7e487cb0863f9790a6507ee7c58bedd4f7fb1dfb2a53b",
+   "size": 62110
+  },
+  {
+   "path": "media/dialogue-mimi-seek-ears-reaction/audio.mp3",
+   "sha256": "3a33e8b4f290e01a0550a736f3346d932f1e037a7dc4120f31faf24a1f60be1a",
+   "size": 26793
+  },
+  {
+   "path": "media/dialogue-mimi-seek-fishbowl-found/audio.mp3",
+   "sha256": "71122bb917e7e66cfc0d48fd86ba1b853eb9ea617512a93d2c2866e4fdd400cf",
+   "size": 33480
+  },
+  {
+   "path": "media/dialogue-mimi-seek-fishbowl-intro/audio.mp3",
+   "sha256": "75d007794b7bc24cfafff7d3c819534853ad0f312d8b7b3865a5f6d1c674c5c0",
+   "size": 59812
+  },
+  {
+   "path": "media/dialogue-mimi-seek-fishbowl-reaction/audio.mp3",
+   "sha256": "b34b13a44c9c9b63cd5a069aa9d43e8eaa59b03d61ec35b75b836f76a7625441",
+   "size": 27629
+  },
+  {
+   "path": "media/dialogue-mimi-seek-fishtail-found/audio.mp3",
+   "sha256": "ba4b9fcb042765c1afaf940d16348e51d75522b24a63c63aab8d449874110c16",
+   "size": 31599
+  },
+  {
+   "path": "media/dialogue-mimi-seek-fishtail-intro/audio.mp3",
+   "sha256": "b1dec45cf5806d25429ff3dac85258aed5229c3840e3cab1bb63cafefd8c4952",
+   "size": 57722
+  },
+  {
+   "path": "media/dialogue-mimi-seek-fishtail-reaction/audio.mp3",
+   "sha256": "994dd20c8ee126e3decc80bce1528135cd5f1bf74c88f9ff712bf73d25881cbe",
+   "size": 31390
+  },
+  {
+   "path": "media/dialogue-mimi-seek-goose-found/audio.mp3",
+   "sha256": "d71788e36ac49ff685b145fe490735078af3695f5b446f0e9a7354e5f8a1bfc9",
+   "size": 30973
+  },
+  {
+   "path": "media/dialogue-mimi-seek-goose-intro/audio.mp3",
+   "sha256": "e4ae5130bbc9a4ee60de8fad4abaf35467c0112d1988fd1c526b2e28f655a733",
+   "size": 62737
+  },
+  {
+   "path": "media/dialogue-mimi-seek-goose-reaction/audio.mp3",
+   "sha256": "7b8c83adb8183960eadc915812615ee4f7cc85582cc18b44faec4cb9a75d8e17",
+   "size": 30973
+  },
+  {
+   "path": "media/dialogue-mimi-seek-grandma-found/audio.mp3",
+   "sha256": "62ecc4736a2084f1cb9fa1a1cab3463a05aea655909fab7b06c0587b765b5814",
+   "size": 29092
+  },
+  {
+   "path": "media/dialogue-mimi-seek-grandma-intro/audio.mp3",
+   "sha256": "860ce2c87884680cc449024c13cb0f8be37a3c284976b107ca173f97992e1cc5",
+   "size": 64827
+  },
+  {
+   "path": "media/dialogue-mimi-seek-grandma-reaction/audio.mp3",
+   "sha256": "415e6fad644156d137b3dee36c85622bec1feeceee3a8c6cd7b0b67cb12fa46b",
+   "size": 33480
+  },
+  {
+   "path": "media/dialogue-mimi-seek-hand-found/audio.mp3",
+   "sha256": "f36bc3eb95d1b2084784a6356a5207beb0e90120ab26dfa4cf5cee71524dff51",
+   "size": 34107
+  },
+  {
+   "path": "media/dialogue-mimi-seek-hand-intro/audio.mp3",
+   "sha256": "13ac50979d2a3601cad44652dfe7cce4edd2bff9867b088dbba5cc7c0575801d",
+   "size": 57931
+  },
+  {
+   "path": "media/dialogue-mimi-seek-hand-reaction/audio.mp3",
+   "sha256": "505b0e1ab6c17acc0abf4f13928b0485c07930e2de6bb95c7fd86a16ce7d4371",
+   "size": 26793
+  },
+  {
+   "path": "media/dialogue-mimi-seek-helmet-found/audio.mp3",
+   "sha256": "a8d30c00d33fd6f9782aa44507f5e117ab54199168a8e4c04a1f66221dbdb961",
+   "size": 35152
+  },
+  {
+   "path": "media/dialogue-mimi-seek-helmet-intro/audio.mp3",
+   "sha256": "170cf6e960fa537536c8cd6abf934b0ba9fb7d856a0c962dcbd890b70ebf4347",
+   "size": 61901
+  },
+  {
+   "path": "media/dialogue-mimi-seek-helmet-reaction/audio.mp3",
+   "sha256": "75b158a7c1e1daa205313f5b24b6d635d43a8592895ac2688a1457bec8da4031",
+   "size": 26584
+  },
+  {
+   "path": "media/dialogue-mimi-seek-knife-found/audio.mp3",
+   "sha256": "c2edc41e56d7cb337b583236a04296f3995167922b98ade6d8ff36ab71b9471c",
+   "size": 30137
+  },
+  {
+   "path": "media/dialogue-mimi-seek-knife-intro/audio.mp3",
+   "sha256": "35ea7f7855d672da1bcb955623db252c213adf679faff3ba18619686c999b0e7",
+   "size": 54169
+  },
+  {
+   "path": "media/dialogue-mimi-seek-knife-reaction/audio.mp3",
+   "sha256": "e1b0a6a4e2572cca7aeece75e23c535017246f46e880af6c10a46ba0fc60fe0f",
+   "size": 32644
+  },
+  {
+   "path": "media/dialogue-mimi-seek-moose-found/audio.mp3",
+   "sha256": "224e8d6e02994c788a92aefd4754a2d5e6a3d6401147d7e5990a79568542df37",
+   "size": 34316
+  },
+  {
+   "path": "media/dialogue-mimi-seek-moose-intro/audio.mp3",
+   "sha256": "f994fac9c569357dc94d1fe0cb6bd962e9ff335f5c09caca58a794349079f8b1",
+   "size": 59603
+  },
+  {
+   "path": "media/dialogue-mimi-seek-moose-reaction/audio.mp3",
+   "sha256": "d42fd9c08328ed6d7f2f909513715cb215ec42f6d4b881102790a7590ba8fe68",
+   "size": 31181
+  },
+  {
+   "path": "media/dialogue-mimi-seek-muscle-found/audio.mp3",
+   "sha256": "3af229fbf9012bf50f2fe940f30085543a9b9f551b57a91d0239bf7c6a98133c",
+   "size": 31181
+  },
+  {
+   "path": "media/dialogue-mimi-seek-muscle-intro/audio.mp3",
+   "sha256": "428b68420dcb144f5bfd19e185a526dff352047efbeaf3524c14c66da711ae76",
+   "size": 64827
+  },
+  {
+   "path": "media/dialogue-mimi-seek-muscle-reaction/audio.mp3",
+   "sha256": "2dd34e2f85cfcd61d1cba7ab668188dc59bd8aa6daefce02764a1cda2785ac3a",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-mimi-seek-nest-found/audio.mp3",
+   "sha256": "aec7e2ee314940bdc8d6f375021c433994d81a70a3f55b0139299d6a1a9163b4",
+   "size": 34943
+  },
+  {
+   "path": "media/dialogue-mimi-seek-nest-intro/audio.mp3",
+   "sha256": "58b552902305304c11707f98f38c379f57a5a1c669af550732e2014027e6d752",
+   "size": 58349
+  },
+  {
+   "path": "media/dialogue-mimi-seek-nest-reaction/audio.mp3",
+   "sha256": "7c8077ca240e15935a1632e0755173dd9bb57edc5a87ff9aca3289aa6cb0d529",
+   "size": 29092
+  },
+  {
+   "path": "media/dialogue-mimi-seek-penguin-found/audio.mp3",
+   "sha256": "a478ef71c0873bc0289d8fabdfcb7204ff872888c59687735949a88e7c028aa7",
+   "size": 33271
+  },
+  {
+   "path": "media/dialogue-mimi-seek-penguin-intro/audio.mp3",
+   "sha256": "6ce1d08acafbd470c95a50a04db22f4680e694ac439a3a03630cf23ff6b92070",
+   "size": 61693
+  },
+  {
+   "path": "media/dialogue-mimi-seek-penguin-reaction/audio.mp3",
+   "sha256": "f5250a6cd56541671732d86882848fba051617e3c5c6a06dd1fe1153e384df73",
+   "size": 24912
+  },
+  {
+   "path": "media/dialogue-mimi-seek-praying-found/audio.mp3",
+   "sha256": "cf6821f6a62abac491cca38654210e61ed3b79131092fe2e85a5d57d31146b1e",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-mimi-seek-praying-intro/audio.mp3",
+   "sha256": "e1e950c8aa26119a97151d27f699d1f828f651228f20b275ed82913fba06f093",
+   "size": 60230
+  },
+  {
+   "path": "media/dialogue-mimi-seek-praying-reaction/audio.mp3",
+   "sha256": "7c0b955febc3e1ba50cebb44987c2e6c84b483072cf1e09349b3a239e9fdf357",
+   "size": 32226
+  },
+  {
+   "path": "media/dialogue-mimi-seek-shoe-found/audio.mp3",
+   "sha256": "7841f6ef1f9cdc0b4644a088e14540b133642a66b963cccf14082359951a7cc3",
+   "size": 34734
+  },
+  {
+   "path": "media/dialogue-mimi-seek-shoe-intro/audio.mp3",
+   "sha256": "8511fd1aaea53f305d681e3a5cbf26b30ede6cf1925fa574643538397686b60f",
+   "size": 61901
+  },
+  {
+   "path": "media/dialogue-mimi-seek-shoe-reaction/audio.mp3",
+   "sha256": "f569a0c3493894ec72b89c9bf1fd0210d5ec5160ca7ce029d98396689de91449",
+   "size": 26166
+  },
+  {
+   "path": "media/dialogue-mimi-seek-singing-found/audio.mp3",
+   "sha256": "269c29baafee7bbbc8408902e8798564935d94af065f3d74ec2f0357bebcbd08",
+   "size": 32853
+  },
+  {
+   "path": "media/dialogue-mimi-seek-singing-intro/audio.mp3",
+   "sha256": "7285dbb541e1e198aa73db73c78c149dbf74e13294d60c9e4945e40579b8f09b",
+   "size": 61484
+  },
+  {
+   "path": "media/dialogue-mimi-seek-singing-reaction/audio.mp3",
+   "sha256": "fff10aa16a887e292a7fb331fab3c6b3d8be5024cd21aedc30af43fbd51a15fe",
+   "size": 32435
+  },
+  {
+   "path": "media/dialogue-mimi-seek-snake-found/audio.mp3",
+   "sha256": "f800c98f23fae2bc355d3a3e5212a755c3f1fc02ea7b892a23cd6fbe6842e99a",
+   "size": 33062
+  },
+  {
+   "path": "media/dialogue-mimi-seek-snake-intro/audio.mp3",
+   "sha256": "10c2d3d238a380ba5b85c670b9b1f6a4c9661fc2bf8e418d9aeec537b846f82e",
+   "size": 60439
+  },
+  {
+   "path": "media/dialogue-mimi-seek-snake-reaction/audio.mp3",
+   "sha256": "6b33fdacf98d18bf61489c7afec57bba1e30e6451cbcc21cb563613a391c115d",
+   "size": 27002
+  },
+  {
+   "path": "media/dialogue-mimi-seek-soccer-found/audio.mp3",
+   "sha256": "34483586e897577d3c0901d1a3b7be3531e5c8814e261fdeab401e2078e8d61b",
+   "size": 31599
+  },
+  {
+   "path": "media/dialogue-mimi-seek-soccer-intro/audio.mp3",
+   "sha256": "5dc07e9e06250d57e143f59487e1da2f80ffacd6d648d2043cdeeda6f5cc738d",
+   "size": 57722
+  },
+  {
+   "path": "media/dialogue-mimi-seek-soccer-reaction/audio.mp3",
+   "sha256": "bb1d633d7a18f1552a701457aa54e3d79c393ecad9b96a393782df31b7a7e504",
+   "size": 29928
+  },
+  {
+   "path": "media/dialogue-mimi-seek-spilled-cup-found/audio.mp3",
+   "sha256": "64ea2c90035504a6e28b270c86ddb51ad1a09e4c25bae6918ba479e248de6257",
+   "size": 36824
+  },
+  {
+   "path": "media/dialogue-mimi-seek-spilled-cup-intro/audio.mp3",
+   "sha256": "6bd54adfde88816580623f3a4e350ac0c3514dddee9d210f57a244331e88c35a",
+   "size": 63573
+  },
+  {
+   "path": "media/dialogue-mimi-seek-spilled-cup-reaction/audio.mp3",
+   "sha256": "960a476ff3c5e95aa082568c8c0c4e09246ce40dd7ffd50d88e53f7bec8a049f",
+   "size": 30137
+  },
+  {
+   "path": "media/dialogue-mimi-seek-sprout-found/audio.mp3",
+   "sha256": "b6f43a5c4c09b4082d1c95905ecb758f3fd9d1cc13a3e9fa05302d5771f84c62",
+   "size": 33898
+  },
+  {
+   "path": "media/dialogue-mimi-seek-sprout-intro/audio.mp3",
+   "sha256": "db8ae2774d59979019da5206ecc0c6f465b6dcac53957efc5b67afe1da89f88f",
+   "size": 67962
+  },
+  {
+   "path": "media/dialogue-mimi-seek-sprout-reaction/audio.mp3",
+   "sha256": "18f0e863ac2be7ca428c3898cf4fbfb25d742d180f2bdd3458f6b948da1fcf1f",
+   "size": 28465
+  },
+  {
+   "path": "media/dialogue-mimi-seek-starfruit-found/audio.mp3",
+   "sha256": "23d314243bb45e3acc257ed417bdb267b9e6bb7f6b7f318eed9c9dc8121c625b",
+   "size": 35152
+  },
+  {
+   "path": "media/dialogue-mimi-seek-starfruit-intro/audio.mp3",
+   "sha256": "d6657553f91c19a3ec45596fe8d01389861f19eb6a774c6762a684666a1412cb",
+   "size": 60648
+  },
+  {
+   "path": "media/dialogue-mimi-seek-starfruit-reaction/audio.mp3",
+   "sha256": "f7f36f69940435d992d7d2855de6408fbbd0c049df7f85d7afffad7d21640745",
+   "size": 25539
+  },
+  {
+   "path": "media/dialogue-mimi-seek-strawberry-found/audio.mp3",
+   "sha256": "d9d84315a90da6401d2a3a02215f5203fe418b596bf6c5bd43e7db87ddab6e63",
+   "size": 32644
+  },
+  {
+   "path": "media/dialogue-mimi-seek-strawberry-intro/audio.mp3",
+   "sha256": "e781abfa42db40a1d00971dda8fb5348072a749be38dbfee128f14541fd0cf4c",
+   "size": 61275
+  },
+  {
+   "path": "media/dialogue-mimi-seek-strawberry-reaction/audio.mp3",
+   "sha256": "be021eccc7d38db5ec0154a0ea58e1ff571a6e7372e143c63363afa144f6ed69",
+   "size": 33062
+  },
+  {
+   "path": "media/dialogue-mimi-seek-stretch-found/audio.mp3",
+   "sha256": "ce402628c34b1efd377bc91b83c578f31c4709483602ff863072bd79b1f39b56",
+   "size": 33898
+  },
+  {
+   "path": "media/dialogue-mimi-seek-stretch-intro/audio.mp3",
+   "sha256": "20e87dadaf7ad8cdea8c8e1d012392ffcdad1b7e65f9d863ee55971c3e8a10ec",
+   "size": 61484
+  },
+  {
+   "path": "media/dialogue-mimi-seek-stretch-reaction/audio.mp3",
+   "sha256": "98813de25bd499fdd208331af652d1b67684bf441a87b8dff8f0de87e9e57df5",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-mimi-seek-thumbs-up-found/audio.mp3",
+   "sha256": "cd187de7a0e5c077c517eb688d3a909ba7072ee2107bfd0b031d1bad0847fb80",
+   "size": 32226
+  },
+  {
+   "path": "media/dialogue-mimi-seek-thumbs-up-intro/audio.mp3",
+   "sha256": "312834e664eed42e15f4103731413fb2a0ee0e22e0da1d6d364bb640dfe107da",
+   "size": 61693
+  },
+  {
+   "path": "media/dialogue-mimi-seek-thumbs-up-reaction/audio.mp3",
+   "sha256": "68b754c03808aa9a956520207a68bbb1667dccfb4f6a98b5ce3aed463a1d80e2",
+   "size": 27002
+  },
+  {
+   "path": "media/dialogue-mimi-seek-toothbrush-found/audio.mp3",
+   "sha256": "be72f05981036617a167926f26bf826c4b129bbb91900076c47193e3b36ba6a4",
+   "size": 31390
+  },
+  {
+   "path": "media/dialogue-mimi-seek-toothbrush-intro/audio.mp3",
+   "sha256": "6ce50a7f0d9eec865bb5ab474c63abe232d5fd4288ce3c73f3cf7d9cb34c7473",
+   "size": 60230
+  },
+  {
+   "path": "media/dialogue-mimi-seek-toothbrush-reaction/audio.mp3",
+   "sha256": "5bd08936b66360d6f01cf91775ca7da8abcd7429fa78f2d7e11b8a83977f1756",
+   "size": 36197
+  },
+  {
+   "path": "media/dialogue-mimi-seek-turtle-found/audio.mp3",
+   "sha256": "6a0876399f2bf4cde4b6cb422251e23faa5cfd73ca24382daa04a89a42104b30",
+   "size": 29719
+  },
+  {
+   "path": "media/dialogue-mimi-seek-turtle-intro/audio.mp3",
+   "sha256": "374dedc9d12642e29b860a5671a54944177ac1b5c917ee20b3744f085f1107ed",
+   "size": 60230
+  },
+  {
+   "path": "media/dialogue-mimi-seek-turtle-reaction/audio.mp3",
+   "sha256": "fe9d989ba8e755ec9f00395c721dfc0316c2650927ac34dad713b45801302b71",
+   "size": 31390
+  },
+  {
+   "path": "media/dialogue-mimi-seek-umbrella-found/audio.mp3",
+   "sha256": "d16b9397de8c32d3514748ecc28d8f391a35e2b33c00c59c780b1016ef98b718",
+   "size": 33898
+  },
+  {
+   "path": "media/dialogue-mimi-seek-umbrella-intro/audio.mp3",
+   "sha256": "4416c4851d82e3c6a1195282ff9030b53e608ae16450bd617d62d9a0dd6a68ce",
+   "size": 55423
+  },
+  {
+   "path": "media/dialogue-mimi-seek-umbrella-reaction/audio.mp3",
+   "sha256": "8fe4c0ff5adf605ae981bd4ab946a31a1de501b01763978eb22eb94cd6068411",
+   "size": 24912
+  },
+  {
+   "path": "media/dialogue-mimi-seek-vacuum-found/audio.mp3",
+   "sha256": "e272ba35d55f432488564d630a30160c1f0aef5f42172a4bc943efdc51f39807",
+   "size": 35988
+  },
+  {
+   "path": "media/dialogue-mimi-seek-vacuum-intro/audio.mp3",
+   "sha256": "04be93d4b260f96443bc1ef42e54e7c02136119ab44828f865e01f524f514fdd",
+   "size": 60021
+  },
+  {
+   "path": "media/dialogue-mimi-seek-vacuum-reaction/audio.mp3",
+   "sha256": "771641b855e269724ee5539f37d0edb31f6fe0bed492b3c0f68b2132bf575ef6",
+   "size": 28465
+  },
+  {
+   "path": "media/dialogue-mimi-seek-waist-found/audio.mp3",
+   "sha256": "ffadb5cdfedf83faec780e92bf724e4c7b23f5392665cc6c277141f0425470e4",
+   "size": 35570
+  },
+  {
+   "path": "media/dialogue-mimi-seek-waist-intro/audio.mp3",
+   "sha256": "30a22ec56bfcb17ce46e094bb06cc67336b8bb24852eca5bed08730e09e25c39",
+   "size": 58767
+  },
+  {
+   "path": "media/dialogue-mimi-seek-waist-reaction/audio.mp3",
+   "sha256": "81393833e3bd6ae622667a19fd50ee987368682d3407b5d9d6dbcbd57a0e1ec9",
+   "size": 33480
+  },
+  {
+   "path": "media/labels.json",
+   "sha256": "a2e87546dccd87e1547ab7113a00ff21a47ebe4ceb058220757672acbdb6e62b",
+   "size": 17072
+  },
+  {
+   "path": "media/prop-blank-card/image.webp",
+   "sha256": "78d76aa01d582c3efc74ecfc7f8a33f0de77db53e00bf00caf76eaf16f6300a3",
+   "size": 384
+  },
+  {
+   "path": "media/prop-symbol-card-box/image.webp",
+   "sha256": "63484882a69b896fba6ab3e06f82de0e20f8528f57d1ef8a9a4f19061570325d",
+   "size": 44474
+  },
+  {
+   "path": "media/prop-zhuyin-card-bee/image.webp",
+   "sha256": "200dba7ff786b2fd94bdff526d4c7cba50c6f916d68b8a33b454c7ba0c51497b",
+   "size": 74698
+  },
+  {
+   "path": "media/prop-zhuyin-card-binoculars/image.webp",
+   "sha256": "a4feca3299bbe02491a1bf6f17f179140391693db47b04c6e131fc2d5ba32bb3",
+   "size": 71422
+  },
+  {
+   "path": "media/prop-zhuyin-card-bird/image.webp",
+   "sha256": "754d8b7bf99f0a0935dde12599be3d44cfcf4de4fb9947a900fd147af206d4ed",
+   "size": 70096
+  },
+  {
+   "path": "media/prop-zhuyin-card-bubble-tea/image.webp",
+   "sha256": "fd11f658573e157ade82eeed18037a57fdd182d5173c2dcd5b054a46b06aa552",
+   "size": 39200
+  },
+  {
+   "path": "media/prop-zhuyin-card-cactus/image.webp",
+   "sha256": "27469ae749b4f2f2c3b4054ced1d476f3e42c329c60374ff3f38d050841a8c04",
+   "size": 56698
+  },
+  {
+   "path": "media/prop-zhuyin-card-calendar/image.webp",
+   "sha256": "4f712ccde144e732d4b298569ee4852d50174a78fdd316a49d823683c09d21d1",
+   "size": 38722
+  },
+  {
+   "path": "media/prop-zhuyin-card-cup/image.webp",
+   "sha256": "7434deb72bb94253bb74e1cafd5fc9a07487b831011c08a32b57f2c7d3f34752",
+   "size": 46544
+  },
+  {
+   "path": "media/prop-zhuyin-card-door/image.webp",
+   "sha256": "676d3336e8843c5c50fecfe3f8d02fb7af7d2323e18ec3155c9d325f59002593",
+   "size": 57734
+  },
+  {
+   "path": "media/prop-zhuyin-card-drum/image.webp",
+   "sha256": "a4afc524967f6371b6f0198570bd50cb2484fc912e242d3932152e4d7d8d9a2f",
+   "size": 45226
+  },
+  {
+   "path": "media/prop-zhuyin-card-ears/image.webp",
+   "sha256": "d4859d3f355dc6d89052dd8abdb0fa22245c24fe1684ef3cbb5aa8d9fec9c38a",
+   "size": 54230
+  },
+  {
+   "path": "media/prop-zhuyin-card-fishbowl/image.webp",
+   "sha256": "9bfa31ace3cbd545461e2a363e874b188530f7be0484e90ace6e1b1b3a09b989",
+   "size": 37312
+  },
+  {
+   "path": "media/prop-zhuyin-card-fishtail/image.webp",
+   "sha256": "024b567f21d78934e28c6ff6ad6cfbb0af421efdc169b13beb077acbfcb47fbf",
+   "size": 72280
+  },
+  {
+   "path": "media/prop-zhuyin-card-goose/image.webp",
+   "sha256": "36cc20e6db718c228b2ef2460d5d8191cdaff0a09322d3d7e2d489b66fe1eec7",
+   "size": 60530
+  },
+  {
+   "path": "media/prop-zhuyin-card-grandma/image.webp",
+   "sha256": "67c65a60912e6b3920c68c6b1cbc6bf14d7d1a850d578a842728430e8201d3a2",
+   "size": 60250
+  },
+  {
+   "path": "media/prop-zhuyin-card-hand/image.webp",
+   "sha256": "73bceedc9bb3256b83a4f8a8ea628b82619e40b79895e1723e13367fce97e14c",
+   "size": 37516
+  },
+  {
+   "path": "media/prop-zhuyin-card-helmet/image.webp",
+   "sha256": "90c8728189471495685e377ed2c46c5d73b1c5afad779b364b35692df03ceca3",
+   "size": 41748
+  },
+  {
+   "path": "media/prop-zhuyin-card-knife/image.webp",
+   "sha256": "12b69131ef0a72778247e25019ec102105134822293ad9f76abafec660957267",
+   "size": 36710
+  },
+  {
+   "path": "media/prop-zhuyin-card-moose/image.webp",
+   "sha256": "146e4caf07a34d3a0e88cd9a44b9099478590612306ef63a9efffce71fa47470",
+   "size": 43058
+  },
+  {
+   "path": "media/prop-zhuyin-card-muscle/image.webp",
+   "sha256": "78725b7ee0e02f61c227daf353f3245b2b97ce5726a442f9182436b527acd720",
+   "size": 39294
+  },
+  {
+   "path": "media/prop-zhuyin-card-nest/image.webp",
+   "sha256": "2e45a23b52162432034d404fd27936a918bb565495944f3f3d406bc7b989c92f",
+   "size": 84522
+  },
+  {
+   "path": "media/prop-zhuyin-card-penguin/image.webp",
+   "sha256": "a24be7902411d5e5be3a9ebc11b4dfe165846517ea78a8931903c5c38e6937ae",
+   "size": 47340
+  },
+  {
+   "path": "media/prop-zhuyin-card-praying/image.webp",
+   "sha256": "62aaca4289c394968510c94c219cee34bfad6c1ee89f7484eb275d7361d49cfb",
+   "size": 40266
+  },
+  {
+   "path": "media/prop-zhuyin-card-shoe/image.webp",
+   "sha256": "3cabddf84c1a9995a655ce489888b41ebbd020521a96fb05ca7730caccd3638a",
+   "size": 47326
+  },
+  {
+   "path": "media/prop-zhuyin-card-singing/image.webp",
+   "sha256": "348173f0e69bbc029381239ca9e3a58d86c4d1664bf13114ea8b1191f6d90454",
+   "size": 57722
+  },
+  {
+   "path": "media/prop-zhuyin-card-snake/image.webp",
+   "sha256": "80ae7465ab06f9acba0b2afbdfbd9d1b131e55fd2d6debf47ed213afcbb7427d",
+   "size": 42412
+  },
+  {
+   "path": "media/prop-zhuyin-card-soccer/image.webp",
+   "sha256": "1c2e36682deff1cd332ac3a0c0283eaee11de2d9852265d4a175cf6ec1c33d06",
+   "size": 67836
+  },
+  {
+   "path": "media/prop-zhuyin-card-spilled-cup/image.webp",
+   "sha256": "060e075513a3b7cb56388543e81223894f15f6a17b1a20afbe50a9ebdef85387",
+   "size": 34446
+  },
+  {
+   "path": "media/prop-zhuyin-card-sprout/image.webp",
+   "sha256": "9a2184343a01e2a92412c4d8af7d37fbb2a6f7f5abf0cf6b6cb24154fbd4f71f",
+   "size": 39222
+  },
+  {
+   "path": "media/prop-zhuyin-card-starfruit/image.webp",
+   "sha256": "76ebb5e2ae5d09ca85c47ad6b622cb39c4c7a6b7f2d4f378f39b0bef0effff91",
+   "size": 39880
+  },
+  {
+   "path": "media/prop-zhuyin-card-strawberry/image.webp",
+   "sha256": "f2ab80987daac152d5997f114298ba5924295e4e489558965fe7a47b40f29885",
+   "size": 55048
+  },
+  {
+   "path": "media/prop-zhuyin-card-stretch/image.webp",
+   "sha256": "e48273fb65454fba793543bd3bd7a03d06fa28efa5dbdfe74f4726ded60c3ffb",
+   "size": 38550
+  },
+  {
+   "path": "media/prop-zhuyin-card-thumbs-up/image.webp",
+   "sha256": "27b15b0fd2aa92cb7950880ed4c1025dc0d31ba2e8b53d337e0890555e24dcdc",
+   "size": 37600
+  },
+  {
+   "path": "media/prop-zhuyin-card-toothbrush/image.webp",
+   "sha256": "17ea379ca597536051402bdd2996f1e127f0a8e4e947e659b6992457520688ba",
+   "size": 48210
+  },
+  {
+   "path": "media/prop-zhuyin-card-turtle/image.webp",
+   "sha256": "8eae795af2d7376d4292f874118a5086693390dc9a3efb1141f6ab4ad570a9f4",
+   "size": 45642
+  },
+  {
+   "path": "media/prop-zhuyin-card-umbrella/image.webp",
+   "sha256": "bd2f8f0d1a5da0990cc9ecb2d552ae7fdd2a9306a2376094b9b19e0668872c39",
+   "size": 40106
+  },
+  {
+   "path": "media/prop-zhuyin-card-vacuum/image.webp",
+   "sha256": "cdeaee2aaf46a3ca49d9eab6f2124887afc84463986da43dcb17c8a0677d6bd0",
+   "size": 42408
+  },
+  {
+   "path": "media/prop-zhuyin-card-waist/image.webp",
+   "sha256": "b9dd33e6b9e179b85abfca3d8403f738f10b67f9539b06408630bc6076fb6de9",
+   "size": 40888
+  },
+  {
+   "path": "situations.json",
+   "sha256": "a72262a66f66fdf0e4c5d9295e4996c4648d142b2db55b0d401a9bf2868b552e",
+   "size": 188557
+  },
+  {
+   "path": "slice.json",
+   "sha256": "fcf20e3777ba13bc53881979333a5181aeb89cf18c012be50063f0991f143abc",
+   "size": 30899
+  }
+ ]
+}
