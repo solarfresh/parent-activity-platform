@@ -6,7 +6,6 @@ import SpeechBubble from "@/components/molecules/controls/SpeechBubble.vue";
 import { useSpeech } from "@/composables/useSpeech";
 import {
   CHOICE_CONSTANTS,
-  choiceLoadError,
   useChoiceSegment,
 } from "@/composables/cartoon/useChoiceSegment";
 import ChoiceSegmentView from "@/components/organisms/cartoon/ChoiceSegmentView.vue";
@@ -19,8 +18,14 @@ import type {
 import SeekSegmentView from "@/components/organisms/cartoon/SeekSegmentView.vue";
 import ZhuyinSeekReferenceCard from "@/components/organisms/cartoon/ZhuyinSeekReferenceCard.vue";
 import ZhuyinSeekReveal from "@/components/organisms/cartoon/ZhuyinSeekReveal.vue";
-import { catalogHasMedia, catalogKeyOrSelf } from "@/state/catalog";
+import {
+  catalogHasMedia,
+  catalogKeyOrSelf,
+  catalogKindOf,
+} from "@/state/catalog";
 import { zhuyinSymbolForCardKey } from "@/services/zhuyinData";
+import { validateScript } from "@/services/scriptValidation";
+import type { ValidationLookups } from "@/interfaces/playerModules";
 import {
   carriedPictureUrl,
   imageRef,
@@ -85,92 +90,13 @@ const located = computed<Map<string, LocatedSegment>>(() => {
   return map;
 });
 
-const layerError = computed<string | null>(() => {
-  const carried = (ref: { key: string; name: string }) =>
-    catalogHasMedia(ref.key, ref.name);
-  for (const scene of props.script.scenes) {
-    if (!carried(imageRefById(scene.backgroundId))) {
-      return `未登記的圖層背景：${scene.backgroundId}`;
-    }
-    for (const layer of scene.layers ?? []) {
-      if (!carried(layerPictureRef(layer))) {
-        return layer.kind === "character"
-          ? `未登記的角色姿勢：${layer.id}／${layer.pose ?? ""}`
-          : `未登記的圖層圖片：${layer.id}`;
-      }
-    }
-    for (const segment of scene.segments) {
-      if (segment.type === "choice") {
-        for (const option of segment.options) {
-          // US-105: the kind shape is data, checked on the raw
-          // document — an option that mixes the two kinds'
-          // fields up, or drops its display text, is a script
-          // error and fails the load loudly. The checks read
-          // the option as raw fields: the static types claim
-          // the shape already holds, the load has to verify it.
-          const raw = option as {
-            kind?: string;
-            text?: unknown;
-            itemId?: string;
-            pictureId?: string;
-          };
-          const optionLabel = `選項 ${segment.id}／${option.id}`;
-          if (raw.kind !== "item" && raw.kind !== "text") {
-            return `${optionLabel} 未宣告 kind（item／text）`;
-          }
-          if (typeof raw.text !== "string" || !raw.text) {
-            return `${optionLabel} 缺顯示文字（text）`;
-          }
-          if (raw.kind === "item") {
-            if (!raw.itemId) {
-              return `${optionLabel} 是 item 選項但缺 itemId`;
-            }
-            if (raw.pictureId !== undefined) {
-              return `${optionLabel} 是 item 選項但帶了 pictureId`;
-            }
-          } else if (raw.itemId !== undefined) {
-            return `${optionLabel} 是 text 選項但帶了 itemId`;
-          }
-          const pictureId = choiceOptionPictureId(option);
-          if (pictureId) {
-            if (!carried(imageRefById(pictureId))) {
-              return `未登記的選項圖片：${pictureId}`;
-            }
-            if (
-              !(scene.layers ?? []).some(
-                (layer) => layer.id === pictureId,
-              )
-            ) {
-              return `選項圖片不在場景圖層中：${pictureId}`;
-            }
-          }
-        }
-        const loadError = choiceLoadError(segment);
-        if (loadError) return loadError;
-      }
-    }
-    // A seek segment resolves its target from a record; the
-    // choice that wrote the record must be all-item, because
-    // backtracking collects its options' items as the seek's
-    // possible set (US-105, the frontend half of the backend
-    // write-path rule).
-    for (const segment of scene.segments) {
-      if (segment.type !== "seek" || !segment.fromRecord) continue;
-      for (const otherScene of props.script.scenes) {
-        for (const candidate of otherScene.segments) {
-          if (
-            candidate.type === "choice" &&
-            candidate.recordAs === segment.fromRecord &&
-            candidate.options.some((o) => o.kind !== "item")
-          ) {
-            return `seek 段落 ${segment.id} 的來源選項須全為 item：${candidate.id}`;
-          }
-        }
-      }
-    }
-  }
-  return null;
-});
+const validationLookups: ValidationLookups = {
+  kindOf: catalogKindOf,
+  hasMedia: catalogHasMedia,
+};
+const layerError = computed<string | null>(() =>
+  validateScript(props.script, located.value, validationLookups),
+);
 
 const speech = useSpeech();
 const currentId = ref(props.script.start);

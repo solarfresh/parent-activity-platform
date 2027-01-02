@@ -88,6 +88,16 @@ export function catalogKeyOrSelf(id: string): string {
   return keyById.get(id) ?? id;
 }
 
+/** The kind of the item an id names, or null when no such
+ *  item is held — the non-throwing lookup the validation
+ *  module's injected kind lookup is assembled from
+ *  (US-114 T01). */
+export function catalogKindOf(id: string): string | null {
+  const key = keyById.get(id);
+  if (!key) return null;
+  return entryByKey.get(key)?.kind ?? null;
+}
+
 export function catalogIdOf(key: string): string {
   const id = idByKey.get(key);
   if (!id) throw new Error(`unknown catalog key "${key}"`);

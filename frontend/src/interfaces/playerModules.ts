@@ -79,6 +79,20 @@ export interface SharedPlaybackStateView {
  *  catalog. */
 export type CatalogKindLookup = (id: string) => string | null;
 
+/** The catalog lookups validation is given, injected by
+ *  the integration layer — validation never reaches into
+ *  the catalog state itself. kindOf answers which kind an
+ *  item is; hasMedia answers whether an item carries a
+ *  named media (a picture, a pose) — the global checks ask
+ *  the second question, not the first: a background or a
+ *  pose is unregistered media, not a missing kind (the
+ *  bundle gained hasMedia with the first implementation,
+ *  US-114 T01, user-approved). */
+export interface ValidationLookups {
+  kindOf: CatalogKindLookup;
+  hasMedia: (key: string, name: string) => boolean;
+}
+
 /** The validation module's single entry: a pure function
  *  with no state and no side effects. It runs the global
  *  checks (scene backgrounds, layer references) itself and
@@ -90,7 +104,7 @@ export type CatalogKindLookup = (id: string) => string | null;
 export type ValidateScript = (
   script: ScriptData,
   located: ReadonlyMap<string, LocatedSegment>,
-  catalogKind: CatalogKindLookup,
+  lookups: ValidationLookups,
 ) => string | null;
 
 /** A segment module's own load check, registered with the
@@ -101,7 +115,7 @@ export type ValidateScript = (
  *  index and returns the first error or null. */
 export type SegmentValidator = (
   located: ReadonlyMap<string, LocatedSegment>,
-  catalogKind: CatalogKindLookup,
+  lookups: ValidationLookups,
 ) => string | null;
 
 // ----------------------------------------------------------------

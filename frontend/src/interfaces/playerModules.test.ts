@@ -21,8 +21,8 @@ import type {
  *  deliberately trivial; the assembly itself, checked by
  *  vue-tsc, is the test. */
 
-const fakeValidate: ValidateScript = (script, located, catalogKind) => {
-  if (!catalogKind(script.start)) return "missing start";
+const fakeValidate: ValidateScript = (script, located, lookups) => {
+  if (!lookups.kindOf(script.start)) return "missing start";
   return located.has(script.start) ? null : "start not located";
 };
 
@@ -78,7 +78,7 @@ describe("player module contracts (US-113 T01)", () => {
         scenes: [],
       },
       located,
-      () => null,
+      { kindOf: () => null, hasMedia: () => false },
     );
     expect(error).toBe("missing start");
   });
