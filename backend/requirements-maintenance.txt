@@ -1,0 +1,5 @@
+# Maintenance-only dependencies. These are NOT platform runtime packages:
+# the production image installs only requirements.txt. Install this file
+# on a maintainer machine when running maintenance tooling such as
+# backend/materials/download-data.sh (Hugging Face dataset sync).
+huggingface_hub==2.9.0

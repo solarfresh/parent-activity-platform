@@ -13,3 +13,4 @@ backend/staticfiles/
 node_modules/
 dist/
 .env
+backend/materials/data/
