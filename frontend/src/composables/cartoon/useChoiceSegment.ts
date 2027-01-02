@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 
-import { singlePictureById } from "@/services/catalogMedia";
+import { imageRefById, singlePictureById } from "@/services/catalogMedia";
 import {
   choiceBatchingStrategies,
   choiceRoundStrategies,
@@ -16,6 +16,7 @@ import type {
   ChoiceSegmentHost,
   PlaybackLine,
 } from "@/interfaces/playback";
+import type { SegmentValidator } from "@/interfaces/playerModules";
 
 /** Choice module constants (US-080 T04): the choice segment's
  *  own timing and layout values live with the module, not
@@ -71,6 +72,67 @@ export function choiceLoadError(segment: ChoiceSegment): string | null {
   }
   return null;
 }
+
+/** The choice module's load validator (US-114 T02): the
+ *  choice-specific checks that used to sit inside the
+ *  validation module — the options' raw kind shape (US-105),
+ *  their pictures' registration and scene membership, and
+ *  the module's own segment check above — registered with
+ *  the validation module's dispatch table as this module's
+ *  SegmentValidator (it moves into the host registration in
+ *  US-117, body unchanged). */
+export const choiceSegmentValidator: SegmentValidator = (located, lookups) => {
+  const carried = (ref: { key: string; name: string }) =>
+    lookups.hasMedia(ref.key, ref.name);
+  for (const { scene, segment } of located.values()) {
+    if (segment.type !== "choice") continue;
+    for (const option of segment.options) {
+      // US-105: the kind shape is data, checked on the raw
+      // document — an option that mixes the two kinds'
+      // fields up, or drops its display text, is a script
+      // error and fails the load loudly. The checks read
+      // the option as raw fields: the static types claim
+      // the shape already holds, the load has to verify it.
+      const raw = option as {
+        kind?: string;
+        text?: unknown;
+        itemId?: string;
+        pictureId?: string;
+      };
+      const optionLabel = `選項 ${segment.id}／${option.id}`;
+      if (raw.kind !== "item" && raw.kind !== "text") {
+        return `${optionLabel} 未宣告 kind（item／text）`;
+      }
+      if (typeof raw.text !== "string" || !raw.text) {
+        return `${optionLabel} 缺顯示文字（text）`;
+      }
+      if (raw.kind === "item") {
+        if (!raw.itemId) {
+          return `${optionLabel} 是 item 選項但缺 itemId`;
+        }
+        if (raw.pictureId !== undefined) {
+          return `${optionLabel} 是 item 選項但帶了 pictureId`;
+        }
+      } else if (raw.itemId !== undefined) {
+        return `${optionLabel} 是 text 選項但帶了 itemId`;
+      }
+      const pictureId = choiceOptionPictureId(option);
+      if (pictureId) {
+        if (!carried(imageRefById(pictureId))) {
+          return `未登記的選項圖片：${pictureId}`;
+        }
+        if (
+          !(scene.layers ?? []).some((layer) => layer.id === pictureId)
+        ) {
+          return `選項圖片不在場景圖層中：${pictureId}`;
+        }
+      }
+    }
+    const loadError = choiceLoadError(segment);
+    if (loadError) return loadError;
+  }
+  return null;
+};
 
 /** The round strategy a segment declares, or null when the
  *  segment plays no rounds. Load validation has already

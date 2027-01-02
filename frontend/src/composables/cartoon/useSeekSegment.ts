@@ -4,6 +4,7 @@ import { seekFeedbackStrategies } from "@/composables/cartoon/strategyRegistry";
 import { dialogueLine } from "@/services/dialogueLines";
 import { revealScale } from "@/services/revealScale";
 import type { SeekPresentation, SeekSegment } from "@/interfaces/flow";
+import type { SegmentValidator } from "@/interfaces/playerModules";
 import type { ZhuyinSymbol } from "@/interfaces/zhuyin";
 import type {
   PlaybackLine,
@@ -61,6 +62,32 @@ function seekLine(key: string): PlaybackLine {
     audioUrl: line.audioUrl,
   };
 }
+
+/** The seek module's load validator (US-114 T02): a seek
+ *  segment resolves its target from a record; the choice
+ *  that wrote the record must be all-item, because
+ *  backtracking collects its options' items as the seek's
+ *  possible set (US-105, the frontend half of the backend
+ *  write-path rule). Registered with the validation
+ *  module's dispatch table as this module's
+ *  SegmentValidator (it moves into the host registration
+ *  in US-117, body unchanged). The lookups go unused —
+ *  this check reads segment data only. */
+export const seekSegmentValidator: SegmentValidator = (located) => {
+  for (const { segment } of located.values()) {
+    if (segment.type !== "seek" || !segment.fromRecord) continue;
+    for (const { segment: candidate } of located.values()) {
+      if (
+        candidate.type === "choice" &&
+        candidate.recordAs === segment.fromRecord &&
+        candidate.options.some((o) => o.kind !== "item")
+      ) {
+        return `seek 段落 ${segment.id} 的來源選項須全為 item：${candidate.id}`;
+      }
+    }
+  }
+  return null;
+};
 
 export function useSeekSegment(host: SeekSegmentHost) {
   const phase = ref<SeekPhase>("reaction");
