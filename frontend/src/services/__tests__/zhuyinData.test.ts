@@ -96,6 +96,39 @@ describe("zhuyinData derivation", () => {
     expect(symbol?.seek).toBeUndefined();
   });
 
+  it("derives the hint key when the data carries one, none when it does not", () => {
+    setCatalogEntries([
+      entry("prop-zhuyin-card-cup", {
+        ...cupData,
+        zhuyin: { ...cupData.zhuyin, hint: "dialogue-mimi-hint-cup" },
+      }),
+      entry("prop-zhuyin-card-knife", {
+        zhuyin: { glyph: "ㄉ", order: 5, shapeSimilar: [], soundSimilar: [] },
+      }),
+    ]);
+    expect(zhuyinSymbolForCardKey("prop-zhuyin-card-cup")?.hint).toBe(
+      "dialogue-mimi-hint-cup",
+    );
+    expect(zhuyinSymbolForCardKey("prop-zhuyin-card-knife")?.hint).toBeUndefined();
+  });
+
+  it("throws naming item and field when the hint is not a non-empty string", () => {
+    setCatalogEntries([
+      entry("prop-zhuyin-card-cup", {
+        zhuyin: {
+          glyph: "ㄅ",
+          order: 1,
+          shapeSimilar: [],
+          soundSimilar: [],
+          hint: 42,
+        },
+      }),
+    ]);
+    expect(() => zhuyinSymbolForCardKey("prop-zhuyin-card-cup")).toThrow(
+      /prop-zhuyin-card-cup.*hint/,
+    );
+  });
+
   it("returns null for an item that carries no zhuyin data", () => {
     expect(zhuyinSymbolForCardKey("prop-cup")).toBeNull();
   });
