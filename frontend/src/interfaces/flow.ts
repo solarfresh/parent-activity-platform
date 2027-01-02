@@ -249,6 +249,29 @@ export interface ChoiceSegment extends SegmentBase {
   /** In-segment answering declaration (A19); its presence is
    *  the opt-in. See ChoiceInSegmentAnswering. */
   inSegmentAnswering?: ChoiceInSegmentAnswering;
+  /** Round play inside the segment (US-069 S4 T06): the name
+   *  of a round strategy in the registry
+   *  (composables/cartoon/strategyRegistry), which makes the
+   *  segment's picks run as rounds — the module deals batches,
+   *  the strategy picks each round's target and supplies its
+   *  prompt recording, wrong-pick line and correct-pick line,
+   *  and the child ends the segment from the answered state.
+   *  Only meaningful together with inSegmentAnswering (the
+   *  choice module enforces the pairing at load); an unknown
+   *  strategy name is a data error and fails loudly at load —
+   *  there is no default round strategy. Segments without it
+   *  play exactly as before. */
+  roundStrategy?: string;
+  /** The line played at the start of every round, right
+   *  before the round's prompt recording (a side line, so it
+   *  never replaces the segment prompt on the bubble's
+   *  replay path). Round segments only. */
+  roundLeadIn?: ChoiceSideLine;
+  /** The line played once a round is answered, while the
+   *  child chooses between another round and finishing the
+   *  segment (for example "還要再找一個嗎？"). Round segments
+   *  only. */
+  afterCorrectLine?: ChoiceSideLine;
   /** Pre-generated recording key for the prompt (layered player
    *  line audio registry); omitted means computer voice. */
   audio?: string;

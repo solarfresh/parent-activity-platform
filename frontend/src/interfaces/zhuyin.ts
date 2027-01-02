@@ -20,6 +20,14 @@ export interface ZhuyinSymbol {
    *  symbol's anchor artwork has been measured and its lines
    *  recorded. */
   seek?: ZhuyinSeekData;
+  /** The S4 listening-practice hint line for this symbol, as
+   *  the key of its dialogue catalog item (US-112): the line
+   *  itself — speaker, text, recording — lives on that item
+   *  and is read through the dialogue line module; the card
+   *  only names it. Optional in the data (US-112 decision:
+   *  a missing hint does not block the card), so consumers
+   *  that need one fail loudly when it is absent. */
+  hint?: string;
 }
 
 /** Teaching data for the S3 seek segment: the anchor word,

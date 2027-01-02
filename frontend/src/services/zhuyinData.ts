@@ -136,7 +136,20 @@ function symbolFromEntry(entry: CatalogEntry): ZhuyinSymbol | null {
     shapeSimilar: readGlyphList(data, entry.key, "shapeSimilar"),
     soundSimilar: readGlyphList(data, entry.key, "soundSimilar"),
     seek: readSeek(data.seek, entry.key, entry.data),
+    hint: readHint(data.hint, entry.key),
   };
+}
+
+/** The S4 hint line's dialogue item key (US-112): optional in
+ *  the data — a card without one simply has no hint — but when
+ *  the field is present it must be a non-empty string, like
+ *  every field this derivation reads. */
+function readHint(raw: unknown, cardKey: string): string | undefined {
+  if (raw === undefined) return undefined;
+  if (typeof raw !== "string" || !raw) {
+    fail(cardKey, 'field "hint" is not a non-empty string');
+  }
+  return raw as string;
 }
 
 /** The zhuyin symbol an anchor card item carries, or null when
